@@ -295,6 +295,14 @@ const CENARIOS = {
     const c = await p.evaluate(() => ({ txt: document.querySelector("#shb").textContent, f: M.erros.find(e => e.id === "eibge2006-3") }));
     ok(/Propício é favorável/.test(c.txt) && c.f && c.f.certa === "inadequados." && c.f.minha === "adequados." && /Propício/.test(c.f.e), "a correção não trouxe a explicação ou a Forja ficou sem as alternativas: " + JSON.stringify(c.f));
   },
+  "Provas reais 2009, 2010 e IBFC em modo quiz, com texto protegido no PDF": async (p) => {
+    const a = await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); const r = {};
+      for (const id of ["ibge2009", "ibge2010", "ibfc2026acs", "ibfc2026acr"]) { closeSheet(); openProvaReal(id); r[id] = { qs: document.querySelectorAll("#shb .tr-q").length, pdf: !!document.querySelector('#shb a[href*="#page=3"]'), anul: (document.querySelector("#shb").textContent.match(/Anulada/g) || []).length }; }
+      return r; });
+    ok(a.ibge2009.qs === 40 && a.ibge2009.pdf && a.ibge2010.qs === 39 && a.ibge2010.pdf && a.ibge2010.anul === 1 && a.ibfc2026acs.qs === 12 && a.ibfc2026acs.anul === 3 && a.ibfc2026acr.qs === 19 && a.ibfc2026acr.anul === 1, "provas em modo quiz incompletas: " + JSON.stringify(a));
+    const b = await p.evaluate(() => { const r = {}; for (const id of ["ibge2006", "ibge2009", "ibge2010", "ibfc2026acs", "ibfc2026acr"]) { const pr = PROVAS_REAIS[id]; r[id] = Object.entries(pr.qs).every(([n, q]) => "ABCDE"[q.c] === pr.gab[+n - 1] && q.o.length === pr.alts && q.e); } return r; });
+    ok(Object.values(b).every(Boolean), "gabarito das questões no app diverge do oficial: " + JSON.stringify(b));
+  },
   "Curso da prova: 40 aulas, teste com 80%, Forja, revisões e agenda": async (p) => {
     await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); openTrilha(); });
     ok((await p.$$("[data-tl]")).length === 40, "o curso não lista as 40 aulas");
