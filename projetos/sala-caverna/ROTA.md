@@ -674,3 +674,20 @@ Ficaram de fora, de propósito:
 - **Marcação:** atualiza no lugar, sem redesenhar a tela.
 - **Erros:** vão para a Forja com o enunciado, a alternativa marcada, a certa e a explicação.
 - **Testes:** 330/330.
+
+## 36. Todas as provas reais em modo quiz (28/11/2026)
+
+- **Pedido do usuário:** "faz com todas que tiver".
+- **Questões dentro do app** (`conteudo/provas/<id>.json`), cada uma com explicação:
+
+  | Prova | Questões | Observação |
+  |---|---|---|
+  | Recenseador 2009 (Cesgranrio) | 40 | |
+  | Recenseador 2010 (Cesgranrio) | 39 | a 37 foi anulada; 4 alternativas |
+  | IBFC 2026 Agente Censitário Supervisor | 12 técnicas | as anuladas ficam de fora |
+  | IBFC 2026 Agente Censitário Regional | 19 técnicas | as anuladas ficam de fora |
+
+- **Total no modo quiz:** 150 questões em 5 provas.
+- **Conferência:** o validador do patch e o novo teste comparam cada resposta com o gabarito oficial e exigem que toda questão válida dos blocos que contam esteja no arquivo.
+- **Direito autoral:** as crônicas de 2009 (Marina Colasanti) e de 2010 (Clarice Lispector) são protegidas. Elas não foram copiadas. O app mostra uma caixa com título, autor e um botão que abre o PDF oficial na página do texto (`textosPdf`).
+- **Testes:** 338/338.
