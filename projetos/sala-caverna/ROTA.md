@@ -660,3 +660,17 @@ Ficaram de fora, de propósito:
 - Textos da interface que estavam no feminino ficaram neutros ("seguir na disputa", "chegou a hora", "isso elimina da prova").
 - CLAUDE.md, as skills e o hook das referências pétreas passaram a dizer "o usuário".
 - Os dados da inscrição ficam fora do repositório (repositório público).
+
+## 35. Prova de 2006 dentro do app (28/11/2026)
+
+- **Pedido do usuário:** responder a prova sem abrir o PDF em outra aba.
+- **O que entrou** (`conteudo/provas/ibge2006.json`):
+  - as 40 questões da prova de Recenseador de 2006 (Cesgranrio): Português, Matemática e Técnicos;
+  - os 2 textos, transcritos das páginas do PDF e conferidos com o gabarito oficial;
+  - gráficos e tabelas transcritos em texto;
+  - uma explicação curta em cada questão;
+  - nas questões técnicas, a nota do que mudou para 2027 (PDA virou DMC, ano de referência 2026).
+- **Na tela:** quem tem as questões no app vê o enunciado e as alternativas. As provas sem questões no app continuam com o cartão de letras e o link do PDF.
+- **Marcação:** atualiza no lugar, sem redesenhar a tela.
+- **Erros:** vão para a Forja com o enunciado, a alternativa marcada, a certa e a explicação.
+- **Testes:** 330/330.

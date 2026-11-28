@@ -284,6 +284,17 @@ const CENARIOS = {
       return { t1, t2, foraSim: !bancoIBGE().some(b => b.key.startsWith("L:p13:")), dec: licao("t05").blocos.some(b => /6\.040/.test(b.t)), t12: !/a resposta era ACR/.test(JSON.stringify(licao("t12"))) }; });
     ok(e.t1 && e.t2 && e.foraSim && e.dec && e.t12, "textos de interpretação, Decreto 6.040 ou correção da t12: " + JSON.stringify(e));
   },
+  "Prova real de 2006 dentro do app: enunciado, alternativas, correção e Forja com explicação": async (p) => {
+    await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); openProvaReal("ibge2006"); });
+    const a = await p.evaluate(() => ({ txt: document.querySelector("#shb").textContent, ops: document.querySelectorAll('[data-pq="1"]').length, textos: document.querySelectorAll(".tr-texto").length, gerais: document.querySelectorAll('[data-pq="21"]').length }));
+    ok(/A importância do censo/.test(a.txt) && /reclamar melhores condições de vida/.test(a.txt) && a.ops === 5 && a.textos === 2 && a.gerais === 0, "a prova de 2006 não mostrou textos, enunciados e alternativas: " + JSON.stringify({ ...a, txt: a.txt.slice(0, 80) }));
+    await p.click('[data-pq="1"][data-j="0"]'); await p.click('[data-pq="3"][data-j="0"]'); await p.click('[data-pq="49"][data-j="2"]');
+    const b = await p.evaluate(() => ({ cont: document.querySelector("#pr-cont").textContent, sel: document.querySelector('[data-pq="3"][data-j="0"]').getAttribute("aria-pressed") }));
+    ok(/3 de 40 respondidas/.test(b.cont) && b.sel === "true", "marcar a alternativa não atualizou a tela: " + JSON.stringify(b));
+    await p.click('[data-sh="next"]'); await p.waitForTimeout(100);
+    const c = await p.evaluate(() => ({ txt: document.querySelector("#shb").textContent, f: M.erros.find(e => e.id === "eibge2006-3") }));
+    ok(/Propício é favorável/.test(c.txt) && c.f && c.f.certa === "inadequados." && c.f.minha === "adequados." && /Propício/.test(c.f.e), "a correção não trouxe a explicação ou a Forja ficou sem as alternativas: " + JSON.stringify(c.f));
+  },
   "Curso da prova: 40 aulas, teste com 80%, Forja, revisões e agenda": async (p) => {
     await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); openTrilha(); });
     ok((await p.$$("[data-tl]")).length === 40, "o curso não lista as 40 aulas");
