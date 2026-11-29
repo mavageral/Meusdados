@@ -478,7 +478,7 @@ button.j-hoje{cursor:pointer}button.j-hoje:hover{border-color:var(--text)}
 .ribbon .rh{display:flex;align-items:center;gap:14px}
 .ribbon .rh b{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .ribbon .rh span{font-size:12px;color:var(--muted);margin-left:auto;text-align:right;min-width:0}
-.ribbon .zb{width:30px;height:30px;border-radius:50%;border:1px solid var(--edge-2);background:none;display:grid;place-items:center;padding:0;font:500 16px/1 var(--mono);color:var(--muted);position:relative}
+.ribbon .zb{width:44px;height:44px;border-radius:50%;border:1px solid var(--edge-2);background:none;display:grid;place-items:center;padding:0;font:500 16px/1 var(--mono);color:var(--muted);position:relative}
 .ribbon .zb::after{content:"";position:absolute;inset:-7px}
 .track{display:flex;gap:3px;height:12px;align-items:stretch;position:relative}
 .track>i{display:block;border-radius:4px;background:rgb(255 255 255 / .12);min-width:3px;cursor:pointer}
@@ -590,6 +590,12 @@ details[open].glass>summary::after,details[open].cad-it>summary::after{transform
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .cv-box .chip[aria-pressed="true"]{background:var(--text);color:var(--on-light);border-color:transparent}
 .opt[aria-pressed="true"] .k{background:var(--text);color:var(--on-light);border-color:transparent}
+.cam3{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.cam3 li{display:grid;gap:2px;padding:10px 12px;border-radius:12px;border:1px solid var(--edge-2);opacity:.85}
+.cam3 li.aqui{opacity:1;border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,transparent)}
+.cam3 li.ok{opacity:.9}
+.cam3 li.ok b::after{content:" ✓";color:var(--ok)}
+.cam3 small{color:var(--muted)}
 .fr-lac{font-weight:600;border-bottom:2px solid currentColor;padding:0 2px}
 </style>
 
@@ -2009,7 +2015,7 @@ function missaoHTML(){
     <b style="font-weight:500;font-size:18px">${esc(g.n)}</b>
     ${isMarco?"":`<div class="gbar" aria-label="${Math.round(x.p*100)}% feito, esperado ${Math.round(x.exp*100)}%"><i style="width:${Math.round(x.p*100)}%"></i><em style="left:${Math.round(x.exp*100)}%"></em></div>`}
     <p class="muted" style="font-size:14px">${esc(hojeTxt)}</p>
-    <div class="row wrap">${isMarco?`<button class="btn sm primary" style="min-height:44px" data-act="marco" data-k="${g.marco}">Já fiz</button>`:""}<button class="btn sm" style="min-height:44px" data-act="metas">Ver todas as metas</button></div>
+    <div class="row wrap">${isMarco?`<button class="btn sm" style="min-height:44px" data-act="marco" data-k="${g.marco}">Já fiz</button>`:""}<button class="btn sm" style="min-height:44px" data-act="metas">Ver todas as metas</button></div>
   </section>`;
 }
 /* Núcleo do Projeto Caverna (em andamento, missão, faixa de evolução, revisões de ontem e da semana): aparece no Início e no painel */
@@ -3730,9 +3736,25 @@ function marchaAtual(){ const r=rota(); if(r.ate && diasAte(r.ate)!=null && dias
 function etapaAtual(f){ const cs=M.candidaturas||[], ec=cs.some(c=>c.status==="aprovada")?3:cs.some(c=>["enviada","entrevista"].includes(c.status))?2:0; return Math.max(ec, etapaBase(f)); }
 function etapaBase(f){ const c=rota().ctx; if(!f) return (c||P().custom||OWNER!==false) ? 1 : 0;
   const ms=marcosDe(f), prova=ms.find(m=>/prova/i.test(m.r)); if(prova && (prova.ok || diasAte(prova.d)<0)){ const fim=ms[ms.length-1]; return fim&&fim.ok?3:2; } return 1; }
+function totalAulas(){ return Object.keys(DISC).reduce((n,d)=>n+(trilha()[d]||[]).length,0); }
+function aulasAprovadas(){ return Object.keys(DISC).flatMap(d=>trilha()[d]||[]).filter(L=>["revisao","dominado"].includes(trEstado(L.id))).length; }
+function passoIBGE(f){ const pm=proxMarco(f);
+  if(pm && /inscri|taxa/i.test(pm.r) && diasAte(pm.d)<=3){ const n=diasAte(pm.d), o=pm.r.replace(/\s+até$/i,"");
+    return {min:20, txt:/taxa/i.test(pm.r)?"Pagar a taxa de inscrição":"Fazer a inscrição", act:"frente", id:f.id, tag:`Urgente · prazo ${n===0?"hoje":n===1?"amanhã":"em "+n+" dias"} (${dataCurta(pm.d)})`, det:`Sem ${o.toLowerCase()} feita, não há prova. Depois, é só marcar como feita na frente do IBGE e a aula volta a ser o passo do dia.`, btn:"Ver como fazer"}; }
+  const ps=passoHoje(f), rv=revisoesTrilha();
+  if(ps.feito && !rv.length) return {feito:true, txt:ps.amanha};
+  let L=rv[0], rev=!!L, d;
+  if(!L){ d=discDe(ps.mat)||discPrioritaria(); L=(d&&proximaLicao(d)) || Object.keys(DISC).map(k=>proximaLicao(k)).find(Boolean); }
+  if(!L) return null;
+  const n=aulasAprovadas(), tot=totalAulas();
+  return {min:rev?5:20, txt:rev?`Revisão: ${L.titulo}`:L.titulo, act:"licao", id:L.id, rev,
+    det:rev?`3 questões para não esquecer o que você já estudou${rv.length>1?` · ${rv.length} revisões hoje`:""}`:`${DISC[L.disc].n} · aula ${Math.min(n+1,tot)} de ${tot} · leitura curta e teste de 5 questões`,
+    tag:ps.folga?"Hoje é dia livre · se quiser, adiante":rev?"Seu passo de hoje · revisão":"Seu passo de hoje · aula",
+    btn:rev?"Fazer a revisão":n===0?"Começar a primeira aula":"Começar a aula"}; }
 function passoGeral(f){
   const mar=marchaAtual(), r=rota(), lim=MARCHAS[mar].min;
   if(mar==="pausa") return {pausa:true, txt:`Pausa combinada${r.ate?" até "+dataCurta(r.ate):""}. Nada fica atrasado.`};
+  if(f && f.modelo==="ibge2027"){ const pi=passoIBGE(f); if(pi) return pi; }
   if(f){ const ps=passoHoje(f); if(ps.feito) return {feito:true, txt:ps.amanha}; if(!ps.folga) return {min:ps.min, txt:ps.mat, det:ps.det, act:"frente-estudar", id:f.id}; }
   const t=today(), nm=nowMin(), rec=day(iso(t)).blocks;
   const b=(blocksOf(t)||[]).find(x=>["estudo","biblia"].includes(kindOf(x)) && !rec[bkey(x)] && toMin(x.b)>nm);
@@ -3760,7 +3782,7 @@ function jornadaHTML(f){ const e=etapaAtual(f);
   return `<ol class="estrada estrada-h" aria-label="Sua jornada: etapa ${e+1} de ${ETAPAS.length}, ${ETAPAS[e][0]}">${ETAPAS.map(([n,ic],i)=>`<li class="${i<e?"ok":i===e?"aqui":""}"${i===e?' aria-current="step"':""}><i aria-hidden="true"><svg class="icon"><use href="#${i<e?"i-check":ic}"/></svg></i><b>${n}</b></li>`).join("")}</ol>`; }
 function hojeProg(){ const s=dayStats(iso(today())); return {tot:s.total, ok:s.done}; }
 function hojeProgHTML(){ const h=hojeProg(); if(!h.tot) return "";
-  return `<div class="hoje-prog"><small class="muted">Hoje: <b style="color:var(--text);font-weight:500">${h.ok} de ${h.tot}</b> ${h.tot===1?"etapa":"etapas"} do seu dia</small><span class="hoje-seg" aria-hidden="true">${Array.from({length:h.tot},(_,i)=>`<i class="${i<h.ok?"on":""}"></i>`).join("")}</span></div>`; }
+  return `<div class="hoje-prog"><small class="muted">Hoje: <b style="color:var(--text);font-weight:500">${h.ok} de ${h.tot}</b> ${h.tot===1?"atividade":"atividades"} do seu dia</small><span class="hoje-seg" aria-hidden="true">${Array.from({length:h.tot},(_,i)=>`<i class="${i<h.ok?"on":""}"></i>`).join("")}</span></div>`; }
 function geoDe(onde){ const casa=M.profile.local||{}, c=cidadeDe(onde); if(!c) return null; if(!c.uf) c.uf=casa.uf||""; return (M.geo||{})[norm(c.cidade)+"|"+c.uf]||null; }
 function kmEntre(a,b){ const R=6371, r=x=>x*Math.PI/180, dl=r(b[1]-a[1]), dn=r(b[0]-a[0]); const h=Math.sin(dl/2)**2+Math.cos(r(a[1]))*Math.cos(r(b[1]))*Math.sin(dn/2)**2; return 2*R*Math.asin(Math.sqrt(h)); }
 function radarMapaHTML(its){ const casa=M.profile.local||{}; if(!casa.cidade) return ""; const h0=(M.geo||{})[norm(casa.cidade)+"|"+(casa.uf||"")]; if(!h0) return "";
@@ -4178,14 +4200,14 @@ function vInicio(){
   const foto=fotoOk(M.profile.fotoDestino)?M.profile.fotoDestino:"", cena=cenaDe(f);
   const passo = pg.pausa||pg.feito
     ? `<div class="passo-big"><span class="tag">Hoje</span><b class="pb-t">${pg.feito?"Passo de hoje feito":"Em pausa"}</b><p class="muted" style="margin:0">${esc(pg.txt)}</p></div>`
-    : `<div class="passo-big"><div class="row" style="justify-content:space-between;gap:12px;align-items:flex-end"><span class="grow" style="display:grid;gap:2px;min-width:0"><span class="tag">Seu passo de hoje</span><span class="pb-l"><b class="pb-min">${pg.min}</b><span>min</span></span><b class="pb-t">${esc(pg.txt)}</b>${pg.det?`<small class="muted">${esc(pg.det)}</small>`:""}</span></div>
-        <button class="btn primary pb-go" data-act="${pg.act}" ${pg.id?`data-id="${esc(pg.id)}"`:""} ${pg.k?`data-k="${esc(pg.k)}"`:""}>Começar agora <svg class="icon"><use href="#i-arrow"/></svg></button></div>`;
+    : `<div class="passo-big"><div class="row" style="justify-content:space-between;gap:12px;align-items:flex-end"><span class="grow" style="display:grid;gap:2px;min-width:0"><span class="tag">${esc(pg.tag||"Seu passo de hoje")}</span><span class="pb-l"><b class="pb-min">${pg.min}</b><span>min</span></span><b class="pb-t">${esc(pg.txt)}</b>${pg.det?`<small class="muted">${esc(pg.det)}</small>`:""}</span></div>
+        <button class="btn primary pb-go" data-act="${pg.act}" ${pg.id?`data-id="${esc(pg.id)}"`:""} ${pg.rev?`data-rev="1"`:""} ${pg.k?`data-k="${esc(pg.k)}"`:""}>${esc(pg.btn||"Começar agora")} <svg class="icon"><use href="#i-arrow"/></svg></button></div>`;
   // cartões com foto
   const fts=frentes().flatMap(x=>[x.titulo,x.tituloOp]); const ops=[]; Object.values(M.oport||{}).forEach(cc=>(cc&&cc.itens||[]).forEach(o=>{ const ni=diasAte(o.inscricao_ate); if(!(ni!=null&&ni<0)&&!fts.includes(o.titulo)&&!ops.some(x=>x.titulo===o.titulo)) ops.push(o); }));
   const sem=semanaFeita(), feitos=sem.filter(d=>d.on).length;
   const card=(act,img,tag,b,small,extra,attrs)=>`<button class="pc" data-act="${act}" ${attrs||""}><span class="pc-img cena-${img}" aria-hidden="true"></span><span class="pc-body"><span class="tag">${tag}</span><b>${esc(b)}</b>${small?`<small class="muted">${esc(small)}</small>`:""}${extra||""}</span></button>`;
   const cards=[];
-  if(!r.ctx) cards.push(card("partida","biblioteca","Comece por aqui","Seu ponto de partida","5 perguntas sobre a sua vida agora. O app mostra o que existe perto de você."));
+  if(!r.ctx && !frenteIBGE()) cards.push(card("partida","biblioteca","Comece por aqui","Seu ponto de partida","5 perguntas sobre a sua vida agora. O app mostra o que existe perto de você."));
   if(ops.length){ const o=ops[0], ni=diasAte(o.inscricao_ate); cards.push(card("oport","campo",`Radar · ${esc(localTxt()||"oportunidade")}`,o.titulo,[o.salario,o.onde].filter(Boolean).join(" · "),`<span class="row wrap" style="gap:6px">${o.dist?`<span class="chip sm">${esc(distTxt(o.dist))}</span>`:""}${o.url?`<span class="chip sm">Fonte oficial</span>`:""}${ni!=null?`<span class="chip sm${ni<=7?" urg":""}">Inscrição: ${ni===0?"hoje":ni+" dias"}</span>`:""}${ops.length>1?`<span class="chip sm">+${ops.length-1}</span>`:""}</span>`)); }
   else cards.push(card("oport","campo","Radar da vida real",`Oportunidades ${localTxt()?"em "+localTxt():"perto de você"}`,"Concursos, seletivos, vagas e cursos reais, com fonte oficial."));
   if(f && sonho && sonho!==f.titulo) cards.push(card("metas","dados","Seu sonho continua",sonho,f.ponte?"Ponte: "+f.ponte:"Ele não sai da tela enquanto você cuida do agora."));
@@ -4202,12 +4224,13 @@ function vInicio(){
         <button class="x hero-x" data-act="destino-foto" aria-label="${foto?"Trocar a sua foto":"Pôr uma foto sua de fundo"}"><svg class="icon"><use href="#i-cam"/></svg></button></div>
       <div class="hero-txt"><span class="eyebrow">${hi}${nome?", "+esc(nome):""}</span>
         <h1>${f?`<button class="d-lk" data-act="frente" data-id="${esc(f.id)}">${esc(titulo)}<span class="sr"> · abrir</span></button>`:esc(titulo)}</h1>
-        <p>${esc(linha)}</p>${jornadaHTML(f)}</div>
+        <p>${esc(linha)}</p>${f&&f.modelo==="ibge2027"?"":jornadaHTML(f)}</div>
     </section>
     ${passo.replace(/<\/div>$/, hojeProgHTML()+"</div>")}
+    ${caminhoIBGEHTML()}
     <div class="nucleo" style="display:grid;gap:14px">${nucleoHTML()}</div>
     ${prepHTML()}
-    ${f&&(f.marcos||[]).length?`<section class="caminho" aria-label="Seu caminho até lá"><span class="tag">Seu caminho até lá</span>${trilhaHTML(f)}</section>`:""}
+    ${f&&f.modelo!=="ibge2027"&&(f.marcos||[]).length?`<section class="caminho" aria-label="Seu caminho até lá"><span class="tag">Seu caminho até lá</span>${trilhaHTML(f)}</section>`:""}
     <section aria-label="Para você agora" style="display:grid;gap:10px"><div class="sec-h"><h2>Para você agora</h2></div><div class="pc-row" role="group" aria-label="Cartões: deslize para ver mais">${cards.join("")}</div></section>
     <section aria-label="Ainda hoje" style="display:grid;gap:10px"><div class="sec-h"><h2>Ainda hoje</h2></div><div class="dia-mini">${dia}</div>
       <button class="btn" style="min-height:48px" data-act="painel">Ver o dia completo e o painel</button></section>
@@ -4249,28 +4272,35 @@ Questões: ${JSON.stringify(qs.map(q=>({enunciado:q.p, alternativas:q.o})))}`, {
   }catch(e){ PREP_ERRO=aiErr(e); }
   PREP_BUSY=false; paintPrep();
 }
+function etapaIBGE(){ const n=aulasAprovadas(), tot=totalAulas(); if(n>=Math.ceil(tot*.75) || iso(today())>="2027-01-09") return 3; return n>=8 ? 2 : 1; }
+function caminhoIBGEHTML(){ const f=frenteIBGE(); if(!f) return ""; const e=etapaIBGE(), n=aulasAprovadas(), tot=totalAulas();
+  const its=[["Aprender",`Aulas do zero, uma por dia · ${n} de ${tot} feitas`],["Treinar","Frases da apostila e questões soltas"],["Testar","Provas reais e simulados · a partir de 09/01"]];
+  return `<section class="glass pad" aria-label="Seu caminho no IBGE" style="display:grid;gap:10px"><span class="tag">Seu caminho no IBGE · etapa ${e} de 3</span>
+    <ol class="cam3">${its.map(([t,d],i)=>`<li class="${i+1<e?"ok":i+1===e?"aqui":""}"${i+1===e?' aria-current="step"':""}><b>${i+1}. ${t}${i+1===e?" · você está aqui":""}</b><small>${d}</small></li>`).join("")}</ol>
+    <small class="muted" style="line-height:1.5">${e===1?"Não precisa saber nada antes: a aula explica do zero e o teste vem logo depois. As provas reais ficam para a etapa 3, quando você já tiver estudado.":e===2?"Continue com uma aula por dia e use as frases da apostila nos intervalos.":"Agora é testar: provas reais, simulados e revisão dos erros."}</small>
+    ${e>=2?`<div class="row wrap" style="gap:8px"><button class="btn sm" style="min-height:44px" data-act="frases">Frases da apostila</button><button class="btn sm" style="min-height:44px" data-act="curso">Ver as ${tot} aulas</button></div>`:`<button class="link" data-act="curso" style="justify-self:start;min-height:44px">Ver as ${tot} aulas</button>`}</section>`; }
 function prepHTML(){
   const a=alvoPrep(); if(!a.mats.length) return "";
   const st=prepSt(a), d=dominio(a), est=estimativa(a), q=st.pool[0], respondida=q&&PREP_UI.id===q.id&&PREP_UI.j!=null;
   const L="ABCDE";
   const barras=d.map(m=>`<div class="pp-m"><div class="row" style="justify-content:space-between;gap:8px"><span>${esc(m.n)}</span><span class="mono" style="font-size:12px">${m.cnt?`${Math.round(m.p*100)}% · ${m.ok} de ${m.cnt}`:"sem treino ainda"}</span></div><span class="b" aria-hidden="true"><i style="width:${m.cnt?Math.round(m.p*100):0}%;${m.cnt&&m.p<.5?"background:var(--warn)":""}"></i></span></div>`).join("");
   let corpo;
-  if(q && !PREP_ABERTO) corpo=`<button class="btn" style="min-height:48px" data-act="pq-abrir">Responder 1 questão · 1 minuto</button><small class="muted">${st.pool.length} questões prontas${a.banca?` no estilo ${esc(a.banca)}`:""}. Cada resposta ajusta as barras acima.</small>`;
+  if(q && !PREP_ABERTO) corpo=(frentes().some(f=>f.modelo==="ibge2027"&&f.id===a.id)&&etapaIBGE()===1)?`<button class="link" style="justify-self:start;min-height:44px" data-act="pq-abrir">Opcional: 1 questão para aquecer</button>`:`<button class="btn" style="min-height:48px" data-act="pq-abrir">Responder 1 questão · 1 minuto</button><small class="muted">${st.pool.length} questões prontas${a.banca?` no estilo ${esc(a.banca)}`:""}. Cada resposta ajusta as barras acima.</small>`;
   else if(q){ corpo=`<div class="pp-q"><span class="tag">${esc(q.mat)}${q.tema?" · "+esc(q.tema):""}${q.verif===false?" · gabarito não conferido":""}</span><p class="pp-p">${esc(q.p)}</p>
       <div class="pp-os" role="group" aria-label="Alternativas">${q.o.map((o,j)=>{ let cls=""; if(respondida){ if(j===q.c) cls="right"; else if(j===PREP_UI.j) cls="wrong"; } return `<button class="opt ${cls}" data-act="pq" data-j="${j}" ${respondida?"disabled":""} aria-pressed="${respondida&&j===PREP_UI.j}"><span class="k">${L[j]}</span><span>${esc(o)}</span></button>`; }).join("")}</div>
       ${respondida?`<div class="pp-fb" role="status" tabindex="-1"><b>${PREP_UI.j===q.c?"Isso! Acertou.":`A certa é a ${L[q.c]}.`}</b> ${esc(q.e)}</div><button class="btn primary" style="min-height:48px" data-act="pq-next">Próxima questão</button>`:""}</div>`; }
   else if(PREP_BUSY) corpo=thinking("Preparando questões no estilo da banca e conferindo o gabarito…");
   else corpo=`${PREP_ERRO?`<p class="ponte" role="alert" style="animation:none;margin:0">${esc(PREP_ERRO)}</p>`:""}<button class="btn" style="min-height:48px" data-act="pq-gerar">${st.resp.length?"Continuar treinando":"Responder a primeira questão"}</button><small class="muted">Uma questão leva um minuto. O app aprende onde você está forte e onde precisa de reforço.</small>`;
   return `<section class="prep" aria-label="Sua preparação">
-    <div class="row" style="justify-content:space-between;gap:8px;align-items:baseline"><h2 style="font-weight:400;font-size:22px;margin:0">Sua preparação</h2><span class="muted" style="font-size:13px">${esc(a.nome)}${a.banca?" · "+esc(a.banca):""}</span></div>
+    <div style="display:grid;gap:2px"><h2 style="font-weight:400;font-size:22px;margin:0">Sua preparação</h2><span class="muted" style="font-size:13px">${esc(a.nome)}${a.banca?" · "+esc(a.banca):""}</span></div>
     <div class="pp-dom">${barras}</div>
     ${est?`<div class="pp-est"><b>${est.pts}</b><span>de ${est.tot} pontos no ritmo dos seus treinos${a.corte?`<br><small class="muted">Critério do edital: ${esc(a.corte)}. É uma estimativa do treino, não uma garantia.</small>`:""}</span></div>`:a.mats.some(m=>m.q)?`<small class="muted">Com 5 respostas em cada matéria, o app estima quantos pontos você faria na prova.</small>`:""}
     ${corpo}
-    ${frentes().some(f=>f.modelo==="ibge2027"&&f.id===a.id)?termometroHTML(true):""}
-    ${frentes().some(f=>f.modelo==="ibge2027"&&f.id===a.id)?chanceHTML():""}
-    ${frentes().some(f=>f.modelo==="ibge2027"&&f.id===a.id)?`<button class="link" data-act="simulado" style="justify-self:start;min-height:44px">${M.simulado&&M.simulado.atual?"Continuar o simulado completo":"Simulado completo: 60 questões no formato da prova"}${(M.simulado&&M.simulado.hist||[]).length?` · último: ${M.simulado.hist.slice(-1)[0].pts} de 60`:""}</button>`:""}
-    ${frentes().some(f=>f.modelo==="ibge2027"&&f.id===a.id)?`<button class="link" data-act="curso" style="justify-self:start;min-height:44px">Curso da prova: ${Object.keys(DISC).reduce((n,k)=>n+trResumo(k).dominado,0)} de 36 aulas dominadas${revisoesTrilha().length?` · ${revisoesTrilha().length} revisão(ões) hoje`:""}</button>`:""}
-    ${frentes().some(f=>f.modelo==="ibge2027"&&f.id===a.id)?`<button class="link" data-act="provas-lista" style="justify-self:start;min-height:44px">Provas reais de Recenseador (Cesgranrio 2006, 2009 e 2010)</button>`:""}
+    ${(()=>{ const ib=frentes().some(f=>f.modelo==="ibge2027"&&f.id===a.id); if(!ib) return ""; const temDados=st.resp.length>=5;
+      return `${temDados?termometroHTML(true):""}${temDados?chanceHTML():""}
+      <details class="glass pad"${etapaIBGE()===3?" open":""}><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:500">Etapa 3 · testar: provas reais e simulado</summary><div style="display:grid;gap:4px;margin-top:6px"><small class="muted" style="line-height:1.5">Melhor depois das aulas. Antes disso, uma prova inteira mede pouco e desanima.</small>
+        <button class="link" data-act="provas-lista" style="justify-self:start;min-height:44px">Provas reais de Recenseador (Cesgranrio 2006, 2009 e 2010)</button>
+        <button class="link" data-act="simulado" style="justify-self:start;min-height:44px">${M.simulado&&M.simulado.atual?"Continuar o simulado completo":"Simulado completo: 60 questões no formato da prova"}</button></div></details>`; })()}
   </section>`;
 }
 function paintPrep(){ const el=document.querySelector(".prep"); if(!el) return; const tinha=el.contains(document.activeElement); el.outerHTML=prepHTML();
@@ -4590,6 +4620,8 @@ document.addEventListener("click", e => {
   else if(act==="vida") openVida();
   else if(act==="frente") openFrente(a.dataset.id);
   else if(act==="frente-estudar") estudarFrente(a.dataset.id);
+  else if(act==="licao") openLicao(a.dataset.id, a.dataset.rev?{rev:true}:{});
+  else if(act==="frases") openFrases();
   else if(act==="destino-foto") fotoDestino();
   else if(act==="quiz-novo") openDirecao();
   else if(act==="tour") openTour();

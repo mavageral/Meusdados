@@ -691,3 +691,24 @@ Ficaram de fora, de propósito:
 - **Conferência:** o validador do patch e o novo teste comparam cada resposta com o gabarito oficial e exigem que toda questão válida dos blocos que contam esteja no arquivo.
 - **Direito autoral:** as crônicas de 2009 (Marina Colasanti) e de 2010 (Clarice Lispector) são protegidas. Elas não foram copiadas. O app mostra uma caixa com título, autor e um botão que abre o PDF oficial na página do texto (`textosPdf`).
 - **Testes:** 338/338.
+
+## 37. Início mais claro para quem tem o IBGE como prioridade (29/11/2026)
+
+- **Queixa do usuário:**
+  - "Está bem confuso, não sei por onde começo."
+  - "Mandar fazer uma prova sem ter estudado desanima."
+- **Mudanças** (regra do guia: uma ação dominante, e o Hoje responde "o que faço agora?"):
+  1. **"Seu passo de hoje" é sempre a próxima aula** (`passoIBGE`): "aula N de 40", com o botão "Começar a primeira aula" ou "Começar a aula". Se houver revisão vencida, o passo vira a revisão. No dia de folga, fica "se quiser, adiante". Com prazo de inscrição ou de taxa a 3 dias ou menos, o passo vira "Fazer a inscrição" ou "Pagar a taxa".
+  2. **"Seu caminho no IBGE"** (`caminhoIBGEHTML`) tem 3 etapas: Aprender, Treinar e Testar, com "você está aqui". A etapa 3 começa com 75% das aulas aprovadas ou a partir de 09/01.
+  3. **A caixa "Sua preparação" ficou mais leve:**
+     - a nota "se a prova fosse hoje" e a chance só aparecem depois de 5 respostas;
+     - as provas reais e o simulado ficam num "Etapa 3 · testar" recolhido;
+     - na etapa 1, a questão solta virou "Opcional: 1 questão para aquecer".
+  4. **Um só mapa de progresso:** com a frente do IBGE, saem a estrada do topo e a trilha de marcos. O cartão "Seu ponto de partida" também some.
+- **Ajustes do revisor de interface:**
+  - "Já fiz" deixou de ser botão principal;
+  - "atividades do seu dia";
+  - título sem quebra;
+  - contraste maior;
+  - zoom com alvo de 44px.
+- **Testes:** 348/348.
