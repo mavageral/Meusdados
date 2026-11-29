@@ -323,6 +323,8 @@ const CENARIOS = {
     ok(/NUNCA invente/.test(a.pr) && /\[p\. 55\]/.test(a.pr) && /PERGUNTA DO ALUNO/.test(a.pr) && a.alto < 0.7, "o tutor não mandou a apostila e as regras ou ocupa a tela toda");
     const b = await p.evaluate(async () => { SAMPLE = null; const T = FLOW.tutor; await tutorPerguntar(T, licao("t01"), "horta de quintal conta como estabelecimento", () => {}); return T.msgs.slice(-1)[0]; });
     ok(/não está ligado/.test(b.t) && /Apostila oficial, p\./.test(b.fonte), "sem IA, o tutor não mostrou o trecho da apostila: " + JSON.stringify(b).slice(0, 200));
+    const c = await p.evaluate(() => { const esc = new KeyboardEvent("keydown", { key: "Escape", bubbles: true }); document.querySelector("#tt-q").dispatchEvent(esc); const aulaAberta = !SH.hidden && FLOW && FLOW.kind === "licao", tutorFechado = !document.querySelector(".tutor"); FLOW.next(); return { aulaAberta, tutorFechado, noTeste: !!document.querySelector(".tutor-fab, .tutor") }; });
+    ok(c.aulaAberta && c.tutorFechado && !c.noTeste, "Esc fechou a aula ou o tutor apareceu no teste: " + JSON.stringify(c));
   },
   "Curso da prova: 40 aulas, teste com 80%, Forja, revisões e agenda": async (p) => {
     await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); openTrilha(); });
