@@ -798,3 +798,15 @@ Ficaram de fora, de propósito:
 - **Testes:**
   - `shim-gemini` ok;
   - app 360/360.
+
+## 42. Tutor mostra a prova da resposta (29/11/2026)
+
+- **Pedido do usuário:** ver de onde o Gemini tira as respostas.
+- **O que mudou:**
+  - o tutor agora pede ao modelo o **trecho copiado letra por letra** da apostila que sustenta a resposta;
+  - o app procura esse trecho no texto da apostila (sem acento e sem pontuação) e mostra a citação:
+    - achou: "✓ trecho conferido na apostila, p. X";
+    - não achou: "⚠ trecho não conferido: desconfie desta resposta".
+  - quando o trecho é conferido, a fonte mostra a página real onde o app o encontrou, e não a que o modelo disse.
+- **Teste real com o Gemini grátis:** "precisa de CNPJ?" foi conferido na p. 55, e "quem procurar na dúvida" na p. 18.
+- **Testes:** 366/366.
