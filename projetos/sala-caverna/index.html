@@ -597,9 +597,9 @@ details[open].glass>summary::after,details[open].cad-it>summary::after{transform
 .cam3 li.ok b::after{content:" ✓";color:var(--ok)}
 .cam3 small{color:var(--muted)}
 .tutor-fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 104px);z-index:60;display:flex;align-items:center;gap:6px;min-height:48px;padding:0 16px;border-radius:999px;border:1px solid color-mix(in srgb,var(--c) 60%,transparent);background:color-mix(in srgb,var(--c) 22%,var(--bg));color:var(--text);font:500 15px/1 var(--sans,inherit);box-shadow:0 8px 24px rgb(0 0 0 / .45)}
-.tutor{position:fixed;left:0;right:0;bottom:0;z-index:70;height:min(58vh,560px);display:grid;grid-template-rows:auto 1fr auto;gap:8px;padding:12px max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 12px);background:var(--bg);border-top:1px solid var(--edge-2);border-radius:22px 22px 0 0;box-shadow:0 -12px 40px rgb(0 0 0 / .55)}
+.tutor{position:fixed;left:0;right:0;bottom:0;z-index:70;height:min(58vh,560px);display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:8px;padding:12px max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 12px);background:var(--bg);border-top:1px solid var(--edge-2);border-radius:22px 22px 0 0;box-shadow:0 -12px 40px rgb(0 0 0 / .55)}
 .tt-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.tt-msgs{overflow-y:auto;display:grid;gap:10px;align-content:start;padding-right:2px}
+.tt-msgs{overflow-y:auto;min-height:0;display:grid;gap:10px;align-content:start;padding-right:2px}
 .tt-eu{margin:0;justify-self:end;max-width:85%;background:var(--glass-2,var(--glass));border-radius:14px 14px 4px 14px;padding:10px 12px;line-height:1.5}
 .tt-ele{display:grid;gap:4px;max-width:92%;border:1px solid var(--edge-2);border-radius:14px 14px 14px 4px;padding:10px 12px}
 .tt-link{color:var(--c);word-break:break-all;min-height:44px;display:flex;align-items:center}
@@ -907,7 +907,7 @@ const aiOn = () => !!SAMPLE;
 const canImg = () => !!(LIMITS && LIMITS.images);
 function aiErr(e){
   const c = e && e.code;
-  if(window.YAAD_SITE && e && e.message && /^(no_ai|rate_limited|invalid_request)$/.test(c)) return e.message;
+  if(window.YAAD_SITE && e && e.message && /^(no_ai|rate_limited|invalid_request|not_granted|upstream_error)$/.test(c)) return e.message;
   if(c==="no_ai") return "O Claude só funciona na versão publicada desta página.";
   if(c==="not_granted"||c==="sampling_disabled") return "Sem permissão para usar o Claude nesta página.";
   if(c==="rate_limited") return "Muitos pedidos seguidos. Espere um minuto e toque de novo.";
@@ -915,7 +915,9 @@ function aiErr(e){
   if(c==="image_rejected") return "Essa imagem não foi aceita. Tente outra foto.";
   return "Não consegui falar com o Claude agora. Tente de novo em instantes.";
 }
-function perfil(){ const ds=(M.profile.descobertas||[]).slice(-8), fs=frentes(); return (OWNER===false && !CUSTOM ? "Contexto fixo: você é o tutor do app Yaad1, um app de direção (um alvo, um caminho). A pessoa ainda está montando o projeto dela; use só o que ela informar." : perfilBase())+(ds.length?` Descobertas recentes da pessoa sobre si mesma (use para adaptar tudo): ${ds.map(d=>fmtD(d.data)+": "+d.texto).join(" | ")}.`:"")+(localTxt()?` A pessoa mora em ${localTxt()}.`:"")+(()=>{ const r=M.rota||{}, c=r.ctx; return (c?` Momento de vida (informado pela pessoa em ${fmtD(c.data)}): ${SITU[c.situacao]||"?"}; prioridade agora: ${(PRIOR[c.prioridade]||{}).n||"?"}; sonho: ${c.sonho||"?"}; tempo por dia: ${c.min||"?"} min.`:"")+(r.marcha&&r.marcha!=="avancar"?` Ritmo atual: ${MARCHAS[r.marcha].n} (${MARCHAS[r.marcha].d}); não cobre mais do que isso.`:""); })()+(fs.length?` Frentes paralelas que a pessoa está preparando (oportunidades reais): ${fs.map(f=>f.titulo+(f.prova?" (prova "+fmtD(f.prova)+")":"")).join("; ")}.`:""); }
+const modoGemini = () => !!(window.YAAD_SITE && window.YAAD_GEMINI && window.YAAD_GEMINI());
+function perfil(){ if(modoGemini()){ const f=frentes()[0]; return `Contexto fixo: você é o tutor do app Yaad1, um app de direção. A pessoa usa o app para estudar${f?` para: ${String(f.titulo||"").slice(0,80)}`:""}. Dados pessoais omitidos de propósito (IA grátis): não peça nome, religião, saúde nem endereço.`; } return perfilCompleto(); }
+function perfilCompleto(){ const ds=(M.profile.descobertas||[]).slice(-8), fs=frentes(); return (OWNER===false && !CUSTOM ? "Contexto fixo: você é o tutor do app Yaad1, um app de direção (um alvo, um caminho). A pessoa ainda está montando o projeto dela; use só o que ela informar." : perfilBase())+(ds.length?` Descobertas recentes da pessoa sobre si mesma (use para adaptar tudo): ${ds.map(d=>fmtD(d.data)+": "+d.texto).join(" | ")}.`:"")+(localTxt()?` A pessoa mora em ${localTxt()}.`:"")+(()=>{ const r=M.rota||{}, c=r.ctx; return (c?` Momento de vida (informado pela pessoa em ${fmtD(c.data)}): ${SITU[c.situacao]||"?"}; prioridade agora: ${(PRIOR[c.prioridade]||{}).n||"?"}; sonho: ${c.sonho||"?"}; tempo por dia: ${c.min||"?"} min.`:"")+(r.marcha&&r.marcha!=="avancar"?` Ritmo atual: ${MARCHAS[r.marcha].n} (${MARCHAS[r.marcha].d}); não cobre mais do que isso.`:""); })()+(fs.length?` Frentes paralelas que a pessoa está preparando (oportunidades reais): ${fs.map(f=>f.titulo+(f.prova?" (prova "+fmtD(f.prova)+")":"")).join("; ")}.`:""); }
 function perfilBase(){
   const d=dayIdx(today())+1, ph=phaseOf(today());
   const pj=P();
@@ -927,6 +929,7 @@ async function aiJson(prompt, opts){ if(!SAMPLE) throw {code:"no_ai"}; const o=O
    O formato dos argumentos é lido do próprio conector (describeTool); sem conector, o app segue sem busca. */
 const BUSCA_SERVER="Parallel Search", BUSCA_TOOL="web_search", LER_TOOL="web_fetch"; let BUSCA_SCHEMA, BUSCA_SID, LER_SCHEMA, BUSCA_FALHA=0; const URLS_VISTAS=new Set();
 async function ferramentasBusca(){
+  if(window.YAAD_SITE && window.YAAD_GEMINI && window.YAAD_GEMINI()) return [];
   if(window.YAAD_SITE) return [{name:"buscar_na_internet", description:"busca na internet feita no servidor", inputSchema:{type:"object"}, execute:async()=>""}, {name:"ler_pagina", description:"leitura de página feita no servidor", inputSchema:{type:"object"}, execute:async()=>""}];
   if(!MCP || !(LIMITS&&LIMITS.tools)) return [];
   if(BUSCA_SCHEMA===null && Date.now()-(BUSCA_FALHA||0)>120000){ BUSCA_SCHEMA=undefined; LER_SCHEMA=undefined; }
@@ -3309,7 +3312,13 @@ function tutorTrechos(q, extra, lim){ const A=apostila(), ws=[...new Set(norm(q)
 function tutorTrechoCurto(x){ const i=Math.max(0, x.ws.map(w=>x.t.indexOf(w)).filter(k=>k>=0).sort((a,b)=>a-b)[0]-120); return (i>0?"…":"")+x.raw.slice(i, i+420).replace(/\s+/g," ")+"…"; }
 function tutorPainel(T){ return `<div class="tutor" role="dialog" aria-modal="false" aria-labelledby="tt-h">
   <div class="tt-top"><b id="tt-h">Tutor da aula</b><button class="x" data-tt="fechar" aria-label="Fechar o tutor"><svg class="icon"><use href="#i-x"/></svg></button></div>
-  <div class="tt-msgs" id="tt-msgs" aria-live="polite">${T.msgs.length?T.msgs.map(m=>m.eu?`<p class="tt-eu">${esc(m.t)}</p>`:`<div class="tt-ele"><p style="margin:0;line-height:1.55">${esc(m.t)}</p>${m.fonte?`<small class="muted">${esc(m.fonte)}</small>`:""}${(m.links||[]).map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer" class="tt-link">${esc(u.replace(/^https?:\/\//,"").slice(0,60))}<span class="sr-only"> (abre em nova aba)</span></a>`).join("")}</div>`).join(""):`<p class="muted" style="margin:0;line-height:1.5">Pergunte o que ficou difícil nesta aula. Ex.: "O que é forma jurídica?" ou "Horta de quintal conta como estabelecimento?". Eu respondo com a aula e a apostila oficial e aviso quando não souber.</p>`}${T.busy?thinking(T.busy):""}</div>
+  <div class="tt-msgs" id="tt-msgs" aria-live="polite">${T.msgs.length?T.msgs.map(m=>m.eu?`<p class="tt-eu">${esc(m.t)}</p>`:`<div class="tt-ele"><p style="margin:0;line-height:1.55">${esc(m.t)}</p>${m.fonte?`<small class="muted">${esc(m.fonte)}</small>`:""}${(m.links||[]).map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer" class="tt-link">${esc(u.replace(/^https?:\/\//,"").slice(0,60))}<span class="sr-only"> (abre em nova aba)</span></a>`).join("")}</div>`).join(""):`<p class="muted" style="margin:0;line-height:1.5">Pergunte o que ficou difícil nesta aula. Ex.: "O que é forma jurídica?" ou "Horta de quintal conta como estabelecimento?". Eu respondo com a aula e a apostila oficial e aviso quando não souber.</p>`}${T.busy?thinking(T.busy):""}${T.ligar && window.YAAD_SALVAR_GEMINI?`<div class="glass pad tt-ligar" style="display:grid;gap:8px"><b style="font-weight:500">Ligar a IA grátis (Google Gemini)</b>
+    <ol style="margin:0;padding-left:18px;display:grid;gap:4px;line-height:1.45;font-size:14px"><li>Abra a página da chave e entre com sua conta Google.</li><li>Toque em "Criar chave de API" (Create API key) e copie a chave. Ela começa com AIza.</li><li>Volte aqui, cole a chave e toque em Salvar.</li></ol>
+    <a class="btn sm" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" style="min-height:44px;justify-self:start">Abrir a página da chave<span class="sr-only"> (abre em nova aba)</span></a>
+    <small class="muted" style="line-height:1.45">Grátis e sem cartão. A chave fica neste aparelho, presa à sua conta, e é apagada quando você sai. No plano grátis, o Google pode usar o que é enviado para melhorar os produtos dele, e pessoas do Google podem ler. Vai para o Google: suas perguntas, as aulas, a apostila, o que você escrever nas outras funções de IA e as fotos que mandar. Nome, religião, saúde e cidade do seu perfil NÃO vão. O Gemini grátis não pesquisa na internet.</small>
+    <form id="tt-gk-form" style="display:grid;gap:8px"><label class="row" style="gap:10px;align-items:flex-start;min-height:44px;cursor:pointer"><input type="checkbox" id="tt-gk-ok" style="width:22px;height:22px;margin-top:2px;flex:none"><span style="line-height:1.45">Entendi e concordo em usar o Gemini grátis.</span></label>
+    <label for="tt-gk" style="font-size:14px">Chave do Gemini</label><div class="row" style="gap:8px"><input class="inp" id="tt-gk" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="tt-gk-msg" placeholder="Cole a chave aqui" style="flex:1;min-width:0;min-height:48px"><button class="btn sm" type="button" data-tt="ver" aria-pressed="false" style="min-height:48px">Mostrar</button></div>
+    <button class="btn primary" type="submit" data-tt="gk" style="min-height:48px">Salvar e testar</button><p id="tt-gk-msg" role="status" style="margin:0;font-size:14px;line-height:1.45"></p></form></div>`:""}${modoGemini()&&window.YAAD_REMOVER_GEMINI?`<button class="link" data-tt="desligar" style="justify-self:start;min-height:44px;font-size:14px">IA grátis (Gemini) ligada · Desligar</button>`:""}</div>
   <form class="tt-form" id="tt-form"><label class="sr-only" for="tt-q">Sua dúvida</label><textarea class="ta" id="tt-q" rows="2" style="min-height:52px;height:64px" placeholder="Escreva sua dúvida…" ${T.busy?"disabled":""}></textarea><button class="btn primary" type="submit" style="min-height:48px" ${T.busy?"disabled":""}>Perguntar</button></form></div>`; }
 async function tutorPerguntar(T, L, q, redesenhar){
   T.msgs.push({eu:true, t:q}); const pags=L.pag?pagsDe(L.pag):[], tr=tutorTrechos(q, pags, 3);
@@ -3334,7 +3343,7 @@ PERGUNTA DO ALUNO: ${JSON.stringify(q)}`, {semPerfil:true, tools});
     const oficial=u=>{ try{ const h=new URL(u).hostname; return /(^|\.)gov\.br$/.test(h)||/(^|\.)cesgranrio\.org\.br$/.test(h); }catch(e){ return false; } };
     const links=(Array.isArray(r.links)?r.links:[]).filter(u=>typeof u==="string" && /^https:\/\//.test(u) && urlOk(u) && URLS_VISTAS.has(u) && !antes.has(u) && oficial(u)).slice(0,3);
     T.msgs.push({t:String(r.resposta||"Não consegui responder agora.").slice(0,1500), fonte, links}); }
-  catch(e){ T.msgs.push({t:`${aiErr(e)}${tr.length?` Enquanto isso, a apostila oficial (p. ${tr[0].p}) diz: ${tutorTrechoCurto(tr[0])}`:""}`, fonte:tr.length?`Apostila oficial, p. ${tr[0].p}`:""}); }
+  catch(e){ const lig=!!(window.YAAD_SALVAR_GEMINI && (e&&e.code==="no_ai" || e&&e.code==="not_granted")); if(lig) T.ligar=true; T.msgs.push({t:`${lig?(e.code==="not_granted"?"A chave do Gemini deste aparelho não funcionou. Dá para trocar logo abaixo.":"A IA ainda não está ligada neste aparelho. Dá para ligar de graça logo abaixo."):aiErr(e)}${tr.length?` Enquanto isso, a apostila oficial (p. ${tr[0].p}) diz: ${tutorTrechoCurto(tr[0])}`:""}`, fonte:tr.length?`Apostila oficial, p. ${tr[0].p}`:""}); }
   T.busy=null; redesenhar(); }
 function tutorLigar(F, L){ const T=F.tutor=F.tutor||{aberto:false, msgs:[], busy:null};
   const box=document.createElement("div"); box.id="tutor-box"; SH.appendChild(box);
@@ -3347,7 +3356,16 @@ function tutorLigar(F, L){ const T=F.tutor=F.tutor||{aberto:false, msgs:[], busy
     const ms=$("#tt-msgs"); if(ms) ms.scrollTop=ms.scrollHeight;
     const ft=SH.querySelector(".sh-foot"); if(ft) ft.inert=!!T.aberto;
     const ult=T.msgs[T.msgs.length-1]; if(ult && !ult.eu && !T.busy && ult!==T.anunciada){ T.anunciada=ult; setTimeout(()=>{ an.textContent=""; setTimeout(()=>{ an.textContent="Tutor: "+ult.t; },50); },50); }
-    box.querySelectorAll("[data-tt]").forEach(b=>b.onclick=()=>{ T.aberto=b.dataset.tt==="abrir"; pintar(true); if(!T.aberto){ const fb=box.querySelector(".tutor-fab"); if(fb) fb.focus(); } });
+    const gkf=$("#tt-gk-form"), gk=box.querySelector('[data-tt="gk"]'), inp=$("#tt-gk");
+    const errGk=(t)=>{ const msg=$("#tt-gk-msg"); msg.textContent=t; msg.style.color="var(--warn)"; inp.setAttribute("aria-invalid","true"); inp.focus(); };
+    const ver=box.querySelector('[data-tt="ver"]'); if(ver) ver.onclick=()=>{ const on=inp.type==="password"; inp.type=on?"text":"password"; ver.setAttribute("aria-pressed",String(on)); ver.textContent=on?"Esconder":"Mostrar"; };
+    if(gkf) gkf.onsubmit=async(ev)=>{ ev.preventDefault(); const msg=$("#tt-gk-msg"), v=inp.value.trim();
+      if(!$("#tt-gk-ok").checked) return errGk('Marque "Entendi e concordo" para ligar.');
+      if(!v) return errGk("Cole a chave antes de salvar.");
+      gk.disabled=true; msg.style.color=""; inp.removeAttribute("aria-invalid"); msg.textContent="Testando a chave…"; const r=await window.YAAD_SALVAR_GEMINI(v); gk.disabled=false;
+      if(r.ok){ T.ligar=false; T.msgs.push({t:"IA grátis ligada. Pode perguntar de novo.", fonte:"Google Gemini, plano grátis"}); pintar(true); } else errGk(r.msg); };
+    const dl=box.querySelector('[data-tt="desligar"]'); if(dl) dl.onclick=()=>{ window.YAAD_REMOVER_GEMINI(); T.msgs.push({t:"IA grátis desligada neste aparelho."}); pintar(true); };
+    box.querySelectorAll("[data-tt=abrir],[data-tt=fechar]").forEach(b=>b.onclick=()=>{ T.aberto=b.dataset.tt==="abrir"; pintar(true); if(!T.aberto){ const fb=box.querySelector(".tutor-fab"); if(fb) fb.focus(); } });
     const fm=$("#tt-form"); if(fm) fm.onsubmit=ev=>{ ev.preventDefault(); const q=$("#tt-q").value.trim(); if(!q||T.busy) return; T.busy="Procurando…"; tutorPerguntar(T, L, q.slice(0,600), ()=>pintar(false)); };
     if(foco && T.aberto){ const ta=$("#tt-q"); if(ta && !T.busy) ta.focus({preventScroll:true}); } };
   pintar(); }
@@ -3678,7 +3696,7 @@ Avalie a VIABILIDADE para a realidade da pessoa (situação, tempo por dia, cida
       const hosts=new Set([...URLS_VISTAS].map(host));
       const itens=(r&&Array.isArray(r.itens)?r.itens:[]).filter(o=>o&&o.titulo).slice(0,8).map(o=>{ const x={};
         ["tipo","titulo","orgao","onde","vagas_local","salario","beneficios","taxa","requisito","inscricao_ate","prova","porque","barreiras","ponte","url"].forEach(k=>x[k]=String(o[k]==null?"":o[k]).slice(0,240)); x.competencias=(Array.isArray(o.competencias)?o.competencias:[]).map(c=>String(c).slice(0,50)).filter(Boolean).slice(0,4);
-        if(!urlOk(x.url) || (!window.YAAD_SITE && hosts.size && !hosts.has(host(x.url)))) x.url="";
+        if(!urlOk(x.url) || (modoGemini() && !URLS_VISTAS.has(x.url)) || (!window.YAAD_SITE && hosts.size && !hosts.has(host(x.url)))) x.url="";
         if(!isoOk(x.inscricao_ate)) x.inscricao_ate=""; if(!isoOk(x.prova)) x.prova=""; return x; })
         .filter(o=>!(diasAte(o.inscricao_ate)!=null && diasAte(o.inscricao_ate)<0));
       const g=await gupyP; if(g&&g.itens.length){ const cid=norm(l0.cidade||""); const gs=g.itens.filter(o=>!(diasAte(o.inscricao_ate)!=null&&diasAte(o.inscricao_ate)<0)&&!itens.some(x=>(x.url&&x.url===o.url)||norm(x.titulo)===norm(o.titulo)))

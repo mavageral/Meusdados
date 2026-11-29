@@ -737,3 +737,34 @@ Ficaram de fora, de propósito:
   - o rodapé fica inerte com o tutor aberto.
 - **No site,** a IA depende de `ANTHROPIC_API_KEY` na Vercel, que o usuário ainda não colocou.
 - **Testes:** 360/360.
+
+## 39. IA grátis no site com Google Gemini (29/11/2026)
+
+- **Pedido do usuário:** uma IA gratuita para o tutor, sem pagar a chave da Anthropic e sem depender do link do Claude.
+- **Opções pesquisadas** (páginas de novembro de 2026):
+  - **Gemini, plano grátis:** sem cartão; os dados podem ser usados pelo Google e lidos por pessoas; não pesquisa na internet.
+  - **Groq, plano grátis:** sem cartão, não treina com os dados, mas limite de 8 mil tokens por minuto (curto para a aula com a apostila).
+  - **Escolha:** Gemini.
+- **Como funciona:**
+  - a pessoa cola a própria chave (`AIza…`, 39 caracteres) no tutor, sem mexer na Vercel;
+  - a chave fica no localStorage, presa à conta (`yaad1:gemini:<id>`);
+  - o shim chama o Gemini direto do navegador, com a chave no cabeçalho `x-goog-api-key`;
+  - se um modelo some, tenta o seguinte (`gemini-3.5-flash-lite`, `2.5-flash`, `3.6-flash`, `3.8-flash`);
+  - o CSP ganhou `connect-src https://generativelanguage.googleapis.com`.
+- **Revisor de segurança (2 graves, corrigidos):**
+  - a chave agora é por conta, apagada ao sair e na troca de conta, com o botão "Desligar";
+  - com o Gemini, o `perfil()` vira um contexto mínimo, sem nome, religião, laudo nem cidade;
+  - há consentimento explícito ("Entendi e concordo"), com aviso do que vai ao Google;
+  - links de oportunidades só se vieram de busca real;
+  - "chave não funcionou" só quando o erro é de chave inválida;
+  - tipo real das imagens.
+- **Revisor de interface (1 grave, corrigido):**
+  - o quadro entrou na área que rola, e o campo de pergunta não sai mais da tela;
+  - link da chave como botão de 44px;
+  - erro destacado, com `aria-invalid`;
+  - Enter salva;
+  - botão "Mostrar" na chave;
+  - mensagem amigável no lugar do jargão.
+- **Testes:**
+  - `ferramentas/testes/shim-gemini.test.js` (5/5, com o Gemini simulado);
+  - `yaad1.test.js` 360/360.
