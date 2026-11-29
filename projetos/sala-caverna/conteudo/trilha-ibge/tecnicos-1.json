@@ -30,6 +30,10 @@
 {
 "t": "O que nunca é recenseado",
 "txt": "Lojas, escolas, hospitais, igrejas e unidades domiciliares não fazem parte do Censo Agro. Criação de pássaros, cães e gatos e de animais para laboratório, soros e vacinas não é atividade agropecuária. Alguns locais são excluídos automaticamente, independentemente do que cultivam: hortos, postos zootécnicos e estações experimentais; hotéis-fazenda e locais de lazer; conventos e igrejas; hospitais, asilos e orfanatos; escolas profissionalizantes e patronatos; prisões e reformatórios. O pesque-pague só conta se houver criação e engorda de peixes; se apenas compra peixes já criados, não conta. (p. 51, 54, 55 e 56)"
+},
+{
+"t": "Detalhes que caem: quintal e ciclo da lavoura",
+"txt": "No quintal, árvores frutíferas, jardins, animais e horta podem existir só para o deleite, o passatempo e o lazer dos moradores (o ovo da galinha do quintal, a fruta do pé): nada disso é recenseável. (p. 52) Só depois de caracterizar a propriedade como estabelecimento agropecuário é que se registram todos os efetivos de animais, todas as culturas e tudo que nele for produzido. (p. 53) Lavoura temporária: depois da colheita a plantação acaba e precisa ser replantada. Lavoura permanente: planta-se uma vez e ela dá frutos por muitos anos; existe plantio, crescimento, colheita e pós-colheita. (p. 55 e 56)"
 }
 ],
 "exemplos": [
@@ -52,7 +56,8 @@
 "Estabelecimento = unidade que produz (venda ou subsistência) em atividade agropecuária, florestal ou aquícola.",
 "Independe de tamanho, forma jurídica, localização e valor da produção.",
 "Lazer e passatempo não contam; subsistência conta.",
-"Hortos, hotéis-fazenda, conventos, hospitais, escolas profissionalizantes e prisões ficam de fora sempre."
+"Hortos, hotéis-fazenda, conventos, hospitais, escolas profissionalizantes e prisões ficam de fora sempre.",
+"Primeiro classificar como estabelecimento; só depois registrar efetivos de animais e culturas."
 ],
 "qs": [
 {
@@ -153,6 +158,10 @@
 {
 "t": "Somando áreas",
 "txt": "Formas de posse diferentes não separam: 15,5 ha de terras próprias + 4,5 ha arrendados, contínuos = um estabelecimento de 20 ha. Áreas não contínuas que cumprem as 4 condições também se somam: A 20 ha + B 25 ha + C 10 ha + D 5 ha + E 15 ha = 75 ha, um só estabelecimento. (p. 63 e 64)"
+},
+{
+"t": "Detalhes que caem: área em outro município",
+"txt": "Áreas não contínuas no mesmo município podem formar um único estabelecimento se cumprirem as condições. Se alguma área estiver em outro município, ela deve ser investigada como outro estabelecimento, e o Recenseador deve contatar o supervisor. (p. 63)"
 }
 ],
 "exemplos": [
@@ -175,7 +184,8 @@
 "Sede = onde se administra o trabalho, dentro da área do estabelecimento.",
 "Mais de um setor: setor da sede; sem sede, maior parte das terras.",
 "Municípios diferentes: produção toda no município da sede.",
-"Áreas não contínuas = 1 estabelecimento só com as 4 condições juntas."
+"Áreas não contínuas = 1 estabelecimento só com as 4 condições juntas.",
+"Área em outro município = outro estabelecimento; contatar o supervisor."
 ],
 "qs": [
 {
@@ -276,6 +286,10 @@
 {
 "t": "Confinamento de gado (boitel)",
 "txt": "Só é estabelecimento se tiver animais próprios ou desenvolver outra atividade agropecuária. Animais de terceiros são contados nos estabelecimentos dos respectivos proprietários. (p. 59)"
+},
+{
+"t": "Detalhes que caem: terras indígenas e reservas extrativistas",
+"txt": "Terras e reservas indígenas são áreas tradicionalmente ocupadas por povos indígenas, usadas de forma permanente e essenciais ao seu modo de vida. Reservas extrativistas são usadas por populações tradicionais que vivem principalmente do extrativismo, complementado por agricultura de subsistência e criação de animais de pequeno porte; servem para proteger seus meios de vida e garantir o uso sustentável dos recursos naturais. (p. 66)"
 }
 ],
 "exemplos": [
@@ -298,7 +312,8 @@
 "Consenso entre herdeiros: 1 estabelecimento; cada herdeiro com sua parte: vários.",
 "Litígio: produtor é o responsável econômico na data de referência.",
 "Sem produção ou recém-iniciado: recenseia e anota o motivo em Observações.",
-"Indústria: só a parte agropecuária. Boitel: só com animais próprios ou outra atividade."
+"Indústria: só a parte agropecuária. Boitel: só com animais próprios ou outra atividade.",
+"Reserva extrativista: extrativismo + agricultura de subsistência + animais de pequeno porte; uso sustentável."
 ],
 "qs": [
 {
@@ -395,6 +410,10 @@
 {
 "t": "O caso do Sr. Mário e do Sr. Jorge",
 "txt": "Sr. Mário arrendou a terra ao Sr. Jorge, que produziu lá durante o período de referência. Na data de referência, Sr. Jorge já não estava mais na área. Se o Recenseador localizar o Sr. Jorge, deve se apresentar, explicar o Censo e coletar as informações daquela produção, assinalando no questionário o item de produtor sem área. (p. 57 e 58)"
+},
+{
+"t": "Detalhes que caem: atividades eventuais",
+"txt": "Os casos de produtor sem área (mel em mata alheia, extrativista, criador em beira de estrada, quem trabalhava em vazante ou roça itinerante) são atividades eventuais, que dependem da melhor época para ocorrer. Mesmo assim, registra-se a atividade e o questionário é aplicado. (p. 57)"
 }
 ],
 "exemplos": [
@@ -415,7 +434,8 @@
 "resumo": [
 "Data de referência = momento; período de referência = intervalo.",
 "Produtor sem área tem questionário, com o item de produtor sem área marcado.",
-"Exemplos: mel em matas alheias, extrativismo, criação em beira de estrada, quem saiu da terra antes da data de referência."
+"Exemplos: mel em matas alheias, extrativismo, criação em beira de estrada, quem saiu da terra antes da data de referência.",
+"Produtor sem área: atividade eventual; registrar a atividade e aplicar o questionário."
 ],
 "qs": [
 {
@@ -520,6 +540,10 @@
 {
 "t": "Língua e guias",
 "txt": "Segundo o Censo Demográfico 2022, apenas 67,1% dos indígenas que vivem em terras indígenas falam português no domicílio. Por isso, o Recenseador muitas vezes precisa de um guia institucional e/ou guia-intérprete, indicado com apoio da FUNAI e da SESAI (Secretaria Especial de Saúde Indígena). (p. 42)"
+},
+{
+"t": "Detalhes que caem: AIOs, consulta e diversidade",
+"txt": "As AIOs não seguem a setorização do IBGE: podem ser menores ou maiores que um setor e cobrir até um município inteiro. (p. 41) A consulta prévia é assegurada pela Convenção nº 169 da OIT, que obriga a consultar os povos e comunidades tradicionais por procedimentos apropriados e, em especial, por suas instituições representativas. (p. 42) Entre os grupos citados estão caiçaras, caatingueiros, vazanteiros, pantaneiros, retireiros, morroquianos e Fundos e Fechos de Pasto. Conhecer essa diversidade ajuda a entender a realidade do setor. (p. 40)"
 }
 ],
 "exemplos": [
@@ -544,7 +568,9 @@
 "Pertencimento é autodeclarado; pode haver mais de uma identidade.",
 "3 categorias: reconhecidos pelo Estado, agrupamentos do IBGE, AIOs.",
 "Acesso negociado antes, com base na Convenção 169 da OIT; guias com apoio de FUNAI e SESAI.",
-"Decreto 6.040/2007 (PNPCT): PCT são grupos culturalmente diferenciados que se reconhecem como tais; território pode ser de uso permanente ou temporário."
+"Decreto 6.040/2007 (PNPCT): PCT são grupos culturalmente diferenciados que se reconhecem como tais; território pode ser de uso permanente ou temporário.",
+"AIO pode ser menor ou maior que um setor, até um município inteiro.",
+"Convenção 169 da OIT: consulta obrigatória por procedimentos apropriados e pelas instituições representativas."
 ],
 "qs": [
 {
@@ -641,6 +667,10 @@
 {
 "t": "Tipos especiais (parte 2)",
 "txt": "e) Agrupamento indígena: 15 ou mais indivíduos indígenas em uma ou mais moradias contíguas, com vínculos familiares ou comunitários. f) Unidade prisional: mais de 50 presos permanentes. g) Convento/Hospital/ILPI/IACA: mais de 50 habitantes permanentes há mais de um ano. ILPI substituiu o termo asilo (Instituição de Longa Permanência para Idosos) e IACA substituiu orfanato (Instituição de Acolhimento de Crianças e Adolescentes). h) Agrovila: mais de 50 domicílios ligados a Projetos de Assentamento, muito importante para o Censo Agro. i) Agrupamento quilombola: 15 ou mais indivíduos autodeclarados quilombolas, com os mesmos critérios do indígena. (p. 37 e 38)"
+},
+{
+"t": "Detalhes que caem: alojamento, ILPI, IACA e agrovila",
+"txt": "Alojamento é um domicílio coletivo, geralmente ligado a uma instituição (universidade, empresa), que oferece moradia por período temporário. (p. 37) Os termos asilo e orfanato, embora populares, deixaram de ser usados pelas instituições e políticas públicas: foram substituídos por ILPI (Instituição de Longa Permanência para Idosos) e IACA (Instituição de Acolhimento de Crianças e Adolescentes). Agrovila é o setor com mais de 50 domicílios ligados a Projetos de Assentamento: localidades de habitação e produção agrícola, com adensamento e concentração de domicílios de famílias do assentamento. (p. 38)"
 }
 ],
 "exemplos": [
@@ -663,7 +693,9 @@
 "Situação = urbano ou rural. Tipo = características especiais do território.",
 "Aglomerado rural: até ~50 m entre casas e mais de 1 km da cidade.",
 "Número 15: agrupamentos indígena e quilombola. Número 50: os demais tipos especiais.",
-"Tipos especiais só são visitados no Censo Agro se tiverem produção."
+"Tipos especiais só são visitados no Censo Agro se tiverem produção.",
+"Asilo virou ILPI; orfanato virou IACA.",
+"Agrovila: mais de 50 domicílios ligados a Projeto de Assentamento."
 ],
 "qs": [
 {
@@ -764,6 +796,10 @@
 {
 "t": "GPS ajuda, mas não decide",
 "txt": "Confiar exclusivamente no GPS ou deixar de usar o mapa em papel são erros a evitar. A tecnologia ajuda, mas a interpretação correta das informações depende do Recenseador. (p. 50)"
+},
+{
+"t": "Detalhes que caem: navegação rural e limites do setor",
+"txt": "Navegar em área rural exige atenção: grandes distâncias, baixa densidade de ocupação e caminhos de difícil acesso. Por isso o Recenseador recebe o Mapa do Setor e o Descritivo do Setor. (p. 23) No exemplo da apostila, 3 cm num mapa de escala 1:50.000 são 1,5 km no terreno: não está logo ali, pode levar cerca de 20 minutos de caminhada ou mais. (p. 25) Limites de setor mais comuns: rios e corpos d'água; rodovias, estradas e ferrovias, federais, estaduais ou municipais, asfaltadas ou não; e caminhos, ramais, acessos e estradas secundárias, em geral sem pavimentação, às vezes só passáveis com veículo tracionado ou motocicleta. (p. 29)"
 }
 ],
 "exemplos": [
@@ -786,7 +822,9 @@
 "Legenda primeiro, sempre.",
 "Escala 1:N: cm do mapa × N = cm reais; ÷ 100 = m; ÷ 1.000 = km.",
 "Imagem de satélite: forma, tamanho, localização e cor.",
-"Unidade vista na imagem e fora da lista: visitar e registrar."
+"Unidade vista na imagem e fora da lista: visitar e registrar.",
+"3 cm em 1:50.000 = 1,5 km (cerca de 20 minutos de caminhada ou mais).",
+"Rodovias, estradas e ferrovias servem de limite independentemente do pavimento; ramais e caminhos também."
 ],
 "qs": [
 {

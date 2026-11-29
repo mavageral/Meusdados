@@ -51,5 +51,16 @@
 {"id":"f50","aula":"t02","pag":"62","t":"Elementos como rios, estradas ou ferrovias, cortando as terras dos estabelecimentos agropecuários, não caracterizam a ___ de sua área.","r":"descontinuidade","d":["continuidade","valorização","divisão legal","perda"]},
 {"id":"f51","aula":"t03","pag":"65","t":"Quando houver disputa judicial, o estabelecimento deve ser recenseado considerando como produtor a pessoa que, na data de referência, era responsável ___ pela exploração.","r":"economicamente","d":["juridicamente","administrativamente","tecnicamente","temporariamente"]},
 {"id":"f52","aula":"t03","pag":"66","t":"Em estabelecimentos novos ou sem produção, deve-se registrar no campo ___ do DMC o motivo da ausência de produção.","r":"Observações","d":["Produção","Endereço","Identificação","Área"]},
-{"id":"f53","aula":"t03","pag":"66","t":"Na exploração comunitária com produção coletiva, em que as famílias trabalham juntas e dividem a produção, deve-se preencher ___ questionário.","r":"apenas um","d":["um por família","dois","nenhum","um por hectare"]}
+{"id":"f53","aula":"t03","pag":"66","t":"Na exploração comunitária com produção coletiva, em que as famílias trabalham juntas e dividem a produção, deve-se preencher ___ questionário.","r":"apenas um","d":["um por família","dois","nenhum","um por hectare"]},
+{"id":"f54","aula":"t14","pag":"8","t":"De 1940 a 1970, os Censos Agropecuários foram realizados a cada ___ anos.","r":"dez","d":["cinco","quatro","oito","doze"]},
+{"id":"f55","aula":"t14","pag":"8","t":"Em 1990 não foi possível realizar o Censo Agropecuário, que só foi feito em ___.","r":"1996","d":["1991","1995","2000","1992"]},
+{"id":"f56","aula":"t14","pag":"9","t":"O Censo produz resultados sobre cerca de ___ milhões de estabelecimentos agropecuários.","r":"5,1","d":["3,2","7,5","1,5","10,4"]},
+{"id":"f57","aula":"t12","pag":"15","t":"Juntamente com o AOR, o ___ organiza e ministra o treinamento dos ACSs.","r":"ACR","d":["ACQ","ACI","ACA","Recenseador"]},
+{"id":"f58","aula":"t12","pag":"18","t":"O Recenseador deve ir a campo ___, seguindo a rota definida.","r":"diariamente","d":["semanalmente","quando quiser","em dias alternados","só aos sábados"]},
+{"id":"f59","aula":"t11","pag":"21","t":"O Recenseador deve visitar todos os estabelecimentos do setor, mesmo que alguns não estejam na ___.","r":"Lista de Endereços","d":["Escala gráfica","Legenda","Convenção 169","Folha de rosto"]},
+{"id":"f60","aula":"t07","pag":"25","t":"Num mapa 1:50.000, 3 cm correspondem a ___ no terreno.","r":"1,5 km","d":["150 m","15 km","1.500 cm","500 m"]},
+{"id":"f61","aula":"t06","pag":"38","t":"O termo orfanato foi substituído por ___.","r":"IACA","d":["ILPI","AIO","ACS","CNEFE"]},
+{"id":"f62","aula":"t05","pag":"41","t":"As AIOs não seguem a setorização do IBGE e podem cobrir até mesmo um ___ inteiro.","r":"município","d":["estado","país","bairro","distrito federal"]},
+{"id":"f63","aula":"t10","pag":"46","t":"O modificador está associado ao número e é ___.","r":"alfanumérico","d":["obrigatório","sempre numérico","o CEP","o nome do bairro"]},
+{"id":"f64","aula":"t02","pag":"63","t":"Se uma das áreas não contínuas estiver em outro município, ela é investigada como ___.","r":"outro estabelecimento","d":["parte da sede","área de lazer","área não recenseável","o mesmo estabelecimento"]}
 ]
