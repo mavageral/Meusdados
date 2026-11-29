@@ -21,11 +21,13 @@ let falhas = 0; const ok = (c, m) => { console.log((c ? "✓ " : "✗ ") + m); i
   const ruim = await p.evaluate(() => window.YAAD_SALVAR_GEMINI("AIzaRUIM_000000000000000000000000000000"));
   ok(!ruim.ok && /não funcionou/.test(ruim.msg) && !(await p.evaluate(() => window.YAAD_GEMINI())), "chave inválida é recusada e não fica salva");
   const formato = await p.evaluate(() => window.YAAD_SALVAR_GEMINI("abc"));
-  ok(!formato.ok && /AIza/.test(formato.msg), "texto que não é chave é recusado sem chamar o Gemini");
+  ok(!formato.ok && /AQ\./.test(formato.msg), "texto que não é chave é recusado sem chamar o Gemini");
   const bom = await p.evaluate(() => window.YAAD_SALVAR_GEMINI("AIzaBOA_1111111111111111111111111111111"));
   const modelo = await p.evaluate(() => localStorage.getItem("yaad1:gemini-modelo")); const porConta = await p.evaluate(() => !!localStorage.getItem("yaad1:gemini:u1"));
-  ok(bom.ok && porConta && (await p.evaluate(() => window.YAAD_GEMINI())) && modelo === "gemini-2.5-flash", "chave boa é salva e o app passa ao modelo seguinte quando um some: " + JSON.stringify({ bom, modelo }));
+  ok(bom.ok && porConta && (await p.evaluate(() => window.YAAD_GEMINI())) && modelo === "gemini-3.8-flash", "chave boa é salva e o app passa ao modelo seguinte quando um some: " + JSON.stringify({ bom, modelo }));
   ok(pedidos.every((x) => !/[?&]key=/.test(x.u)) && pedidos.some((x) => x.k === "AIzaBOA_1111111111111111111111111111111"), "a chave vai no cabeçalho, não no endereço");
+  const nova = await p.evaluate(() => window.YAAD_SALVAR_GEMINI("AQ.Ab8_formato_novo_de_teste_1234567890abcdef"));
+  ok(nova.ok, "chave no formato novo (AQ.) é aceita: " + JSON.stringify(nova));
   await p.evaluate(() => window.YAAD_REMOVER_GEMINI());
   ok(!(await p.evaluate(() => window.YAAD_GEMINI())), "remover a chave desliga o Gemini");
   await b.close();
