@@ -30,6 +30,10 @@
 {
 "t": "Partes 4 e 5: não setorizadas, acessibilidade e observações",
 "txt": "Estruturas territoriais não setorizadas são agrupamentos, como aglomerados rurais e localidades indígenas, que não viraram um setor próprio por não terem o mínimo de domicílios. Eles são recenseados normalmente no seu setor, com atenção especial ao acesso e à abordagem. Acessibilidade e observações registram informações sobre o acesso e o percurso, por exemplo: RESTRIÇÃO DE ACESSO: ACESSO FLUVIAL. Isso indica que pode ser preciso uma embarcação, que o deslocamento será mais longo e que é necessário um planejamento logístico prévio com a supervisão. (p. 31)"
+},
+{
+"t": "Detalhes que caem: estruturas não setorizadas",
+"txt": "Dentro do setor podem existir agrupamentos humanos, como aglomerados rurais e localidades indígenas, que não viraram um setor próprio porque não têm a quantidade mínima de domicílios para formar um setor. Eles aparecem na parte 4 do Descritivo (estruturas territoriais não setorizadas). (p. 31)"
 }
 ],
 "exemplos": [
@@ -52,7 +56,8 @@
 "5 partes: ponto inicial e final; perímetro; setores a excluir; estruturas não setorizadas; acessibilidade e observações.",
 "Limites: água, rodovias e ferrovias, caminhos e ramais, linhas secas.",
 "O Recenseador nunca altera o perímetro.",
-"Acesso fluvial e outras restrições exigem planejamento com a supervisão."
+"Acesso fluvial e outras restrições exigem planejamento com a supervisão.",
+"Aglomerado rural ou localidade indígena sem domicílios suficientes para formar setor = estrutura não setorizada (parte 4 do Descritivo)."
 ],
 "qs": [
 {
@@ -153,6 +158,10 @@
 {
 "t": "Cuidado com o GPS",
 "txt": "Confiar exclusivamente no GPS ou deixar de usar o mapa em papel são erros. A tecnologia ajuda, mas a interpretação depende do Recenseador. (p. 50)"
+},
+{
+"t": "Detalhes que caem: por que capturar a coordenada",
+"txt": "As coordenadas são obtidas por um receptor de sinais de satélites, como o GPS integrado ao DMC, e servem para associar cada ponto ao seu endereço. (p. 48) Isso é importante tanto para ver corretamente os endereços no DMC quanto para qualificar os bancos de dados do IBGE, que dependem da localização precisa na superfície terrestre. (p. 49)"
 }
 ],
 "exemplos": [
@@ -175,7 +184,8 @@
 "Latitude: Equador, 0° a 90°, Norte ou Sul.",
 "Longitude: Greenwich, 0° a 180°, Leste ou Oeste.",
 "Negativos: Sul e Oeste.",
-"Captura manual na entrada da edificação da sede, se houver."
+"Captura manual na entrada da edificação da sede, se houver.",
+"Coordenada vem do GPS integrado ao DMC e liga o ponto ao endereço."
 ],
 "qs": [
 {
@@ -276,6 +286,10 @@
 {
 "t": "Regra de ouro: sigilo",
 "txt": "Não é permitido identificar pessoas nos componentes do endereço. Escrever 'casa do Seu João' fere o sigilo estatístico que o IBGE tem obrigação legal de preservar. (p. 47)"
+},
+{
+"t": "Detalhes que caem: CEP, modificador e ponto de referência",
+"txt": "O nome do logradouro, em área rural, precisa ser descoberto pelo Recenseador no percurso e conversando com moradores e trabalhadores. (p. 44) Em áreas de alta demanda postal, um CEP pode valer para uma só localidade, um logradouro, um trecho dele ou até uma única edificação. (p. 45) O número pode existir ou não; o modificador é alfanumérico, ligado ao número, e também pode existir ou não. O ponto de referência descreve pontos fixos e estáveis, de fácil visualização, e costuma vir com expressões de posição: ao lado do, em frente a, atrás da, próximo à. (p. 46) Ele é mais necessário onde há fragilidade na formalização dos endereços; deve ser registrado sempre que ajudar a localizar, mas não de forma redundante ou desnecessária. (p. 47)"
 }
 ],
 "exemplos": [
@@ -298,7 +312,9 @@
 "7 componentes: logradouro, localidade, CEP, número e modificador, complemento, ponto de referência, coordenadas.",
 "Formal primeiro; sem formal, referência local.",
 "Complemento diferencia unidades com o mesmo número.",
-"Sigilo: nada de nomes de pessoas."
+"Sigilo: nada de nomes de pessoas.",
+"Modificador: alfanumérico, ligado ao número, pode existir ou não.",
+"Ponto de referência: fixo, estável e visível; usar quando ajuda, nunca de forma redundante."
 ],
 "qs": [
 {
@@ -399,6 +415,10 @@
 {
 "t": "Questionários e Manual",
 "txt": "O questionário registra as informações do estabelecimento: identificação, localização e características; identificação e características do produtor ou administradora; da produção; área; uso das terras, entre outros. O preenchimento correto garante a qualidade dos dados. O Manual do Recenseador reúne conceitos, procedimentos e sistemas; é usado no treinamento e como consulta em campo. (p. 21 e 22)"
+},
+{
+"t": "Detalhes que caem: lista e Manual",
+"txt": "A Lista de Endereços ajuda, mas não limita: o Recenseador deve visitar todos os endereços de estabelecimentos agropecuários do setor, mesmo os que não estão na lista. (p. 21) O Manual do Recenseador reúne as orientações para compreender conceitos, aplicar procedimentos e usar os sistemas da coleta. É usado no treinamento e também serve de consulta para planejar e executar o trabalho em campo. (p. 22)"
 }
 ],
 "exemplos": [
@@ -419,7 +439,9 @@
 "resumo": [
 "Instrumentos: mapa do setor, descritivo, MME, DMC (mapa digital, lista, questionários) e Manual.",
 "Setor = menor área do IBGE e unidade de coleta.",
-"Lista prévia: pesquisas anteriores + registros administrativos; sempre atualizar."
+"Lista prévia: pesquisas anteriores + registros administrativos; sempre atualizar.",
+"Visitar todos os estabelecimentos do setor, mesmo os que não estão na Lista de Endereços.",
+"Manual do Recenseador: usado no treinamento e como fonte de consulta em campo."
 ],
 "qs": [
 {
@@ -528,6 +550,10 @@
 {
 "t": "Todos os agentes",
 "txt": "Além das tarefas próprias, todo agente censitário deve ministrar treinamentos quando necessário e apoiar as demais tarefas administrativas da operação. (p. 15)"
+},
+{
+"t": "Detalhes que caem: ACR e deveres do Recenseador",
+"txt": "O Agente Censitário Regional (ACR) acompanha a supervisão e a coleta especial e descentralizada dos ACS, faz a gestão da produtividade de toda a equipe de coleta do posto, cuida da cobertura territorial e do cumprimento dos prazos, acompanha a resolução de críticas de qualidade e, junto com o AOR, organiza e ministra o treinamento dos ACSs. (p. 15) Antes de começar a coleta, o Recenseador deve se dedicar ao treinamento, fazendo todas as atividades propostas e usando todos os recursos instrucionais. Durante a coleta, deve ir a campo diariamente, seguindo a rota definida, para visitar e registrar os estabelecimentos e suas coordenadas. (p. 18) Posto censitário é o local de trabalho criado temporariamente pelo IBGE para dar suporte à operação censitária; sempre que requisitado, o Recenseador deve comparecer a ele. (p. 19)"
 }
 ],
 "exemplos": [
@@ -552,7 +578,9 @@
 "Permanente: Sede e SES, ligadas à Presidência. Temporária: CNQ, CEQ e postos.",
 "Posto: AOR, ACA, ACI, ACR, ACS e Recenseador.",
 "Cadeia: AOR → ACR → ACS → Recenseador.",
-"Dúvida em campo: ACS."
+"Dúvida em campo: ACS.",
+"ACR + AOR organizam e ministram o treinamento dos ACSs; o ACR cuida da produtividade, cobertura territorial e prazos do posto.",
+"Recenseador: dedicar-se ao treinamento antes da coleta; ir a campo diariamente seguindo a rota definida."
 ],
 "qs": [
 {
@@ -766,6 +794,10 @@
 {
 "t": "Concepção, abrangência e impactos",
 "txt": "Concepção: segue as recomendações da Estratégia Global para o Aprimoramento das Estatísticas Agropecuárias e do Programa Mundial de Censos Agropecuários da FAO. Abrangência: resultados no nível dos municípios, com recortes como Unidades de Conservação, Terras Indígenas, Territórios Quilombolas, biomas e Projetos de Assentamento. Impactos: permite avaliar políticas públicas como o Pronaf (Programa Nacional de Fortalecimento da Agricultura Familiar) e estudar a expansão das fronteiras agrícolas e a inovação tecnológica. (p. 10)"
+},
+{
+"t": "Detalhes que caem: história e objetivos",
+"txt": "Ritmo dos censos agro: de 1940 a 1970, a cada dez anos; depois, a cada cinco anos (1975, 1980, 1985). Em 1990 não foi possível fazer o censo, que só veio em 1996. No século XXI houve dois: 2007 e 2017. (p. 8) Objetivos: conhecer a estrutura, a dinâmica e o tipo de produção agropecuária e as ações dessa atividade sobre o meio ambiente; oferecer informações estratificadas pelas tipologias do universo agropecuário (agricultura familiar, médio produtor, agricultura patronal, povos e comunidades tradicionais); produzir edições digitais com resultados por municípios, unidades da federação e grandes regiões sobre cerca de 5,1 milhões de estabelecimentos (agricultura, aquicultura, pecuária, avicultura, criação de abelhas, sericicultura, extração vegetal, silvicultura, beneficiamento e transformação); e estruturar um cadastro de estabelecimentos para pesquisas amostrais. (p. 9) As informações também permitem estudar a expansão das fronteiras agrícolas e a dinamização produtiva ditada pelas inovações tecnológicas, e enriquecem os indicadores ambientais. (p. 10) Os dados do IBGE afetam desde os preços no supermercado até as políticas públicas de saúde, transporte e educação. (p. 4)"
 }
 ],
 "exemplos": [
@@ -788,7 +820,9 @@
 "IBGE: 1936; missão de retratar o Brasil.",
 "Censo: todos os estabelecimentos; o de 2017 visitou mais de 5 milhões.",
 "12º Censo: coleta em 2027, referência a 2026; cerca de 5,1 milhões de estabelecimentos.",
-"FAO na concepção; Pronaf entre os impactos."
+"FAO na concepção; Pronaf entre os impactos.",
+"Censo agro: decenal de 1940 a 1970; quinquenal em 1975, 1980 e 1985; não houve em 1990 (só em 1996); depois 2007 e 2017.",
+"Cerca de 5,1 milhões de estabelecimentos; informações estratificadas por tipologia (familiar, médio produtor, patronal, comunidades tradicionais)."
 ],
 "qs": [
 {

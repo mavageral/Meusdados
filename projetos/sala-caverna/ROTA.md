@@ -830,3 +830,18 @@ Ficaram de fora, de propósito:
   - Corrigiu o falso "não conferido" do print: a lista de exclusões, da p. 55, tinha sido reorganizada pelo modelo.
 - **Revisor de interface:** aprovado com ajustes, todos aplicados.
 - **Testes:** 374/374.
+
+## 44. Auditoria de cobertura da apostila (29/11/2026)
+- **Pedido:** conferir se tudo o que é importante na apostila está no curso, para que nada escape.
+- **Ferramenta nova:** `ferramentas/auditar-cobertura.py`.
+  - Separa as 368 frases da apostila com sinal de prova: definição, regra, número ou lista.
+  - Procura cada uma, pelas raízes das palavras, nas aulas e nas provas reais.
+  - Frases já lidas à mão ficam em `ferramentas/cobertura-revisadas.json`.
+- **Resultado:**
+  - A cobertura medida passou de 59% para 91%. O primeiro salto (de 59% para 83%) veio só de contar plural e conjugação como a mesma palavra.
+  - As 31 frases restantes foram lidas uma a uma: são introduções, transições ou paráfrases.
+- **Conteúdo novo:**
+  - Um bloco "Detalhes que caem" e itens de resumo em 13 das 14 aulas técnicas. Entre os assuntos: o histórico dos censos (1940–1970, 1975/80/85, 1996, 2007, 2017), cerca de 5,1 milhões de estabelecimentos, o ACR, o dever de ir a campo diariamente, a visita a quem não está na lista, a escala de 3 cm para 1,5 km, os limites do setor, ILPI/IACA/agrovila, as AIOs, a Convenção 169, o modificador, o ponto de referência, as atividades eventuais, área em outro município e as reservas extrativistas.
+  - 11 cartões novos de frases da apostila (64 no total).
+- **Skill nova:** `auditar-cobertura`, que repete a auditoria quando entrar material novo.
+- **Testes:** 374/374, e o teste do Gemini 6/6.
