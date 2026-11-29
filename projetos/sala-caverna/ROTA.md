@@ -777,3 +777,24 @@ Ficaram de fora, de propósito:
 - **Testes:**
   - `shim-gemini` 6/6;
   - app 360/360.
+
+## 41. Tutor com a apostila inteira no Gemini (29/11/2026)
+
+- **Pergunta do usuário:** ele carregou as apostilas no Playground do AI Studio para o Gemini "guardar". O próprio Gemini explicou que a chave de API não tem memória do Playground.
+- **No Yaad1, o material vai junto com cada pergunta:**
+  - com o Gemini ligado, o tutor envia a apostila inteira: 68 páginas, cerca de 75 mil caracteres, 17,5 mil tokens;
+  - sem o Gemini, envia as 6 páginas mais ligadas à pergunta, como antes;
+  - o shim passou a aceitar até 200 mil caracteres por mensagem no Gemini (antes eram 60 mil, o que cortaria a pergunta).
+- **Teste real** (pergunta: quantos dígitos tem o geocódigo):
+
+  | Modelo | Tempo | Resultado |
+  |---|---|---|
+  | `3.5-flash-lite`, regra antiga | ~1 s | errou a soma (disse 16; o exemplo tem 15) |
+  | `3.6-flash` | 40 a 68 s | acertou |
+  | `3.8-flash` | mais de 120 s | não respondeu a tempo |
+  | `3.5-flash-lite`, regra nova | 1,1 s | acertou: "a apostila não diz o total" |
+
+  - **Regra nova:** "não tire conclusões nem faça contas sobre o Censo que a apostila não faz; em Matemática, mostre a conta passo a passo e confira".
+- **Testes:**
+  - `shim-gemini` ok;
+  - app 360/360.
