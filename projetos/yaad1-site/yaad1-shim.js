@@ -224,7 +224,7 @@
      Com ela, as chamadas vão direto do navegador ao Gemini (sem busca na internet). */
   const CHAVE_GMODELO = "yaad1:gemini-modelo";
   const chaveGeminiDe = () => (sessao && sessao.user && sessao.user.id) ? "yaad1:gemini:" + sessao.user.id : "";
-  const MODELOS_GEMINI = ["gemini-3.5-flash-lite", "gemini-2.5-flash", "gemini-3.6-flash", "gemini-3.8-flash"];
+  const MODELOS_GEMINI = ["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-3.6-flash", "gemini-2.5-flash"];
   const lerLS = (k) => { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } };
   window.YAAD_GEMINI = () => !!(chaveGeminiDe() && lerLS(chaveGeminiDe()));
   async function chamarGemini(input, opts, chave) {
@@ -259,7 +259,7 @@
     throw ultimo || { code: "upstream_error", message: "O Gemini não respondeu agora." };
   }
   window.YAAD_SALVAR_GEMINI = async (chave) => {
-    chave = String(chave || "").trim(); if (!/^AIza[0-9A-Za-z_\-]{35}$/.test(chave)) return { ok: false, msg: "Isso não parece uma chave do Gemini. Ela começa com AIza e tem 39 caracteres." };
+    chave = String(chave || "").trim(); if (!/^(AIza[0-9A-Za-z_\-]{35}|AQ\.[0-9A-Za-z_\-.]{20,200})$/.test(chave)) return { ok: false, msg: "Isso não parece uma chave do Gemini. Ela começa com AQ. ou com AIza." };
     if (!chaveGeminiDe()) return { ok: false, msg: "Entre na sua conta antes de ligar a IA grátis." };
     try { const r = await chamarGemini("Responda só com a palavra: ok", {}, chave); if (!/ok/i.test(r.text)) throw { message: "Resposta estranha do Gemini." }; localStorage.setItem(chaveGeminiDe(), chave); return { ok: true }; }
     catch (e) { return { ok: false, msg: (e && e.message) || "Não consegui testar a chave." }; }

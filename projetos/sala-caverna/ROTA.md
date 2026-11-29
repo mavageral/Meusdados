@@ -768,3 +768,12 @@ Ficaram de fora, de propósito:
 - **Testes:**
   - `ferramentas/testes/shim-gemini.test.js` (5/5, com o Gemini simulado);
   - `yaad1.test.js` 360/360.
+
+## 40. Chaves novas do Gemini (formato AQ.) (29/11/2026)
+
+- **O que o teste real mostrou:** o AI Studio agora entrega chaves que começam com "AQ.". A validação aceitava só "AIza…" e passou a aceitar os dois formatos.
+- **Modelo:** o `gemini-2.5-flash` não está disponível para contas novas e foi para o fim da lista. Ordem atual: `3.5-flash-lite`, `3.8-flash`, `3.6-flash`.
+- **Resposta em JSON:** com `responseMimeType`, o Gemini devolveu a resposta, a fonte e a página certa, sem inventar.
+- **Testes:**
+  - `shim-gemini` 6/6;
+  - app 360/360.
