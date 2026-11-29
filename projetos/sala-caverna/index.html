@@ -927,6 +927,7 @@ async function aiJson(prompt, opts){ if(!SAMPLE) throw {code:"no_ai"}; const o=O
    O formato dos argumentos é lido do próprio conector (describeTool); sem conector, o app segue sem busca. */
 const BUSCA_SERVER="Parallel Search", BUSCA_TOOL="web_search", LER_TOOL="web_fetch"; let BUSCA_SCHEMA, BUSCA_SID, LER_SCHEMA, BUSCA_FALHA=0; const URLS_VISTAS=new Set();
 async function ferramentasBusca(){
+  if(window.YAAD_SITE && window.YAAD_GEMINI && window.YAAD_GEMINI()) return [];
   if(window.YAAD_SITE) return [{name:"buscar_na_internet", description:"busca na internet feita no servidor", inputSchema:{type:"object"}, execute:async()=>""}, {name:"ler_pagina", description:"leitura de página feita no servidor", inputSchema:{type:"object"}, execute:async()=>""}];
   if(!MCP || !(LIMITS&&LIMITS.tools)) return [];
   if(BUSCA_SCHEMA===null && Date.now()-(BUSCA_FALHA||0)>120000){ BUSCA_SCHEMA=undefined; LER_SCHEMA=undefined; }
@@ -3310,6 +3311,10 @@ function tutorTrechoCurto(x){ const i=Math.max(0, x.ws.map(w=>x.t.indexOf(w)).fi
 function tutorPainel(T){ return `<div class="tutor" role="dialog" aria-modal="false" aria-labelledby="tt-h">
   <div class="tt-top"><b id="tt-h">Tutor da aula</b><button class="x" data-tt="fechar" aria-label="Fechar o tutor"><svg class="icon"><use href="#i-x"/></svg></button></div>
   <div class="tt-msgs" id="tt-msgs" aria-live="polite">${T.msgs.length?T.msgs.map(m=>m.eu?`<p class="tt-eu">${esc(m.t)}</p>`:`<div class="tt-ele"><p style="margin:0;line-height:1.55">${esc(m.t)}</p>${m.fonte?`<small class="muted">${esc(m.fonte)}</small>`:""}${(m.links||[]).map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer" class="tt-link">${esc(u.replace(/^https?:\/\//,"").slice(0,60))}<span class="sr-only"> (abre em nova aba)</span></a>`).join("")}</div>`).join(""):`<p class="muted" style="margin:0;line-height:1.5">Pergunte o que ficou difícil nesta aula. Ex.: "O que é forma jurídica?" ou "Horta de quintal conta como estabelecimento?". Eu respondo com a aula e a apostila oficial e aviso quando não souber.</p>`}${T.busy?thinking(T.busy):""}</div>
+  ${T.ligar && window.YAAD_SALVAR_GEMINI?`<div class="glass pad tt-ligar" style="display:grid;gap:8px"><b style="font-weight:500">Ligar a IA grátis (Google Gemini)</b>
+    <ol style="margin:0;padding-left:18px;display:grid;gap:4px;line-height:1.45;font-size:14px"><li>Abra <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" style="color:var(--c)">aistudio.google.com/apikey<span class="sr-only"> (abre em nova aba)</span></a> e entre com sua conta Google.</li><li>Toque em "Criar chave de API" (Create API key) e copie a chave. Ela começa com AIza.</li><li>Cole aqui e toque em Salvar.</li></ol>
+    <small class="muted" style="line-height:1.45">Grátis e sem cartão. A chave fica só neste aparelho. No plano grátis, o Google pode usar o que é enviado para melhorar os produtos dele. O tutor envia a aula, a apostila e a sua pergunta. As outras funções de IA do app também passam a usar o Gemini.</small>
+    <div class="row wrap" style="gap:8px"><label class="sr-only" for="tt-gk">Chave do Gemini</label><input class="inp" id="tt-gk" type="password" autocomplete="off" placeholder="Cole a chave aqui" style="flex:1;min-width:0;min-height:48px"><button class="btn primary" type="button" data-tt="gk" style="min-height:48px">Salvar</button></div><p id="tt-gk-msg" role="status" class="muted" style="margin:0;font-size:14px"></p></div>`:""}
   <form class="tt-form" id="tt-form"><label class="sr-only" for="tt-q">Sua dúvida</label><textarea class="ta" id="tt-q" rows="2" style="min-height:52px;height:64px" placeholder="Escreva sua dúvida…" ${T.busy?"disabled":""}></textarea><button class="btn primary" type="submit" style="min-height:48px" ${T.busy?"disabled":""}>Perguntar</button></form></div>`; }
 async function tutorPerguntar(T, L, q, redesenhar){
   T.msgs.push({eu:true, t:q}); const pags=L.pag?pagsDe(L.pag):[], tr=tutorTrechos(q, pags, 3);
@@ -3334,7 +3339,7 @@ PERGUNTA DO ALUNO: ${JSON.stringify(q)}`, {semPerfil:true, tools});
     const oficial=u=>{ try{ const h=new URL(u).hostname; return /(^|\.)gov\.br$/.test(h)||/(^|\.)cesgranrio\.org\.br$/.test(h); }catch(e){ return false; } };
     const links=(Array.isArray(r.links)?r.links:[]).filter(u=>typeof u==="string" && /^https:\/\//.test(u) && urlOk(u) && URLS_VISTAS.has(u) && !antes.has(u) && oficial(u)).slice(0,3);
     T.msgs.push({t:String(r.resposta||"Não consegui responder agora.").slice(0,1500), fonte, links}); }
-  catch(e){ T.msgs.push({t:`${aiErr(e)}${tr.length?` Enquanto isso, a apostila oficial (p. ${tr[0].p}) diz: ${tutorTrechoCurto(tr[0])}`:""}`, fonte:tr.length?`Apostila oficial, p. ${tr[0].p}`:""}); }
+  catch(e){ if(window.YAAD_SALVAR_GEMINI && (e&&e.code==="no_ai" || e&&e.code==="not_granted")) T.ligar=true; T.msgs.push({t:`${aiErr(e)}${tr.length?` Enquanto isso, a apostila oficial (p. ${tr[0].p}) diz: ${tutorTrechoCurto(tr[0])}`:""}`, fonte:tr.length?`Apostila oficial, p. ${tr[0].p}`:""}); }
   T.busy=null; redesenhar(); }
 function tutorLigar(F, L){ const T=F.tutor=F.tutor||{aberto:false, msgs:[], busy:null};
   const box=document.createElement("div"); box.id="tutor-box"; SH.appendChild(box);
@@ -3347,7 +3352,8 @@ function tutorLigar(F, L){ const T=F.tutor=F.tutor||{aberto:false, msgs:[], busy
     const ms=$("#tt-msgs"); if(ms) ms.scrollTop=ms.scrollHeight;
     const ft=SH.querySelector(".sh-foot"); if(ft) ft.inert=!!T.aberto;
     const ult=T.msgs[T.msgs.length-1]; if(ult && !ult.eu && !T.busy && ult!==T.anunciada){ T.anunciada=ult; setTimeout(()=>{ an.textContent=""; setTimeout(()=>{ an.textContent="Tutor: "+ult.t; },50); },50); }
-    box.querySelectorAll("[data-tt]").forEach(b=>b.onclick=()=>{ T.aberto=b.dataset.tt==="abrir"; pintar(true); if(!T.aberto){ const fb=box.querySelector(".tutor-fab"); if(fb) fb.focus(); } });
+    const gk=box.querySelector('[data-tt="gk"]'); if(gk) gk.onclick=async()=>{ const msg=$("#tt-gk-msg"), v=$("#tt-gk").value; gk.disabled=true; msg.textContent="Testando a chave…"; const r=await window.YAAD_SALVAR_GEMINI(v); gk.disabled=false; if(r.ok){ T.ligar=false; T.msgs.push({t:"IA grátis ligada. Pode perguntar de novo.", fonte:"Google Gemini, plano grátis"}); pintar(true); } else msg.textContent=r.msg; };
+    box.querySelectorAll("[data-tt]:not([data-tt=gk])").forEach(b=>b.onclick=()=>{ T.aberto=b.dataset.tt==="abrir"; pintar(true); if(!T.aberto){ const fb=box.querySelector(".tutor-fab"); if(fb) fb.focus(); } });
     const fm=$("#tt-form"); if(fm) fm.onsubmit=ev=>{ ev.preventDefault(); const q=$("#tt-q").value.trim(); if(!q||T.busy) return; T.busy="Procurando…"; tutorPerguntar(T, L, q.slice(0,600), ()=>pintar(false)); };
     if(foco && T.aberto){ const ta=$("#tt-q"); if(ta && !T.busy) ta.focus({preventScroll:true}); } };
   pintar(); }
