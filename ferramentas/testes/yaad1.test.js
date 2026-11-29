@@ -335,6 +335,19 @@ const CENARIOS = {
       T.aberto = true; const html = tutorPainel(T); return { a: a.prova, af: a.fonte, b: b.prova, html: /trecho conferido na apostila, p\. 18/.test(html) && /não conferido/.test(html) }; });
     ok(r.a && r.a.ok && r.a.p === 18 && /p\. 18/.test(r.af) && r.b && !r.b.ok && r.html, "o tutor não conferiu o trecho da apostila: " + JSON.stringify(r).slice(0, 300));
   },
+  "Tutor menor, com Ampliar, microfone e conferência por palavras": async (p) => {
+    await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); class SRfake { constructor() { window.__sr = this; } start() { setTimeout(() => this.onresult({ resultIndex: 0, results: [Object.assign([{ transcript: "o que é forma jurídica" }], { isFinal: true })] }), 20); setTimeout(() => this.onend(), 60); } stop() { this.onend && this.onend(); } }
+      window.webkitSpeechRecognition = SRfake; window.SpeechRecognition = SRfake; DICT = null; openLicao("t01"); });
+    await p.click('[data-tt="abrir"]');
+    const a = await p.evaluate(() => ({ h: document.querySelector(".tutor").getBoundingClientRect().height / innerHeight, mic: !!document.querySelector('[data-tt="mic"]') }));
+    await p.click('[data-tt="mic"]'); await p.waitForTimeout(150);
+    const b = await p.evaluate(() => ({ q: document.querySelector("#tt-q").value, on: document.querySelector('[data-tt="mic"]').getAttribute("aria-pressed") }));
+    await p.click('[data-tt="tamanho"]'); const c = await p.evaluate(() => document.querySelector(".tutor").getBoundingClientRect().height / innerHeight);
+    ok(a.h < 0.5 && a.mic && b.q === "o que é forma jurídica" && b.on === "false" && c > 0.7, "tutor grande demais, sem microfone ou sem Ampliar: " + JSON.stringify({ a, b, c }));
+    const d = await p.evaluate(async () => { const T = FLOW.tutor; SAMPLE = { limits: async () => ({}), json: async () => ({ resposta: "Hortos e hotéis-fazenda não entram.", fonte: "apostila", paginas: [55], trecho: "Alguns locais são excluídos automaticamente, independentemente do que cultivam: hortos, postos zootécnicos e estações experimentais; hotéis-fazenda e locais de lazer; conventos e igrejas; hospitais, asilos e orfanatos; escolas profissionalizantes e patronatos; prisões e reformatórios.", links: [] }) };
+      await tutorPerguntar(T, licao("t01"), "o que é excluído?", () => {}); return T.msgs.slice(-1)[0].prova; });
+    ok(d && d.ok && d.aprox && d.p === 55, "conteúdo reorganizado da apostila não foi conferido: " + JSON.stringify(d));
+  },
   "Curso da prova: 40 aulas, teste com 80%, Forja, revisões e agenda": async (p) => {
     await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); openTrilha(); });
     ok((await p.$$("[data-tl]")).length === 40, "o curso não lista as 40 aulas");
