@@ -326,6 +326,15 @@ const CENARIOS = {
     const c = await p.evaluate(() => { const esc = new KeyboardEvent("keydown", { key: "Escape", bubbles: true }); document.querySelector("#tt-q").dispatchEvent(esc); const aulaAberta = !SH.hidden && FLOW && FLOW.kind === "licao", tutorFechado = !document.querySelector(".tutor"); FLOW.next(); return { aulaAberta, tutorFechado, noTeste: !!document.querySelector(".tutor-fab, .tutor") }; });
     ok(c.aulaAberta && c.tutorFechado && !c.noTeste, "Esc fechou a aula ou o tutor apareceu no teste: " + JSON.stringify(c));
   },
+  "Tutor mostra o trecho da apostila e confere se ele existe": async (p) => {
+    const r = await p.evaluate(async () => { window.__SEM_SEMENTE = false; semearIBGE(); openLicao("t01"); const T = FLOW.tutor || (FLOW.tutor = { aberto: true, msgs: [], busy: null });
+      SAMPLE = { limits: async () => ({}), json: async () => ({ resposta: "Deve procurar o ACS.", fonte: "apostila", paginas: [18], trecho: "É ao ACS que o Recenseador deve se reportar sempre que encontrar alguma dificuldade ou dúvida.", links: [] }) };
+      await tutorPerguntar(T, licao("t01"), "quem eu procuro?", () => {}); const a = T.msgs.slice(-1)[0];
+      SAMPLE = { limits: async () => ({}), json: async () => ({ resposta: "Inventado.", fonte: "apostila", paginas: [18], trecho: "O recenseador pode mudar o perímetro do setor quando achar melhor para a coleta.", links: [] }) };
+      await tutorPerguntar(T, licao("t01"), "posso mudar o setor?", () => {}); const b = T.msgs.slice(-1)[0];
+      T.aberto = true; const html = tutorPainel(T); return { a: a.prova, af: a.fonte, b: b.prova, html: /trecho conferido na apostila, p\. 18/.test(html) && /não conferido/.test(html) }; });
+    ok(r.a && r.a.ok && r.a.p === 18 && /p\. 18/.test(r.af) && r.b && !r.b.ok && r.html, "o tutor não conferiu o trecho da apostila: " + JSON.stringify(r).slice(0, 300));
+  },
   "Curso da prova: 40 aulas, teste com 80%, Forja, revisões e agenda": async (p) => {
     await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); openTrilha(); });
     ok((await p.$$("[data-tl]")).length === 40, "o curso não lista as 40 aulas");
