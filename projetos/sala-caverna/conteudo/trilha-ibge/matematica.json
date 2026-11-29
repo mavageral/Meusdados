@@ -138,6 +138,10 @@
 {
 "t": "Propriedades úteis",
 "txt": "Comutativa: a ordem não altera a soma nem o produto (3 + 5 = 5 + 3). Associativa: posso agrupar como quiser. Distributiva: 7 × 98 = 7 × (100 − 2) = 700 − 14 = 686. Elemento neutro: 0 na soma, 1 na multiplicação. Qualquer número vezes 0 é 0; não existe divisão por 0."
+},
+{
+"t": "Fuso horário: contas com horas e sinais",
+"txt": "Fuso é a diferença de horas em relação a uma referência (no Brasil, Brasília). +4 = 4 horas à frente; −2 = 2 horas atrás. Para ir de uma cidade a outra, passe por Brasília: 16h em Dubai (+7) são 16 − 7 = 9h em Brasília; Nova York (−2) fica 9 − 2 = 7h. Atalho: a diferença entre as cidades é 7 − (−2) = 9 horas. Se passar de 24h, subtraia 24 (dia seguinte); se ficar negativo, some 24 (dia anterior)."
 }
 ],
 "exemplos": [
@@ -158,7 +162,8 @@
 "resumo": [
 "Ordem: parênteses, potência, × e ÷, + e −.",
 "Sinais iguais no produto: +; diferentes: −.",
-"Distributiva ajuda nas contas de cabeça."
+"Distributiva ajuda nas contas de cabeça.",
+"Fuso: converta para Brasília e depois para a outra cidade; passou de 24, tire 24."
 ],
 "qs": [
 {
@@ -602,6 +607,10 @@
 {
 "t": "Quanto por cento é",
 "txt": "Para saber quanto por cento A é de B: A ÷ B × 100. Ex.: 36 de 240 → 36 ÷ 240 = 0,15 = 15%."
+},
+{
+"t": "Juros em compras e empréstimos parcelados",
+"txt": "Juros = total pago − valor emprestado. Total pago = número de parcelas × valor da parcela. Exemplo: R$ 15.000 em 60 × R$ 330 → paga 19.800 → juros de 4.800. Para dizer quanto por cento os juros representam: juros ÷ valor emprestado × 100. Exemplo: R$ 20.000 em 240 × R$ 170 → paga 40.800 → juros 20.800 → 20.800 ÷ 20.000 = 1,04 = 104%. Descontos ou aumentos seguidos não se somam: 20% e depois 10% de desconto dá 0,8 × 0,9 = 0,72, ou seja, 28% de desconto, e não 30%."
 }
 ],
 "exemplos": [
@@ -623,7 +632,9 @@
 "p% = p/100.",
 "Aumento: × (1 + p); desconto: × (1 − p).",
 "Sucessivos: multiplique os fatores.",
-"Quanto por cento: parte ÷ total × 100."
+"Quanto por cento: parte ÷ total × 100.",
+"Juros = parcelas × valor − emprestado; em %: juros ÷ emprestado.",
+"Descontos seguidos multiplicam os fatores (20% e 10% = 28%)."
 ],
 "qs": [
 {

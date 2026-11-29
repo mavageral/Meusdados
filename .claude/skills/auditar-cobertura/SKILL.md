@@ -1,6 +1,6 @@
 ---
 name: auditar-cobertura
-description: Confere se tudo que é importante na apostila oficial do IBGE (Recenseador, Censo Agro 2027) está ensinado no Yaad1 (aulas, pegadinhas, resumos, questões, frases da apostila e provas reais) e preenche o que faltar. Use quando o Renner perguntar se falta algum conteúdo, quando entrar apostila ou edital novo, depois de mexer nas aulas técnicas, ou antes de uma revisão geral de estudo.
+description: Confere se tudo que é importante na apostila oficial do IBGE (Recenseador, Censo Agro 2027) e no Anexo III do edital (Português e Matemática) está ensinado no Yaad1 (aulas, pegadinhas, resumos, questões, frases da apostila e provas reais) e preenche o que faltar. Use quando o Renner perguntar se falta algum conteúdo, quando entrar apostila ou edital novo, depois de mexer nas aulas técnicas, ou antes de uma revisão geral de estudo.
 ---
 
 # Auditar a cobertura da apostila
@@ -26,6 +26,12 @@ Objetivo: nenhuma informação cobrável da apostila pode ficar fora do curso.
    - de novo o auditor, até chegar a "lacunas novas: 0";
    - depois a skill `testar-yaad1`.
 5. **Entregar** pelo fluxo de sempre: ROTA, build do site, commit, PR, Artifact. Diga ao Renner quantas lacunas reais entraram e em quais aulas.
+
+## Português e Matemática
+- Essas matérias não estão na apostila; a fonte é o Anexo III do edital nº 03/2026.
+- Rode `python3 -I ferramentas/auditar-edital.py`. Ele confere cada item do Anexo III e cada assunto que a Cesgranrio já cobrou (provas de 2006, 2009 e 2010) contra as palavras que provam que a aula ensina.
+- Item novo no edital ou assunto novo numa prova real: acrescente uma linha em `LISTA` antes de escrever a aula, para que o script acuse a falta.
+- Há duas versões do Anexo III. A cópia de 11/11 traz os itens X (reescrita) e XI (manuais e instruções); o PDF do IBGE de 05/11 não traz. O curso ensina os dois.
 
 ## Cuidados
 - A apostila é a fonte. Prova antiga só confirma o estilo de cobrança.
