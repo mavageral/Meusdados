@@ -33,7 +33,7 @@
 },
 {
 "t": "Detalhes que caem: quintal e ciclo da lavoura",
-"txt": "No quintal, árvores frutíferas, jardins, animais e horta podem existir só para o deleite, o passatempo e o lazer dos moradores (o ovo da galinha do quintal, a fruta do pé): nada disso é recenseável. (p. 52) Só depois de caracterizar a propriedade como estabelecimento agropecuário é que se registram todos os efetivos de animais, todas as culturas e tudo que nele for produzido. (p. 53) Lavoura temporária: depois da colheita a plantação acaba e precisa ser replantada. Lavoura permanente: planta-se uma vez e ela dá frutos por muitos anos; existe plantio, crescimento, colheita e pós-colheita. (p. 55 e 56)"
+"txt": "No quintal, árvores frutíferas, jardins, animais e horta podem existir só para o deleite, o passatempo e o lazer dos moradores (o ovo da galinha do quintal, a fruta do pé): nada disso é recenseável. (p. 52)\nSó depois de caracterizar a propriedade como estabelecimento agropecuário é que se registram todos os efetivos de animais, todas as culturas e tudo que nele for produzido. (p. 53)\nLavoura temporária: depois da colheita a plantação acaba e precisa ser replantada. Lavoura permanente: planta-se uma vez e ela dá frutos por muitos anos; existe plantio, crescimento, colheita e pós-colheita. (p. 55 e 56)"
 }
 ],
 "exemplos": [
@@ -543,7 +543,7 @@
 },
 {
 "t": "Detalhes que caem: AIOs, consulta e diversidade",
-"txt": "As AIOs não seguem a setorização do IBGE: podem ser menores ou maiores que um setor e cobrir até um município inteiro. (p. 41) A consulta prévia é assegurada pela Convenção nº 169 da OIT, que obriga a consultar os povos e comunidades tradicionais por procedimentos apropriados e, em especial, por suas instituições representativas. (p. 42) Entre os grupos citados estão caiçaras, caatingueiros, vazanteiros, pantaneiros, retireiros, morroquianos e Fundos e Fechos de Pasto. Conhecer essa diversidade ajuda a entender a realidade do setor. (p. 40)"
+"txt": "As AIOs não seguem a setorização do IBGE: podem ser menores ou maiores que um setor e cobrir até um município inteiro. (p. 41)\nA consulta prévia é assegurada pela Convenção nº 169 da OIT, que obriga a consultar os povos e comunidades tradicionais por procedimentos apropriados e, em especial, por suas instituições representativas. (p. 42)\nEntre os grupos citados estão caiçaras, caatingueiros, vazanteiros, pantaneiros, retireiros, morroquianos e Fundos e Fechos de Pasto. Conhecer essa diversidade ajuda a entender a realidade do setor. (p. 40)"
 }
 ],
 "exemplos": [
@@ -670,7 +670,7 @@
 },
 {
 "t": "Detalhes que caem: alojamento, ILPI, IACA e agrovila",
-"txt": "Alojamento é um domicílio coletivo, geralmente ligado a uma instituição (universidade, empresa), que oferece moradia por período temporário. (p. 37) Os termos asilo e orfanato, embora populares, deixaram de ser usados pelas instituições e políticas públicas: foram substituídos por ILPI (Instituição de Longa Permanência para Idosos) e IACA (Instituição de Acolhimento de Crianças e Adolescentes). Agrovila é o setor com mais de 50 domicílios ligados a Projetos de Assentamento: localidades de habitação e produção agrícola, com adensamento e concentração de domicílios de famílias do assentamento. (p. 38)"
+"txt": "Alojamento é um domicílio coletivo, geralmente ligado a uma instituição (universidade, empresa), que oferece moradia por período temporário. (p. 37)\nOs termos asilo e orfanato, embora populares, deixaram de ser usados pelas instituições e políticas públicas: foram substituídos por ILPI (Instituição de Longa Permanência para Idosos) e IACA (Instituição de Acolhimento de Crianças e Adolescentes). Agrovila é o setor com mais de 50 domicílios ligados a Projetos de Assentamento: localidades de habitação e produção agrícola, com adensamento e concentração de domicílios de famílias do assentamento. (p. 38)"
 }
 ],
 "exemplos": [
@@ -799,7 +799,7 @@
 },
 {
 "t": "Detalhes que caem: navegação rural e limites do setor",
-"txt": "Navegar em área rural exige atenção: grandes distâncias, baixa densidade de ocupação e caminhos de difícil acesso. Por isso o Recenseador recebe o Mapa do Setor e o Descritivo do Setor. (p. 23) No exemplo da apostila, 3 cm num mapa de escala 1:50.000 são 1,5 km no terreno: não está logo ali, pode levar cerca de 20 minutos de caminhada ou mais. (p. 25) Limites de setor mais comuns: rios e corpos d'água; rodovias, estradas e ferrovias, federais, estaduais ou municipais, asfaltadas ou não; e caminhos, ramais, acessos e estradas secundárias, em geral sem pavimentação, às vezes só passáveis com veículo tracionado ou motocicleta. (p. 29)"
+"txt": "Navegar em área rural exige atenção: grandes distâncias, baixa densidade de ocupação e caminhos de difícil acesso. Por isso o uso adequado do Mapa do Setor e do Descritivo do Setor é essencial. (p. 23)\nNo exemplo da apostila, 3 cm num mapa de escala 1:50.000 são 1,5 km no terreno: não está logo ali, pode levar cerca de 20 minutos de caminhada ou mais. (p. 25)\nLimites de setor mais comuns: rios e corpos d'água; rodovias, estradas e ferrovias, federais, estaduais ou municipais, asfaltadas ou não; e caminhos, ramais, acessos e estradas secundárias, em geral sem pavimentação, às vezes só passáveis com veículo tracionado ou motocicleta. (p. 29)"
 }
 ],
 "exemplos": [
@@ -824,7 +824,7 @@
 "Imagem de satélite: forma, tamanho, localização e cor.",
 "Unidade vista na imagem e fora da lista: visitar e registrar.",
 "3 cm em 1:50.000 = 1,5 km (cerca de 20 minutos de caminhada ou mais).",
-"Rodovias, estradas e ferrovias servem de limite independentemente do pavimento; ramais e caminhos também."
+"Rodovias e estradas federais, estaduais ou municipais servem de limite independentemente do pavimento (asfaltadas ou não); ferrovias, ramais e caminhos também."
 ],
 "qs": [
 {
