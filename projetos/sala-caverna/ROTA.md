@@ -864,3 +864,18 @@ Ficaram de fora, de propósito:
   - Antes acusava 7 faltas; agora, nenhuma.
   - Está descrita na skill `auditar-cobertura`.
 - **Testes:** 374/374.
+
+## 46. Revisão do conteúdo novo (29/11/2026)
+- **Revisor:** aprovado com ajustes, nenhum problema grave.
+  - Todos os fatos novos batem com as páginas da apostila.
+  - As contas estão certas.
+  - Não há rolagem lateral em 390px.
+- **Ajustes aplicados:**
+  - t08: os aglomerados não setorizados devem ser recenseados normalmente no setor (p. 31);
+  - t07: a ressalva do pavimento vale para rodovias e estradas; o mapa e o descritivo são essenciais (p. 23);
+  - p07: exemplo completo de reescrita com "embora";
+  - p03: "a ele ou a ela";
+  - m02: usar sempre os fusos do enunciado.
+- **Leitura no celular:** o texto de um bloco agora pode ter vários parágrafos.
+  - Os blocos "Detalhes que caem" ficam com um parágrafo por página citada.
+  - Os blocos novos de Português e Matemática também foram divididos em parágrafos.

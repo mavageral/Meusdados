@@ -259,7 +259,7 @@
 },
 {
 "t": "Possessivos e o 'lhe' com valor de posse",
-"txt": "Possessivos indicam a quem algo pertence: meu, teu, seu, nosso, vosso (e femininos e plurais). 'Seu' pode ficar ambíguo ('Ana falou com Pedro sobre seu carro': de quem?); para desfazer, use 'dele' ou 'dela'. O oblíquo 'lhe' às vezes vale um possessivo: 'A brisa tocava-lhe o corpo' = tocava o corpo dela. Teste: troque por 'seu/sua' ou 'dele/dela'. Se a frase continuar com o mesmo sentido, é posse. Em 'Faltava-lhe vontade', 'lhe' é 'a ela' (falta a alguém), sem posse."
+"txt": "Possessivos indicam a quem algo pertence: meu, teu, seu, nosso, vosso (e femininos e plurais). 'Seu' pode ficar ambíguo ('Ana falou com Pedro sobre seu carro': de quem?); para desfazer, use 'dele' ou 'dela'. O oblíquo 'lhe' às vezes vale um possessivo: 'A brisa tocava-lhe o corpo' = tocava o corpo dela. Teste: troque por 'seu/sua' ou 'dele/dela'. Se a frase continuar com o mesmo sentido, é posse. Em 'Faltava-lhe vontade', 'lhe' é 'a ele' ou 'a ela' (falta a alguém), sem posse."
 }
 ],
 "exemplos": [
@@ -725,7 +725,7 @@
 },
 {
 "t": "Reescrita: trocar, reorganizar e adequar",
-"txt": "A banca pede para reescrever um trecho sem mudar o sentido nem errar a norma. Três tipos: (1) substituição de palavra ou expressão: o sinônimo precisa caber no contexto e manter a regência e a concordância ('apesar de' troca por 'embora', mas o verbo vai para o subjuntivo: 'Apesar de chover' → 'Embora chovesse'); (2) reorganização do período: mudar a ordem das orações exige ajustar vírgulas e conectivos ('Quando o sol nasceu, saímos' = 'Saímos quando o sol nasceu'); voz ativa e passiva também são reescrita; (3) adequação da linguagem: num aviso oficial ou relatório usa-se linguagem formal, clara e objetiva, sem gírias; numa conversa informal o registro pode ser mais solto. Confira sempre: o sentido mudou? surgiu erro de concordância, regência, crase ou pontuação?"
+"txt": "A banca pede para reescrever um trecho sem mudar o sentido nem errar a norma. Três tipos: (1) substituição de palavra ou expressão: o sinônimo precisa caber no contexto e manter a regência e a concordância ('apesar de' troca por 'embora', mas o verbo vai para o subjuntivo: 'Apesar de chover, saímos' → 'Embora chovesse, saímos');\n(2) reorganização do período: mudar a ordem das orações exige ajustar vírgulas e conectivos ('Quando o sol nasceu, saímos' = 'Saímos quando o sol nasceu'); voz ativa e passiva também são reescrita;\n(3) adequação da linguagem: num aviso oficial ou relatório usa-se linguagem formal, clara e objetiva, sem gírias; numa conversa informal o registro pode ser mais solto.\nConfira sempre: o sentido mudou? surgiu erro de concordância, regência, crase ou pontuação?"
 }
 ],
 "exemplos": [
@@ -1188,7 +1188,7 @@
 },
 {
 "t": "Ler manuais, instruções e avisos",
-"txt": "O Recenseador trabalha com manual, orientações técnicas e telas do DMC; a prova pode trazer um texto desse tipo. Como ler: (1) identifique o objetivo (o que a instrução quer que se faça); (2) siga a ordem dos passos e as palavras de sequência (primeiro, em seguida, depois, por fim); (3) marque as condições (se, caso, somente quando, exceto) e as proibições (não, nunca, é vedado); (4) note o que é obrigatório (deve) e o que é opcional (pode). As alternativas erradas costumam inverter a ordem dos passos, trocar 'deve' por 'pode' ou ignorar uma condição. Em texto com imagem (aviso, cartaz, ilustração), a resposta precisa combinar o que a imagem mostra com o que a frase diz."
+"txt": "O Recenseador trabalha com manual, orientações técnicas e telas do DMC; a prova pode trazer um texto desse tipo.\nComo ler: (1) identifique o objetivo (o que a instrução quer que se faça); (2) siga a ordem dos passos e as palavras de sequência (primeiro, em seguida, depois, por fim); (3) marque as condições (se, caso, somente quando, exceto) e as proibições (não, nunca, é vedado); (4) note o que é obrigatório (deve) e o que é opcional (pode).\nAs alternativas erradas costumam inverter a ordem dos passos, trocar 'deve' por 'pode' ou ignorar uma condição.\nEm texto com imagem (aviso, cartaz, ilustração), a resposta precisa combinar o que a imagem mostra com o que a frase diz."
 }
 ],
 "exemplos": [
