@@ -810,3 +810,23 @@ Ficaram de fora, de propósito:
   - quando o trecho é conferido, a fonte mostra a página real onde o app o encontrou, e não a que o modelo disse.
 - **Teste real com o Gemini grátis:** "precisa de CNPJ?" foi conferido na p. 55, e "quem procurar na dúvida" na p. 18.
 - **Testes:** 366/366.
+
+## 43. Tutor menor, com voz e conferência por palavras (29/11/2026)
+
+- **Pedidos do usuário:**
+  - o painel do tutor cobria quase a tela inteira, e ele queria ver a aula enquanto pergunta;
+  - queria falar a pergunta em vez de digitar.
+- **Painel:**
+  - ocupa 42% da altura (mínimo de 280px), com o botão "Ampliar"/"Diminuir", que vai a 82%;
+  - com o teclado aberto, ocupa os 68% de baixo da área visível e esconde o texto-guia;
+  - a aula ganha espaço para rolar acima do painel;
+  - resposta nova abre no começo, e não no fim;
+  - o modo teclado só liga com o foco dentro do tutor (antes, o zoom de pinça também ligava).
+- **Microfone:**
+  - usa o ditado do claude.ai, quando existe, ou o reconhecimento de voz do navegador (Chrome no Android);
+  - o texto falado entra no campo e pode ser corrigido antes de enviar;
+  - se o microfone for negado, aparece um aviso.
+- **Conferência por palavras:** além do trecho literal, conta como "conteúdo conferido" quando 85% ou mais das palavras de 4 letras ou mais estão na mesma página.
+  - Corrigiu o falso "não conferido" do print: a lista de exclusões, da p. 55, tinha sido reorganizada pelo modelo.
+- **Revisor de interface:** aprovado com ajustes, todos aplicados.
+- **Testes:** 374/374.
