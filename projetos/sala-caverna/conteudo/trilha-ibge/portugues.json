@@ -256,6 +256,10 @@
 {
 "t": "Colocação do pronome oblíquo",
 "txt": "Próclise (antes do verbo) é obrigatória com palavra que atrai: não, nunca, ninguém, que, quem, já, sempre, também: 'Não ME disseram'. Na norma-padrão, não se começa frase com pronome oblíquo: 'Disseram-me o endereço', e não 'Me disseram'. Futuro do presente e do pretérito sem palavra atrativa pedem mesóclise: 'dir-me-ia'."
+},
+{
+"t": "Possessivos e o 'lhe' com valor de posse",
+"txt": "Possessivos indicam a quem algo pertence: meu, teu, seu, nosso, vosso (e femininos e plurais). 'Seu' pode ficar ambíguo ('Ana falou com Pedro sobre seu carro': de quem?); para desfazer, use 'dele' ou 'dela'. O oblíquo 'lhe' às vezes vale um possessivo: 'A brisa tocava-lhe o corpo' = tocava o corpo dela. Teste: troque por 'seu/sua' ou 'dele/dela'. Se a frase continuar com o mesmo sentido, é posse. Em 'Faltava-lhe vontade', 'lhe' é 'a ela' (falta a alguém), sem posse."
 }
 ],
 "exemplos": [
@@ -277,7 +281,8 @@
 "Sujeito de infinitivo: eu. Depois de preposição: mim.",
 "O/a: objeto direto; lhe: objeto indireto ou posse.",
 "Este = aqui ou o que vem; esse = aí ou o que foi dito.",
-"Cujo sem artigo; onde só para lugar."
+"Cujo sem artigo; onde só para lugar.",
+"'Lhe' indica posse quando dá para trocar por seu/sua ou dele/dela."
 ],
 "qs": [
 {
@@ -486,6 +491,10 @@
 {
 "t": "Passar da ativa para a passiva",
 "txt": "O objeto direto vira sujeito; o sujeito vira agente da passiva (com 'por'); o verbo 'ser' fica no MESMO tempo do verbo da ativa, e o principal vai para o particípio. 'O recenseador visitará os estabelecimentos' (futuro) → 'Os estabelecimentos serão visitados pelo recenseador'."
+},
+{
+"t": "Tempos verbais e correlação",
+"txt": "Cada tempo combina com outro. Se + pretérito do subjuntivo pede futuro do pretérito: 'Se o homem cuidasse da natureza, teria mais saúde'. Se + futuro do subjuntivo pede futuro do presente: 'Se o homem cuidar da natureza, terá mais saúde'. O pretérito imperfeito do indicativo (cantava, esmurrava, fazia) mostra ação que durava ou se repetia no passado: 'Todo verão a família ia à praia'. Repetido ('esmurrava e esmurrava'), dá ideia de ação contínua e insistente. O pretérito perfeito (cantou, fez) mostra ação acabada: 'Ontem ele chegou'. O mais-que-perfeito (cantara, tinha cantado) mostra ação anterior a outra já passada."
 }
 ],
 "exemplos": [
@@ -507,7 +516,9 @@
 "Irregulares: fiz, trouxe, pus, vim, vi.",
 "-ear: clareia, clareie.",
 "Passiva analítica: ser + particípio; sintética: VTD + se.",
-"Mesmo tempo verbal na transformação."
+"Mesmo tempo verbal na transformação.",
+"Se cuidasse → teria; se cuidar → terá.",
+"Pretérito imperfeito = ação que durava ou se repetia no passado."
 ],
 "qs": [
 {
@@ -711,6 +722,10 @@
 {
 "t": "Escolher o conectivo",
 "txt": "Veja a relação entre as duas partes. Ideias contrárias: oposição (no entanto). Uma é consequência da outra: conclusão (por isso). Uma soma informação: adição (além disso)."
+},
+{
+"t": "Reescrita: trocar, reorganizar e adequar",
+"txt": "A banca pede para reescrever um trecho sem mudar o sentido nem errar a norma. Três tipos: (1) substituição de palavra ou expressão: o sinônimo precisa caber no contexto e manter a regência e a concordância ('apesar de' troca por 'embora', mas o verbo vai para o subjuntivo: 'Apesar de chover' → 'Embora chovesse'); (2) reorganização do período: mudar a ordem das orações exige ajustar vírgulas e conectivos ('Quando o sol nasceu, saímos' = 'Saímos quando o sol nasceu'); voz ativa e passiva também são reescrita; (3) adequação da linguagem: num aviso oficial ou relatório usa-se linguagem formal, clara e objetiva, sem gírias; numa conversa informal o registro pode ser mais solto. Confira sempre: o sentido mudou? surgiu erro de concordância, regência, crase ou pontuação?"
 }
 ],
 "exemplos": [
@@ -731,7 +746,9 @@
 "resumo": [
 "Introdução, desenvolvimento, conclusão.",
 "Pronomes retomam; conectivos ligam.",
-"Comece pela frase independente; termine pela conclusiva."
+"Comece pela frase independente; termine pela conclusiva.",
+"Reescrita correta: mesmo sentido e norma culta (concordância, regência, crase, pontuação).",
+"Documento oficial ou instrução: linguagem formal, clara e objetiva."
 ],
 "qs": [
 {
@@ -1168,6 +1185,10 @@
 {
 "t": "Texto para treino",
 "txt": "Às cinco da manhã, Dona Lurdes já está no curral. Ela tira o leite das quatro vacas, separa uma parte para os netos e leva o restante à cooperativa da vila, a três quilômetros dali. Com o dinheiro, compra o que a horta não dá: sal, óleo, café. Quando o recenseador chegou, ela desconfiou: 'Mais um que vem perguntar e some', disse. Ele explicou que as respostas eram sigilosas e que os números ajudariam a decidir onde abrir estradas e postos de saúde. Dona Lurdes pensou um pouco, chamou o rapaz para o café e respondeu a todas as perguntas. No fim, pediu só uma coisa: 'Volta para contar o que vocês descobriram.' (Texto escrito para este treino.)"
+},
+{
+"t": "Ler manuais, instruções e avisos",
+"txt": "O Recenseador trabalha com manual, orientações técnicas e telas do DMC; a prova pode trazer um texto desse tipo. Como ler: (1) identifique o objetivo (o que a instrução quer que se faça); (2) siga a ordem dos passos e as palavras de sequência (primeiro, em seguida, depois, por fim); (3) marque as condições (se, caso, somente quando, exceto) e as proibições (não, nunca, é vedado); (4) note o que é obrigatório (deve) e o que é opcional (pode). As alternativas erradas costumam inverter a ordem dos passos, trocar 'deve' por 'pode' ou ignorar uma condição. Em texto com imagem (aviso, cartaz, ilustração), a resposta precisa combinar o que a imagem mostra com o que a frase diz."
 }
 ],
 "exemplos": [
@@ -1188,7 +1209,8 @@
 "resumo": [
 "Compreender = o que diz; interpretar = o que se conclui.",
 "Leia as perguntas, depois o texto.",
-"Elimine o que extrapola, reduz ou contradiz."
+"Elimine o que extrapola, reduz ou contradiz.",
+"Instrução: objetivo, ordem dos passos, condições (se, caso, exceto), deve x pode."
 ],
 "qs": [
 {

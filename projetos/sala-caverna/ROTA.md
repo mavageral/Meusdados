@@ -845,3 +845,22 @@ Ficaram de fora, de propósito:
   - 11 cartões novos de frases da apostila (64 no total).
 - **Skill nova:** `auditar-cobertura`, que repete a auditoria quando entrar material novo.
 - **Testes:** 374/374, e o teste do Gemini 6/6.
+
+## 45. Pente-fino de Português e Matemática (29/11/2026)
+- **Pedido:** fazer o mesmo pente-fino da apostila em Português e Matemática.
+- **Fonte:** Anexo III do edital nº 03/2026, baixado do servidor do IBGE (versão de 05/11).
+  - Uma cópia de 11/11 traz mais dois itens de Português: X (reescrita de textos) e XI (interpretação de manuais e instruções).
+  - O curso passa a ensinar os dois.
+- **Comparação com as provas reais:** as 60 questões de Português e Matemática de 2006, 2009 e 2010 foram comparadas, uma a uma, com as aulas.
+- **7 lacunas encontradas e preenchidas:**
+  - p05: correlação de tempos ("se cuidasse, teria"; "se cuidar, terá") e o valor do pretérito imperfeito;
+  - p03: possessivos e o "lhe" com valor de posse;
+  - p07: reescrita (substituição, reorganização do período, adequação da linguagem);
+  - p11: leitura de manuais, instruções e avisos, e texto com imagem;
+  - m02: fuso horário;
+  - m06: juros de empréstimo parcelado e descontos seguidos.
+- **Ferramenta nova:** `ferramentas/auditar-edital.py`.
+  - Confere 38 itens: os do Anexo III e os assuntos das provas reais.
+  - Antes acusava 7 faltas; agora, nenhuma.
+  - Está descrita na skill `auditar-cobertura`.
+- **Testes:** 374/374.
