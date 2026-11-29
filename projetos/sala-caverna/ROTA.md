@@ -712,3 +712,28 @@ Ficaram de fora, de propósito:
   - contraste maior;
   - zoom com alvo de 44px.
 - **Testes:** 348/348.
+
+## 38. Tutor da aula (29/11/2026)
+
+- **Pedido do usuário:** uma "bolinha" na aula que abra meia tela para tirar dúvidas. O tutor deve responder com a verdade, sem inventar; se não souber, deve dizer e pesquisar.
+- **Na tela da aula:** botão "Dúvida?" no canto inferior direito, acima do rodapé. Ele abre o painel "Tutor da aula", que ocupa meia tela e guarda o histórico enquanto a aula está aberta.
+- **Como o tutor responde:**
+  - usa só a aula e a apostila oficial: as páginas da aula mais as páginas mais ligadas à pergunta;
+  - mostra a fonte ("Da aula" ou "Da apostila oficial, p. X");
+  - se não estiver no material, pesquisa só em fontes oficiais, quando há busca, ou diz que não sabe.
+- **Sem IA** (por exemplo, no site sem chave da Anthropic): mostra o trecho da apostila que mais combina com a pergunta, dando peso às páginas da aula.
+- **Revisor de segurança, sem nada grave:**
+  - links só `https`, de domínio oficial (gov.br ou cesgranrio.org.br) e vistos nesta pergunta; tirado o atalho `window.YAAD_SITE`, inclusive na fonte do plano;
+  - listas conferidas;
+  - resposta limitada a 1.500 caracteres e histórico a 600 por mensagem;
+  - `busy` marcado antes do `await`.
+- **Revisor de interface:**
+  - o tutor só aparece na tela da aula, nunca no teste;
+  - Esc fecha só o tutor;
+  - a resposta é anunciada numa região fixa;
+  - o foco não reabre o teclado;
+  - com o teclado aberto, o painel ocupa a área visível;
+  - há espaço no fim da aula para o botão;
+  - o rodapé fica inerte com o tutor aberto.
+- **No site,** a IA depende de `ANTHROPIC_API_KEY` na Vercel, que o usuário ainda não colocou.
+- **Testes:** 360/360.
