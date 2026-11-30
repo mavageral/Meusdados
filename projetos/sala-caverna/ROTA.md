@@ -896,4 +896,8 @@ Ficaram de fora, de propósito:
   - Regras, definições oficiais, números e exceções do Censo continuam vindo só das fontes.
 - **Tela:** a resposta aparece em parágrafos, cada um escapado.
 - **Aula t01:** bloco novo "Produção vegetal (agricultura) x florestal", com uma pegadinha (café e laranja são lavoura permanente, não florestal) e um item de resumo.
+- **Revisor de segurança:** nada grave.
+  - A conversa e os resultados de busca passaram a ser tratados como dado.
+  - O tutor não repete as instruções.
+  - O histórico guarda até 1.200 caracteres por resposta.
 - **Testes:** 376/376, com o cenário novo "tutor como professor e resposta em linhas".
