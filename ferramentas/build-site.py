@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Gera projetos/yaad1-site/index.html a partir do app (projetos/sala-caverna/index.html).
 O app continua sendo um arquivo só; o site acrescenta o Supabase e a ponte de login (yaad1-shim.js)."""
-import pathlib, sys
+import hashlib, pathlib, sys
 raiz = pathlib.Path(__file__).resolve().parent.parent
 app = (raiz / "projetos/sala-caverna/index.html").read_text(encoding="utf-8")
 cabeca = """<!doctype html>
@@ -16,6 +16,11 @@ marca = "</style>"
 if app.count(marca) < 1: sys.exit("não achei o </style> do app")
 i = app.index(marca) + len(marca)
 html = cabeca + app[:i] + "\n</head><body>" + app[i:] + "\n</body></html>\n"
+# Versão: o app aberto no celular compara com /versao.txt e oferece "Atualizar" quando sai versão nova.
+shim = (raiz / "projetos/yaad1-site/yaad1-shim.js").read_text(encoding="utf-8")
+versao = hashlib.sha1((html + shim).encode("utf-8")).hexdigest()[:12]
+html = html.replace("<meta charset=\"utf-8\">", f"<meta charset=\"utf-8\">\n<meta name=\"yaad1-versao\" content=\"{versao}\">", 1)
+(raiz / "projetos/yaad1-site/versao.txt").write_text(versao + "\n", encoding="utf-8")
 destino = raiz / "projetos/yaad1-site/index.html"
 destino.write_text(html, encoding="utf-8")
 print("site gerado:", destino.relative_to(raiz), len(html), "bytes")

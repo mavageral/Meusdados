@@ -13,7 +13,8 @@ let falhas = 0; const ok = (c, m) => { console.log((c ? "✓ " : "✗ ") + m); i
     if (/gemini-3\.5-flash-lite/.test(u)) return rota.fulfill({ status: 404, contentType: "application/json", body: "{}" });
     return rota.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ candidates: [{ content: { parts: [{ text: "ok" }] }, finishReason: "STOP" }] }) });
   });
-  await p.route("https://teste.yaad1.local/", (r) => r.fulfill({ status: 200, contentType: "text/html", body: "<!doctype html><html><head></head><body></body></html>" }));
+  await p.route("https://teste.yaad1.local/", (r) => r.fulfill({ status: 200, contentType: "text/html", body: "<!doctype html><html><head><meta name=\"yaad1-versao\" content=\"aaaaaaaaaaaa\"></head><body></body></html>" }));
+  await p.route("https://teste.yaad1.local/versao.txt", (r) => r.fulfill({ status: 200, contentType: "text/plain", body: "bbbbbbbbbbbb\n" }));
   await p.goto("https://teste.yaad1.local/");
   await p.evaluate(() => { const cadeia = () => { const o = new Proxy(function () {}, { get: (t, k) => k === "then" ? (ok) => ok({ data: null, error: null }) : cadeia(), apply: () => cadeia() }); return o; };
     window.supabase = { createClient: () => ({ auth: { onAuthStateChange() {}, getSession: async () => ({ data: { session: { user: { id: "u1" }, access_token: "t" } } }), signOut: async () => {} }, from: () => cadeia(), rpc: () => cadeia(), storage: { from: () => cadeia() } }) }; });
@@ -28,6 +29,8 @@ let falhas = 0; const ok = (c, m) => { console.log((c ? "✓ " : "✗ ") + m); i
   ok(pedidos.every((x) => !/[?&]key=/.test(x.u)) && pedidos.some((x) => x.k === "AIzaBOA_1111111111111111111111111111111"), "a chave vai no cabeçalho, não no endereço");
   const nova = await p.evaluate(() => window.YAAD_SALVAR_GEMINI("AQ.Ab8_formato_novo_de_teste_1234567890abcdef"));
   ok(nova.ok, "chave no formato novo (AQ.) é aceita: " + JSON.stringify(nova));
+  await p.evaluate(() => document.dispatchEvent(new Event("visibilitychange"))); await p.waitForTimeout(500);
+  ok(await p.evaluate(() => /versão nova/.test((document.getElementById("yaad-nova-versao") || {}).textContent || "")), "versão nova no site mostra o aviso Atualizar");
   await p.evaluate(() => window.YAAD_REMOVER_GEMINI());
   ok(!(await p.evaluate(() => window.YAAD_GEMINI())), "remover a chave desliga o Gemini");
   await b.close();

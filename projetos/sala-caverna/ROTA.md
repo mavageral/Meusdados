@@ -919,3 +919,14 @@ Ficaram de fora, de propósito:
   - Ele avisa que a apostila não traz o caso exato e preenche "entendi", "explicacao" e "lembrar".
   - Só recusa quando o assunto não tem nenhuma ligação com o material, e mesmo assim mostra o que há de mais próximo.
 - **Formato:** o formato com três partes passa a valer mesmo quando o modelo manda também o campo antigo "resposta".
+
+## 50. Aviso de versão nova no site (30/11/2026)
+- **Diagnóstico:** o tutor foi testado de verdade com o Gemini (gemini-3.5-flash-lite) e as mesmas perguntas do aluno.
+  - "Pontua o tópico 2" e "planta da água em terra sem solo" vieram certas, com "Você quer saber…", explicação em linhas e "Para lembrar".
+  - Ou seja, o celular ainda rodava a versão antiga: o Chrome mantém a aba aberta na memória e não recarrega o app sozinho.
+- **Solução:**
+  - O build do site grava a versão (`<meta name="yaad1-versao">` e `/versao.txt`).
+  - O app aberto confere a versão ao voltar para a tela e a cada 10 minutos.
+  - Quando há versão nova, aparece "Saiu uma versão nova do Yaad1" com os botões "Atualizar" e "Agora não".
+- **Teste:** `shim-gemini.test.js` 7/7, com o cenário novo do aviso.
+- **Limite:** o aviso só começa a funcionar depois que o celular carregar esta versão uma vez.
