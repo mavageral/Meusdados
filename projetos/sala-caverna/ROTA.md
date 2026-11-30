@@ -901,3 +901,13 @@ Ficaram de fora, de propósito:
   - O tutor não repete as instruções.
   - O histórico guarda até 1.200 caracteres por resposta.
 - **Testes:** 376/376, com o cenário novo "tutor como professor e resposta em linhas".
+
+## 48. Tutor: resposta com formato obrigatório e site publicado de verdade (30/11/2026)
+- **Problema:** o tutor continuou sem entender a pergunta e repetiu a resposta (eucalipto x planta dentro da água).
+- **Causa principal:** a correção da seção 47 não chegou ao site.
+  - Na Vercel, a última publicação de produção continuava sendo a #58.
+  - O merge da #59 não gerou deploy.
+- **Tutor mais firme:**
+  - **O JSON obriga a estrutura da resposta.** Ela tem três partes: "entendi" (o que o aluno quer saber), "explicacao" (de 3 a 8 frases curtas) e "lembrar" (um jeito fácil de lembrar). Assim, até o modelo mais simples precisa dizer primeiro o que entendeu.
+  - **Lembrete no fim do pedido**, depois da pergunta: responder exatamente o que foi perguntado, não repetir a resposta anterior e não começar recitando a definição.
+- **Publicação:** depois do merge, conferir na Vercel se a produção tem o commit novo. Se não tiver, publicar à mão.
