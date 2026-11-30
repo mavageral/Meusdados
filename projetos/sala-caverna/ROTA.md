@@ -911,3 +911,11 @@ Ficaram de fora, de propósito:
   - **O JSON obriga a estrutura da resposta.** Ela tem três partes: "entendi" (o que o aluno quer saber), "explicacao" (de 3 a 8 frases curtas) e "lembrar" (um jeito fácil de lembrar). Assim, até o modelo mais simples precisa dizer primeiro o que entendeu.
   - **Lembrete no fim do pedido**, depois da pergunta: responder exatamente o que foi perguntado, não repetir a resposta anterior e não começar recitando a definição.
 - **Publicação:** depois do merge, conferir na Vercel se a produção tem o commit novo. Se não tiver, publicar à mão.
+
+## 49. Tutor não recusa pergunta do tipo "e se…" (30/11/2026)
+- **Problema:** "E se eu plantar uma planta da água em terra sem solo?" recebeu só "Não encontrei essa informação no material".
+- **Mudança:**
+  - Em caso que a apostila não cita, o tutor pega a definição mais próxima e a aplica passo a passo.
+  - Ele avisa que a apostila não traz o caso exato e preenche "entendi", "explicacao" e "lembrar".
+  - Só recusa quando o assunto não tem nenhuma ligação com o material, e mesmo assim mostra o que há de mais próximo.
+- **Formato:** o formato com três partes passa a valer mesmo quando o modelo manda também o campo antigo "resposta".
