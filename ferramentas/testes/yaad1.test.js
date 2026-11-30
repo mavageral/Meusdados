@@ -347,6 +347,9 @@ const CENARIOS = {
     const d = await p.evaluate(async () => { const T = FLOW.tutor; SAMPLE = { limits: async () => ({}), json: async () => ({ resposta: "Hortos e hotéis-fazenda não entram.", fonte: "apostila", paginas: [55], trecho: "Alguns locais são excluídos automaticamente, independentemente do que cultivam: hortos, postos zootécnicos e estações experimentais; hotéis-fazenda e locais de lazer; conventos e igrejas; hospitais, asilos e orfanatos; escolas profissionalizantes e patronatos; prisões e reformatórios.", links: [] }) };
       await tutorPerguntar(T, licao("t01"), "o que é excluído?", () => {}); return T.msgs.slice(-1)[0].prova; });
     ok(d && d.ok && d.aprox && d.p === 55, "conteúdo reorganizado da apostila não foi conferido: " + JSON.stringify(d));
+    const e = await p.evaluate(async () => { const T = FLOW.tutor; let pr = ""; SAMPLE = { limits: async () => ({}), json: async (x) => { pr = x; return { resposta: "Você quer saber a diferença entre lavoura e floresta.\nLavoura: planta para colher grão ou fruta.\nFloresta: árvore para madeira.", fonte: "aula", paginas: [], trecho: "" }; } };
+      await tutorPerguntar(T, licao("t01"), "não entendi, explica de outro jeito", () => {}); T.aberto = true; const box = document.createElement("div"); box.innerHTML = tutorPainel(T); return { pr, ps: box.querySelectorAll(".tt-ele")[box.querySelectorAll(".tt-ele").length - 1].querySelectorAll("p").length }; });
+    ok(/NUNCA repita/.test(e.pr) && /Primeiro entenda a dúvida/.test(e.pr) && e.ps >= 3, "o tutor não explica como professor ou não separa a resposta em linhas: " + JSON.stringify({ ps: e.ps }));
   },
   "Curso da prova: 40 aulas, teste com 80%, Forja, revisões e agenda": async (p) => {
     await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); openTrilha(); });
