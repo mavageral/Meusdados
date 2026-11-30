@@ -310,4 +310,24 @@
     telaEntrar();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar); else iniciar();
+
+  /* Versão nova: o celular deixa a aba aberta com o app antigo na memória. Quando o site muda,
+     aparece um aviso com o botão "Atualizar" (o progresso fica salvo; só recarrega a página). */
+  let ultimaChecagem = 0;
+  async function checarVersao() {
+    const m = document.querySelector('meta[name="yaad1-versao"]'); if (!m || document.getElementById("yaad-nova-versao")) return;
+    if (Date.now() - ultimaChecagem < 60000) return; ultimaChecagem = Date.now();
+    try {
+      const r = await fetch("/versao.txt", { cache: "no-store" }); if (!r.ok) return;
+      const v = (await r.text()).trim(); if (!/^[0-9a-f]{12}$/.test(v) || v === m.content) return;
+      const d = document.createElement("div"); d.id = "yaad-nova-versao"; d.setAttribute("role", "status");
+      d.style.cssText = "position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 12px);z-index:9999;display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between;padding:10px 12px;border-radius:16px;background:var(--bg-2,#11131a);color:var(--text,#f3f4f6);border:1px solid var(--edge-2,rgba(255,255,255,.18));box-shadow:0 8px 24px rgba(0,0,0,.4);font-size:15px;max-width:560px;margin:0 auto";
+      d.innerHTML = '<span>Saiu uma versão nova do Yaad1.</span><span style="display:flex;gap:6px"><button type="button" class="btn sm" data-v="sim" style="min-height:44px">Atualizar</button><button type="button" class="btn sm ghost" data-v="nao" aria-label="Agora não" style="min-height:44px">Agora não</button></span>';
+      d.querySelector('[data-v="sim"]').onclick = () => location.reload();
+      d.querySelector('[data-v="nao"]').onclick = () => d.remove();
+      document.body.appendChild(d);
+    } catch (e) {}
+  }
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") checarVersao(); });
+  setInterval(checarVersao, 10 * 60 * 1000); setTimeout(checarVersao, 15000);
 })();
