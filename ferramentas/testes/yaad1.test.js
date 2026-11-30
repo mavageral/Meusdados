@@ -351,6 +351,17 @@ const CENARIOS = {
       await tutorPerguntar(T, licao("t01"), "não entendi, explica de outro jeito", () => {}); T.aberto = true; const box = document.createElement("div"); box.innerHTML = tutorPainel(T); return { pr, ps: box.querySelectorAll(".tt-ele")[box.querySelectorAll(".tt-ele").length - 1].querySelectorAll("p").length, t: T.msgs.slice(-1)[0].t }; });
     ok(/NUNCA repita/.test(e.pr) && /"entendi"/.test(e.pr) && /NÃO recuse/.test(e.pr) && /pela definição/.test(e.pr) && /ANTES DE RESPONDER/.test(e.pr) && e.ps >= 4 && /^Você quer saber/.test(e.t) && /Para lembrar:/.test(e.t), "o tutor não explica como professor ou não separa a resposta em linhas: " + JSON.stringify({ ps: e.ps }));
   },
+  "Tutor: jogo bate e volta sem IA, com correção e placar": async (p) => {
+    await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); SAMPLE = null; openLicao("t01"); });
+    await p.waitForSelector(".tutor-fab"); await p.click(".tutor-fab"); await p.click('[data-tt="jogo"]');
+    const a = await p.evaluate(() => ({ ops: document.querySelectorAll("[data-tj]:not([disabled])").length, txt: document.querySelector(".tutor").textContent }));
+    ok(a.ops >= 2 && /Pergunta 1 de 10/.test(a.txt), "o jogo não começou com a pergunta 1 e as opções: " + JSON.stringify({ ops: a.ops }));
+    const certa = await p.evaluate(() => FLOW.tutor.jogo.fila[0].c); await p.click(`[data-tj="0:${certa}"]`);
+    const b = await p.evaluate(() => ({ txt: document.querySelector(".tutor").textContent, n: FLOW.tutor.jogo && FLOW.tutor.jogo.i }));
+    ok(/Acertou/.test(b.txt) && /Placar: 1 de 1/.test(b.txt) && /Pergunta 2 de 10/.test(b.txt) && b.n === 1, "o jogo não corrigiu, não mostrou o placar ou não seguiu para a próxima");
+    const c = await p.evaluate(async () => { const T = FLOW.tutor; T.jogo = null; await tutorPerguntar(T, licao("t01"), "faz um bate e volta comigo", () => {}); return !!T.jogo; });
+    ok(c, "pedir 'bate e volta' por escrito não abriu o jogo");
+  },
   "Curso da prova: 40 aulas, teste com 80%, Forja, revisões e agenda": async (p) => {
     await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); openTrilha(); });
     ok((await p.$$("[data-tl]")).length === 40, "o curso não lista as 40 aulas");

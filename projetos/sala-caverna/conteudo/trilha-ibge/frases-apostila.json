@@ -62,5 +62,10 @@
 {"id":"f61","aula":"t06","pag":"38","t":"O termo orfanato foi substituído por ___.","r":"IACA","d":["ILPI","AIO","ACS","CNEFE"]},
 {"id":"f62","aula":"t05","pag":"41","t":"As AIOs não seguem a setorização do IBGE e podem cobrir até mesmo um ___ inteiro.","r":"município","d":["estado","país","bairro","distrito federal"]},
 {"id":"f63","aula":"t10","pag":"46","t":"O modificador está associado ao número e é ___.","r":"alfanumérico","d":["obrigatório","sempre numérico","o CEP","o nome do bairro"]},
-{"id":"f64","aula":"t02","pag":"63","t":"Se uma das áreas não contínuas estiver em outro município, ela é investigada como ___.","r":"outro estabelecimento","d":["parte da sede","área de lazer","área não recenseável","o mesmo estabelecimento"]}
+{"id":"f64","aula":"t02","pag":"63","t":"Se uma das áreas não contínuas estiver em outro município, ela é investigada como ___.","r":"outro estabelecimento","d":["parte da sede","área de lazer","área não recenseável","o mesmo estabelecimento"]},
+{"id":"f65","aula":"t01","pag":"56","t":"Café, laranja e uva: planta-se uma vez e colhe-se o fruto por muitos anos. Isso é ___.","r":"lavoura permanente","d":["atividade florestal","lavoura temporária","horticultura","extrativismo"]},
+{"id":"f66","aula":"t01","pag":"56","t":"Plantio de árvores para venda de celulose é exemplo de exploração de matas e florestas, ou seja, atividade ___.","r":"florestal","d":["de lavoura permanente","aquícola","de horticultura","não recenseável"]},
+{"id":"f67","aula":"t01","pag":"56","t":"Coleta de frutos de matas nativas, como babaçu, açaí e buriti, é exploração de ___.","r":"matas e florestas","d":["lavoura permanente","lavoura temporária","horticultura","aquicultura"]},
+{"id":"f68","aula":"t01","pag":"56","t":"Hidroponia, cultivar plantas sem solo com as raízes numa solução nutritiva, é ___.","r":"cultivo em outros meios","d":["atividade aquícola","atividade florestal","extrativismo","atividade não recenseável"]},
+{"id":"f69","aula":"t01","pag":"55","t":"Milho, feijão, arroz e soja: colhe e precisa replantar. Isso é ___.","r":"lavoura temporária","d":["lavoura permanente","silvicultura","extrativismo","horticultura"]}
 ]

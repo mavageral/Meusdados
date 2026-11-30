@@ -930,3 +930,14 @@ Ficaram de fora, de propósito:
   - Quando há versão nova, aparece "Saiu uma versão nova do Yaad1" com os botões "Atualizar" e "Agora não".
 - **Teste:** `shim-gemini.test.js` 7/7, com o cenário novo do aviso.
 - **Limite:** o aviso só começa a funcionar depois que o celular carregar esta versão uma vez.
+
+## 51. Jogo bate e volta no tutor e cartões de lavoura x florestal (01/12/2026)
+- **Pedido:** "faça um jogo bate e volta" para fixar o tópico 2. O tutor só explicou.
+- **Teste com o Gemini grátis:** o jogo começou bem, mas na terceira rodada o modelo corrigiu errado. Num jogo, isso é pior do que não ter jogo.
+- **Solução: jogo dentro do app, sem IA.**
+  - **Como abrir:** o botão "Jogar bate e volta desta aula" no tutor, ou escrever "jogo", "quiz", "bate e volta", "desafio" ou "me pergunte".
+  - **Perguntas:** 10 por rodada, sorteadas entre as questões da aula e as frases da apostila daquela aula.
+  - **Respostas:** opções clicáveis. Cada resposta mostra a correção, a explicação e o placar, e já traz a próxima pergunta.
+  - O painel abre grande; funciona sem internet.
+- **IA:** o prompt do tutor ganhou o MODO JOGO para quem pedir pelo Gemini, mas o caminho principal é o jogo do app.
+- **Cartões novos (aula t01, p. 55 e 56):** 5 cartões de classificação (café, celulose, açaí nativo, hidroponia, milho). São 69 no total.
