@@ -941,3 +941,11 @@ Ficaram de fora, de propósito:
   - O painel abre grande; funciona sem internet.
 - **IA:** o prompt do tutor ganhou o MODO JOGO para quem pedir pelo Gemini, mas o caminho principal é o jogo do app.
 - **Cartões novos (aula t01, p. 55 e 56):** 5 cartões de classificação (café, celulose, açaí nativo, hidroponia, milho). São 69 no total.
+- **Revisor de interface:** aprovado com ajustes, todos aplicados.
+  - O resultado e o placar são anunciados no `#tt-anuncio`, que fica fixo.
+  - No fim do jogo, o foco vai para "Jogar bate e volta".
+  - A animação do painel roda só ao abrir, e não mais a cada toque.
+  - A opção certa e a errada ficam marcadas com borda e texto ("certa", "sua resposta").
+  - As opções são embaralhadas de forma justa.
+  - Reiniciar o jogo fecha as perguntas antigas.
+  - O pedido de jogo ficou mais específico: "qual o desafio do censo?" não abre o jogo.
