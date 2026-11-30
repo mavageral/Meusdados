@@ -879,3 +879,25 @@ Ficaram de fora, de propósito:
 - **Leitura no celular:** o texto de um bloco agora pode ter vários parágrafos.
   - Os blocos "Detalhes que caem" ficam com um parágrafo por página citada.
   - Os blocos novos de Português e Matemática também foram divididos em parágrafos.
+
+## 47. Tutor que explica como professor (30/11/2026)
+- **Problema relatado:** o aluno perguntou a diferença entre a produção vegetal (agropecuária) e o cultivo florestal. O tutor não entendeu e, quando a pergunta foi refeita, repetiu a mesma resposta, só recitando a apostila.
+- **Causa:** regras rígidas demais.
+  - Limite de 6 frases.
+  - "Não tire conclusões".
+  - Nenhuma orientação para explicar ou para não repetir.
+- **Mudança no prompt:**
+  - Primeiro entender a dúvida e dizer em uma linha o que o aluno quer saber. Se não der, perguntar de volta, já com um palpite.
+  - Explicar do zero, comparando lado a lado, com exemplos concretos e o porquê.
+  - Se o aluno repetir a pergunta, nunca repetir a resposta: explicar de outro jeito e dar um jeito fácil de lembrar.
+  - Até 10 frases, em linhas curtas.
+- **Limites mantidos:**
+  - Explicações e exemplos comuns podem ser do tutor.
+  - Regras, definições oficiais, números e exceções do Censo continuam vindo só das fontes.
+- **Tela:** a resposta aparece em parágrafos, cada um escapado.
+- **Aula t01:** bloco novo "Produção vegetal (agricultura) x florestal", com uma pegadinha (café e laranja são lavoura permanente, não florestal) e um item de resumo.
+- **Revisor de segurança:** nada grave.
+  - A conversa e os resultados de busca passaram a ser tratados como dado.
+  - O tutor não repete as instruções.
+  - O histórico guarda até 1.200 caracteres por resposta.
+- **Testes:** 376/376, com o cenário novo "tutor como professor e resposta em linhas".

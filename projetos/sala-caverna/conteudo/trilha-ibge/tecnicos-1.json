@@ -16,6 +16,10 @@
 "txt": "Agropecuário: agricultura e pecuária, ou seja, produção vegetal e criação de animais. Florestal: cultivo, manejo ou exploração de florestas e matas, nativas ou plantadas, e o extrativismo florestal. Aquícola: criação e multiplicação de plantas e animais cujo ciclo de vida, na natureza, se dá total ou parcialmente na água. (p. 7)"
 },
 {
+"t": "Produção vegetal (agricultura) x florestal: qual a diferença",
+"txt": "As duas mexem com plantas. A diferença está no que se quer da planta.\nProdução vegetal (a parte 'agro' de agropecuário) é a lavoura: planta-se para colher grão, fruta, verdura ou flor. Pode ser lavoura temporária (milho, feijão, arroz, soja: colhe e replanta), lavoura permanente (café, laranja, uva: o pé fica e produz por anos) ou horticultura (legumes, verduras, plantas medicinais). (p. 55 e 56)\nFlorestal é a mata e a floresta: cultivar, manejar ou explorar florestas e matas, nativas ou plantadas, e o extrativismo florestal (coletar o que a mata dá, como castanha-do-brasil, babaçu, látex ou lenha). (p. 7 e 57) Plantar floresta para tirar madeira se chama silvicultura, citada na apostila (p. 9 e 65); um exemplo comum é o eucalipto plantado para madeira e lenha.\nJeito fácil de lembrar: árvore que dá fruta para colher (café, laranja) é lavoura permanente; árvore ou mata usada pela madeira ou pelo que se coleta nela é florestal."
+},
+{
 "t": "Exemplos de atividades que contam",
 "txt": "Lavoura temporária: nasce, cresce e é colhida no mesmo ano e precisa ser replantada (milho, feijão, arroz, soja). Lavoura permanente: planta uma vez e produz por muitos anos (café, laranja, uva). Horticultura: legumes, verduras, plantas medicinais e condimentares, cogumelos. Cultivo em outros meios: hidroponia, em que a planta cresce sem solo, com as raízes numa solução nutritiva. Criação de animais de grande, médio e pequeno porte (bois, porcos, galinhas, abelhas). Aquicultura: peixes, camarões, moluscos, jacarés e rãs. Exploração de matas e florestas: plantio de árvores para celulose, coleta de babaçu, açaí, buriti. (p. 55 e 56)"
 },
@@ -50,14 +54,16 @@
 "Tamanho pequeno, área urbana ou produção de pouco valor NÃO excluem um estabelecimento.",
 "A mesma horta pode contar ou não: conta se sustenta a família ou é vendida; não conta se é só lazer.",
 "Criar cães, gatos ou pássaros não é pecuária, nem que seja para vender.",
-"Quem classifica é o questionário de abordagem inicial, não o olho do Recenseador."
+"Quem classifica é o questionário de abordagem inicial, não o olho do Recenseador.",
+"Café e laranja são árvores, mas contam como lavoura permanente (colhe-se o fruto), e não como florestal."
 ],
 "resumo": [
 "Estabelecimento = unidade que produz (venda ou subsistência) em atividade agropecuária, florestal ou aquícola.",
 "Independe de tamanho, forma jurídica, localização e valor da produção.",
 "Lazer e passatempo não contam; subsistência conta.",
 "Hortos, hotéis-fazenda, conventos, hospitais, escolas profissionalizantes e prisões ficam de fora sempre.",
-"Primeiro classificar como estabelecimento; só depois registrar efetivos de animais e culturas."
+"Primeiro classificar como estabelecimento; só depois registrar efetivos de animais e culturas.",
+"Lavoura = colher grão, fruta ou verdura; florestal = floresta ou mata (madeira, lenha, extrativismo)."
 ],
 "qs": [
 {
