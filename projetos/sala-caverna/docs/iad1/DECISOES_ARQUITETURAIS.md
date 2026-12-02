@@ -63,7 +63,7 @@
 ## ADR-05. Indicadores só com dados suficientes
 
 **Decisão:**
-- O termômetro só mostra a nota quando cada matéria tem pelo menos 5 respostas registradas. Antes disso, diz o que falta e oferece a ação.
+- O termômetro sempre mostra a nota, a pedido do Renner (02/12). Com menos de 5 respostas em alguma matéria, ela vem marcada como "estimativa provisória", diz o que falta e oferece a ação.
 - O hero mostra os dias até a prova (data do edital). O próximo marco aparece com o nome, em separado.
 - O progresso da agenda ganha rótulo de origem e link.
 

@@ -454,7 +454,7 @@ const CENARIOS = {
     const a = await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); const A0 = aptidao();
       ["t01", "t02"].forEach(id => { openLicao(id); FLOW.tela = "teste"; licao(id).qs.forEach((q, i) => FLOW.resp[i] = q.c); FLOW.next(); closeSheet(); });
       const A1 = aptidao(); return { a0: A0.apt, p0: A0.pts, a1: A1.apt, html: termometroHTML(), st: trEstado("t02") }; });
-    ok(/Ainda sem dados suficientes/.test(a.html) && /Matemática \(0 de 5\)/.test(a.html) && !/role="meter"/.test(a.html), "termômetro estimou a nota sem dados de Matemática e Português: " + a.html.slice(0, 160));
+    ok(/role="meter"/.test(a.html) && /Estimativa provisória/.test(a.html) && /Matemática \(0 de 5 respostas\)/.test(a.html), "termômetro sem número ou sem avisar que é provisório: " + a.html.slice(0, 160));
     ok(a.a0 === 20 && a.p0 === 12, "aptidão inicial deveria ser 20% (só chute): " + JSON.stringify(a));
     ok(a.a1 > a.a0 && a.st === "revisao", "aptidão não subiu depois de aprender: " + JSON.stringify({ a0: a.a0, a1: a.a1 }));
     const b = await p.evaluate(() => { openSimulado(); const S = M.simulado.atual, B = Object.fromEntries(bancoIBGE().map(b => [b.key, b]));
@@ -464,7 +464,7 @@ const CENARIOS = {
     ok(b.st === "reforco" && b.motivo === "simulado" && /O app ajustou o seu estudo/.test(b.txt), "simulado com erros não mandou a aula para reforço: " + JSON.stringify({ st: b.st, motivo: b.motivo }));
     ok(b.fraca && b.prox === "t02" && typeof b.hist === "number", "ponto fraco não apareceu ou não virou a próxima aula: " + JSON.stringify({ fraca: b.fraca, prox: b.prox, hist: b.hist }));
     const tm = await p.evaluate(() => termometroHTML());
-    ok(/role="meter"/.test(tm) && /corte/.test(tm), "com respostas nas 3 matérias, o termômetro não mostrou a nota");
+    ok(/role="meter"/.test(tm) && /corte/.test(tm) && !/Estimativa provisória/.test(tm), "com respostas nas 3 matérias, o termômetro não mostrou a nota firme");
   },
   "Apostila oficial no app: páginas da aula, busca e volta": async (p) => {
     const a = await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); return { n: apostila().paginas.length, pg: JSON.stringify(pagsDe("59, 60, 64 a 66")), fig: apostila().paginas.find(x => x.p === 55).t.some(t => /hotéis-fazenda/.test(t)) }; });

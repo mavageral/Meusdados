@@ -990,3 +990,10 @@ Ficaram de fora, de propósito:
 ## 54. Botão C discreto (02/12/2026)
 - **Pedido do Renner:** o C deve ficar ali, mas sutil, porque ainda não tem uso imediato.
 - **Mudança:** de 52 para 44 px (o mínimo para tocar), vidro com borda fina, letra cinza, sem brilho laranja e 85% de opacidade. Acende no foco ou ao passar o dedo.
+
+## 55. Termômetro volta a marcar, com aviso de provisório (02/12/2026)
+- **Retorno do Renner:** "antes estava melhor, o termômetro de aptidão marcava".
+- **Ajuste da ADR-05:** o termômetro sempre mostra a porcentagem e a nota estimada.
+  - Enquanto uma matéria tiver menos de 5 respostas, aparece em amarelo: "Estimativa provisória: Matemática (0 de 5 respostas)… ainda conta como chute".
+  - Junto, o botão "Começar por Matemática".
+- O número continua honesto: o usuário vê que é provisório e sabe o que fazer para firmar a nota.
