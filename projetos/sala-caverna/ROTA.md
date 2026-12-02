@@ -986,3 +986,7 @@ Ficaram de fora, de propósito:
 - Revisor de segurança: nada grave.
   - O log de recomendações ficou só no aparelho (`yaad1:rotaLog`).
   - No modo Gemini, o assistente recebe a próxima ação sem os números de desempenho.
+
+## 54. Botão C discreto (02/12/2026)
+- **Pedido do Renner:** o C deve ficar ali, mas sutil, porque ainda não tem uso imediato.
+- **Mudança:** de 52 para 44 px (o mínimo para tocar), vidro com borda fina, letra cinza, sem brilho laranja e 85% de opacidade. Acende no foco ou ao passar o dedo.
