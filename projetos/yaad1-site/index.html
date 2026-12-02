@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
-<meta name="yaad1-versao" content="864ad24325a8">
+<meta name="yaad1-versao" content="f5f208c063e0">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#05060A">
 <meta name="description" content="Yaad1: um alvo, um caminho. O app de direção que traça a sua rota e organiza a sua rotina de estudos.">
@@ -3639,15 +3639,15 @@ function aptidao(){ if(!frenteIBGE()) return null; const T=trilha(), R=respLicoe
 function faixaApt(a){ return a<30?["Começando","var(--muted)"]:a<60?["Base em construção","var(--warn)"]:a<75?["Competitiva","var(--c-2)"]:a<90?["Forte","var(--a-op-1)"]:["Excelente","var(--ok)"]; }
 const ganhoTxt = g => g<1 ? "menos de 1 ponto" : `cerca de ${(Math.round(g*10)/10).toString().replace(".",",")} pontos`;
 function termometroHTML(compacto){ const A=aptidao(); if(!A) return ""; const cnt=respPorDisc(), faltam=Object.keys(DISC).filter(k=>cnt[k]<5);
-  if(faltam.length){ const k0=faltam.find(k=>proximaLicao(k))||faltam[0], L0=proximaLicao(k0);
-    return `<div class="glass pad apt" style="display:grid;gap:8px"><span class="tag">Termômetro de aptidão</span><b style="font-weight:500">Ainda sem dados suficientes para estimar a sua nota</b>
-      <p class="muted" style="margin:0;line-height:1.5">O app só estima a nota com pelo menos 5 respostas suas em cada matéria. Faltam: ${faltam.map(k=>`${esc(DISC[k].n)} (${cnt[k]} de 5)`).join(", ")}.</p>
-      ${L0?`<button class="btn sm" style="justify-self:start;min-height:44px" data-act="licao" data-id="${esc(L0.id)}">Começar por ${esc(DISC[k0].n)}</button>`:""}</div>`; } const [fx,cor]=faixaApt(A.apt), hist=((M.simulado&&M.simulado.hist)||[]).filter(h=>h.apt!=null), ant=hist.length>1?hist[hist.length-2].apt:null;
+  let provis=""; if(faltam.length){ const k0=faltam.find(k=>proximaLicao(k))||faltam[0], L0=proximaLicao(k0);
+    provis=`<div class="apt-prov" style="display:grid;gap:6px;border-top:1px solid var(--edge);padding-top:8px"><small style="line-height:1.5;color:var(--warn)">Estimativa provisória: ${faltam.map(k=>`${esc(DISC[k].n)} (${cnt[k]} de 5 respostas)`).join(", ")} ainda conta como chute. A nota fica firme com 5 respostas em cada matéria.</small>${L0?`<button class="btn sm" style="justify-self:start;min-height:44px" data-act="licao" data-id="${esc(L0.id)}">Começar por ${esc(DISC[k0].n)}</button>`:""}</div>`; }
+  const [fx,cor]=faixaApt(A.apt), hist=((M.simulado&&M.simulado.hist)||[]).filter(h=>h.apt!=null), ant=hist.length>1?hist[hist.length-2].apt:null;
   const tend = ant!=null ? (A.apt>ant?` Subiu ${A.apt-ant} pontos desde o simulado anterior.`:A.apt<ant?` Caiu ${ant-A.apt} pontos desde o simulado anterior.`:"") : "";
   return `<div class="glass pad apt" style="display:grid;gap:8px">
     <div class="row" style="justify-content:space-between;gap:8px;align-items:baseline"><span class="tag">Termômetro de aptidão</span><span class="mono" style="font-size:12px;color:${cor}">${fx}</span></div>
-    <div class="row" style="gap:12px;align-items:center"><b class="mono apt-n">${A.apt}%</b><div style="flex:1;display:grid;gap:4px"><div class="apt-tubo" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${A.apt}" aria-valuetext="${A.apt}%, ${fx}" aria-label="Aptidão para a prova"><i style="width:${A.apt}%;background:${cor}"></i><em style="left:30%" aria-hidden="true"></em><em style="left:60%" aria-hidden="true"></em><em style="left:90%" aria-hidden="true"></em></div><div class="apt-leg" aria-hidden="true"><span style="left:30%">corte</span><span style="left:60%">meta</span><span style="left:90%">excelente</span></div></div></div>
+    <div class="row" style="gap:12px;align-items:center"><b class="mono apt-n">${A.apt}%</b><div style="flex:1;display:grid;gap:4px"><div class="apt-tubo" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${A.apt}" aria-valuetext="${A.apt}%, ${fx}${faltam.length?", estimativa provisória":""}" aria-label="Aptidão para a prova"><i style="width:${A.apt}%;background:${cor}"></i><em style="left:30%" aria-hidden="true"></em><em style="left:60%" aria-hidden="true"></em><em style="left:90%" aria-hidden="true"></em></div><div class="apt-leg" aria-hidden="true"><span style="left:30%">corte</span><span style="left:60%">meta</span><span style="left:90%">excelente</span></div></div></div>
     <small class="muted">${A.naoVistas===Object.keys(DISC).reduce((n,d)=>n+(trilha()[d]||[]).length,0)?"Faça a 1ª aula para o termômetro começar a medir você. Por enquanto, ele supõe só o chute (1 em 5). ":""}Se a prova fosse hoje, você faria cerca de <b style="white-space:nowrap">${A.pts} de 60</b>. Precisa de 18 para seguir na disputa e de uns 45 para garantir a vaga.${tend}${compacto?"":` Acerto estimado: Técnicos ${Math.round(A.por.tec.media*100)}%, Matemática ${Math.round(A.por.mat.media*100)}%, Português ${Math.round(A.por.por.media*100)}%. ${A.naoVistas&&A.naoVistas<36?`${A.naoVistas} aulas você ainda não estudou; nelas o app supõe só o chute (1 em 5).`:""} 90% ou mais é excelente.`}</small>
+    ${provis}
     ${!compacto&&A.fracas.length?`<div style="display:grid;gap:6px"><span class="tag">Seus pontos fracos · onde mais rende estudar</span>${A.fracas.map(x=>`<button class="item" data-fraca="${x.L.id}"><span class="tr-dot" style="background:var(--warn)" aria-hidden="true"></span><span class="grow"><b style="font-weight:500">${esc(x.L.titulo)}</b><small>${esc(DISC[x.d].n)} · ${x.ok} de ${x.n} certas · pode render ${ganhoTxt(x.ganho)} na prova</small></span></button>`).join("")}</div>`:""}
   </div>`; }
 /* Depois de um simulado: aula aprovada com metade ou mais de erros volta para reforço; com algum erro, revisão amanhã. */
