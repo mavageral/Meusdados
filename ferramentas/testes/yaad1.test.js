@@ -365,13 +365,15 @@ const CENARIOS = {
     const c = await p.evaluate(() => ({ rec: document.querySelector(".passo-big").dataset.rec, k: (document.querySelector('[data-act="rota-outra"]') || {}).dataset }));
     ok(c.rec === "jogo", "com 10 minutos e erros na Forja, a sugestão não foi o jogo de recuperação: " + JSON.stringify(c));
     const antes = await p.evaluate(() => document.querySelector(".pb-t").textContent); await p.click('[data-act="rota-outra"]');
-    const depois = await p.evaluate(() => ({ t: document.querySelector(".pb-t").textContent, log: (M.rotaLog || []).slice(-1)[0] }));
-    ok(depois.t !== antes && depois.log && depois.log.ev === "outra", "Outra sugestão não trocou a atividade ou não registrou: " + JSON.stringify(depois));
+    const depois = await p.evaluate(() => ({ t: document.querySelector(".pb-t").textContent, log: JSON.parse(localStorage.getItem("yaad1:rotaLog") || "[]").slice(-1)[0], nuvem: !!M.rotaLog }));
+    ok(depois.t !== antes && depois.log && depois.log.ev === "outra" && !depois.nuvem, "Outra sugestão não trocou a atividade ou não registrou: " + JSON.stringify(depois));
     await p.click('[data-act="tempo"][data-v="30"]');
     const d = await p.evaluate(() => { const L = licao(document.querySelector(".pb-go").dataset.id); return L && L.disc; });
     ok(d === "mat" || d === "por", "com 30 minutos, matéria sem nenhuma resposta não ganhou prioridade: " + d);
   },
   "Jogo bate e volta escreve no histórico: termômetro, Forja e recuperação": async (p) => {
+    const z = await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); frenteIBGE().ok = { 0: true, 1: true }; return { t2: proximaAcao({ min: 2 })[0].tipo, t10: proximaAcao({ min: 10 })[0].tipo, n10: proximaAcao({ min: 10 }).length }; });
+    ok(z.t2 === "frases" && z.t10 === "jogo" && z.n10 >= 2, "sem nada estudado, 2 e 10 minutos sugerem a mesma coisa: " + JSON.stringify(z));
     const r = await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); SAMPLE = null; openJogo("m01"); const T = FLOW.tutor, J = T.jogo;
       const q0 = J.fila[0]; jogoResponder(T, (q0.c + 1) % q0.o.length); const st = prepSt({ id: frenteIBGE().id });
       const rid = q0.src === "f" ? `fr-m01-${q0.fid}` : `jg-m01-${q0.i}`, eid = q0.src === "f" ? `efr-${q0.fid}` : `ejg-m01-${q0.i}`;
