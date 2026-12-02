@@ -979,3 +979,10 @@ Ficaram de fora, de propósito:
 - **Assistente C:** botão flutuante menor, que conhece a aba e a próxima ação recomendada.
 - **Revisor de interface:** aprovado com ajustes, todos os graves corrigidos.
 - **Testes:** ver a seção 53.
+
+## 53. Resultado dos testes do IAD 1 (02/12/2026)
+- `yaad1.test.js`: 430/430 em 375 e 390 px.
+- `shim-gemini.test.js`: 7/7.
+- Revisor de segurança: nada grave.
+  - O log de recomendações ficou só no aparelho (`yaad1:rotaLog`).
+  - No modo Gemini, o assistente recebe a próxima ação sem os números de desempenho.
