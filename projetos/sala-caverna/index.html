@@ -1337,8 +1337,7 @@ function duasFaixasHTML(){ const f=frenteIBGE(); if(!f) return ""; const dp=f.pr
     <p class="muted" style="margin:0;line-height:1.5">Faixa 1 resolve o agora (renda em 2027). Faixa 2 constrói o futuro. Uma sustenta a outra; nenhuma foi apagada.</p>
     <div class="glass pad" style="display:grid;gap:6px;border-color:var(--ok)"><span class="eyebrow" style="color:var(--ok)">Faixa 1 · Agora · prioridade</span><b style="font-size:20px;font-weight:500">${esc(f.titulo)}</b>
       <small class="muted">${esc(f.salario||"")}${nP!=null&&nP>=0?` · ${nP} dias para a prova`:""} · ${n} de ${tot} aulas aprovadas</small>
-      <div class="row wrap" style="gap:8px"><button class="btn sm" style="min-height:44px" data-tabgo="hoje">Continuar estudando</button><button class="btn sm" style="min-height:44px" data-act="frente" data-id="${esc(f.id)}">Ver prazos e marcos</button></div></div>
-    <span class="eyebrow" style="color:var(--a-op-1)">Faixa 2 · Futuro · construção</span></section>`; }
+      <div class="row wrap" style="gap:8px"><button class="btn sm" style="min-height:44px" data-tabgo="hoje">Continuar estudando</button><button class="btn sm" style="min-height:44px" data-act="frente" data-id="${esc(f.id)}">Ver prazos e marcos</button></div></div></section>`; }
 function evoMetas(){
   if(CUSTOM){ const c=P().custom;
     return `<section class="glass pad" style="display:grid;gap:6px"><span class="eyebrow">Alvo central</span><h2 class="title-l" style="font-size:30px">${esc(P().meta)}</h2>${c.leitura?`<p class="muted">${esc(c.leitura)}</p>`:""}</section>
@@ -1352,7 +1351,7 @@ function evoMetas(){
   const vagas = M.vagas.map(v => `<div class="item"><span class="avatar" style="width:40px;height:40px;background:${v.alvo?"var(--c)":"var(--glass-2)"};color:${v.alvo?"var(--on-c)":"var(--text)"};font-size:14px">${esc(v.n[0])}</span>
       <span class="grow"><b>${esc(v.n)}${v.alvo?' <span class="chip" style="min-height:22px;font-size:11px;margin-left:6px">alvo</span>':""}</b><small>${esc(v.v)}</small></span>
       <label class="sr" for="vs-${v.id}">Situação</label><select id="vs-${v.id}" class="inp" data-vaga="${v.id}" style="width:auto;padding:8px 12px;border-radius:12px;font-size:13px">${VSTATUS.map(s=>`<option ${v.st===s?"selected":""}>${s}</option>`).join("")}</select></div>`).join("");
-  return `${duasFaixasHTML()}<section class="glass pad" style="display:grid;gap:6px"><span class="eyebrow">${frenteIBGE()?"Faixa 2 · Futuro · ponto central do alvo":"Ponto central do alvo"}</span><h2 class="title-l" style="font-size:30px">Carreira em dados e crédito</h2>
+  return `${duasFaixasHTML()}<section class="glass pad" style="display:grid;gap:6px"><span class="eyebrow">${frenteIBGE()?"Faixa 2 · Futuro · construção":"Ponto central do alvo"}</span><h2 class="title-l" style="font-size:30px">Carreira em dados e crédito</h2>
       <p class="muted">Núcleo comum a todas as vagas: SQL, Python, Power BI, estatística aplicada e crédito. Cada bloco confirmado alimenta todas as portas ao mesmo tempo. O IBGE vem primeiro: renda em 2027 e experiência real com coleta de dados.</p>
       <div class="tline" style="margin-top:8px">${tl}</div></section>
     ${metasConectadasHTML()}

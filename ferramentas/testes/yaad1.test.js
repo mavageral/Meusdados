@@ -245,7 +245,7 @@ const CENARIOS = {
   "IBGE: prova real de 2010 com gabarito oficial, Forja e links novos": async (p) => {
     await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); const f = frentes()[0]; f.guia = f.guia.slice(0, 4); atualizarIBGE(); TAB = "hoje"; PAINEL = false; render(); });
     ok(await p.evaluate(() => frentes()[0].guia.some(g => /kXUThPtMCQA/.test(g[1])) && frentes()[0].guia.some(g => /cesgranrio/.test(g[1]))), "links novos (vídeos e Cesgranrio) não chegaram à frente salva");
-    await p.evaluate(() => { const d = document.querySelector('[data-act="provas-lista"]').closest("details"); if (d) d.open = true; }); await p.click('[data-act="provas-lista"]'); await p.waitForTimeout(80); await p.click('[data-pl="ibge2010"]'); await p.waitForTimeout(100);
+    await p.evaluate(() => { const d = document.querySelector('.prep [data-act="provas-lista"]').closest("details"); if (d) d.open = true; }); await p.click('[data-act="provas-lista"]'); await p.waitForTimeout(80); await p.click('[data-pl="ibge2010"]'); await p.waitForTimeout(100);
     ok((await p.$$('[data-pq="21"]')).length === 0 && (await p.$$('[data-pq]')).length === 39 * 4, "cartão-resposta com número errado de questões (sem Gerais e sem a anulada)");
     await p.click('[data-pq="1"][data-j="1"]'); await p.click('[data-pq="11"][data-j="3"]'); await p.click('[data-pq="12"][data-j="1"]'); await p.click('[data-pq="32"][data-j="2"]'); await p.click('[data-pq="33"][data-j="0"]');
     ok(/5 de 39/.test(await p.textContent("#shb")), "contagem de marcadas errada (a anulada não entra)");
@@ -262,7 +262,7 @@ const CENARIOS = {
   },
   "Provas do IBFC 2026, frases da apostila e textos de interpretação": async (p) => {
     await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); TAB = "hoje"; PAINEL = false; render(); });
-    await p.evaluate(() => { const d = document.querySelector('[data-act="provas-lista"]').closest("details"); if (d) d.open = true; }); await p.click('[data-act="provas-lista"]'); await p.waitForTimeout(80);
+    await p.evaluate(() => { const d = document.querySelector('.prep [data-act="provas-lista"]').closest("details"); if (d) d.open = true; }); await p.click('[data-act="provas-lista"]'); await p.waitForTimeout(80);
     ok((await p.$$("[data-pl]")).length === 5 && await p.evaluate(() => [...document.querySelectorAll("[data-pl]")].map(b => b.dataset.pl).slice(0, 3).join() === "ibge2010,ibge2006,ibge2009"), "a lista não mostra as 5 provas com as de Recenseador primeiro");
     ok(await p.evaluate(() => PROVAS_REAIS.ibge2006.gab.slice(30) === "BCCBCABEEEDAADEEABCD" && PROVAS_REAIS.ibge2009.gab.slice(30) === "DBACBAEEACBEACBEDDCA" && PROVAS_REAIS.ibge2006.gab[0] === "A" && PROVAS_REAIS.ibge2009.gab[9] === "D"), "gabarito oficial de 2006 ou 2009 fora do lugar");
     await p.click('[data-pl="ibfc2026acs"]'); await p.waitForTimeout(80);
@@ -308,7 +308,7 @@ const CENARIOS = {
     const u = await p.evaluate(() => { const b = document.querySelector(".pb-go"); return { act: b.dataset.act, t: document.querySelector(".passo-big").textContent }; });
     ok(u.act === "frente" && /Fazer a inscrição/.test(u.t) && /Urgente/.test(u.t), "prazo de inscrição perto não virou o passo de hoje: " + JSON.stringify({ ...u, t: u.t.slice(0, 80) }));
     await p.evaluate(() => { frenteIBGE().ok = { 0: true, 1: true }; saveMain(); render(); });
-    const a = await p.evaluate(() => { const b = document.querySelector(".pb-go"); return { act: b.dataset.act, id: b.dataset.id, txt: b.textContent, cam: !!document.querySelector('[aria-label="Seu caminho no IBGE"] [aria-current="step"]'), etapa: document.querySelector('[aria-label="Seu caminho no IBGE"] .tag').textContent, provasFechadas: !document.querySelector('[data-act="provas-lista"]').closest("details").open, nota: /Se a prova fosse hoje/.test(document.querySelector(".prep").textContent), mapas: document.querySelectorAll(".caminho, .estrada-h").length, partida: !!document.querySelector('.pc[data-act="partida"]') }; });
+    const a = await p.evaluate(() => { const b = document.querySelector(".pb-go"); return { act: b.dataset.act, id: b.dataset.id, txt: b.textContent, cam: !!document.querySelector('[aria-label="Seu caminho no IBGE"] [aria-current="step"]'), etapa: document.querySelector('[aria-label="Seu caminho no IBGE"] .tag').textContent, provasFechadas: !document.querySelector('.prep [data-act="provas-lista"]').closest("details").open, nota: /Se a prova fosse hoje/.test(document.querySelector(".prep").textContent), mapas: document.querySelectorAll(".caminho, .estrada-h").length, partida: !!document.querySelector('.pc[data-act="partida"]') }; });
     ok(a.act === "licao" && /^[tmp]\d\d$/.test(a.id) && /primeira aula/.test(a.txt) && a.cam && /etapa 1 de 3/.test(a.etapa) && a.provasFechadas && !a.nota && !a.partida && a.mapas === 0, "início do IBGE ainda confuso: " + JSON.stringify(a));
     await p.click(".pb-go"); await p.waitForTimeout(100);
     ok(await p.evaluate(() => FLOW && FLOW.kind === "licao" && FLOW.tela === "aula"), "o botão do passo não abriu a aula");
