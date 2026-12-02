@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
-<meta name="yaad1-versao" content="5ce5ecec11d6">
+<meta name="yaad1-versao" content="864ad24325a8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#05060A">
 <meta name="description" content="Yaad1: um alvo, um caminho. O app de direção que traça a sua rota e organiza a sua rotina de estudos.">
@@ -146,7 +146,8 @@ h1,h2,h3,p{margin:0}
 .tabbar button span{font-size:11px;font-weight:500;white-space:nowrap}
 .tabbar button[aria-current="page"]{background:var(--glass-2);color:var(--text)}
 #app{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 150px)}
-.cbtn{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 92px);z-index:41;border:0;width:52px;height:52px;margin:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--c) 55%,white),var(--c) 55%,color-mix(in srgb,var(--c) 70%,black));color:var(--on-c);font:700 20px/1 var(--font);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 14%,transparent),0 8px 22px color-mix(in srgb,var(--c) 35%,transparent)}
+.cbtn{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 92px);z-index:41;border:1px solid var(--edge-2);width:44px;height:44px;margin:0;border-radius:50%;background:var(--glass-2);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--muted);font:600 16px/1 var(--font);opacity:.85;box-shadow:none}
+.cbtn:hover,.cbtn:focus-visible{opacity:1;color:var(--c)}
 .cbtn[hidden]{display:none}
 
 @keyframes pulse{50%{box-shadow:0 0 0 10px rgb(255 106 26 / .08),0 10px 30px rgb(255 106 26 / .55)}}
