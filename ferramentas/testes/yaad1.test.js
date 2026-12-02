@@ -386,7 +386,7 @@ const CENARIOS = {
   "Sala viva com estudo em primeiro, Duas Faixas nas Metas e assistente C contextual": async (p) => {
     const a = await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); frenteIBGE().ok = { 0: true, 1: true }; TAB = "estudar"; render();
       const v = document.querySelector("#app .view"), secs = [...v.children].map(x => x.getAttribute("aria-label") || x.className);
-      return { pos: secs.indexOf("Estudar agora"), hall: secs.findIndex(x => /hall/.test(x) || x === "Sala viva"), jogo: !!document.querySelector('.jg-menu [data-act="treinar"]'), faixa: /Faixa futuro/.test(v.textContent), mats: document.querySelectorAll('.fan [data-act="materia"]').length }; });
+      return { pos: secs.indexOf("Estudar agora"), hall: secs.findIndex(x => /hall/.test(x) || x === "Sala viva"), jogo: !!document.querySelector('.jg-menu [data-act="treinar"]'), faixa: /Outras matérias \(futuro\)/.test(v.textContent), mats: document.querySelectorAll('.fan [data-act="materia"]').length }; });
     ok(a.pos >= 0 && (a.hall < 0 || a.pos < a.hall) && a.jogo && a.faixa && a.mats > 0, "Sala viva sem estudo em primeiro ou sem as matérias da faixa futuro: " + JSON.stringify(a));
     const m = await p.evaluate(() => { TAB = "evolucao"; EVOTAB = "metas"; render(); const t = document.querySelector("#app").textContent; return { f1: /Faixa 1 · Agora/.test(t), f2: /Faixa 2 · Futuro/.test(t), carreira: /Carreira em dados e crédito/.test(t), ibge: /Recenseador IBGE 2027/.test(t), ordem: t.indexOf("Faixa 1") < t.indexOf("Carreira em dados") }; });
     ok(Object.values(m).every(Boolean), "Metas sem as Duas Faixas ou perdeu a carreira em dados: " + JSON.stringify(m));
