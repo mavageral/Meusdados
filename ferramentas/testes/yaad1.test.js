@@ -245,7 +245,7 @@ const CENARIOS = {
   "IBGE: prova real de 2010 com gabarito oficial, Forja e links novos": async (p) => {
     await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); const f = frentes()[0]; f.guia = f.guia.slice(0, 4); atualizarIBGE(); TAB = "hoje"; PAINEL = false; render(); });
     ok(await p.evaluate(() => frentes()[0].guia.some(g => /kXUThPtMCQA/.test(g[1])) && frentes()[0].guia.some(g => /cesgranrio/.test(g[1]))), "links novos (vídeos e Cesgranrio) não chegaram à frente salva");
-    await p.evaluate(() => { const d = document.querySelector('[data-act="provas-lista"]').closest("details"); if (d) d.open = true; }); await p.click('[data-act="provas-lista"]'); await p.waitForTimeout(80); await p.click('[data-pl="ibge2010"]'); await p.waitForTimeout(100);
+    await p.evaluate(() => { const d = document.querySelector('.prep [data-act="provas-lista"]').closest("details"); if (d) d.open = true; }); await p.click('[data-act="provas-lista"]'); await p.waitForTimeout(80); await p.click('[data-pl="ibge2010"]'); await p.waitForTimeout(100);
     ok((await p.$$('[data-pq="21"]')).length === 0 && (await p.$$('[data-pq]')).length === 39 * 4, "cartão-resposta com número errado de questões (sem Gerais e sem a anulada)");
     await p.click('[data-pq="1"][data-j="1"]'); await p.click('[data-pq="11"][data-j="3"]'); await p.click('[data-pq="12"][data-j="1"]'); await p.click('[data-pq="32"][data-j="2"]'); await p.click('[data-pq="33"][data-j="0"]');
     ok(/5 de 39/.test(await p.textContent("#shb")), "contagem de marcadas errada (a anulada não entra)");
@@ -262,7 +262,7 @@ const CENARIOS = {
   },
   "Provas do IBFC 2026, frases da apostila e textos de interpretação": async (p) => {
     await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); TAB = "hoje"; PAINEL = false; render(); });
-    await p.evaluate(() => { const d = document.querySelector('[data-act="provas-lista"]').closest("details"); if (d) d.open = true; }); await p.click('[data-act="provas-lista"]'); await p.waitForTimeout(80);
+    await p.evaluate(() => { const d = document.querySelector('.prep [data-act="provas-lista"]').closest("details"); if (d) d.open = true; }); await p.click('[data-act="provas-lista"]'); await p.waitForTimeout(80);
     ok((await p.$$("[data-pl]")).length === 5 && await p.evaluate(() => [...document.querySelectorAll("[data-pl]")].map(b => b.dataset.pl).slice(0, 3).join() === "ibge2010,ibge2006,ibge2009"), "a lista não mostra as 5 provas com as de Recenseador primeiro");
     ok(await p.evaluate(() => PROVAS_REAIS.ibge2006.gab.slice(30) === "BCCBCABEEEDAADEEABCD" && PROVAS_REAIS.ibge2009.gab.slice(30) === "DBACBAEEACBEACBEDDCA" && PROVAS_REAIS.ibge2006.gab[0] === "A" && PROVAS_REAIS.ibge2009.gab[9] === "D"), "gabarito oficial de 2006 ou 2009 fora do lugar");
     await p.click('[data-pl="ibfc2026acs"]'); await p.waitForTimeout(80);
@@ -308,7 +308,7 @@ const CENARIOS = {
     const u = await p.evaluate(() => { const b = document.querySelector(".pb-go"); return { act: b.dataset.act, t: document.querySelector(".passo-big").textContent }; });
     ok(u.act === "frente" && /Fazer a inscrição/.test(u.t) && /Urgente/.test(u.t), "prazo de inscrição perto não virou o passo de hoje: " + JSON.stringify({ ...u, t: u.t.slice(0, 80) }));
     await p.evaluate(() => { frenteIBGE().ok = { 0: true, 1: true }; saveMain(); render(); });
-    const a = await p.evaluate(() => { const b = document.querySelector(".pb-go"); return { act: b.dataset.act, id: b.dataset.id, txt: b.textContent, cam: !!document.querySelector('[aria-label="Seu caminho no IBGE"] [aria-current="step"]'), etapa: document.querySelector('[aria-label="Seu caminho no IBGE"] .tag').textContent, provasFechadas: !document.querySelector('[data-act="provas-lista"]').closest("details").open, nota: /Se a prova fosse hoje/.test(document.querySelector(".prep").textContent), mapas: document.querySelectorAll(".caminho, .estrada-h").length, partida: !!document.querySelector('.pc[data-act="partida"]') }; });
+    const a = await p.evaluate(() => { const b = document.querySelector(".pb-go"); return { act: b.dataset.act, id: b.dataset.id, txt: b.textContent, cam: !!document.querySelector('[aria-label="Seu caminho no IBGE"] [aria-current="step"]'), etapa: document.querySelector('[aria-label="Seu caminho no IBGE"] .tag').textContent, provasFechadas: !document.querySelector('.prep [data-act="provas-lista"]').closest("details").open, nota: /Se a prova fosse hoje/.test(document.querySelector(".prep").textContent), mapas: document.querySelectorAll(".caminho, .estrada-h").length, partida: !!document.querySelector('.pc[data-act="partida"]') }; });
     ok(a.act === "licao" && /^[tmp]\d\d$/.test(a.id) && /primeira aula/.test(a.txt) && a.cam && /etapa 1 de 3/.test(a.etapa) && a.provasFechadas && !a.nota && !a.partida && a.mapas === 0, "início do IBGE ainda confuso: " + JSON.stringify(a));
     await p.click(".pb-go"); await p.waitForTimeout(100);
     ok(await p.evaluate(() => FLOW && FLOW.kind === "licao" && FLOW.tela === "aula"), "o botão do passo não abriu a aula");
@@ -350,6 +350,51 @@ const CENARIOS = {
     const e = await p.evaluate(async () => { const T = FLOW.tutor; let pr = ""; SAMPLE = { limits: async () => ({}), json: async (x) => { pr = x; return { entendi: "Você quer saber a diferença entre lavoura e floresta.", explicacao: ["Lavoura: planta para colher grão ou fruta.", "Floresta: árvore para madeira."], lembrar: "fruto = lavoura; madeira = florestal.", fonte: "aula", paginas: [], trecho: "" }; } };
       await tutorPerguntar(T, licao("t01"), "não entendi, explica de outro jeito", () => {}); T.aberto = true; const box = document.createElement("div"); box.innerHTML = tutorPainel(T); return { pr, ps: box.querySelectorAll(".tt-ele")[box.querySelectorAll(".tt-ele").length - 1].querySelectorAll("p").length, t: T.msgs.slice(-1)[0].t }; });
     ok(/NUNCA repita/.test(e.pr) && /"entendi"/.test(e.pr) && /NÃO recuse/.test(e.pr) && /pela definição/.test(e.pr) && /ANTES DE RESPONDER/.test(e.pr) && e.ps >= 4 && /^Você quer saber/.test(e.t) && /Para lembrar:/.test(e.t), "o tutor não explica como professor ou não separa a resposta em linhas: " + JSON.stringify({ ps: e.ps }));
+  },
+  "Hoje: Continuar estudando sem bloqueio, tempo 2/10/30, motivo e caminho clicável": async (p) => {
+    const a = await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); frenteIBGE().ok = { 0: true, 1: true }; saveMain();
+      openLicao("t01"); FLOW.tela = "teste"; licao("t01").qs.forEach((q, i) => FLOW.resp[i] = q.c); FLOW.next(); closeSheet(); TAB = "hoje"; PAINEL = false; render();
+      const t = document.querySelector(".passo-big").textContent; return { t, act: document.querySelector(".pb-go").dataset.act, por: !!document.querySelector(".pb-pq"), hero: document.querySelector(".hero-txt p").textContent, cam: [...document.querySelectorAll(".cam3 [data-act]")].map(b => b.dataset.act) }; });
+    ok(!/Próximo passo: amanhã|Passo de hoje feito/.test(a.t) && /Continuar estudando/.test(a.t) && /Meta mínima de hoje cumprida/.test(a.t) && a.act === "licao" && a.por, "depois da aula do dia o app bloqueou ou não ofereceu a próxima: " + a.t.slice(0, 160));
+    ok(/65 dias para a prova/.test(a.hero) && /próximo marco: simulado completo 1 em 44 dias/.test(a.hero), "hero com dias confusos: " + a.hero);
+    ok(a.cam.join(",") === "curso,treinar,provas-lista", "etapas do caminho não são clicáveis: " + a.cam.join(","));
+    await p.click('[data-act="tempo"][data-v="2"]');
+    const b = await p.evaluate(() => ({ rec: document.querySelector(".passo-big").dataset.rec, tempo: M.tempoDisp, min: +document.querySelector(".pb-min").textContent }));
+    ok(b.rec === "frases" && b.tempo === 2 && b.min <= 3, "com 2 minutos a sugestão não coube no tempo: " + JSON.stringify(b));
+    await p.click('[data-act="tempo"][data-v="10"]');
+    const c = await p.evaluate(() => ({ rec: document.querySelector(".passo-big").dataset.rec, k: (document.querySelector('[data-act="rota-outra"]') || {}).dataset }));
+    ok(c.rec === "jogo", "com 10 minutos e erros na Forja, a sugestão não foi o jogo de recuperação: " + JSON.stringify(c));
+    const antes = await p.evaluate(() => document.querySelector(".pb-t").textContent); await p.click('[data-act="rota-outra"]');
+    const depois = await p.evaluate(() => ({ t: document.querySelector(".pb-t").textContent, log: JSON.parse(localStorage.getItem("yaad1:rotaLog") || "[]").slice(-1)[0], nuvem: !!M.rotaLog }));
+    ok(depois.t !== antes && depois.log && depois.log.ev === "outra" && !depois.nuvem, "Outra sugestão não trocou a atividade ou não registrou: " + JSON.stringify(depois));
+    await p.click('[data-act="tempo"][data-v="30"]');
+    const d = await p.evaluate(() => { const L = licao(document.querySelector(".pb-go").dataset.id); return L && L.disc; });
+    ok(d === "mat" || d === "por", "com 30 minutos, matéria sem nenhuma resposta não ganhou prioridade: " + d);
+  },
+  "Jogo bate e volta escreve no histórico: termômetro, Forja e recuperação": async (p) => {
+    const z = await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); frenteIBGE().ok = { 0: true, 1: true }; return { t2: proximaAcao({ min: 2 })[0].tipo, t10: proximaAcao({ min: 10 })[0].tipo, n10: proximaAcao({ min: 10 }).length }; });
+    ok(z.t2 === "frases" && z.t10 === "jogo" && z.n10 >= 2, "sem nada estudado, 2 e 10 minutos sugerem a mesma coisa: " + JSON.stringify(z));
+    const r = await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); SAMPLE = null; openJogo("m01"); const T = FLOW.tutor, J = T.jogo;
+      const q0 = J.fila[0]; jogoResponder(T, (q0.c + 1) % q0.o.length); const st = prepSt({ id: frenteIBGE().id });
+      const rid = q0.src === "f" ? `fr-m01-${q0.fid}` : `jg-m01-${q0.i}`, eid = q0.src === "f" ? `efr-${q0.fid}` : `ejg-m01-${q0.i}`;
+      const errou = { resp: st.resp.some(x => x.id === rid && !x.ok), erro: (M.erros || []).some(e => e.id === eid && !e.ok), cont: (respLicoes().m01 || []).length };
+      T.jogo = { fila: [q0], i: 0, ac: 0, L: "m01" }; T.msgs.push({ t: "x", jogo: { ops: q0.o, n: 0, c: q0.c } }); jogoResponder(T, q0.c);
+      return { errou, recuperou: (M.erros || []).some(e => e.id === eid && e.ok), mat: respPorDisc().mat }; });
+    ok(r.errou.resp && r.errou.erro && r.errou.cont >= 1, "o erro no jogo não entrou no histórico nem na Forja: " + JSON.stringify(r.errou));
+    ok(r.recuperou && r.mat >= 1, "acertar no jogo não recuperou o erro ou não contou para Matemática: " + JSON.stringify(r));
+  },
+  "Sala viva com estudo em primeiro, Duas Faixas nas Metas e assistente C contextual": async (p) => {
+    const a = await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); frenteIBGE().ok = { 0: true, 1: true }; TAB = "estudar"; render();
+      const v = document.querySelector("#app .view"), secs = [...v.children].map(x => x.getAttribute("aria-label") || x.className);
+      return { pos: secs.indexOf("Estudar agora"), hall: secs.findIndex(x => /hall/.test(x) || x === "Sala viva"), jogo: !!document.querySelector('.jg-menu [data-act="treinar"]'), faixa: /Outras matérias \(futuro\)/.test(v.textContent), mats: document.querySelectorAll('.fan [data-act="materia"]').length }; });
+    ok(a.pos >= 0 && (a.hall < 0 || a.pos < a.hall) && a.jogo && a.faixa && a.mats > 0, "Sala viva sem estudo em primeiro ou sem as matérias da faixa futuro: " + JSON.stringify(a));
+    const m = await p.evaluate(() => { TAB = "evolucao"; EVOTAB = "metas"; render(); const t = document.querySelector("#app").textContent; return { f1: /Faixa 1 · Agora/.test(t), f2: /Faixa 2 · Futuro/.test(t), carreira: /Carreira em dados e crédito/.test(t), ibge: /Recenseador IBGE 2027/.test(t), ordem: t.indexOf("Faixa 1") < t.indexOf("Carreira em dados") }; });
+    ok(Object.values(m).every(Boolean), "Metas sem as Duas Faixas ou perdeu a carreira em dados: " + JSON.stringify(m));
+    const c = await p.evaluate(() => { const b = document.querySelector("#cbtn"), r = b.getBoundingClientRect(); const naBarra = !!document.querySelector(".tabbar #cbtn"); openFrases(); const esc = b.hidden; closeSheet(); return { naBarra, w: r.width, esc, volta: !b.hidden }; });
+    ok(!c.naBarra && c.w <= 56 && c.w >= 44 && c.esc && c.volta, "botão C ainda no centro da barra, grande ou por cima das telas abertas: " + JSON.stringify(c));
+    const d = await p.evaluate(async () => { let ctx = ""; const f = async (turns) => { ctx = turns[0].content; return { text: "ok" }; }; SAMPLE = Object.assign(f, { json: async () => ({}), limits: async () => ({}) });
+      TAB = "hoje"; render(); openChat(); const i = document.querySelector("#chi"); i.value = "O que estudo agora?"; document.querySelector("#chf").requestSubmit(); await new Promise(r => setTimeout(r, 300)); closeSheet(); return ctx; });
+    ok(/CONTEXTO DA TELA/.test(d) && /aba "Hoje"/.test(d) && /PRÓXIMA AÇÃO/.test(d) && /Motivo:/.test(d), "o assistente não recebeu a tela e a próxima ação: " + d.slice(-300));
   },
   "Tutor: jogo bate e volta sem IA, com correção e placar": async (p) => {
     await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); SAMPLE = null; openLicao("t01"); });
@@ -409,14 +454,17 @@ const CENARIOS = {
     const a = await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); const A0 = aptidao();
       ["t01", "t02"].forEach(id => { openLicao(id); FLOW.tela = "teste"; licao(id).qs.forEach((q, i) => FLOW.resp[i] = q.c); FLOW.next(); closeSheet(); });
       const A1 = aptidao(); return { a0: A0.apt, p0: A0.pts, a1: A1.apt, html: termometroHTML(), st: trEstado("t02") }; });
+    ok(/Ainda sem dados suficientes/.test(a.html) && /Matemática \(0 de 5\)/.test(a.html) && !/role="meter"/.test(a.html), "termômetro estimou a nota sem dados de Matemática e Português: " + a.html.slice(0, 160));
     ok(a.a0 === 20 && a.p0 === 12, "aptidão inicial deveria ser 20% (só chute): " + JSON.stringify(a));
-    ok(a.a1 > a.a0 && /Termômetro de aptidão/.test(a.html) && /role="meter"/.test(a.html) && /corte/.test(a.html) && a.st === "revisao", "aptidão não subiu depois de aprender: " + JSON.stringify({ a0: a.a0, a1: a.a1 }));
+    ok(a.a1 > a.a0 && a.st === "revisao", "aptidão não subiu depois de aprender: " + JSON.stringify({ a0: a.a0, a1: a.a1 }));
     const b = await p.evaluate(() => { openSimulado(); const S = M.simulado.atual, B = Object.fromEntries(bancoIBGE().map(b => [b.key, b]));
       S.qs = S.qs.filter(q => !/^L:t0[12]:/.test(q.key)).slice(0, 55).concat([0, 1, 2, 3, 4].map(i => ({ key: "L:t02:" + i, ord: [0, 1, 2, 3, 4] })));
       S.qs.forEach(q => S.resp[q.key] = /^L:t02:/.test(q.key) ? (B[q.key].c + 1) % 5 : B[q.key].c); FLOW.next();
       const A = aptidao(); return { st: trEstado("t02"), motivo: trSt("t02").motivo, fraca: A.fracas.some(x => x.L.id === "t02"), txt: document.querySelector("#shb").textContent, hist: M.simulado.hist.slice(-1)[0].apt, prox: proximaLicao("tec").id }; });
     ok(b.st === "reforco" && b.motivo === "simulado" && /O app ajustou o seu estudo/.test(b.txt), "simulado com erros não mandou a aula para reforço: " + JSON.stringify({ st: b.st, motivo: b.motivo }));
     ok(b.fraca && b.prox === "t02" && typeof b.hist === "number", "ponto fraco não apareceu ou não virou a próxima aula: " + JSON.stringify({ fraca: b.fraca, prox: b.prox, hist: b.hist }));
+    const tm = await p.evaluate(() => termometroHTML());
+    ok(/role="meter"/.test(tm) && /corte/.test(tm), "com respostas nas 3 matérias, o termômetro não mostrou a nota");
   },
   "Apostila oficial no app: páginas da aula, busca e volta": async (p) => {
     const a = await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); return { n: apostila().paginas.length, pg: JSON.stringify(pagsDe("59, 60, 64 a 66")), fig: apostila().paginas.find(x => x.p === 55).t.some(t => /hotéis-fazenda/.test(t)) }; });

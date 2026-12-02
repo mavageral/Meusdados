@@ -127,11 +127,20 @@ h1,h2,h3,p{margin:0}
 /* ---------- tabs ---------- */
 .tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:40;display:flex;align-items:center;gap:4px;padding:6px;border-radius:var(--pill);
   background:rgb(14 16 24 / .82);border:1px solid var(--edge-2);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);box-shadow:0 20px 50px rgb(0 0 0 / .55)}
+.cam3 .cam-bt{all:unset;box-sizing:border-box;display:grid;gap:2px;width:100%;min-height:44px;cursor:pointer;border-radius:inherit}
+.cam3 .cam-bt:focus-visible{outline:2px solid var(--c);outline-offset:4px}
+.tempo-sel{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:var(--muted)}
+.tempo-sel button{min-height:44px;min-width:64px;padding:0 12px;border-radius:var(--pill);border:1px solid var(--edge-2);background:var(--glass-2);color:var(--text);font:inherit;font-size:14px}
+.tempo-sel [aria-pressed=true]{background:var(--c);color:var(--on-c);border-color:var(--c);font-weight:600}
+.pb-pq summary{cursor:pointer;min-height:44px;padding:12px 0;font-size:14px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.pb-meta{color:var(--ok);font-size:13px}
 .tabbar button{border:0;background:none;color:var(--muted);min-width:52px;height:50px;border-radius:var(--pill);display:grid;place-items:center;gap:0;padding:0 10px}
 .tabbar button span{font-size:11px;font-weight:500;white-space:nowrap}
 .tabbar button[aria-current="page"]{background:var(--glass-2);color:var(--text)}
-.tabbar .cbtn{width:58px;height:58px;margin:0 4px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFB37A,var(--c) 55%,#B83A00);color:var(--on-c);font:700 24px/1 var(--font);box-shadow:0 0 0 4px rgb(255 106 26 / .16),0 10px 30px rgb(255 106 26 / .45)}
-.tabbar .cbtn.pulse{animation:pulse 2.2s ease-in-out infinite}
+#app{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 150px)}
+.cbtn{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 92px);z-index:41;border:0;width:52px;height:52px;margin:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--c) 55%,white),var(--c) 55%,color-mix(in srgb,var(--c) 70%,black));color:var(--on-c);font:700 20px/1 var(--font);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 14%,transparent),0 8px 22px color-mix(in srgb,var(--c) 35%,transparent)}
+.cbtn[hidden]{display:none}
+
 @keyframes pulse{50%{box-shadow:0 0 0 10px rgb(255 106 26 / .08),0 10px 30px rgb(255 106 26 / .55)}}
 
 /* ---------- sheet (tela cheia em passos, referência 4) ---------- */
@@ -645,10 +654,10 @@ html.tt-kb .tutor.grande{top:calc(var(--vvt,0px) + 8px);height:calc(var(--vvh,10
 <nav class="tabbar" aria-label="Navegação principal">
   <button data-tab="hoje" aria-current="page"><svg class="icon"><use href="#i-home"/></svg><span>Hoje</span></button>
   <button data-tab="estudar"><svg class="icon"><use href="#i-sala"/></svg><span>Sala viva</span></button>
-  <button class="cbtn pulse" id="cbtn" aria-label="Falar com o Claude">C</button>
   <button data-tab="evolucao"><svg class="icon"><use href="#i-chart"/></svg><span>Evolução</span></button>
   <button data-tab="diario"><svg class="icon"><use href="#i-cal"/></svg><span>Diário</span></button>
 </nav>
+<button class="cbtn" id="cbtn" aria-label="Falar com o assistente">C</button>
 
 <section class="sheet" id="sheet" hidden aria-modal="true" role="dialog" aria-label="Painel"></section>
 <input type="file" id="filepick" accept="image/*" multiple hidden>
@@ -1168,6 +1177,12 @@ function vPainel(){
 }
 
 /* ---------------- ESTUDAR ---------------- */
+function estudarAgoraHTML(){ if(!frenteIBGE()) return "";
+  const aula=proximaAcao({min:30}).find(c=>["urgente","revisao","aula"].includes(c.tipo)), jogo=proximaAcao({min:10}).find(c=>c.tipo==="jogo"), H=frasesHoje();
+  const it=(c,sub)=>`<button class="item" data-act="${esc(c.act)}" data-rota="${esc(c.tipo)}" ${c.id?`data-id="${esc(c.id)}"`:""} ${c.rev?'data-rev="1"':""}><span class="grow"><b>${esc(c.titulo)}</b><small>${esc(sub)}</small></span><svg class="icon"><use href="#i-arrow"/></svg></button>`;
+  return `<section class="glass pad" aria-label="Estudar agora" style="display:grid;gap:10px"><span class="tag">Estudar agora · Recenseador IBGE</span>
+    <div class="list">${aula?it(aula, `${aula.min} min · ${aula.motivo}`):""}${jogo?it(jogo, `10 min · ${jogo.motivo}`):""}</div>
+    <div class="row wrap" style="gap:8px"><button class="btn sm" style="min-height:44px" data-act="curso">Curso da prova</button><button class="btn sm" style="min-height:44px" data-act="frases">Frases da apostila${H.rev.length?` · ${H.rev.length} hoje`:""}</button></div></section>`; }
 function vEstudar(){
   const cards = Object.entries(SUBJ).map(([k,s]) => { const L=levelOf(k);
     return `<button class="card" data-act="materia" data-m="${k}" style="--g1:${g1(s.a)};--g2:${g2(s.a)}"><span class="shape"></span>
@@ -1177,14 +1192,15 @@ function vEstudar(){
   const due = dueReviews(), er = (M.erros||[]).filter(e=>!e.ok&&meu(e)).slice(-5).reverse();
   return `<div class="view">
     ${topBar()}
+    ${estudarAgoraHTML()}
     ${hallHTML()}
     <form class="composer" data-form="livre" autocomplete="off" id="hall-livre">
       <label class="sr" for="q-livre">Peça uma aula sobre qualquer assunto</label>
       <input class="inp" id="q-livre" name="q" placeholder="Peça uma aula sobre qualquer assunto" style="border-radius:var(--pill)">
       <button class="btn c" type="submit" aria-label="Gerar aula"><svg class="icon"><use href="#i-spark"/></svg></button>
     </form>
-    <section style="display:grid;gap:10px" aria-label="Laboratório e jogos" id="hall-lab"><div class="sec-h"><h2>Laboratório e jogos</h2></div><div class="jg-menu"><button class="jg-it" data-act="cidade" style="--jc:var(--a-grad-1)"><span class="ic" aria-hidden="true"><svg class="icon"><use href="#i-target"/></svg></span><span class="grow" style="display:grid;gap:2px"><b>Operação Cidade Inteligente</b><small>Reconstrua a ponte com porcentagem.</small></span></button>${Object.entries(JOGOS).map(([k,v])=>`<button class="jg-it" data-act="jogos" data-j="${k}" style="--jc:${v.cor}"><span class="ic" aria-hidden="true"><svg class="icon"><use href="#${v.ic}"/></svg></span><span class="grow" style="display:grid;gap:2px"><b>${v.n}</b><small>${v.d}</small></span></button>`).join("")}</div></section>
-    <section style="display:grid;gap:4px"><div class="sec-h"><h2>Suas matérias</h2><span class="muted" style="font-size:13px">deslize</span></div>
+    <section style="display:grid;gap:10px" aria-label="Laboratório e jogos" id="hall-lab"><div class="sec-h"><h2>Laboratório e jogos</h2></div><div class="jg-menu">${frenteIBGE()?`<button class="jg-it" data-act="treinar" style="--jc:var(--c)"><span class="ic" aria-hidden="true"><svg class="icon"><use href="#i-spark"/></svg></span><span class="grow" style="display:grid;gap:2px"><b>Bate e volta do IBGE</b><small>10 perguntas do curso, escolhidas pelos seus erros.</small></span></button>`:""}<button class="jg-it" data-act="cidade" style="--jc:var(--a-grad-1)"><span class="ic" aria-hidden="true"><svg class="icon"><use href="#i-target"/></svg></span><span class="grow" style="display:grid;gap:2px"><b>Operação Cidade Inteligente</b><small>Reconstrua a ponte com porcentagem.</small></span></button>${Object.entries(JOGOS).map(([k,v])=>`<button class="jg-it" data-act="jogos" data-j="${k}" style="--jc:${v.cor}"><span class="ic" aria-hidden="true"><svg class="icon"><use href="#${v.ic}"/></svg></span><span class="grow" style="display:grid;gap:2px"><b>${v.n}</b><small>${v.d}</small></span></button>`).join("")}</div></section>
+    <section style="display:grid;gap:4px"><div class="sec-h"><h2>${frenteIBGE()?"Outras matérias (futuro)":"Suas matérias"}</h2><span class="muted" style="font-size:13px">deslize</span></div>${frenteIBGE()?`<small class="muted" style="line-height:1.5">Graduação e carreira em dados continuam aqui. Agora o foco é o IBGE; nada foi pausado.</small>`:""}
       <div class="fan">${cards}</div></section>
     <section style="display:grid;gap:10px" id="hall-estudos"><div class="sec-h"><h2>Sala de estudos · revisões de hoje</h2><span class="mono muted" style="font-size:13px">1 · 3 · 7 · 14 · 30 dias</span></div>
       ${due.length?`<div class="list">${due.map(r=>`<button class="item" data-act="revisar" data-id="${r.id}"><span class="chip" style="color:${g1(SUBJ[r.mat]?SUBJ[r.mat].a:"rev")}"><i></i>D${r.step}</span><span class="grow"><b>${esc(r.topic)}</b><small>${esc(SUBJ[r.mat]?SUBJ[r.mat].n:"")} · estudado em ${fromIso(r.d0).getDate()}/${fromIso(r.d0).getMonth()+1}</small></span><svg class="icon"><use href="#i-arrow"/></svg></button>`).join("")}</div>`:`<p class="note">Nenhuma revisão vencida. Cada assunto aprovado volta para revisão em 1, 3, 7, 14 e 30 dias.</p>`}
@@ -1224,7 +1240,7 @@ function hallHTML(){
     <div style="display:grid;gap:6px"><span class="eyebrow">Sala viva · escola Yaad1</span><h1 class="title-l" style="margin:0">${nome?`${esc(nome)}, sua turma está aqui`:"Sua turma está aqui"}</h1></div>
     <div class="hall-pres" role="img" aria-label="Presença nos últimos 7 dias: ${np} de 7">${ps.map(x=>`<span class="${x.on?"on":""}" aria-hidden="true">${DIAS_N[x.d.getDay()][0]}</span>`).join("")}<small class="muted">${np} de 7 dias na escola</small></div>
     <article class="hall-aula">
-      <span class="tag">${a.tipo==="retomar"?"Em andamento":"Aula de hoje"}</span>
+      <span class="tag">${a.tipo==="retomar"?"Em andamento":aiOn()?"Aula ao vivo com a turma":"Aula de hoje"}</span>
       <b>${esc(a.t)}</b><small class="muted">${esc(a.d)}</small>
       <div class="hall-turma" role="group" aria-label="Turma: professor, Lia, Davi, Ana, Téo e Beto">${turma}</div>
       <button class="btn primary" style="min-height:52px" data-act="hall-aula">${a.tipo==="retomar"?"Voltar para a aula":aiOn()?"Entrar na aula ao vivo":"Entrar na aula"}</button>
@@ -1317,6 +1333,12 @@ function metasConectadasHTML(){
         ${warn?`<p style="font-size:14px;color:var(--warn)">${esc(warn)}</p>`:""}
         <small>${esc(x.g.how)}</small></div>`; }).join("")}</div></section>`;
 }
+function duasFaixasHTML(){ const f=frenteIBGE(); if(!f) return ""; const dp=f.prova||((f.marcos||[]).find(m=>/^prova$/i.test(m.r))||{}).d, nP=dp?diasAte(dp):null, n=aulasAprovadas(), tot=totalAulas();
+  return `<section style="display:grid;gap:10px" aria-label="Duas faixas"><div class="sec-h"><h2>Duas faixas</h2></div>
+    <p class="muted" style="margin:0;line-height:1.5">Agora: passar no IBGE e ter renda em 2027. Futuro: a carreira em dados. Uma sustenta a outra; nada foi apagado.</p>
+    <div class="glass pad" style="display:grid;gap:6px;border-color:var(--ok)"><span class="eyebrow" style="color:var(--ok)">Faixa 1 · Agora · prioridade</span><b style="font-size:20px;font-weight:500">${esc(f.titulo)}</b>
+      <small class="muted">${esc(f.salario||"")}${nP!=null&&nP>=0?` · ${nP} dias para a prova`:""} · ${n} de ${tot} aulas aprovadas</small>
+      <div class="row wrap" style="gap:8px"><button class="btn sm" style="min-height:44px" data-tabgo="hoje">Continuar estudando</button><button class="btn sm" style="min-height:44px" data-act="frente" data-id="${esc(f.id)}">Ver prazos e marcos</button></div></div></section>`; }
 function evoMetas(){
   if(CUSTOM){ const c=P().custom;
     return `<section class="glass pad" style="display:grid;gap:6px"><span class="eyebrow">Alvo central</span><h2 class="title-l" style="font-size:30px">${esc(P().meta)}</h2>${c.leitura?`<p class="muted">${esc(c.leitura)}</p>`:""}</section>
@@ -1330,7 +1352,7 @@ function evoMetas(){
   const vagas = M.vagas.map(v => `<div class="item"><span class="avatar" style="width:40px;height:40px;background:${v.alvo?"var(--c)":"var(--glass-2)"};color:${v.alvo?"var(--on-c)":"var(--text)"};font-size:14px">${esc(v.n[0])}</span>
       <span class="grow"><b>${esc(v.n)}${v.alvo?' <span class="chip" style="min-height:22px;font-size:11px;margin-left:6px">alvo</span>':""}</b><small>${esc(v.v)}</small></span>
       <label class="sr" for="vs-${v.id}">Situação</label><select id="vs-${v.id}" class="inp" data-vaga="${v.id}" style="width:auto;padding:8px 12px;border-radius:12px;font-size:13px">${VSTATUS.map(s=>`<option ${v.st===s?"selected":""}>${s}</option>`).join("")}</select></div>`).join("");
-  return `<section class="glass pad" style="display:grid;gap:6px"><span class="eyebrow">Ponto central do alvo</span><h2 class="title-l" style="font-size:30px">Carreira em dados e crédito</h2>
+  return `${duasFaixasHTML()}<section class="glass pad" style="display:grid;gap:6px"><span class="eyebrow">${frenteIBGE()?"Faixa 2 · Futuro · construção":"Ponto central do alvo"}</span><h2 class="title-l" style="font-size:30px">Carreira em dados e crédito</h2>
       <p class="muted">Núcleo comum a todas as vagas: SQL, Python, Power BI, estatística aplicada e crédito. Cada bloco confirmado alimenta todas as portas ao mesmo tempo. O IBGE vem primeiro: renda em 2027 e experiência real com coleta de dados.</p>
       <div class="tline" style="margin-top:8px">${tl}</div></section>
     ${metasConectadasHTML()}
@@ -1399,7 +1421,7 @@ const SH = $("#sheet");
 let FLOW=null;
 let OPENER=null, RETURN=null;
 function openSheet(bg){ document.querySelectorAll(".toast").forEach(t=>t.remove()); if(SH.hidden) OPENER=document.activeElement; SH.style.setProperty("--sbg", bg || "linear-gradient(170deg,#1A0C05,#05060A 55%)"); SH.hidden=false; document.body.style.overflow="hidden";
-  $("#app").inert=true; document.querySelector(".tabbar").inert=true; setTimeout(()=>{ const x=SH.querySelector(".x,[data-sh]"); if(x&&!SH.contains(document.activeElement)) x.focus(); },60); }
+  $("#app").inert=true; document.querySelector(".tabbar").inert=true; { const cb=$("#cbtn"); if(cb) cb.hidden=true; } setTimeout(()=>{ const x=SH.querySelector(".x,[data-sh]"); if(x&&!SH.contains(document.activeElement)) x.focus(); },60); }
 document.addEventListener("keydown", e => { if(e.key==="Escape" && !SH.hidden) closeSheet(); });
 function keepSession(){
   const F=FLOW; if(!F||F.kind!=="study") return;
@@ -3332,14 +3354,20 @@ function tutorPainel(T){ return `<div class="tutor${T.grande?" grande":""}${T.en
     <button class="btn primary" type="submit" data-tt="gk" style="min-height:48px">Salvar e testar</button><p id="tt-gk-msg" role="status" style="margin:0;font-size:14px;line-height:1.45"></p></form></div>`:""}${modoGemini()&&window.YAAD_REMOVER_GEMINI?`<button class="link" data-tt="desligar" style="justify-self:start;min-height:44px;font-size:14px">IA grátis (Gemini) ligada · Desligar</button>`:""}</div>
   <form class="tt-form" id="tt-form"><label class="sr-only" for="tt-q">Sua dúvida</label><textarea class="ta" id="tt-q" rows="2" style="min-height:52px;height:64px" placeholder="Sua dúvida…" ${T.busy?"disabled":""}>${esc(T.rascunho||"")}</textarea>${vozDisponivel()?`<button type="button" class="x mic${T.ouvindo?" on":""}" data-tt="mic" aria-pressed="${!!T.ouvindo}" aria-label="Falar a pergunta" style="width:48px;height:48px" ${T.busy?"disabled":""}><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>`:""}<button class="btn primary" type="submit" style="min-height:48px" ${T.busy?"disabled":""}>Perguntar</button></form></div>`; }
 const JOGO_RE=/^\s*(vamos |bora |quero )?(jogar|jogo|quiz|bate[\s-]*e[\s-]*volta|desafio)\b|\b(faz|faça|fazer|quero|bora|vamos|comece|começa)\b.{0,25}\b(jogo|quiz|bate[\s-]*e[\s-]*volta|desafio)\b|\bme (pergunte|testa|teste)\b/i;
-function jogoItens(L){ const it=[]; (L.qs||[]).forEach(q=>it.push({p:q.p, o:q.o, c:q.c, e:q.e||""}));
-  frasesAp().filter(c=>c.aula===L.id).forEach(c=>{ const ops=[c.r, ...(c.d||[])], ord=embaralhar([...ops.keys()]); it.push({p:c.t, o:ord.map(i=>ops[i]), c:ord.indexOf(0), e:`Apostila, p. ${c.pag}: ${c.t.replace("___", c.r)}`}); });
+function jogoItens(L){ const it=[]; (L.qs||[]).forEach((q,i)=>it.push({p:q.p, o:q.o, c:q.c, e:q.e||"", src:"q", i}));
+  frasesAp().filter(c=>c.aula===L.id).forEach(c=>{ const ops=[c.r, ...(c.d||[])], ord=embaralhar([...ops.keys()]); it.push({p:c.t, o:ord.map(i=>ops[i]), c:ord.indexOf(0), e:`Apostila, p. ${c.pag}: ${c.t.replace("___", c.r)}`, src:"f", fid:c.id}); });
   return embaralhar(it).slice(0,10); }
 function jogoPergunta(T){ const J=T.jogo, q=J.fila[J.i]; T.msgs.push({t:`Pergunta ${J.i+1} de ${J.fila.length}:\n${q.p}`, jogo:{ops:q.o, n:J.i, c:q.c}}); }
+function jogoRegistrar(lid, q, j, certo){ const L=licao(lid), f=frenteIBGE(); if(!L||!f) return; const hj=iso(today()), mat=DISC[L.disc].n, st=prepSt({id:f.id});
+  const rid=q.src==="f"?`fr-${lid}-${q.fid}`:`jg-${lid}-${q.i}`, eid=q.src==="f"?`efr-${q.fid}`:`ejg-${lid}-${q.i}`;
+  st.resp=st.resp.filter(r=>r.id!==rid); st.resp.push({id:rid, mat, ok:certo, d:hj});
+  if(certo) (M.erros||[]).forEach(e=>{ if(!e.ok && (e.id===eid || (q.src==="q" && e.id===`etr-${lid}-${q.i}`))){ e.ok=true; e.porque="Acertou no jogo bate e volta"; } });
+  else { M.erros=(M.erros||[]).filter(e=>e.id!==eid); M.erros.push({proj:PID(), id:eid, d:hj, mat, topic:L.titulo, p:q.p, minha:q.o[j]||"", certa:q.o[q.c], e:q.e, ok:false}); }
+  saveMain(); }
 function jogoIniciar(T, L){ const fila=jogoItens(L); if(!fila.length){ T.msgs.push({t:"Esta aula ainda não tem perguntas para o jogo."}); return; }
-  T.msgs.forEach(m=>{ if(m.jogo&&m.jogo.resp==null) m.jogo.resp=-1; }); T.jogo={fila, i:0, ac:0}; T.grande=true; T.msgs.push({t:"Vamos jogar bate e volta! Uma pergunta por vez, com as questões e as frases desta aula. Toque na opção certa."}); jogoPergunta(T); }
+  T.msgs.forEach(m=>{ if(m.jogo&&m.jogo.resp==null) m.jogo.resp=-1; }); T.jogo={fila, i:0, ac:0, L:L.id}; T.grande=true; T.msgs.push({t:"Vamos jogar bate e volta! Uma pergunta por vez, com as questões e as frases desta aula. Toque na opção certa."}); jogoPergunta(T); }
 function jogoResponder(T, j){ const J=T.jogo; if(!J) return; const q=J.fila[J.i], m=T.msgs.filter(x=>x.jogo&&x.jogo.n===J.i).pop(); if(!m||m.jogo.resp!=null) return; m.jogo.resp=j;
-  const certo=j===q.c; if(certo) J.ac++; T.msgs.push({eu:true, t:q.o[j]});
+  const certo=j===q.c; if(certo) J.ac++; jogoRegistrar(J.L, q, j, certo); T.msgs.push({eu:true, t:q.o[j]});
   const fb=`${certo?"✓ Acertou!":"✗ Errou."} ${certo?"":"A certa é: "+q.o[q.c]+"."}${q.e?"\n"+q.e:""}\nPlacar: ${J.ac} de ${J.i+1}.`; T.msgs.push({t:fb}); T.ancora=T.msgs.length-1;
   const an=$("#tt-anuncio"); if(an){ an.textContent=""; setTimeout(()=>{ an.textContent=fb.replace(/\n/g," ")+(J.i+1<J.fila.length?" Próxima pergunta.":" Fim do jogo."); }, 60); }
   J.i++; if(J.i<J.fila.length) jogoPergunta(T); else { T.msgs.push({t:`Fim do jogo! Você acertou ${J.ac} de ${J.fila.length}.${J.ac<J.fila.length*.8?"\nReleia os blocos da aula e jogue de novo.":"\nMandou bem!"}`, fim:true}); T.jogo=null; } }
@@ -3499,7 +3527,7 @@ function lgam(x){ const g=7, c=[0.99999999999980993,676.5203681218851,-1259.1392
 function betaBinomPMF(n,a,b){ const lB=(x,y)=>lgam(x)+lgam(y)-lgam(x+y), lC=k=>lgam(n+1)-lgam(k+1)-lgam(n-k+1); const out=[]; for(let k=0;k<=n;k++) out.push(Math.exp(lC(k)+lB(k+a,n-k+b)-lB(a,b))); return out; }
 function binomPMF(n,p){ let a=[1]; for(let i=0;i<n;i++){ const b=new Array(a.length+1).fill(0); a.forEach((v,k)=>{ b[k]+=v*(1-p); b[k+1]+=v*p; }); a=b; } return a; }
 function chaveQ(id){ id=String(id||""); let m;
-  if((m=id.match(/^tr-(\w+)-(\d+)$/))) return "L:"+m[1]+":"+m[2];
+  if((m=id.match(/^(?:tr|jg)-(\w+)-(\d+)$/))) return "L:"+m[1]+":"+m[2];
   if((m=id.match(/^sim-(.+)$/))) return m[1];
   if((m=id.match(/^fr-\w+-(f\d+)$/))) return "F:"+m[1];
   if(/^ibge-q\d+$/.test(id)) return "G:"+id;
@@ -3591,7 +3619,7 @@ function openSimulado(){ M.simulado=M.simulado||{hist:[]}; if(!M.simulado.atual)
    (testes e simulados), puxado para 20% (chute com 5 alternativas) quando há poucas respostas: (acertos + 0,4) ÷ (respostas + 2).
    Aula nunca respondida conta como chute. Matéria = média das suas aulas; pontos = 30 × Técnicos + 15 × Matemática + 15 × Português. */
 function respLicoes(){ const f=frenteIBGE(), resp=(((M.prep||{})[f?f.id:"ibge2027"])||{}).resp||[], m={};
-  resp.forEach(r=>{ const id=String(r.id||""), mm=id.match(/^tr-(\w+)-\d+$/)||id.match(/^sim-L:(\w+):\d+$/)||id.match(/^fr-(\w+)-f\d+$/); if(mm) (m[mm[1]]=m[mm[1]]||[]).push(!!r.ok); }); return m; }
+  resp.forEach(r=>{ const id=String(r.id||""), mm=id.match(/^tr-(\w+)-\d+$/)||id.match(/^jg-(\w+)-\d+$/)||id.match(/^sim-L:(\w+):\d+$/)||id.match(/^fr-(\w+)-f\d+$/); if(mm) (m[mm[1]]=m[mm[1]]||[]).push(!!r.ok); }); return m; }
 function aptidao(){ if(!frenteIBGE()) return null; const T=trilha(), R=respLicoes(), por={}, lic=[]; let pts=0;
   Object.keys(DISC).forEach(d=>{ const ls=T[d]||[]; if(!ls.length) return; let soma=0;
     ls.forEach(L=>{ const a=(R[L.id]||[]).slice(-10), ok=a.filter(Boolean).length, p=(ok+0.4)/(a.length+2); soma+=p; lic.push({L, d, n:a.length, ok, p}); });
@@ -3600,7 +3628,11 @@ function aptidao(){ if(!frenteIBGE()) return null; const T=trilha(), R=respLicoe
   return {apt:Math.round(pts/60*100), pts:Math.round(pts), por, fracas, naoVistas:lic.filter(x=>!x.n).length}; }
 function faixaApt(a){ return a<30?["Começando","var(--muted)"]:a<60?["Base em construção","var(--warn)"]:a<75?["Competitiva","var(--c-2)"]:a<90?["Forte","var(--a-op-1)"]:["Excelente","var(--ok)"]; }
 const ganhoTxt = g => g<1 ? "menos de 1 ponto" : `cerca de ${(Math.round(g*10)/10).toString().replace(".",",")} pontos`;
-function termometroHTML(compacto){ const A=aptidao(); if(!A) return ""; const [fx,cor]=faixaApt(A.apt), hist=((M.simulado&&M.simulado.hist)||[]).filter(h=>h.apt!=null), ant=hist.length>1?hist[hist.length-2].apt:null;
+function termometroHTML(compacto){ const A=aptidao(); if(!A) return ""; const cnt=respPorDisc(), faltam=Object.keys(DISC).filter(k=>cnt[k]<5);
+  if(faltam.length){ const k0=faltam.find(k=>proximaLicao(k))||faltam[0], L0=proximaLicao(k0);
+    return `<div class="glass pad apt" style="display:grid;gap:8px"><span class="tag">Termômetro de aptidão</span><b style="font-weight:500">Ainda sem dados suficientes para estimar a sua nota</b>
+      <p class="muted" style="margin:0;line-height:1.5">O app só estima a nota com pelo menos 5 respostas suas em cada matéria. Faltam: ${faltam.map(k=>`${esc(DISC[k].n)} (${cnt[k]} de 5)`).join(", ")}.</p>
+      ${L0?`<button class="btn sm" style="justify-self:start;min-height:44px" data-act="licao" data-id="${esc(L0.id)}">Começar por ${esc(DISC[k0].n)}</button>`:""}</div>`; } const [fx,cor]=faixaApt(A.apt), hist=((M.simulado&&M.simulado.hist)||[]).filter(h=>h.apt!=null), ant=hist.length>1?hist[hist.length-2].apt:null;
   const tend = ant!=null ? (A.apt>ant?` Subiu ${A.apt-ant} pontos desde o simulado anterior.`:A.apt<ant?` Caiu ${ant-A.apt} pontos desde o simulado anterior.`:"") : "";
   return `<div class="glass pad apt" style="display:grid;gap:8px">
     <div class="row" style="justify-content:space-between;gap:8px;align-items:baseline"><span class="tag">Termômetro de aptidão</span><span class="mono" style="font-size:12px;color:${cor}">${fx}</span></div>
@@ -3914,7 +3946,7 @@ function jornadaHTML(f){ const e=etapaAtual(f);
   return `<ol class="estrada estrada-h" aria-label="Sua jornada: etapa ${e+1} de ${ETAPAS.length}, ${ETAPAS[e][0]}">${ETAPAS.map(([n,ic],i)=>`<li class="${i<e?"ok":i===e?"aqui":""}"${i===e?' aria-current="step"':""}><i aria-hidden="true"><svg class="icon"><use href="#${i<e?"i-check":ic}"/></svg></i><b>${n}</b></li>`).join("")}</ol>`; }
 function hojeProg(){ const s=dayStats(iso(today())); return {tot:s.total, ok:s.done}; }
 function hojeProgHTML(){ const h=hojeProg(); if(!h.tot) return "";
-  return `<div class="hoje-prog"><small class="muted">Hoje: <b style="color:var(--text);font-weight:500">${h.ok} de ${h.tot}</b> ${h.tot===1?"atividade":"atividades"} do seu dia</small><span class="hoje-seg" aria-hidden="true">${Array.from({length:h.tot},(_,i)=>`<i class="${i<h.ok?"on":""}"></i>`).join("")}</span></div>`; }
+  return `<div class="hoje-prog"><button class="link" data-act="painel" style="justify-self:start;min-height:44px;font-size:13px;text-align:left">Sua agenda de hoje: <b style="color:var(--text);font-weight:500">${h.ok} de ${h.tot}</b> ${h.tot===1?"compromisso feito":"compromissos feitos"} · ver agenda</button><span class="hoje-seg" aria-hidden="true">${Array.from({length:h.tot},(_,i)=>`<i class="${i<h.ok?"on":""}"></i>`).join("")}</span></div>`; }
 function geoDe(onde){ const casa=M.profile.local||{}, c=cidadeDe(onde); if(!c) return null; if(!c.uf) c.uf=casa.uf||""; return (M.geo||{})[norm(c.cidade)+"|"+c.uf]||null; }
 function kmEntre(a,b){ const R=6371, r=x=>x*Math.PI/180, dl=r(b[1]-a[1]), dn=r(b[0]-a[0]); const h=Math.sin(dl/2)**2+Math.cos(r(a[1]))*Math.cos(r(b[1]))*Math.sin(dn/2)**2; return 2*R*Math.asin(Math.sqrt(h)); }
 function radarMapaHTML(its){ const casa=M.profile.local||{}; if(!casa.cidade) return ""; const h0=(M.geo||{})[norm(casa.cidade)+"|"+(casa.uf||"")]; if(!h0) return "";
@@ -4327,7 +4359,9 @@ function vInicio(){
   const hour=new Date().getHours(), hi=hour<12?"Bom dia":hour<18?"Boa tarde":"Boa noite", nome=nomeExib();
   const sonho=c.sonho||((OWNER!==false||P().custom)?P().meta:"");
   const titulo = f ? f.titulo : (sonho || "Qual é o próximo passo da sua vida?");
-  const linha = f ? [f.salario, pm?`${n===0?"hoje é o dia":n===1?"amanhã":n+" dias"} · ${pm.r.replace(/\s+até$/i,"").toLowerCase()}`:""].filter(Boolean).join("  ·  ")
+  const dProva = f&&f.modelo==="ibge2027" ? (f.prova||((f.marcos||[]).find(m=>/^prova$/i.test(m.r))||{}).d) : null, nP = dProva?diasAte(dProva):null;
+  const linha = f ? (nP!=null&&nP>=0 ? [f.salario, `${nP===0?"a prova é hoje":nP===1?"a prova é amanhã":nP+" dias para a prova"}`, pm&&!/^prova$/i.test(pm.r)?`próximo marco: ${pm.r.replace(/\s+até$/i,"").toLowerCase()} ${n===0?"hoje":n===1?"amanhã":"em "+n+" dias"}`:""].filter(Boolean).join("  ·  ")
+      : [f.salario, pm?`${n===0?"hoje é o dia":n===1?"amanhã":n+" dias"} · ${pm.r.replace(/\s+até$/i,"").toLowerCase()}`:""].filter(Boolean).join("  ·  "))
     : sonho ? "O seu destino. O app cuida do caminho até lá." : "Conte onde você está. O app mostra o que existe perto de você.";
   const foto=fotoOk(M.profile.fotoDestino)?M.profile.fotoDestino:"", cena=cenaDe(f);
   const passo = pg.pausa||pg.feito
@@ -4358,7 +4392,7 @@ function vInicio(){
         <h1>${f?`<button class="d-lk" data-act="frente" data-id="${esc(f.id)}">${esc(titulo)}<span class="sr"> · abrir</span></button>`:esc(titulo)}</h1>
         <p>${esc(linha)}</p>${f&&f.modelo==="ibge2027"?"":jornadaHTML(f)}</div>
     </section>
-    ${passo.replace(/<\/div>$/, hojeProgHTML()+"</div>")}
+    ${f&&f.modelo==="ibge2027"?continuarHTML().replace(/<\/div>$/, hojeProgHTML()+"</div>"):passo.replace(/<\/div>$/, hojeProgHTML()+"</div>")}
     ${caminhoIBGEHTML()}
     <div class="nucleo" style="display:grid;gap:14px">${nucleoHTML()}</div>
     ${prepHTML()}
@@ -4405,12 +4439,54 @@ Questões: ${JSON.stringify(qs.map(q=>({enunciado:q.p, alternativas:q.o})))}`, {
   PREP_BUSY=false; paintPrep();
 }
 function etapaIBGE(){ const n=aulasAprovadas(), tot=totalAulas(); if(n>=Math.ceil(tot*.75) || iso(today())>="2027-01-09") return 3; return n>=8 ? 2 : 1; }
+/* MOTOR DE PRÓXIMA AÇÃO (ROTA · Ação). Regras transparentes sobre o histórico compartilhado
+   (M.trilha, M.prep, M.erros, M.frases). Ver projetos/sala-caverna/docs/iad1/DECISOES_ARQUITETURAIS.md (ADR-02). */
+const TEMPOS=[{v:2,n:"2 min"},{v:10,n:"10 min"},{v:30,n:"30+ min"}];
+let ROTA_PULADAS=[];
+function tempoDisp(){ const t=+(M.tempoDisp||30); return [2,10,30].includes(t)?t:30; }
+function respPorDisc(){ const f=frenteIBGE(), resp=(((M.prep||{})[f?f.id:"ibge2027"])||{}).resp||[], c={}; Object.keys(DISC).forEach(k=>c[k]=0);
+  resp.forEach(r=>{ const k=Object.keys(DISC).find(d=>DISC[d].n===r.mat); if(k) c[k]++; }); return c; }
+function licaoDoTopico(t){ return Object.keys(DISC).flatMap(k=>trilha()[k]||[]).find(L=>L.titulo===t)||null; }
+function rotaCandidatos(){ const f=frenteIBGE(); if(!f) return []; const out=[], add=o=>out.push({faixa:"Agora", meta:f.titulo, fatores:[], ...o});
+  const pi=passoIBGE(f); if(pi&&pi.act==="frente") add({tipo:"urgente", pri:100, min:pi.min, titulo:pi.txt, det:pi.det, motivo:pi.tag, act:"frente", id:pi.id, btn:pi.btn, fatores:["prazo do edital"]});
+  revisoesTrilha().forEach(L=>add({tipo:"revisao", pri:90, min:5, titulo:`Revisão: ${L.titulo}`, det:"3 questões para não esquecer", motivo:"Esta aula tem revisão marcada para hoje. Revisar no dia certo fixa o conteúdo.", act:"licao", id:L.id, rev:1, btn:"Fazer a revisão", fatores:["revisão agendada para "+dataCurta(trSt(L.id).prox)]}));
+  const porAula={}; (M.erros||[]).filter(e=>!e.ok&&meu(e)).forEach(e=>{ const L=licaoDoTopico(e.topic); if(L) porAula[L.id]=(porAula[L.id]||0)+1; });
+  Object.entries(porAula).sort((a,b)=>b[1]-a[1]).slice(0,3).forEach(([id,n])=>{ const L=licao(id); add({tipo:"jogo", pri:85, min:10, titulo:`Bate e volta: ${L.titulo}`, det:"10 perguntas, com a correção na hora", motivo:`Você tem ${n} ${n===1?"erro aberto":"erros abertos"} nesta aula. O jogo transforma esses erros em acertos.`, act:"jogo", id, btn:"Jogar agora", fatores:[`${n} na Forja de erros`]}); });
+  const A=aptidao(); (A?A.fracas:[]).slice(0,2).forEach(x=>{ if(porAula[x.L.id]) return; add({tipo:"jogo", pri:75, min:10, titulo:`Bate e volta: ${x.L.titulo}`, det:"10 perguntas, com a correção na hora", motivo:`Nesta aula você acertou ${x.ok} de ${x.n}. Treinar aqui rende ${ganhoTxt(x.ganho)} na prova.`, act:"jogo", id:x.L.id, btn:"Jogar agora", fatores:[`${x.ok} de ${x.n} acertos`]}); });
+  const vista=Object.keys(DISC).flatMap(k=>trilha()[k]||[]).filter(L=>trEstado(L.id)!=="nao").pop();
+  if(!vista && !out.some(c=>c.tipo==="jogo")){ const d=discPrioritaria(), L=d&&proximaLicao(d); if(L) add({tipo:"jogo", pri:40, min:10, titulo:`Aquecimento: ${L.titulo}`, det:"Bate e volta com a explicação de cada resposta", motivo:"Para quem ainda não estudou: responda sem medo e leia a explicação de cada questão. Depois, a aula fica mais fácil.", act:"jogo", id:L.id, btn:"Jogar agora", fatores:["nenhuma aula estudada ainda"]}); }
+  if(vista && !out.some(c=>c.tipo==="jogo")) add({tipo:"jogo", pri:45, min:10, titulo:`Bate e volta: ${vista.titulo}`, det:"10 perguntas, com a correção na hora", motivo:"Repetir o que você já estudou, com perguntas, é o jeito mais rápido de fixar.", act:"jogo", id:vista.id, btn:"Jogar agora", fatores:["última aula estudada"]});
+  const H=frasesHoje(); if(H.rev.length) add({tipo:"frases", pri:80, min:2, titulo:`${H.rev.length} ${H.rev.length===1?"frase":"frases"} da apostila para revisar`, det:"Complete a frase da apostila", motivo:"Cartões que voltaram hoje na repetição espaçada.", act:"frases", btn:"Treinar frases", fatores:[`${H.rev.length} vencidas hoje`]});
+  else if(H.novas.length) add({tipo:"frases", pri:55, min:2, titulo:"Frases da apostila", det:`${H.firmes} de ${H.tot} cartões já firmes`, motivo:"A banca copia frases da apostila. Cartões curtos fixam a letra dela.", act:"frases", btn:"Treinar frases", fatores:[`${H.novas.length} cartões novos`]});
+  const cnt=respPorDisc(), d0=discPrioritaria(), n=aulasAprovadas(), tot=totalAulas();
+  [d0, ...Object.keys(DISC).filter(k=>k!==d0)].filter(Boolean).forEach((k,i)=>{ const L=proximaLicao(k); if(!L) return; const sem=cnt[k]<5;
+    add({tipo:"aula", pri:sem?72-i/10:i===0?70:60-i, min:20, titulo:L.titulo, det:`${DISC[k].n} · aula ${Math.min(n+1,tot)} de ${tot} · leitura curta e teste de 5 questões`,
+      motivo: sem?`${DISC[k].n} ainda tem poucas respostas suas (${cnt[k]}). Estudar essa matéria agora é o que mais ajuda.`: i===0?`${DISC[k].n} é onde há mais pontos a ganhar (${DISC[k].peso} questões na prova).`:`Próxima aula de ${DISC[k].n}.`,
+      act:"licao", id:L.id, btn:n===0?"Começar a primeira aula":"Começar a aula", fatores:[`${cnt[k]} respostas em ${DISC[k].n}`, `${DISC[k].peso} questões na prova`]}); });
+  if(etapaIBGE()===3) add({tipo:"simulado", pri:65, min:60, titulo:"Simulado completo", det:"60 questões no formato da prova", motivo:"Etapa de testar: o simulado mostra onde você está e manda os erros para a Forja.", act:"simulado", btn:"Abrir o simulado", fatores:["etapa 3 do caminho"]});
+  return out; }
+function proximaAcao(o){ const t=(o&&o.min)||tempoDisp(), lim=t<=2?3:t<=10?12:Infinity, bonus={2:{frases:30}, 10:{jogo:15, revisao:10}, 30:{aula:25, simulado:10}}[t<=2?2:t<=10?10:30];
+  const chave=c=>c.tipo+":"+(c.id||""), todos=rotaCandidatos().filter(c=>c.tipo==="urgente"||c.min<=lim).map(c=>({...c, score:c.pri+((bonus||{})[c.tipo]||0)})).sort((a,b)=>b.score-a.score);
+  const vis=todos.filter(c=>!ROTA_PULADAS.includes(chave(c))); return vis.length?vis:todos; }
+function rotaLog(tipo, id, ev){ /* só no aparelho: base para a futura métrica de 14 dias (ADR-02); não vai para a nuvem */ try{ const k="yaad1:rotaLog", l=JSON.parse(localStorage.getItem(k)||"[]").concat([{t:Date.now(), tipo, id:id||"", ev}]).slice(-100); localStorage.setItem(k, JSON.stringify(l)); }catch(e){} }
+function rotaExecutar(c){ if(!c) return; if(c.act==="licao") openLicao(c.id, c.rev?{rev:true}:{}); else if(c.act==="jogo") openJogo(c.id); else if(c.act==="frases") openFrases(); else if(c.act==="simulado") openSimulado(); else if(c.act==="frente") openFrente(c.id); }
+function openJogo(id){ if(!licao(id)) return; openLicao(id); const fab=SH.querySelector(".tutor-fab"); if(fab) fab.click(); const bj=SH.querySelector('[data-tt="jogo"]'); if(bj) bj.click(); }
+function continuarHTML(){ const t=tempoDisp(), lista=proximaAcao({min:t}), c=lista[0], f=frenteIBGE(), ps=f?passoHoje(f):{};
+  const sel=`<div class="tempo-sel" role="group" aria-label="Quanto tempo você tem agora?"><span aria-hidden="true">Quanto tempo você tem?</span><span class="row" style="gap:6px">${TEMPOS.map(x=>`<button type="button" aria-pressed="${t===x.v}" data-act="tempo" data-v="${x.v}">${x.n}</button>`).join("")}</span></div>`;
+  const meta=ps.feito?`<small class="pb-meta">✓ Meta mínima de hoje cumprida. Pode continuar o quanto quiser.</small>`:"";
+  if(!c) return `<div class="passo-big"><span class="tag">Continuar estudando</span>${sel}<b class="pb-t">Tudo em dia por aqui</b><p class="muted" style="margin:0">Aulas e revisões em dia. Abra o curso para rever ou faça um simulado.</p><button class="btn primary pb-go" data-act="curso">Abrir o curso</button>${meta}</div>`;
+  const urg=c.tipo==="urgente";
+  return `<div class="passo-big" data-rec="${esc(c.tipo)}"><span class="tag">${urg?esc(c.motivo):"Continuar estudando"}</span>${urg?"":sel}
+    <span style="display:grid;gap:2px;min-width:0"><span class="pb-l"><b class="pb-min">${c.min}</b><span>min</span></span><b class="pb-t">${esc(c.titulo)}</b>${c.det?`<small class="muted">${esc(c.det)}</small>`:""}</span>
+    ${urg?"":`<details class="pb-pq"><summary>Por que esta atividade?</summary><p style="margin:6px 0 0;line-height:1.5">${esc(c.motivo)}</p><small class="muted" style="line-height:1.5">Escolhida por regras do app com o seu histórico: ${esc((c.fatores||[]).join(" · ")||"ainda sem dados")}. Objetivo: ${esc(c.meta)} (faixa ${esc(c.faixa)}).</small></details>`}
+    <button class="btn primary pb-go" data-act="${esc(c.act)}" data-rota="${esc(c.tipo)}" ${c.id?`data-id="${esc(c.id)}"`:""} ${c.rev?`data-rev="1"`:""}>${esc(c.btn||"Continuar")} <svg class="icon"><use href="#i-arrow"/></svg></button>
+    ${!urg&&lista.length>1?`<button class="link" data-act="rota-outra" data-k="${esc(c.tipo+":"+(c.id||""))}" style="justify-self:start;min-height:44px">Outra sugestão</button>`:""}${meta}</div>`; }
 function caminhoIBGEHTML(){ const f=frenteIBGE(); if(!f) return ""; const e=etapaIBGE(), n=aulasAprovadas(), tot=totalAulas();
-  const its=[["Aprender",`Aulas do zero, uma por dia · ${n} de ${tot} feitas`],["Treinar","Frases da apostila e questões soltas"],["Testar","Provas reais e simulados · a partir de 09/01"]];
+  const its=[["Aprender",`Aulas do zero, no seu ritmo · ${n} de ${tot} feitas`,"curso"],["Treinar","Jogo bate e volta, frases da apostila e revisões","treinar"],["Testar",e===3?"Provas reais e simulados":"Provas reais e simulados · melhor a partir de 09/01","provas-lista"]];
   return `<section class="glass pad" aria-label="Seu caminho no IBGE" style="display:grid;gap:10px"><span class="tag">Seu caminho no IBGE · etapa ${e} de 3</span>
-    <ol class="cam3">${its.map(([t,d],i)=>`<li class="${i+1<e?"ok":i+1===e?"aqui":""}"${i+1===e?' aria-current="step"':""}><b>${i+1}. ${t}${i+1===e?" · você está aqui":""}</b><small>${d}</small></li>`).join("")}</ol>
-    <small class="muted" style="line-height:1.5">${e===1?"Não precisa saber nada antes: a aula explica do zero e o teste vem logo depois. As provas reais ficam para a etapa 3, quando você já tiver estudado.":e===2?"Continue com uma aula por dia e use as frases da apostila nos intervalos.":"Agora é testar: provas reais, simulados e revisão dos erros."}</small>
-    ${e>=2?`<div class="row wrap" style="gap:8px"><button class="btn sm" style="min-height:44px" data-act="frases">Frases da apostila</button><button class="btn sm" style="min-height:44px" data-act="curso">Ver as ${tot} aulas</button></div>`:`<button class="link" data-act="curso" style="justify-self:start;min-height:44px">Ver as ${tot} aulas</button>`}</section>`; }
+    <ol class="cam3">${its.map(([t,d,act],i)=>`<li class="${i+1<e?"ok":i+1===e?"aqui":""}"${i+1===e?' aria-current="step"':""}><button type="button" class="cam-bt" data-act="${act}"><b>${i+1}. ${t}${i+1===e?" · você está aqui":""}</b><small>${d}</small></button></li>`).join("")}</ol>
+    <small class="muted" style="line-height:1.5">${e===1?"Não precisa saber nada antes: a aula explica do zero e o teste vem logo depois. Uma aula por dia é o mínimo; pode fazer quantas quiser. As provas reais ficam para a etapa 3.":e===2?"Continue com as aulas e use o jogo e as frases nos intervalos.":"Agora é testar: provas reais, simulados e revisão dos erros."}</small>
+    ${e>=2?`<div class="row wrap" style="gap:8px"><button class="btn sm" style="min-height:44px" data-act="frases">Frases da apostila</button><button class="btn sm" style="min-height:44px" data-act="curso">Ver as ${tot} aulas</button></div>`:`<button class="btn sm" data-act="curso" style="justify-self:start;min-height:44px">Ver as ${tot} aulas do curso</button>`}</section>`; }
 function prepHTML(){
   const a=alvoPrep(); if(!a.mats.length) return "";
   const st=prepSt(a), d=dominio(a), est=estimativa(a), q=st.pool[0], respondida=q&&PREP_UI.id===q.id&&PREP_UI.j!=null;
@@ -4549,7 +4625,9 @@ function openChat(prefill){
     const ctxTurn = perfil()+`
 Você é o ASSISTENTE do app Yaad1 (projeto ${P().nome}): tutor e guia de rota. Você pode AGIR no app com as ferramentas: veja a situação real com ver_minha_situacao antes de aconselhar; para mudar algo (ritmo, tempo da frente, marco cumprido, momento de vida) use as ferramentas de proposta: elas mostram um cartão e a PESSOA confirma com um toque. Nunca diga que mudou algo; diga que deixou pronto para ela confirmar. Para abrir partes do app use abrir_tela. Para fatos do mundo (editais, vagas, datas) use a busca e cite a fonte; nunca invente.
 Ao ensinar, use perguntas e pistas antes de dar a resposta pronta. Quando a pessoa estiver desanimada ou a vida apertar, acolha primeiro e proponha o menor passo possível.
-Responda CURTO (2 a 4 frases, sem listas longas e sem markdown): a resposta pode ser lida em voz alta.`;
+Responda CURTO (2 a 4 frases, sem listas longas e sem markdown): a resposta pode ser lida em voz alta.${(()=>{ const telas={hoje:"Hoje",estudar:"Sala viva",evolucao:"Evolução",diario:"Diário"}, pa=frenteIBGE()?proximaAcao({min:tempoDisp()})[0]:null;
+  return `
+CONTEXTO DA TELA: o aluno abriu o assistente na aba "${telas[TAB]||TAB}".${pa?` A PRÓXIMA AÇÃO que o app recomenda agora (regras do app, não IA) é "${pa.titulo}" (${pa.min} min, ${tempoDisp()} min disponíveis). Motivo: ${modoGemini()?"prioridade do plano de estudo do app":pa.motivo} Se ele perguntar o que fazer ou estudar agora, explique essa recomendação com esse motivo e diga que está no botão "Continuar estudando" da tela Hoje. Não invente outro motivo.`:""}`; })()}`;
     ctl=new AbortController();
     try{
       const turns=[{role:"user",content:ctxTurn}, {role:"assistant",content:"Entendido."}, ...CH().slice(-12)];
@@ -4717,7 +4795,7 @@ document.addEventListener("click", e => {
   if(e.target.closest("#sheet")) return;
   const g=e.target.closest("[data-tabgo]"); if(g){ TAB=g.dataset.tabgo; render(); window.scrollTo({top:0}); return; }
   const a=e.target.closest("[data-act]"); if(!a) return;
-  const act=a.dataset.act, dstr=a.dataset.d||iso(today());
+  const act=a.dataset.act, dstr=a.dataset.d||iso(today()); if(a.dataset.rota){ rotaLog(a.dataset.rota, a.dataset.id, "aceita"); saveMain(); }
   if(act==="selday"){ SELDAY = a.dataset.d===iso(today()) ? null : a.dataset.d; render(); }
   else if(act==="bloco") openBlock(dstr, a.dataset.k);
   else if(act==="ok") openBlock(dstr, a.dataset.k);
@@ -4745,6 +4823,10 @@ document.addEventListener("click", e => {
   else if(act==="prova-real") openProvaReal(a.dataset.id);
   else if(act==="provas-lista") openProvasLista();
   else if(act==="curso") openTrilha();
+  else if(act==="tempo"){ M.tempoDisp=+a.dataset.v; ROTA_PULADAS=[]; saveMain(); render(); const b=document.querySelector(`[data-act="tempo"][data-v="${a.dataset.v}"]`); if(b) b.focus(); const c=proximaAcao()[0]; if(c) toast(`Com ${a.dataset.v==="30"?"30 minutos ou mais":a.dataset.v+" minutos"}: ${c.titulo}`); }
+  else if(act==="rota-outra"){ const k=a.dataset.k; ROTA_PULADAS.push(k); rotaLog(k.split(":")[0], k.split(":")[1], "outra"); saveMain(); render(); const b=document.querySelector(".pb-go"); if(b) b.focus(); const c=proximaAcao()[0]; if(c) toast("Nova sugestão: "+c.titulo); }
+  else if(act==="jogo") openJogo(a.dataset.id);
+  else if(act==="treinar"){ const c=proximaAcao({min:10}).find(x=>["revisao","jogo","frases"].includes(x.tipo)); if(c) rotaExecutar(c); else openFrases(); }
   else if(act==="simulado") openSimulado();
   else if(act==="hall-amb") ambiente(a.dataset.k);
   else if(act==="painel"){ PAINEL=true; render(); window.scrollTo({top:0}); }

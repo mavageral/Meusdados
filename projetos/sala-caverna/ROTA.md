@@ -949,3 +949,40 @@ Ficaram de fora, de propósito:
   - As opções são embaralhadas de forma justa.
   - Reiniciar o jogo fecha as perguntas antigas.
   - O pedido de jogo ficou mais específico: "qual o desafio do censo?" não abre o jogo.
+
+## 52. IAD 1, fases 1 a 3: o app nunca deixa sem próximo passo (02/12/2026)
+- **Pedido:** aplicar o pacote "IAD1 · Auditoria e Plano Mestre" e as 8 diretrizes do Renner.
+- **Princípio:** a meta diária é um compromisso mínimo, nunca um bloqueio.
+- **Documentos em `docs/iad1/`:**
+  - o plano mestre e os diagramas;
+  - `AUDITORIA_TECNICA.md`, com o mapa das 16 telas, a fonte de cada indicador e a maturidade;
+  - `PLANO_DE_IMPLEMENTACAO.md`;
+  - `DECISOES_ARQUITETURAIS.md`, com as ADR-01 a 07;
+  - `RELATORIO_DE_EXECUCAO.md`.
+- **Motor de próxima ação (o "A" do ROTA):** regras transparentes sobre o histórico que já existe, com motivo e fatores visíveis. Funciona sem IA.
+- **Hoje:**
+  - card "Continuar estudando";
+  - escolha de 2, 10 ou 30+ minutos;
+  - "Por que esta atividade?" e "Outra sugestão";
+  - "Meta mínima cumprida" sem bloquear;
+  - caminho Aprender, Treinar e Testar clicável.
+- **Indicadores:**
+  - o hero mostra os dias para a prova e o próximo marco com nome;
+  - o termômetro só estima com 5 respostas por matéria;
+  - a agenda ganhou rótulo e link.
+- **Integração:** o jogo bate e volta grava respostas e erros no histórico compartilhado, e acertar recupera o erro na Forja.
+- **Sala viva:**
+  - "Estudar agora" vem em primeiro;
+  - "Bate e volta do IBGE" entrou no Laboratório;
+  - "Outras matérias (futuro)" continuam.
+- **Duas Faixas** em Evolução › Metas: Agora é o IBGE, Futuro é a carreira em dados. Nada pausado nem apagado.
+- **Assistente C:** botão flutuante menor, que conhece a aba e a próxima ação recomendada.
+- **Revisor de interface:** aprovado com ajustes, todos os graves corrigidos.
+- **Testes:** ver a seção 53.
+
+## 53. Resultado dos testes do IAD 1 (02/12/2026)
+- `yaad1.test.js`: 430/430 em 375 e 390 px.
+- `shim-gemini.test.js`: 7/7.
+- Revisor de segurança: nada grave.
+  - O log de recomendações ficou só no aparelho (`yaad1:rotaLog`).
+  - No modo Gemini, o assistente recebe a próxima ação sem os números de desempenho.
