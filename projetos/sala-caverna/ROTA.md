@@ -1019,3 +1019,8 @@ Ficaram de fora, de propósito:
   - citações da apostila em itálico.
 - **Tabelas (9):** lavoura x florestal, data x período, fórmulas de área e de volume, explicativa x restritiva, mal x mau, os porquês, há x a, compreender x interpretar.
 - **Desenhos (5):** escada da divisão do Brasil, régua da escala, cruz das coordenadas, roteiro de 3 perguntas, escada das medidas.
+- **Revisor de interface:** aprovado com ajustes, todos os graves corrigidos.
+  - Citações invertidas.
+  - A lista "e) a i)" da t06.
+  - Frases destacadas como termo: agora só termos de verdade, 199 no total.
+  - Rolagem lateral nas contas.

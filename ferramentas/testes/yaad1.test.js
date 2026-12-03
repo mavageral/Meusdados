@@ -408,6 +408,13 @@ const CENARIOS = {
         passos: b.querySelectorAll(".tr-lista li").length, conta: !!b.querySelector(".conta"), pg: !!c.querySelector(".pg"), naoTermo: !/O Brasil divide-se em:/.test([...c.querySelectorAll(".termo")].map(x => x.textContent).join("|")),
         fig: !!c.querySelector(".vis-esc"), tab: d.querySelectorAll(".tr-tab tbody tr").length, escala: !!e.querySelector(".tr-fig svg"), coord: !!f.querySelector(".tr-fig[aria-label]") }; closeSheet(); return out; });
     ok(r.lista4 === 4 && r.dica && r.resto && r.passos === 4 && r.conta && r.pg && r.naoTermo && r.fig && r.tab === 4 && r.escala && r.coord, "leitor didático incompleto: " + JSON.stringify(r));
+    const g = await p.evaluate(() => { const termos = [], over = [], inv = []; let t06 = null;
+      ["tec", "mat", "por"].forEach(d => (trilha()[d] || []).forEach(L => { closeSheet(); openLicao(L.id); const sb = document.querySelector("#shb");
+        if (sb.scrollWidth > sb.clientWidth + 1) over.push(L.id); sb.querySelectorAll(".termo").forEach(t => termos.push(t.textContent));
+        sb.querySelectorAll(".cita").forEach(c => { if (/^‘\s|\s’$/.test(c.textContent)) inv.push(L.id); });
+        if (L.id === "t06") t06 = [...sb.querySelectorAll(".tr-lista")].map(o => o.getAttribute("start")); })); closeSheet();
+      return { over, inv, t06, frase: termos.filter(t => /,|\s(é|são|exige|houve|concorda|chegou|pediu)\s/.test(t)), porQue: termos.includes("Por que:") }; });
+    ok(!g.over.length && !g.inv.length && g.t06 && g.t06.includes("5") && !g.frase.length && g.porQue, "leitor didático com rolagem, citação invertida, lista quebrada ou frase destacada como termo: " + JSON.stringify(g));
   },
   "Tutor: jogo bate e volta sem IA, com correção e placar": async (p) => {
     await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); SAMPLE = null; openLicao("t01"); });

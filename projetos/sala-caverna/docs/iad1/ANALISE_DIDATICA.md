@@ -27,8 +27,8 @@
 
 | Recurso | Regra | Resultado medido |
 |---|---|---|
-| Termo em destaque | "Termo: explicação" (termo de até 6 palavras, sem verbo de ligação no fim) vira uma linha própria, com o termo em laranja e negrito | 262 termos |
-| Lista de verdade | "1) … 2) …" ou "a) … b) …" em sequência viram uma lista numerada. O texto depois do último item volta a ser parágrafo | listas nas aulas t02, t05, t06, m07, p07, entre outras |
+| Termo em destaque | "Termo: explicação" vira uma linha própria, com o termo em laranja e negrito. O termo tem até 6 palavras, sem vírgula, sem "=" e sem verbo; "Por que" é aceito | 199 termos |
+| Lista de verdade | "1) … 2) …", "(1) … (2) …" ou "a) … b) …" em sequência viram uma lista numerada, que pode começar em outra letra (por exemplo, a lista "e) a i)" da t06). O texto depois do último item volta a ser parágrafo | listas nas aulas t02, t05, t06, m07, p07, entre outras |
 | Caixa de aviso | Frases que começam com Atenção, Cuidado, Dica, Atalho, Teste, Jeito fácil de lembrar, Regra de ouro ou "Complemento, fora da apostila" ficam numa caixa com borda amarela | 12 caixas |
 | Conta | Uma frase com "=" e números, quase sem palavras, aparece em fonte de cálculo, com fundo | 41 contas |
 | Página | "(p. 55)" vira uma etiqueta discreta | 117 etiquetas |
@@ -58,12 +58,26 @@ Todos os desenhos usam as cores do tema e têm descrição em texto para leitor 
 
 **Regra de fidelidade:** as tabelas e os desenhos só reorganizam o que a aula e a apostila já dizem. O roteiro de 3 perguntas está marcado como "roteiro de estudo", porque na coleta quem classifica é o questionário.
 
-## 3. Verificação
+## 3. Revisão de interface e correções
+
+O revisor aprovou com ajustes. Todos os pontos graves foram corrigidos:
+1. **Citações invertidas** quando havia palavras curtas entre aspas (p01 a p06, t10). Agora a aspa de abertura precisa vir depois de um espaço ou de "(".
+2. **Lista que começa em "e)"** (t06). Agora é reconhecida, com `start`.
+3. **Frases inteiras destacadas como termo**, como "Quando o recenseador chegou, ela desconfiou:". Agora termos com vírgula, "=" ou verbo são recusados.
+
+Também foram feitos estes ajustes:
+- a rolagem lateral de 2 a 6 px nas contas foi eliminada;
+- as contas também aparecem depois de "Passo 1:";
+- as etiquetas de página ganharam `aria-label`;
+- as listas desenhadas ganharam `role=list`;
+- a fonte do texto dos desenhos subiu para 13 a 14 px.
+
+## 4. Verificação
 
 - **Em 375 e 390 px:** sem rolagem lateral (a tabela larga rola dentro dela mesma), sem erro de JavaScript e sem marcação HTML aparecendo no texto.
 - **Teste automático:** o cenário "Leitor didático" confere as listas, os avisos, as contas, as páginas, as tabelas e os desenhos.
 
-## 4. Próximos passos sugeridos
+## 5. Próximos passos sugeridos
 
 1. Dividir os 7 blocos com mais de 120 palavras (por exemplo, t14 "Detalhes que caem", t05 "Decreto" e t12 "Atribuições") em blocos menores, ou dar um parágrafo a cada ideia.
 2. Na Matemática, colocar mais 2 desenhos: o gráfico de setores da porcentagem (m06) e a tabela da regra de três (m05).
