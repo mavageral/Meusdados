@@ -1024,3 +1024,21 @@ Ficaram de fora, de propósito:
   - A lista "e) a i)" da t06.
   - Frases destacadas como termo: agora só termos de verdade, 199 no total.
   - Rolagem lateral nas contas.
+
+## 58. Análise de coerência do curso inteiro (03/12/2026)
+- **Pedido:** medir a coerência de tudo o que o Renner lê e responde, com fontes.
+- **Relatório:** `docs/iad1/ANALISE_DE_COERENCIA.md`.
+- **Técnicos:**
+  - A cópia em texto foi comparada com o PDF oficial do IBGE: 67 de 68 páginas fiéis.
+  - **Erro na p. 15 (ACR)**, corrigido com o texto conferido na imagem da página. Ele tinha contaminado o bloco e o resumo da t12 e o cartão f57, que também foram corrigidos.
+  - 140 de 140 questões apoiadas na apostila.
+  - Nenhum número inventado.
+  - t05 marca o que vem do Decreto 6.040, fora da apostila.
+  - t09 avisa que a apostila escreve as coordenadas com ponto.
+  - A retificação do edital 03 não mexe no conteúdo.
+- **Matemática:** 123 igualdades e 110 de 110 questões refeitas, todas certas.
+- **Português:**
+  - Regras conferidas com a norma-padrão e o Acordo: nenhuma errada.
+  - p03 ficou mais precisa sobre a mesóclise.
+  - 130 de 130 questões coerentes.
+- **Ferramentas novas:** `conferir-apostila.py` (cópia x PDF) e `conferir-contas.py`. Estão na skill `auditar-cobertura`.
