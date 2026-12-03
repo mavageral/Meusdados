@@ -17,7 +17,33 @@
 },
 {
 "t": "Produção vegetal (agricultura) x florestal: qual a diferença",
-"txt": "As duas mexem com plantas. A diferença está no que se quer da planta.\nProdução vegetal (a parte 'agro' de agropecuário) é a lavoura: planta-se para colher grão, fruta, verdura ou flor. Pode ser lavoura temporária (milho, feijão, arroz, soja: colhe e replanta), lavoura permanente (café, laranja, uva: o pé fica e produz por anos) ou horticultura (legumes, verduras, plantas medicinais). (p. 55 e 56)\nFlorestal é a mata e a floresta: cultivar, manejar ou explorar florestas e matas, nativas ou plantadas, e o extrativismo florestal (coletar o que a mata dá, como castanha-do-brasil, babaçu, látex ou lenha). (p. 7 e 57) Plantar floresta para tirar madeira se chama silvicultura, citada na apostila (p. 9 e 65); um exemplo comum é o eucalipto plantado para madeira e lenha.\nJeito fácil de lembrar: árvore que dá fruta para colher (café, laranja) é lavoura permanente; árvore ou mata usada pela madeira ou pelo que se coleta nela é florestal."
+"txt": "As duas mexem com plantas. A diferença está no que se quer da planta.\nProdução vegetal (a parte 'agro' de agropecuário) é a lavoura: planta-se para colher grão, fruta, verdura ou flor. Pode ser lavoura temporária (milho, feijão, arroz, soja: colhe e replanta), lavoura permanente (café, laranja, uva: o pé fica e produz por anos) ou horticultura (legumes, verduras, plantas medicinais). (p. 55 e 56)\nFlorestal é a mata e a floresta: cultivar, manejar ou explorar florestas e matas, nativas ou plantadas, e o extrativismo florestal (coletar o que a mata dá, como castanha-do-brasil, babaçu, látex ou lenha). (p. 7 e 57) Plantar floresta para tirar madeira se chama silvicultura, citada na apostila (p. 9 e 65); um exemplo comum é o eucalipto plantado para madeira e lenha.\nJeito fácil de lembrar: árvore que dá fruta para colher (café, laranja) é lavoura permanente; árvore ou mata usada pela madeira ou pelo que se coleta nela é florestal.",
+"tabela": {
+"titulo": "Lavoura x florestal",
+"cab": [
+"",
+"Lavoura (produção vegetal)",
+"Florestal"
+],
+"linhas": [
+[
+"O que se quer",
+"Colher grão, fruta, verdura ou flor",
+"A floresta ou a mata: madeira, lenha, o que a mata dá"
+],
+[
+"Exemplos",
+"Milho, feijão, café, laranja, alface",
+"Plantio de árvores para celulose; castanha, babaçu, açaí de mata nativa"
+],
+[
+"Pegadinha",
+"Café e laranja são árvores, mas são lavoura permanente",
+"Coletar na mata nativa também é florestal (extrativismo)"
+]
+]
+},
+"visual": "decisao"
 },
 {
 "t": "Exemplos de atividades que contam",
@@ -399,7 +425,32 @@
 "blocos": [
 {
 "t": "Data de referência x período de referência",
-"txt": "Data de referência indica o momento específico a que certas informações devem se referir (uma foto). Período de referência é o intervalo de tempo considerado para outras informações (um filme). No exemplo da apostila: data de referência 31/12/2025 e período de 01/01/2025 a 31/12/2025. Então a coleta considera a situação existente naquela data e os acontecimentos de todo o ano. (p. 51)"
+"txt": "Data de referência indica o momento específico a que certas informações devem se referir (uma foto). Período de referência é o intervalo de tempo considerado para outras informações (um filme). No exemplo da apostila: data de referência 31/12/2025 e período de 01/01/2025 a 31/12/2025. Então a coleta considera a situação existente naquela data e os acontecimentos de todo o ano. (p. 51)",
+"tabela": {
+"titulo": "Data x período de referência",
+"cab": [
+"",
+"Data de referência",
+"Período de referência"
+],
+"linhas": [
+[
+"O que é",
+"Um momento específico",
+"Um intervalo de tempo"
+],
+[
+"Comparação",
+"Uma foto",
+"Um filme"
+],
+[
+"No 12º Censo",
+"31/12/2025",
+"01/01/2025 a 31/12/2025"
+]
+]
+}
 },
 {
 "t": "Atenção às datas do 12º Censo",
@@ -789,7 +840,8 @@
 },
 {
 "t": "Escala: a conta passo a passo",
-"txt": "Escala é a relação entre a distância no mapa e a distância real. Escala 1:50.000 quer dizer que 1 cm no mapa equivale a 50.000 cm no terreno, ou seja, 500 m. Exemplo: 3 cm no mapa. Passo 1: 3 × 50.000 = 150.000 cm. Passo 2: 150.000 ÷ 100 = 1.500 m. Passo 3: 1.500 m ÷ 1.000 = 1,5 km. Não é 'logo ali': pode levar uns 20 minutos de caminhada ou mais. Atalho: na escala 1:50.000, cada 2 cm são 1 km. (p. 24 e 25)"
+"txt": "Escala é a relação entre a distância no mapa e a distância real. Escala 1:50.000 quer dizer que 1 cm no mapa equivale a 50.000 cm no terreno, ou seja, 500 m. Exemplo: 3 cm no mapa. Passo 1: 3 × 50.000 = 150.000 cm. Passo 2: 150.000 ÷ 100 = 1.500 m. Passo 3: 1.500 m ÷ 1.000 = 1,5 km. Não é 'logo ali': pode levar uns 20 minutos de caminhada ou mais. Atalho: na escala 1:50.000, cada 2 cm são 1 km. (p. 24 e 25)",
+"visual": "escala"
 },
 {
 "t": "Escala gráfica",

@@ -825,7 +825,8 @@
 "blocos": [
 {
 "t": "Comprimento",
-"txt": "km, hm, dam, m, dm, cm, mm. Cada degrau vale 10 vezes o seguinte. Para descer um degrau, multiplique por 10; para subir, divida por 10. 2,5 km = 2.500 m; 150.000 cm = 1.500 m = 1,5 km."
+"txt": "km, hm, dam, m, dm, cm, mm. Cada degrau vale 10 vezes o seguinte. Para descer um degrau, multiplique por 10; para subir, divida por 10. 2,5 km = 2.500 m; 150.000 cm = 1.500 m = 1,5 km.",
+"visual": "medidas"
 },
 {
 "t": "Área (medidas de superfície)",
@@ -946,11 +947,76 @@
 },
 {
 "t": "Áreas das figuras",
-"txt": "Retângulo: base × altura (40 × 25 = 1.000 m²). Quadrado: lado × lado. Triângulo: base × altura ÷ 2 (30 × 20 ÷ 2 = 300 m²). Trapézio: (base maior + base menor) × altura ÷ 2. Círculo: π × raio², com π ≈ 3,14. Figura irregular: divida em retângulos e triângulos e some."
+"txt": "Retângulo: base × altura (40 × 25 = 1.000 m²). Quadrado: lado × lado. Triângulo: base × altura ÷ 2 (30 × 20 ÷ 2 = 300 m²). Trapézio: (base maior + base menor) × altura ÷ 2. Círculo: π × raio², com π ≈ 3,14. Figura irregular: divida em retângulos e triângulos e some.",
+"tabela": {
+"titulo": "Fórmulas de área",
+"cab": [
+"Figura",
+"Fórmula",
+"Exemplo"
+],
+"linhas": [
+[
+"Retângulo",
+"base × altura",
+"40 × 25 = 1.000 m²"
+],
+[
+"Quadrado",
+"lado × lado",
+"—"
+],
+[
+"Triângulo",
+"base × altura ÷ 2",
+"30 × 20 ÷ 2 = 300 m²"
+],
+[
+"Trapézio",
+"(base maior + base menor) × altura ÷ 2",
+"—"
+],
+[
+"Círculo",
+"π × raio², com π ≈ 3,14",
+"—"
+],
+[
+"Figura irregular",
+"divida em retângulos e triângulos e some",
+"—"
+]
+]
+}
 },
 {
 "t": "Volume",
-"txt": "Paralelepípedo (caixa, tanque): comprimento × largura × altura. Cubo: aresta³. Cilindro: área da base (π × r²) × altura. Para litros, lembre: 1 m³ = 1.000 L. Tanque de 10 m × 6 m × 1,5 m = 90 m³ = 90.000 L."
+"txt": "Paralelepípedo (caixa, tanque): comprimento × largura × altura. Cubo: aresta³. Cilindro: área da base (π × r²) × altura. Para litros, lembre: 1 m³ = 1.000 L. Tanque de 10 m × 6 m × 1,5 m = 90 m³ = 90.000 L.",
+"tabela": {
+"titulo": "Fórmulas de volume",
+"cab": [
+"Sólido",
+"Fórmula"
+],
+"linhas": [
+[
+"Paralelepípedo (caixa, tanque)",
+"comprimento × largura × altura"
+],
+[
+"Cubo",
+"aresta³"
+],
+[
+"Cilindro",
+"π × r² × altura"
+],
+[
+"Em litros",
+"1 m³ = 1.000 L"
+]
+]
+}
 },
 {
 "t": "Unidades",

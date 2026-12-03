@@ -605,7 +605,32 @@
 },
 {
 "t": "Explicativa x restritiva",
-"txt": "Com vírgulas, a oração com 'que' explica e vale para todos: 'Os produtores, que venderam a safra, receberam' (todos venderam). Sem vírgulas, restringe: 'Os produtores que venderam a safra receberam' (só os que venderam)."
+"txt": "Com vírgulas, a oração com 'que' explica e vale para todos: 'Os produtores, que venderam a safra, receberam' (todos venderam). Sem vírgulas, restringe: 'Os produtores que venderam a safra receberam' (só os que venderam).",
+"tabela": {
+"titulo": "Explicativa x restritiva",
+"cab": [
+"",
+"Explicativa",
+"Restritiva"
+],
+"linhas": [
+[
+"Vírgulas",
+"Com vírgulas",
+"Sem vírgulas"
+],
+[
+"Sentido",
+"Vale para todos",
+"Só para uma parte"
+],
+[
+"Exemplo",
+"Os produtores, que venderam a safra, receberam",
+"Os produtores que venderam a safra receberam"
+]
+]
+}
 },
 {
 "t": "Outros sinais",
@@ -827,15 +852,85 @@
 "blocos": [
 {
 "t": "Mal x mau",
-"txt": "Mal é o oposto de bem: 'dormiu mal'. Mau é o oposto de bom: 'tempo mau', 'mau momento'. Teste: troque por bem/bom."
+"txt": "Mal é o oposto de bem: 'dormiu mal'. Mau é o oposto de bom: 'tempo mau', 'mau momento'. Teste: troque por bem/bom.",
+"tabela": {
+"titulo": "Mal x mau",
+"cab": [
+"",
+"Mal",
+"Mau"
+],
+"linhas": [
+[
+"Oposto de",
+"bem",
+"bom"
+],
+[
+"Exemplo",
+"dormiu mal",
+"tempo mau, mau momento"
+]
+]
+}
 },
 {
 "t": "Os porquês",
-"txt": "Por que: pergunta ('Por que você não veio?') ou 'pelo qual' ('o motivo por que saiu'). Por quê: no fim da frase ('Não veio por quê?'). Porque: resposta ou explicação ('Não veio porque choveu'). Porquê: substantivo, com artigo ('Não sei o porquê')."
+"txt": "Por que: pergunta ('Por que você não veio?') ou 'pelo qual' ('o motivo por que saiu'). Por quê: no fim da frase ('Não veio por quê?'). Porque: resposta ou explicação ('Não veio porque choveu'). Porquê: substantivo, com artigo ('Não sei o porquê').",
+"tabela": {
+"titulo": "Os quatro porquês",
+"cab": [
+"Forma",
+"Quando usar",
+"Exemplo"
+],
+"linhas": [
+[
+"Por que",
+"Pergunta, ou no sentido de 'pelo qual'",
+"Por que você não veio?"
+],
+[
+"Por quê",
+"No fim da frase",
+"Não veio por quê?"
+],
+[
+"Porque",
+"Resposta ou explicação",
+"Não veio porque choveu"
+],
+[
+"Porquê",
+"Substantivo, com artigo",
+"Não sei o porquê"
+]
+]
+}
 },
 {
 "t": "Há x a",
-"txt": "Há indica tempo passado (= faz): 'O censo foi há dez anos'. A indica tempo futuro ou distância: 'daqui a dois dias', 'a três quilômetros'."
+"txt": "Há indica tempo passado (= faz): 'O censo foi há dez anos'. A indica tempo futuro ou distância: 'daqui a dois dias', 'a três quilômetros'.",
+"tabela": {
+"titulo": "Há x a",
+"cab": [
+"",
+"Há",
+"A"
+],
+"linhas": [
+[
+"Indica",
+"Tempo passado (= faz)",
+"Tempo futuro ou distância"
+],
+[
+"Exemplo",
+"O censo foi há dez anos",
+"daqui a dois dias; a três quilômetros"
+]
+]
+}
 },
 {
 "t": "Letras que confundem",
@@ -1168,7 +1263,27 @@
 "blocos": [
 {
 "t": "Compreender x interpretar",
-"txt": "Compreender é entender o que o texto DIZ (está escrito). Interpretar é concluir o que o texto PERMITE concluir (inferência), sem inventar. As duas usam só o texto: não traga opinião nem conhecimento de fora."
+"txt": "Compreender é entender o que o texto DIZ (está escrito). Interpretar é concluir o que o texto PERMITE concluir (inferência), sem inventar. As duas usam só o texto: não traga opinião nem conhecimento de fora.",
+"tabela": {
+"titulo": "Compreender x interpretar",
+"cab": [
+"",
+"Compreender",
+"Interpretar"
+],
+"linhas": [
+[
+"Pergunta",
+"O que o texto DIZ?",
+"O que o texto PERMITE concluir?"
+],
+[
+"Regra",
+"Está escrito",
+"Inferência, sem inventar"
+]
+]
+}
 },
 {
 "t": "Método em 5 passos",
