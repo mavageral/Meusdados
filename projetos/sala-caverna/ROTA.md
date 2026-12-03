@@ -1004,3 +1004,23 @@ Ficaram de fora, de propósito:
   - Todo termo definido no formato "Termo: explicação" começa em linha nova, em laranja e negrito. São 262 ocorrências nas 40 aulas, como "Agropecuário:", "Lavoura permanente:", "Oxítona:" e "Passiva sintética:".
   - Ficam de fora os termos com mais de 6 palavras e as contas, como "3/4 de 120 sacas:".
 - **Conteúdo:** na t05, a frase final ("O decreto também manda…") ganhou parágrafo próprio.
+
+## 57. Análise didática e leitor visual das aulas (03/12/2026)
+- **Pedido:** analisar a didática de todas as matérias do ponto de vista de quem lê e usar recursos visuais para facilitar a compreensão.
+- **Análise:** está em `docs/iad1/ANALISE_DIDATICA.md`.
+  - 212 blocos medidos.
+  - 7 problemas encontrados: termos sem destaque, listas escondidas no texto, contas misturadas com palavras, avisos perdidos, comparações em texto corrido, assuntos espaciais só em palavras e páginas no meio da frase.
+- **Leitor didático (`fmtBloco`), nas 40 aulas, sem reescrever o conteúdo:**
+  - termos em destaque, cada um em linha própria;
+  - listas numeradas de verdade;
+  - caixas para Atenção, Dica e Atalho;
+  - contas em fonte de cálculo;
+  - páginas como etiqueta;
+  - citações da apostila em itálico.
+- **Tabelas (9):** lavoura x florestal, data x período, fórmulas de área e de volume, explicativa x restritiva, mal x mau, os porquês, há x a, compreender x interpretar.
+- **Desenhos (5):** escada da divisão do Brasil, régua da escala, cruz das coordenadas, roteiro de 3 perguntas, escada das medidas.
+- **Revisor de interface:** aprovado com ajustes, todos os graves corrigidos.
+  - Citações invertidas.
+  - A lista "e) a i)" da t06.
+  - Frases destacadas como termo: agora só termos de verdade, 199 no total.
+  - Rolagem lateral nas contas.

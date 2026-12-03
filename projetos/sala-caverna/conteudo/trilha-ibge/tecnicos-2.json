@@ -137,7 +137,8 @@
 "blocos": [
 {
 "t": "O sistema de coordenadas",
-"txt": "Para localizar qualquer ponto da Terra num mapa, foi criado um sistema de linhas imaginárias, o Sistema de Coordenadas Geográficas. Cada ponto tem um par de valores: latitude e longitude. No Censo, as coordenadas vêm de um receptor de satélites, como o GPS integrado ao DMC. (p. 48)"
+"txt": "Para localizar qualquer ponto da Terra num mapa, foi criado um sistema de linhas imaginárias, o Sistema de Coordenadas Geográficas. Cada ponto tem um par de valores: latitude e longitude. No Censo, as coordenadas vêm de um receptor de satélites, como o GPS integrado ao DMC. (p. 48)",
+"visual": "coordenadas"
 },
 {
 "t": "Latitude",
@@ -660,7 +661,8 @@
 "blocos": [
 {
 "t": "As unidades",
-"txt": "O Brasil divide-se em: Unidades da Federação (26 estados e o Distrito Federal); estados, as unidades autônomas de maior abrangência, e o DF, onde fica a sede do Governo Federal; municípios, unidades autônomas de caráter local que dividem integralmente os estados e são criados, incorporados, fundidos ou desmembrados por lei estadual. São 5.569 municípios. A figura da apostila cita ainda 1 distrito estadual: Fernando de Noronha. (p. 32 e 33) Atenção: o texto literal da apostila (p. 32) diz 'Unidades da Federação: São os 26 estados, o Distrito Federal e os municípios'. Se a banca copiar essa frase, ela vem assim."
+"txt": "O Brasil divide-se em: Unidades da Federação (26 estados e o Distrito Federal); estados, as unidades autônomas de maior abrangência, e o DF, onde fica a sede do Governo Federal; municípios, unidades autônomas de caráter local que dividem integralmente os estados e são criados, incorporados, fundidos ou desmembrados por lei estadual. São 5.569 municípios. A figura da apostila cita ainda 1 distrito estadual: Fernando de Noronha. (p. 32 e 33) Atenção: o texto literal da apostila (p. 32) diz 'Unidades da Federação: São os 26 estados, o Distrito Federal e os municípios'. Se a banca copiar essa frase, ela vem assim.",
+"visual": "hierarquia"
 },
 {
 "t": "Distritos e subdistritos",

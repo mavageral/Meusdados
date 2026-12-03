@@ -401,6 +401,21 @@ const CENARIOS = {
       return { termos: [...sec.querySelectorAll(".termo")].map(x => x.textContent), cada: [...sec.querySelectorAll(".termo")].every(t => t.parentElement.firstElementChild === t), conta: /3\/4 de 120 sacas:<\/b>/.test(fmtBloco("Calcule. 3/4 de 120 sacas: 90")) }; });
     ok(r.termos.join("|") === "Povos e Comunidades Tradicionais:|Territórios Tradicionais:|Desenvolvimento Sustentável:" && r.cada && !r.conta, "termos da aula sem destaque ou misturados no texto: " + JSON.stringify(r));
   },
+  "Leitor didático: listas, avisos, contas, páginas, tabelas e desenhos nas aulas": async (p) => {
+    const r = await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); const sec = (id, t) => { closeSheet(); openLicao(id); return [...document.querySelectorAll("#shb .tr-bloco")].find(x => x.querySelector("h3").textContent.includes(t)); };
+      const a = sec("t02", "as 4 condições"), b = sec("m07", "Passo a passo"), c = sec("t13", "As unidades"), d = sec("p08", "Os porquês"), e = sec("t07", "Escala: a conta"), f = sec("t09", "O sistema de coordenadas");
+      const out = { lista4: a.querySelectorAll(".tr-lista li").length, dica: !!a.querySelector("p.aviso"), resto: /Se qualquer uma falhar/.test([...a.querySelectorAll("p")].map(x => x.textContent).join(" ")),
+        passos: b.querySelectorAll(".tr-lista li").length, conta: !!b.querySelector(".conta"), pg: !!c.querySelector(".pg"), naoTermo: !/O Brasil divide-se em:/.test([...c.querySelectorAll(".termo")].map(x => x.textContent).join("|")),
+        fig: !!c.querySelector(".vis-esc"), tab: d.querySelectorAll(".tr-tab tbody tr").length, escala: !!e.querySelector(".tr-fig svg"), coord: !!f.querySelector(".tr-fig[aria-label]") }; closeSheet(); return out; });
+    ok(r.lista4 === 4 && r.dica && r.resto && r.passos === 4 && r.conta && r.pg && r.naoTermo && r.fig && r.tab === 4 && r.escala && r.coord, "leitor didático incompleto: " + JSON.stringify(r));
+    const g = await p.evaluate(() => { const termos = [], over = [], inv = []; let t06 = null;
+      ["tec", "mat", "por"].forEach(d => (trilha()[d] || []).forEach(L => { closeSheet(); openLicao(L.id); const sb = document.querySelector("#shb");
+        if (sb.scrollWidth > sb.clientWidth + 1) over.push(L.id); sb.querySelectorAll(".termo").forEach(t => termos.push(t.textContent));
+        sb.querySelectorAll(".cita").forEach(c => { if (/^‘\s|\s’$/.test(c.textContent)) inv.push(L.id); });
+        if (L.id === "t06") t06 = [...sb.querySelectorAll(".tr-lista")].map(o => o.getAttribute("start")); })); closeSheet();
+      return { over, inv, t06, frase: termos.filter(t => /,|\s(é|são|exige|houve|concorda|chegou|pediu)\s/.test(t)), porQue: termos.includes("Por que:") }; });
+    ok(!g.over.length && !g.inv.length && g.t06 && g.t06.includes("5") && !g.frase.length && g.porQue, "leitor didático com rolagem, citação invertida, lista quebrada ou frase destacada como termo: " + JSON.stringify(g));
+  },
   "Tutor: jogo bate e volta sem IA, com correção e placar": async (p) => {
     await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); SAMPLE = null; openLicao("t01"); });
     await p.waitForSelector(".tutor-fab"); await p.click(".tutor-fab"); await p.click('[data-tt="jogo"]');
