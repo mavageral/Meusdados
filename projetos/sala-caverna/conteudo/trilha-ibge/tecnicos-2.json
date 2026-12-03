@@ -150,7 +150,7 @@
 },
 {
 "t": "Sinais negativos",
-"txt": "No exemplo da apostila: latitude -22,326 indica que o ponto está ao SUL do Equador; longitude -42,669 indica que está a OESTE de Greenwich. (p. 49) Complemento, fora da apostila: por isso as longitudes do Brasil são negativas, e só o extremo norte do país, como Roraima e o Amapá, tem latitude positiva."
+"txt": "No exemplo da apostila: latitude -22,326 indica que o ponto está ao SUL do Equador; longitude -42,669 indica que está a OESTE de Greenwich. (p. 49) A apostila escreve com ponto (-22.326 e -42.669); a prova pode copiar assim. Complemento, fora da apostila: por isso as longitudes do Brasil são negativas, e só o extremo norte do país, como Roraima e o Amapá, tem latitude positiva."
 },
 {
 "t": "Como capturar no campo",
@@ -554,7 +554,7 @@
 },
 {
 "t": "Detalhes que caem: ACR e deveres do Recenseador",
-"txt": "O Agente Censitário Regional (ACR) acompanha a supervisão e a coleta especial e descentralizada dos ACS, faz a gestão da produtividade de toda a equipe de coleta do posto, cuida da cobertura territorial e do cumprimento dos prazos, acompanha a resolução de críticas de qualidade e, junto com o AOR, organiza e ministra o treinamento dos ACSs. (p. 15)\nAntes de começar a coleta, o Recenseador deve se dedicar ao treinamento, fazendo todas as atividades propostas e usando todos os recursos instrucionais. Durante a coleta, deve ir a campo diariamente, seguindo a rota definida, para visitar e registrar os estabelecimentos e suas coordenadas. (p. 18)\nPosto censitário é o local de trabalho criado temporariamente pelo IBGE para dar suporte à operação censitária; sempre que requisitado, o Recenseador deve comparecer a ele. (p. 19)"
+"txt": "Na p. 16, o ACR coordena todas as atividades censitárias do posto, é subordinado ao AOR e gerencia o trabalho dos ACS, acompanhando o desempenho das equipes e garantindo metas e prazos. Entre as atribuições: monitorar a cobertura e o cronograma da coleta e analisar relatórios e indicadores. (p. 16)\nAntes de começar a coleta, o Recenseador deve se dedicar ao treinamento, fazendo todas as atividades propostas e usando todos os recursos instrucionais. Durante a coleta, deve ir a campo diariamente, seguindo a rota definida, para visitar e registrar os estabelecimentos e suas coordenadas. (p. 18)\nPosto censitário é o local de trabalho criado temporariamente pelo IBGE para dar suporte à operação censitária; sempre que requisitado, o Recenseador deve comparecer a ele. (p. 19)"
 }
 ],
 "exemplos": [
@@ -580,7 +580,7 @@
 "Posto: AOR, ACA, ACI, ACR, ACS e Recenseador.",
 "Cadeia: AOR → ACR → ACS → Recenseador.",
 "Dúvida em campo: ACS.",
-"ACR + AOR organizam e ministram o treinamento dos ACSs; o ACR cuida da produtividade, cobertura territorial e prazos do posto.",
+"ACR: subordinado ao AOR, gerencia os ACS e acompanha metas e prazos (p. 16); a definição curta da p. 15 diz que ele supervisiona os recenseadores e cuida do treinamento, da cobertura e dos prazos.",
 "Recenseador: dedicar-se ao treinamento antes da coleta; ir a campo diariamente seguindo a rota definida."
 ],
 "qs": [

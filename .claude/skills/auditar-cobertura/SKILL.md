@@ -33,6 +33,12 @@ Objetivo: nenhuma informação cobrável da apostila pode ficar fora do curso.
 - Item novo no edital ou assunto novo numa prova real: acrescente uma linha em `LISTA` antes de escrever a aula, para que o script acuse a falta.
 - Há duas versões do Anexo III. A cópia de 11/11 traz os itens X (reescrita) e XI (manuais e instruções); o PDF do IBGE de 05/11 não traz. O curso ensina os dois.
 
+## Coerência (fidelidade e exatidão)
+- `python3 -I ferramentas/conferir-apostila.py` compara a cópia em texto da apostila com o PDF oficial. Em 03/12 achou a p. 15 trocada; trecho na cópia e fora do PDF é erro da cópia.
+- `python3 -I ferramentas/conferir-contas.py` refaz as contas da Matemática.
+- Questões novas de Matemática ou Português: resolva de novo, sem olhar o gabarito, antes de publicar.
+- Relatório de referência: `projetos/sala-caverna/docs/iad1/ANALISE_DE_COERENCIA.md`.
+
 ## Cuidados
 - A apostila é a fonte. Prova antiga só confirma o estilo de cobrança.
 - Não copie textos protegidos (crônicas, livros); cite e resuma.
