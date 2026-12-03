@@ -997,3 +997,10 @@ Ficaram de fora, de propósito:
   - Enquanto uma matéria tiver menos de 5 respostas, aparece em amarelo: "Estimativa provisória: Matemática (0 de 5 respostas)… ainda conta como chute".
   - Junto, o botão "Começar por Matemática".
 - O número continua honesto: o usuário vê que é provisório e sabe o que fazer para firmar a nota.
+
+## 56. Termos em destaque nas aulas (03/12/2026)
+- **Retorno do Renner:** na aula do Decreto 6.040, os 3 termos ("Povos e Comunidades Tradicionais", "Territórios Tradicionais", "Desenvolvimento Sustentável") se misturavam com o texto, e ele lia o segundo termo achando que ainda estava no primeiro.
+- **Mudança, para todas as aulas (`fmtBloco`):**
+  - Todo termo definido no formato "Termo: explicação" começa em linha nova, em laranja e negrito. São 262 ocorrências nas 40 aulas, como "Agropecuário:", "Lavoura permanente:", "Oxítona:" e "Passiva sintética:".
+  - Ficam de fora os termos com mais de 6 palavras e as contas, como "3/4 de 120 sacas:".
+- **Conteúdo:** na t05, a frase final ("O decreto também manda…") ganhou parágrafo próprio.

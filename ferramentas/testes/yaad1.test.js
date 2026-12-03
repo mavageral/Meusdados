@@ -396,6 +396,11 @@ const CENARIOS = {
       TAB = "hoje"; render(); openChat(); const i = document.querySelector("#chi"); i.value = "O que estudo agora?"; document.querySelector("#chf").requestSubmit(); await new Promise(r => setTimeout(r, 300)); closeSheet(); return ctx; });
     ok(/CONTEXTO DA TELA/.test(d) && /aba "Hoje"/.test(d) && /PRÓXIMA AÇÃO/.test(d) && /Motivo:/.test(d), "o assistente não recebeu a tela e a próxima ação: " + d.slice(-300));
   },
+  "Aula: termos definidos em destaque e em linha própria": async (p) => {
+    const r = await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); openLicao("t05"); const sec = [...document.querySelectorAll("#shb .tr-bloco")].find(x => /Decreto/.test(x.querySelector("h3").textContent));
+      return { termos: [...sec.querySelectorAll(".termo")].map(x => x.textContent), cada: [...sec.querySelectorAll(".termo")].every(t => t.parentElement.firstElementChild === t), conta: /3\/4 de 120 sacas:<\/b>/.test(fmtBloco("Calcule. 3/4 de 120 sacas: 90")) }; });
+    ok(r.termos.join("|") === "Povos e Comunidades Tradicionais:|Territórios Tradicionais:|Desenvolvimento Sustentável:" && r.cada && !r.conta, "termos da aula sem destaque ou misturados no texto: " + JSON.stringify(r));
+  },
   "Tutor: jogo bate e volta sem IA, com correção e placar": async (p) => {
     await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); SAMPLE = null; openLicao("t01"); });
     await p.waitForSelector(".tutor-fab"); await p.click(".tutor-fab"); await p.click('[data-tt="jogo"]');
