@@ -453,6 +453,8 @@ const CENARIOS = {
     const c = await p.evaluate(() => { closeSheet(); M.trilha.t02.prox = iso(today()); const rv = revisoesTrilha().map(L => L.id); openLicao("t02", { rev: true }); const n = FLOW.ordem.length; FLOW.ordem.forEach(o => FLOW.resp[o.i] = licao("t02").qs[o.i].c); FLOW.next(); return { rv, n, st: trSt("t02") }; });
     const segunda = await p.evaluate(() => { closeSheet(); openLicao("t03"); return FLOW.ordem.map(o => o.i).join(","); });
     ok(segunda === "5,6,7,8,9", "o segundo teste de uma aula técnica não usou as 5 questões novas: " + segunda);
+    const rod = await p.evaluate(() => { const r = []; for (const n of [2, 3]) { closeSheet(); M.trilha.p03 = { st: "reforco", tent: Array.from({ length: n }, () => ({})) }; openLicao("p03"); r.push(FLOW.ordem.map(o => o.i).join(",")); } closeSheet(); delete M.trilha.p03; return { n: licao("p03").qs.length, r }; });
+    ok(rod.n === 15 && rod.r[0] === "10,11,12,13,14" && rod.r[1] === "0,1,2,3,4", "aula com 15 questões não fez a 3ª rodada e depois voltou à 1ª: " + JSON.stringify(rod));
     ok(c.rv.includes("t02") && c.n === 3 && c.st.step === 1 && c.st.prox === "2026-11-30", "revisão não avançou para 3 dias: " + JSON.stringify(c));
     await p.clock.setFixedTime(new Date(2026, 10, 30, 8, 30));
     const d = await p.evaluate(() => { closeSheet(); const ibge = blocksOf(new Date(2026, 10, 30)).find(b => b.foco); return { prox: proximaLicao("tec").id, passo: passoHoje(frenteIBGE()).topico || "" }; });
@@ -461,7 +463,7 @@ const CENARIOS = {
   "IBGE: simulado completo, chance estatística, plano e regra de não contar duas vezes": async (p) => {
     const a = await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); openSimulado(); const S = M.simulado.atual, B = Object.fromEntries(bancoIBGE().map(b => [b.key, b]));
       const mats = S.qs.map(q => B[q.key].mat); return { n: S.qs.length, tec: mats.filter(m => m === "Conhecimentos Técnicos").length, mat: mats.filter(m => m === "Matemática").length, por: mats.filter(m => m === "Língua Portuguesa").length, banco: bancoIBGE().length }; });
-    ok(a.n === 60 && a.tec === 30 && a.mat === 15 && a.por === 15 && a.banco === 384, "simulado fora do formato do edital: " + JSON.stringify(a));
+    ok(a.n === 60 && a.tec === 30 && a.mat === 15 && a.por === 15 && a.banco === 404, "simulado fora do formato do edital: " + JSON.stringify(a));
     const b = await p.evaluate(() => { const S = M.simulado.atual, B = Object.fromEntries(bancoIBGE().map(b => [b.key, b]));
       S.qs.forEach((q, i) => S.resp[q.key] = i % 3 === 0 ? (B[q.key].c + 1) % 5 : B[q.key].c); FLOW.next();
       const h = M.simulado.hist.slice(-1)[0]; return { pts: h.pts, atual: M.simulado.atual, erros: M.erros.filter(e => e.id.startsWith("esim-")).length, marco: marcosDe(frenteIBGE()).find(m => /Simulado completo 1/.test(m.r)).ok, txt: document.querySelector("#shb").textContent }; });

@@ -1073,3 +1073,13 @@ Ficaram de fora, de propósito:
   - comparar frações.
 - **7 questões novas,** resolvidas antes de entrar, no lugar de questões repetidas.
 - **Aptidão para o treino** (2 ou mais questões por subtema): Português 91% e Matemática 98%. Abaixo da meta: Port. V, IX e VIII e Mat. V.
+
+## 61. Reforço com os 7 PDFs do Renner: aptidão de 91% para 99% (05/12/2026)
+- **Pedido:** analisar 7 PDFs (questões resolvidas, apostilas de concurso, OBMEP) e usar o que for útil.
+- **Veredito:**
+  - nenhum traz assunto fora do Anexo III;
+  - os mais úteis são as 500 questões resolvidas (com uma seção do IBGE/2000) e a apostila de Português;
+  - usados só como referência de estilo, sem copiar nada.
+- **20 questões novas e originais:** 5 em cada ponto fraco (p03 pronomes, p04 classes, p05 verbos, m08 medidas). Essas aulas passam a ter 15 questões.
+- **App:** cada tentativa da aula usa a rodada seguinte de 5 questões (1ª, 2ª e 3ª) e depois volta à 1ª. O validador aceita 5, 10 ou 15 questões.
+- **Aptidão para o treino:** Português 91% → 99% e Matemática 98% → 100%. Detalhes no adendo de `docs/iad1/ANALISE_DE_COERENCIA.md`.
