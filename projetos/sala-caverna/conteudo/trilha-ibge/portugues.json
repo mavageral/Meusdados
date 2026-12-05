@@ -21,6 +21,14 @@
 {
 "t": "Crase",
 "txt": "Crase é a junção da preposição 'a' com o artigo 'a': a + a = à. Acontece quando a palavra de antes pede 'a' e a palavra seguinte é feminina e aceita artigo. Truque: troque por uma palavra masculina. Se aparecer 'ao', há crase: 'Fui à feira' → 'Fui ao mercado'. Não há crase antes de palavra masculina (a pé), de verbo (começou a chover), de pronome pessoal (entreguei a ele) e de palavra no plural depois de 'a' sozinho (refiro-me a pessoas). Há crase nas horas (às 8 horas) e em locuções femininas (à noite, às vezes, à medida que)."
+},
+{
+"t": "Regência nominal: lista que mais cai",
+"txt": "Pedem A: acessível, alheio, apto (ou para), avesso, contrário, favorável, fiel, igual, nocivo, obediente, prejudicial, propício, relativo, semelhante, útil.\nPedem EM: residente, situado, morador, versado.\nPedem DE: ávido, capaz, cheio, natural, passível.\nPedem POR: responsável.\nCom crase: 'contrário à venda', 'favorável à proposta' (a + a)."
+},
+{
+"t": "Crase: obrigatória, proibida e facultativa",
+"txt": "Obrigatória: horas ('às 8 horas'); locuções femininas ('às pressas', 'à noite', 'à vista', 'à medida que'); 'à moda de' ('arroz à grega').\nProibida: antes de palavra masculina ('a pé', 'a cavalo'), de verbo ('começou a trabalhar'), de pronomes pessoais e de tratamento ('a ela', 'a Vossa Excelência'), de 'uma' ('fomos a uma reunião') e entre palavras repetidas ('cara a cara').\nFacultativa: antes de possessivo feminino no singular ('à sua casa' ou 'a sua casa'), antes de nome próprio feminino ('à Maria' ou 'a Maria') e depois de 'até' ('até à porta' ou 'até a porta')."
 }
 ],
 "exemplos": [
@@ -391,6 +399,10 @@
 {
 "t": "Artigo e numeral",
 "txt": "Artigo definido (o, a, os, as) indica um ser determinado: 'o recenseador do setor'. Artigo indefinido (um, uma, uns, umas) indica um ser qualquer: 'um recenseador chegou'.\nNumeral: cardinal (um, dois, cem), ordinal (primeiro, décimo, centésimo), multiplicativo (dobro, triplo) e fracionário (metade, um terço).\nAtenção: 'um' pode ser artigo ('Chegou um recenseador') ou numeral ('Chegou um recenseador, e não dois')."
+},
+{
+"t": "Advérbio e locução adverbial",
+"txt": "Advérbio modifica verbo, adjetivo ou outro advérbio e indica circunstância: tempo (ontem, cedo, já, sempre), lugar (aqui, lá, perto), modo (bem, mal, depressa e a maioria dos terminados em -mente), intensidade (muito, pouco, bastante, tão), afirmação (sim, certamente), negação (não, nunca) e dúvida (talvez, provavelmente).\nLocução adverbial: duas ou mais palavras com o mesmo papel (à noite, às pressas, de repente, de vez em quando).\nAdvérbio não varia: 'Elas estavam meio cansadas' (meio = um pouco).\nInterjeição expressa emoção: Nossa! Ufa! Oba! Ai!"
 }
 ],
 "exemplos": [
@@ -515,6 +527,10 @@
 {
 "t": "Modos verbais e formas nominais",
 "txt": "Indicativo: fato certo (ele estuda, estudou, estudará). Subjuntivo: dúvida, desejo ou hipótese (que ele estude, se ele estudasse, quando ele estudar).\nImperativo: ordem, pedido ou conselho. Afirmativo: 'Preencha o questionário.' Negativo, que vem do subjuntivo: 'Não preencha a lápis.'\nFormas nominais: infinitivo (estudar, fazer), gerúndio (estudando, fazendo) e particípio (estudado, feito).\nCuidado: o gerundismo ('vou estar enviando') é vício de linguagem. Na escrita formal, prefira 'enviarei' ou 'vou enviar'."
+},
+{
+"t": "O valor de cada tempo do indicativo",
+"txt": "Presente: fato atual ou habitual ('Ele estuda todo dia').\nPretérito perfeito: ação concluída ('Ele estudou ontem').\nPretérito imperfeito: hábito ou ação em andamento no passado, sem fim definido ('Quando criança, ele estudava no sítio'; 'Chovia quando cheguei').\nPretérito mais-que-perfeito: passado anterior a outro passado ('Quando cheguei, ele já saíra' = já tinha saído).\nFuturo do presente: fato futuro ('estudará'). Futuro do pretérito: hipótese ('estudaria, se pudesse') ou pedido educado ('Gostaria de falar com o senhor')."
 }
 ],
 "exemplos": [
@@ -660,6 +676,10 @@
 {
 "t": "Frase, oração e período",
 "txt": "Frase: todo enunciado com sentido completo, com ou sem verbo ('Socorro!', 'Que calor!', 'O recenseador chegou.').\nOração: enunciado organizado em torno de um verbo ou locução verbal.\nPeríodo: frase com uma ou mais orações. Período simples tem um verbo ('O recenseador chegou.'); período composto tem dois ou mais ('O recenseador chegou e começou a entrevista.').\nDica: conte os verbos para saber quantas orações há. No período composto, as orações se ligam por coordenação, quando são independentes ('e', 'mas', 'portanto'), ou por subordinação, quando uma depende da outra ('Quando choveu, a coleta parou.')."
+},
+{
+"t": "Outros sinais: cada um com exemplo",
+"txt": "Ponto e vírgula: separa orações longas ou que já têm vírgula ('No norte, plantam milho; no sul, criam gado').\nDois-pontos: anunciam enumeração, explicação, citação ou fala ('Disse apenas isto: volte amanhã').\nTravessão: introduz a fala no diálogo ('— Volte amanhã', disse o produtor) ou destaca uma explicação, como fariam as vírgulas.\nAspas: citação literal, gíria, palavra estrangeira ou ironia. Parênteses: informação acessória ('O IBGE (fundado em 1936) …').\nReticências: interrupção, hesitação ou suspense. Interrogação só na pergunta direta: a indireta não leva '?' ('Quero saber se ele veio.')."
 }
 ],
 "exemplos": [
@@ -1195,6 +1215,10 @@
 {
 "t": "Sentido no contexto",
 "txt": "Denotação é o sentido literal ('coração' = órgão). Conotação é o sentido figurado ('o coração se mantinha acordado' = a emoção, a expectativa). A banca pergunta o sentido 'no texto': releia o trecho."
+},
+{
+"t": "Linguagem figurada que mais cai",
+"txt": "Comparação: aproxima duas coisas com 'como', 'feito', 'que nem' ('forte como um touro').\nMetáfora: comparação sem a palavra 'como' ('Ele é uma fera').\nPersonificação: dá ação humana a coisas ('a seca castigou a lavoura').\nHipérbole: exagero ('já disse mil vezes').\nMetonímia: troca a parte pelo todo, o autor pela obra ('li Machado de Assis').\nPolissemia: uma palavra com vários sentidos, decididos pelo contexto (banco de sentar, banco de dinheiro)."
 }
 ],
 "exemplos": [
@@ -1335,6 +1359,10 @@
 {
 "t": "Ler manuais, instruções e avisos",
 "txt": "O Recenseador trabalha com manual, orientações técnicas e telas do DMC; a prova pode trazer um texto desse tipo.\nComo ler: (1) identifique o objetivo (o que a instrução quer que se faça); (2) siga a ordem dos passos e as palavras de sequência (primeiro, em seguida, depois, por fim); (3) marque as condições (se, caso, somente quando, exceto) e as proibições (não, nunca, é vedado); (4) note o que é obrigatório (deve) e o que é opcional (pode).\nAs alternativas erradas costumam inverter a ordem dos passos, trocar 'deve' por 'pode' ou ignorar uma condição.\nEm texto com imagem (aviso, cartaz, ilustração), a resposta precisa combinar o que a imagem mostra com o que a frase diz."
+},
+{
+"t": "Tipos e gêneros de texto",
+"txt": "Tipos (o modo de organizar o texto): narrativo (conta fatos, com personagens, tempo e lugar); descritivo (mostra como algo é); dissertativo-argumentativo (defende uma tese com argumentos); expositivo (explica um assunto sem defender opinião); injuntivo ou instrucional (dá ordens e passos: manuais, receitas, avisos).\nGêneros (os textos do dia a dia): notícia (fato recente, objetiva), reportagem (aprofunda um tema), crônica (cotidiano, curta, tom pessoal), artigo de opinião (tese do autor), carta, aviso, manual, receita, anúncio.\nUm gênero pode misturar tipos: a crônica narra e também opina."
 }
 ],
 "exemplos": [

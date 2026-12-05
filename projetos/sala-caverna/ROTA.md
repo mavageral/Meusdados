@@ -1100,3 +1100,13 @@ Ficaram de fora, de propósito:
   - m02: fuso horário, 3 questões (antes nenhuma), e propriedades das operações, mais 2;
   - novos exemplos e pegadinhas nas duas aulas.
 - **App:** `qLinhas()` mostra cada afirmativa numa linha no teste da aula, no simulado, no treino e nas provas reais. Testes: 454/454, incluindo um cenário novo.
+
+## 64. Profundidade plena: passos 4 e 5 e todos os técnicos (05/12/2026)
+- **Técnicos:** de 140 para 220 questões.
+  - t12 e t14 com 20 questões; as outras 12 aulas com 15.
+  - Todas as aulas passam de 2 questões por página da apostila.
+  - 57 questões nos formatos da banca (afirmativas, verdadeiro ou falso, lacunas), com a página citada.
+- **Matemática:** de 115 para 145 questões, com croqui, degraus do sistema métrico, trapézio, comparar frações e blocos novos.
+- **Português:** de 145 para 165 questões. Nenhum subtema fica com só 1 questão, e há 7 blocos novos de teoria.
+- **App:** o validador aceita 5, 10, 15 ou 20 questões por aula; cada tentativa usa a rodada seguinte de 5.
+- **Detalhes:** adendo em `docs/iad1/ANALISE_DE_PROFUNDIDADE.md`.

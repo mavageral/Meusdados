@@ -33,7 +33,7 @@ def validar():
                 if not L.get(k): erros.append(f"{i}: falta {k}")
             if disc == "tec" and not L.get("pag"): erros.append(f"{i}: aula técnica sem página da apostila")
             qs = L.get("qs", [])
-            if len(qs) not in (5, 10, 15): erros.append(f"{i}: {len(qs)} questões (esperado 5, 10 ou 15)")
+            if len(qs) not in (5, 10, 15, 20): erros.append(f"{i}: {len(qs)} questões (esperado 5, 10, 15 ou 20)")
             vistos = [q.get("p", "").strip().lower() for q in qs]
             if len(set(vistos)) != len(vistos): erros.append(f"{i}: enunciado repetido")
             for n, q in enumerate(qs, 1):

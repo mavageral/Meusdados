@@ -64,6 +64,71 @@
 ],
 "c": 4,
 "e": "No sentido de ajudar, 'assistir' não pede preposição: assistiu o produtor. Nos outros, significa ver e pede 'a'."
+},
+{
+"nv": 2,
+"p": "Complete: 'O produtor era contrário ___ venda da terra e residente ___ zona rural.'",
+"o": [
+"a / na",
+"à / na",
+"à / à",
+"na / a",
+"com a / na"
+],
+"c": 1,
+"e": "Contrário pede 'a': a + a (venda) = à. Residente pede 'em': em + a (zona) = na."
+},
+{
+"nv": 2,
+"p": "Está de acordo com a regência nominal da norma-padrão:",
+"o": [
+"O recenseador é residente à Rua das Flores.",
+"Ele é apto para o cargo.",
+"A decisão foi contrária com o parecer.",
+"Ele sempre foi alheio com os problemas.",
+"Sou favorável com a proposta."
+],
+"c": 1,
+"e": "Apto pede 'a' ou 'para'. Residente pede 'em' (na Rua), contrário e alheio pedem 'a', favorável pede 'a'."
+},
+{
+"nv": 2,
+"p": "Há crase obrigatória em:",
+"o": [
+"Ele começou a trabalhar cedo.",
+"Fomos a uma reunião no posto.",
+"Saímos às pressas do sítio.",
+"Fiquei frente a frente com o produtor.",
+"Entreguei o mapa a ela."
+],
+"c": 2,
+"e": "Locução adverbial feminina ('às pressas', 'à noite') leva crase. Não há crase antes de verbo, de 'uma', de pronome pessoal (ela) nem entre palavras repetidas."
+},
+{
+"nv": 3,
+"p": "A crase é FACULTATIVA em:",
+"o": [
+"Fui à feira de sábado.",
+"Refiro-me à sua proposta.",
+"Chegamos às 8 horas.",
+"Assisti à palestra do supervisor.",
+"Fizemos o trajeto à noite."
+],
+"c": 1,
+"e": "Antes de pronome possessivo feminino no singular, a crase é facultativa: 'à sua proposta' ou 'a sua proposta'. Nas outras é obrigatória."
+},
+{
+"nv": 2,
+"p": "Segue a regência verbal da norma-padrão a frase:",
+"o": [
+"Prefiro estudar do que dormir.",
+"Esqueci do prazo da inscrição.",
+"Ele chegou no posto bem cedo.",
+"Lembrei-me do prazo da inscrição.",
+"A decisão implicou em novas regras."
+],
+"c": 3,
+"e": "Lembrar-se pede 'de'. Prefere-se algo A outra coisa (sem 'do que'); esquece-se algo ou esquece-se DE algo (com 'me'); chega-se A um lugar; implicar (acarretar) não pede 'em'."
 }
 ],
 "p02": [
@@ -263,6 +328,71 @@
 ],
 "c": 2,
 "e": "Conjunção subordinativa (quando), palavras negativas (não, ninguém, jamais) atraem o pronome para antes do verbo: 'quando se aproximou', 'ninguém me avisou'. Na norma-padrão, não se começa frase com pronome oblíquo ('Entregue-me')."
+},
+{
+"nv": 1,
+"p": "Para se dirigir a um reitor de universidade, usa-se",
+"o": [
+"Vossa Excelência",
+"Vossa Magnificência",
+"Vossa Santidade",
+"Vossa Senhoria",
+"Vossa Alteza"
+],
+"c": 1,
+"e": "Reitor: Vossa Magnificência. Altas autoridades: Vossa Excelência. Papa: Vossa Santidade. Príncipes: Vossa Alteza."
+},
+{
+"nv": 2,
+"p": "Está correta a pergunta feita diretamente a um prefeito:",
+"o": [
+"Vossa Excelência estais satisfeito com o resultado?",
+"Vossa Excelência está satisfeito com o resultado?",
+"Vossa Excelência estás satisfeito com vosso resultado?",
+"Vossa Excelência está satisfeito com vossos resultados?",
+"Vós estais satisfeito, Excelência, com o resultado?"
+],
+"c": 1,
+"e": "Com pronome de tratamento, o verbo e os possessivos ficam na 3ª pessoa: 'está', 'seus'. Nunca 'estais' nem 'vosso'."
+},
+{
+"nv": 2,
+"p": "Em 'O IBGE e o INEP fazem pesquisas; este avalia a educação, aquele produz estatísticas oficiais', os pronomes 'este' e 'aquele' referem-se, respectivamente, a",
+"o": [
+"IBGE e INEP",
+"INEP e IBGE",
+"ao IBGE nos dois casos",
+"ao INEP nos dois casos",
+"pesquisas e educação"
+],
+"c": 1,
+"e": "Retomando dois termos: 'este' indica o mais próximo (o último citado, INEP) e 'aquele', o mais distante (o primeiro, IBGE)."
+},
+{
+"nv": 2,
+"p": "Segue a norma-padrão quanto ao uso do pronome pessoal a frase:",
+"o": [
+"Deixe eu ver o mapa do setor.",
+"Mandaram eu esperar no posto.",
+"Isto fica entre eu e ela.",
+"Ele trouxe o crachá para mim.",
+"Vi ele no posto ontem."
+],
+"c": 3,
+"e": "Depois de preposição sem verbo, usa-se o oblíquo: 'para mim'. Como complemento de 'deixar', 'mandar' e 'ver', a norma pede o oblíquo: 'deixe-me ver', 'mandaram-me esperar', 'vi-o'. 'Entre mim e ela'."
+},
+{
+"nv": 3,
+"p": "Está correto o uso do pronome relativo em:",
+"o": [
+"O sítio cujo o dono viajou foi visitado.",
+"O produtor de cujo filho falei chegou ao posto.",
+"Esta é a regra que o recenseador obedece.",
+"A cidade que nasci é pequena.",
+"O ano onde houve o censo foi 2017."
+],
+"c": 1,
+"e": "Fala-se DE alguém: 'de cujo filho falei'. 'Cujo' não admite artigo depois ('cujo dono'). Obedece-se A algo: 'a que'. Nasce-se EM: 'em que nasci'. 'Onde' é só para lugar: 'o ano em que'."
 }
 ],
 "p04": [
@@ -395,6 +525,71 @@
 ],
 "c": 4,
 "e": "Com artigo e adjetivo ('o maior bem'), a palavra dá nome a algo: virou substantivo. Nas outras, 'bem' modifica verbo ou expressa reação (advérbio, palavra de realce ou interjeição). A classe depende do uso na frase."
+},
+{
+"nv": 1,
+"p": "Em 'Ontem o recenseador chegou aqui muito cedo', os advérbios ontem, aqui, muito e cedo indicam, na ordem,",
+"o": [
+"tempo, lugar, intensidade e tempo",
+"lugar, tempo, modo e tempo",
+"tempo, modo, intensidade e lugar",
+"tempo, lugar, modo e modo",
+"modo, lugar, intensidade e tempo"
+],
+"c": 0,
+"e": "Ontem: tempo. Aqui: lugar. Muito: intensidade (reforça 'cedo'). Cedo: tempo."
+},
+{
+"nv": 2,
+"p": "É locução adverbial de MODO a expressão destacada em:",
+"o": [
+"Saiu À NOITE.",
+"Respondeu ÀS PRESSAS.",
+"Mora PERTO DAQUI.",
+"Volta DE VEZ EM QUANDO.",
+"Chegou DE MANHÃ."
+],
+"c": 1,
+"e": "'Às pressas' indica o modo como respondeu. 'À noite' e 'de manhã' indicam tempo; 'perto daqui', lugar; 'de vez em quando', frequência (tempo)."
+},
+{
+"nv": 2,
+"p": "Está no grau comparativo de superioridade o adjetivo em:",
+"o": [
+"O sítio é tão grande quanto a fazenda.",
+"O sítio é menos produtivo que a fazenda.",
+"O sítio é mais produtivo que a fazenda.",
+"O sítio é produtivíssimo.",
+"O sítio é o mais produtivo da região."
+],
+"c": 2,
+"e": "'Mais ... que' compara dois seres: comparativo de superioridade. 'Tão ... quanto' é igualdade; 'menos ... que', inferioridade; 'produtivíssimo' e 'o mais ... da região' são superlativos."
+},
+{
+"nv": 3,
+"p": "Em 'Que livrinho mais chato!', o diminutivo expressa",
+"o": [
+"tamanho pequeno",
+"carinho",
+"desprezo",
+"quantidade",
+"intensidade"
+],
+"c": 2,
+"e": "O diminutivo nem sempre indica tamanho. Junto de 'chato', mostra desvalorização, desprezo (sentido pejorativo). Em 'meu filhinho', mostraria carinho."
+},
+{
+"nv": 1,
+"p": "Em 'Nossa! O rio subiu muito', a palavra 'Nossa' é",
+"o": [
+"pronome possessivo",
+"interjeição",
+"advérbio",
+"substantivo",
+"adjetivo"
+],
+"c": 1,
+"e": "Expressa espanto, de forma isolada e com exclamação: é interjeição. Em 'nossa casa', seria pronome possessivo. A classe depende do uso."
 }
 ],
 "p05": [
@@ -527,6 +722,71 @@
 ],
 "c": 4,
 "e": "Na voz passiva sintética (verbo + se, sem preposição), o verbo concorda com o sujeito: 'cercas e porteiras são consertadas' → 'consertam-se'. Com preposição ('precisar de'), o 'se' indetermina o sujeito e o verbo fica no singular: 'precisa-se de recenseadores'."
+},
+{
+"nv": 2,
+"p": "Em 'Quando era criança, eu ia ao sítio todo fim de semana', o pretérito imperfeito indica",
+"o": [
+"ação concluída num momento exato",
+"ação habitual, repetida no passado",
+"ação futura",
+"ordem ou pedido",
+"hipótese"
+],
+"c": 1,
+"e": "O imperfeito ('era', 'ia') mostra hábito ou ação em andamento no passado, sem fim definido. A ação concluída num momento exato é do pretérito perfeito ('fui ontem')."
+},
+{
+"nv": 2,
+"p": "Indica ação concluída num momento definido do passado:",
+"o": [
+"O produtor plantava milho.",
+"O produtor planta milho.",
+"O produtor plantará milho.",
+"O produtor plantou milho em 2025.",
+"O produtor plantaria milho."
+],
+"c": 3,
+"e": "'Plantou' (pretérito perfeito) é ação terminada, com momento definido (2025). 'Plantava' é hábito no passado; 'planta', presente; 'plantará', futuro; 'plantaria', hipótese."
+},
+{
+"nv": 3,
+"p": "'Quando o recenseador chegou, o produtor já saíra.' A forma 'saíra' equivale a",
+"o": [
+"sairá",
+"sairia",
+"tinha saído",
+"saía",
+"saiu"
+],
+"c": 2,
+"e": "'Saíra' é pretérito mais-que-perfeito: um passado anterior a outro passado. Equivale a 'tinha saído' (ou 'havia saído')."
+},
+{
+"nv": 2,
+"p": "O gerúndio está empregado de acordo com a norma-padrão em:",
+"o": [
+"Vou estar enviando o relatório amanhã.",
+"Vou estar mandando o mapa.",
+"O recenseador saiu levando o DMC e o mapa.",
+"Vamos estar retornando a ligação.",
+"Amanhã vou estar conferindo o setor."
+],
+"c": 2,
+"e": "'Saiu levando' mostra duas ações simultâneas: uso correto. 'Vou estar + gerúndio' é o gerundismo, vício de linguagem: diga 'enviarei', 'vou mandar'."
+},
+{
+"nv": 1,
+"p": "São as formas nominais do verbo 'fazer':",
+"o": [
+"faço, fiz, farei",
+"fazer, fazendo, feito",
+"fazia, fizera, faria",
+"faça, fizesse, fizer",
+"fez, fazem, fazemos"
+],
+"c": 1,
+"e": "Formas nominais: infinitivo (fazer), gerúndio (fazendo) e particípio (feito). As outras são formas conjugadas."
 }
 ],
 "p06": [
@@ -594,6 +854,71 @@
 ],
 "c": 3,
 "e": "Com a vírgula, 'Não' responde a algo anterior e 'quero o mapa' é afirmação. Sem vírgula, 'Não quero o mapa' seria recusa."
+},
+{
+"nv": 2,
+"p": "Em 'O produtor disse:\n— Volte amanhã, por favor.', o travessão indica",
+"o": [
+"a fala de um personagem",
+"uma enumeração",
+"uma citação de outro texto",
+"uma pausa menor que a vírgula",
+"o fim do período"
+],
+"c": 0,
+"e": "No diálogo, o travessão introduz a fala de um personagem. Os dois-pontos antes anunciam essa fala."
+},
+{
+"nv": 2,
+"p": "Em 'Segundo a apostila, o Recenseador deve \"zelar pela confidencialidade das informações\"', as aspas indicam",
+"o": [
+"a fala de um personagem em diálogo",
+"uma enumeração de itens",
+"uma pergunta indireta",
+"uma citação literal de outro texto",
+"um erro de digitação"
+],
+"c": 3,
+"e": "Aspas marcam citação literal (as palavras exatas de outro texto). Também podem marcar ironia, gíria ou palavra estrangeira."
+},
+{
+"nv": 2,
+"p": "O ponto e vírgula está corretamente empregado em:",
+"o": [
+"O recenseador; chegou cedo ao posto.",
+"No norte, os produtores plantam milho; no sul, criam gado.",
+"Os produtores responderam; o questionário.",
+"O supervisor disse; que voltaria.",
+"A coleta; foi concluída ontem."
+],
+"c": 1,
+"e": "O ponto e vírgula separa partes que já têm vírgula ou orações equilibradas. Nas outras, ele separa sujeito e verbo ou verbo e complemento, o que nunca se faz."
+},
+{
+"nv": 2,
+"p": "Em 'Eu achei que... bem, deixa para lá', as reticências indicam",
+"o": [
+"uma enumeração",
+"uma citação",
+"o fim de uma pergunta",
+"uma explicação",
+"a interrupção ou a hesitação de quem fala"
+],
+"c": 4,
+"e": "Reticências marcam pensamento interrompido, hesitação ou suspense."
+},
+{
+"nv": 2,
+"p": "É período SIMPLES:",
+"o": [
+"O recenseador chegou e começou a entrevista.",
+"Quando choveu, a coleta parou.",
+"Os produtores da região responderam ao questionário do censo.",
+"Ele estudou, mas não passou.",
+"Espero que você venha."
+],
+"c": 2,
+"e": "Período simples tem um só verbo (uma oração): 'responderam'. As outras têm dois verbos cada, ou seja, são períodos compostos."
 }
 ],
 "p07": [
@@ -728,6 +1053,71 @@
 ],
 "c": 4,
 "e": "Substantivos abstratos derivados de adjetivos usam -ez ou -eza: rapidez, beleza."
+},
+{
+"nv": 2,
+"p": "Estão escritas de acordo com o Acordo Ortográfico as palavras:",
+"o": [
+"anti-social, contra-regra, auto-escola",
+"antissocial, contrarregra, autoescola",
+"antisocial, contraregra, autoescola",
+"anti-social, contrarregra, auto-escola",
+"antissocial, contra-regra, autoescola"
+],
+"c": 1,
+"e": "Prefixo em vogal + r ou s: dobra a letra e junta (antissocial, contrarregra). Vogais diferentes: junta (autoescola)."
+},
+{
+"nv": 2,
+"p": "Está grafada corretamente a palavra:",
+"o": [
+"antihigiênico",
+"super-mercado",
+"ex-diretor",
+"vicepresidente",
+"sub-solo"
+],
+"c": 2,
+"e": "Ex- e vice- sempre levam hífen (ex-diretor, vice-presidente). Antes de h, há hífen: anti-higiênico. Supermercado e subsolo se escrevem juntos."
+},
+{
+"nv": 2,
+"p": "Estão escritas corretamente as palavras:",
+"o": [
+"portuguesa, gentileza, analisar",
+"portugueza, gentilesa, analizar",
+"portuguesa, gentilesa, analizar",
+"portugueza, gentileza, analisar",
+"portuguesa, gentileza, analizar"
+],
+"c": 0,
+"e": "-esa para origem e títulos femininos (portuguesa, princesa); -eza para substantivos que vêm de adjetivos (gentil → gentileza). Analisar vem de análise, com s."
+},
+{
+"nv": 2,
+"p": "Assinale a alternativa em que as três palavras estão escritas corretamente (x ou ch):",
+"o": [
+"enchada, caicha, enxente",
+"enxada, caicha, enchente",
+"enchada, caixa, enxente",
+"enxada, caixa, enchente",
+"enxada, caixa, enxente"
+],
+"c": 3,
+"e": "Depois de 'en' usa-se x (enxada, enxame), exceto em 'encher' e derivados (enchente). Depois de ditongo, x: caixa, peixe, baixo."
+},
+{
+"nv": 3,
+"p": "Complete: 'Não sei ___ ele faltou, mas imagino o ___: choveu muito.'",
+"o": [
+"porque / por quê",
+"por que / porquê",
+"por quê / porque",
+"porquê / por que",
+"porque / porque"
+],
+"c": 1,
+"e": "'Por que' separado no meio da frase, com sentido de 'por qual motivo'. 'O porquê', com artigo, é substantivo: junto e com acento."
 }
 ],
 "p09": [
@@ -862,6 +1252,71 @@
 ],
 "c": 4,
 "e": "'Coração de ouro' significa bondade: sentido figurado. Nas outras, ouro é o metal."
+},
+{
+"nv": 2,
+"p": "Está em sentido DENOTATIVO (literal) a palavra destacada em:",
+"o": [
+"O recenseador tem um coração de PEDRA.",
+"Ela é uma FERA em matemática.",
+"A PEDRA rolou da encosta e fechou a estrada.",
+"Ele ficou uma FERA com o atraso.",
+"A notícia caiu como uma BOMBA."
+],
+"c": 2,
+"e": "Na estrada, 'pedra' é a pedra de verdade: sentido literal (denotativo). Nas outras, as palavras estão em sentido figurado (conotativo)."
+},
+{
+"nv": 2,
+"p": "Em 'A seca castigou a lavoura', o verbo 'castigou' está em sentido",
+"o": [
+"literal, significando aplicou uma punição",
+"figurado, significando prejudicou muito",
+"literal, significando regou",
+"figurado, significando melhorou",
+"literal, significando secou de propósito"
+],
+"c": 1,
+"e": "A seca não pune ninguém de verdade: é linguagem figurada (personificação), com o sentido de prejudicar muito."
+},
+{
+"nv": 2,
+"p": "Em 'O produtor RATIFICOU as informações dadas ao recenseador', a palavra destacada pode ser substituída, sem alterar o sentido, por",
+"o": [
+"corrigiu",
+"negou",
+"anotou",
+"confirmou",
+"esqueceu"
+],
+"c": 3,
+"e": "Ratificar é confirmar. Não confunda com retificar, que é corrigir (parônimos)."
+},
+{
+"nv": 2,
+"p": "Em 'A estrada de acesso ao sítio era PRECÁRIA', a palavra destacada significa",
+"o": [
+"nova",
+"asfaltada",
+"em más condições",
+"longa",
+"movimentada"
+],
+"c": 2,
+"e": "Precário é o que está em más condições, sem segurança ou estabilidade. Teste a troca na frase: 'a estrada estava em más condições'."
+},
+{
+"nv": 3,
+"p": "A palavra 'banco' tem o mesmo sentido de 'Sentou-se no banco da praça' em:",
+"o": [
+"O banco de madeira da varanda quebrou.",
+"Abriu uma conta no banco.",
+"O banco de dados do censo cresceu.",
+"Um banco de areia apareceu no rio.",
+"O banco liberou o empréstimo."
+],
+"c": 0,
+"e": "A mesma palavra tem vários sentidos (polissemia); o contexto decide. Só na varanda 'banco' é o assento."
 }
 ],
 "p11": [
@@ -929,6 +1384,71 @@
 ],
 "c": 2,
 "e": "'Muitos' não é 'todos'. Afirmar que todos plantam vai além do que a frase diz."
+},
+{
+"nv": 1,
+"p": "'Ligue o DMC. Em seguida, abra o mapa do setor. Por fim, confira o endereço.' Esse trecho é predominantemente",
+"o": [
+"narrativo",
+"descritivo",
+"injuntivo (instrucional)",
+"dissertativo-argumentativo",
+"poético"
+],
+"c": 2,
+"e": "Verbos no imperativo e passos em sequência caracterizam o tipo injuntivo (instrucional), típico de manuais e receitas."
+},
+{
+"nv": 2,
+"p": "O texto que defende uma opinião (tese) com argumentos é do tipo",
+"o": [
+"narrativo",
+"descritivo",
+"injuntivo",
+"dissertativo-argumentativo",
+"expositivo"
+],
+"c": 3,
+"e": "Dissertativo-argumentativo: apresenta uma tese e a sustenta com argumentos. O expositivo explica um assunto sem defender opinião."
+},
+{
+"nv": 2,
+"p": "O gênero que relata um fato recente, de forma objetiva, dizendo o quê, quem, quando e onde, é",
+"o": [
+"a crônica",
+"a notícia",
+"o artigo de opinião",
+"o manual de instruções",
+"o poema"
+],
+"c": 1,
+"e": "A notícia informa um fato recente com objetividade. A crônica parte do cotidiano com tom pessoal; o artigo de opinião defende uma tese."
+},
+{
+"nv": 2,
+"p": "Em 'O supervisor conversou com os recenseadores e lhes entregou os mapas', o pronome 'lhes' refere-se",
+"o": [
+"aos recenseadores",
+"ao supervisor",
+"aos mapas",
+"aos produtores",
+"à conversa"
+],
+"c": 0,
+"e": "Quem recebeu os mapas? Os recenseadores. 'Lhes' retoma 'os recenseadores' (entregou os mapas A eles)."
+},
+{
+"nv": 3,
+"p": "'O censo ajuda a planejar escolas, postos de saúde e estradas.' A alternativa que REDUZ indevidamente a informação é:",
+"o": [
+"O censo contribui para o planejamento de serviços públicos.",
+"O censo serve apenas para planejar escolas.",
+"O censo ajuda a planejar estradas.",
+"Escolas e postos de saúde podem ser planejados com dados do censo.",
+"O planejamento de estradas pode usar o censo."
+],
+"c": 1,
+"e": "'Apenas escolas' reduz o que o texto diz (escolas, postos e estradas). Desconfie de 'apenas', 'só', 'sempre' e 'nunca'."
 }
 ]
 }

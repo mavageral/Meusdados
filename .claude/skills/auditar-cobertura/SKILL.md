@@ -20,7 +20,7 @@ Objetivo: nenhuma informação cobrável da apostila pode ficar fora do curso.
 3. **Ensinar o que falta**, sempre com a página entre parênteses e sem inventar nada além da apostila:
    - na aula certa (`conteudo/trilha-ibge/tecnicos-*.json`), um bloco curto "Detalhes que caem: …" e um item no `resumo`;
    - um cartão em `frases-apostila.json` quando o fato for decoreba: número, data, sigla ou termo. Use 4 distratores plausíveis e diferentes da resposta;
-   - questão nova só em blocos de 5, para a aula ficar com 5, 10 ou 15 (cada tentativa usa a rodada seguinte de 5).
+   - questão nova só em blocos de 5, para a aula ficar com 5, 10, 15 ou 20 (cada tentativa usa a rodada seguinte de 5).
 4. **Embutir e conferir:**
    - `python3 -I ferramentas/embutir-trilha.py`, que valida o formato;
    - de novo o auditor, até chegar a "lacunas novas: 0";

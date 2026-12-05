@@ -196,6 +196,71 @@
 ],
 "c": 4,
 "e": "As quatro condições precisam ser atendidas ao mesmo tempo. Sem o mesmo pessoal, cada área é um estabelecimento."
+},
+{
+"nv": 2,
+"p": "Complete: 'O estabelecimento cuja área se estende por mais de um setor censitário será recenseado no setor onde estiver a ___; na inexistência dela, no setor com a ___.'",
+"o": [
+"sede / maior parte de suas terras",
+"porteira / estrada principal",
+"residência do supervisor / menor área",
+"lavoura principal / maior produção",
+"entrada / maior número de animais"
+],
+"c": 0,
+"e": "Regra da p. 61: vale o setor da sede; sem sede, o setor com a maior parte das terras."
+},
+{
+"nv": 2,
+"p": "Áreas não contínuas de um mesmo produtor formam um único estabelecimento se:\nI. estiverem situadas no mesmo município;\nII. utilizarem os mesmos recursos técnicos;\nIII. utilizarem os mesmos recursos humanos;\nIV. estiverem subordinadas a uma única administração.\nQuantas dessas condições precisam ser atendidas?",
+"o": [
+"apenas uma delas",
+"pelo menos duas",
+"pelo menos três",
+"todas as quatro, ao mesmo tempo",
+"apenas I e IV"
+],
+"c": 3,
+"e": "A apostila exige as quatro condições simultaneamente (p. 61). Se qualquer uma falhar, a área é outro estabelecimento (p. 62)."
+},
+{
+"nv": 3,
+"p": "Julgue as afirmativas como verdadeiras (V) ou falsas (F).\n( ) Rios, estradas ou ferrovias que cortam as terras de um estabelecimento caracterizam descontinuidade da área.\n( ) Na ausência de sede, o estabelecimento é recenseado no setor com a maior parte das terras.\n( ) Áreas totalmente localizadas em municípios diferentes são estabelecimentos diferentes.\n( ) Nessas situações entre municípios, o Recenseador deve contatar o supervisor.\nA sequência correta é",
+"o": [
+"V, V, V, V",
+"F, V, V, V",
+"F, F, V, V",
+"V, V, F, V",
+"F, V, F, F"
+],
+"c": 1,
+"e": "A 1ª é falsa: rios, estradas e ferrovias NÃO caracterizam descontinuidade (p. 62). As outras estão nas p. 61 a 63."
+},
+{
+"nv": 2,
+"p": "Complete: 'Sede é o local destinado à administração dos trabalhos do estabelecimento, desde que esteja localizada ___.'",
+"o": [
+"na cidade mais próxima",
+"no posto censitário",
+"no mesmo setor do supervisor",
+"em qualquer lugar escolhido pelo produtor",
+"na área do estabelecimento"
+],
+"c": 4,
+"e": "Definição da p. 61. Em muitos casos, a sede é a própria residência do produtor."
+},
+{
+"nv": 2,
+"p": "Quando pelo menos uma área não contínua estiver situada em mais de um município, cada área deve ser analisada individualmente, considerando",
+"o": [
+"o município com mais habitantes",
+"a localização da sede ou, na falta dela, a maior parte das terras",
+"a preferência do produtor",
+"o setor do Recenseador que chegar primeiro",
+"o município com o maior número de estabelecimentos"
+],
+"c": 1,
+"e": "Situação 2 da p. 62: analisa-se cada área pela sede ou, sem sede, pela maior parte das terras."
 }
 ],
 "t03": [
@@ -263,6 +328,71 @@
 ],
 "c": 3,
 "e": "Na produção coletiva, preenche-se apenas um questionário; na produção individual, um por família (p. 66)."
+},
+{
+"nv": 2,
+"p": "Sobre propriedade rural e estabelecimento agropecuário, analise as afirmativas.\nI. Nem toda propriedade rural é um estabelecimento agropecuário.\nII. Uma única propriedade rural pode ter mais de um estabelecimento agropecuário.\nIII. Mais de uma propriedade rural nunca pode formar um único estabelecimento.\nEstá correto o que se afirma em",
+"o": [
+"I, apenas",
+"II, apenas",
+"I e II, apenas",
+"II e III, apenas",
+"I, II e III"
+],
+"c": 2,
+"e": "I e II estão na p. 60. III é falsa: um mesmo produtor que explora áreas de diferentes proprietários (aluguel, parceria, comodato) pode formar um único estabelecimento."
+},
+{
+"nv": 3,
+"p": "Julgue se cada estabelecimento deve ser recenseado mesmo sem produção no período de referência: verdadeiro (V) ou falso (F).\n( ) Estabelecimento novo, com pés em idade não produtiva.\n( ) Estabelecimento com perda de produção por razões climáticas.\n( ) Estabelecimento que iniciou a exploração no período.\n( ) Sítio só de lazer, sem atividade agropecuária.\nA sequência correta é",
+"o": [
+"V, V, V, V",
+"V, F, V, F",
+"F, V, V, F",
+"V, V, V, F",
+"V, V, F, F"
+],
+"c": 3,
+"e": "As três primeiras devem ser recenseadas, com o motivo da falta de produção no campo Observações (p. 65 e 66). O sítio de lazer não é estabelecimento agropecuário (p. 60)."
+},
+{
+"nv": 1,
+"p": "Complete com o termo definido na apostila: '___: divisão de bens, de herança ou de lucros.'",
+"o": [
+"Sucessão",
+"Litígio",
+"Partilha",
+"Comodato",
+"Arrendamento"
+],
+"c": 2,
+"e": "Partilha é a divisão de bens (p. 65). Sucessão é a transmissão de bens após a morte; litígio é disputa judicial."
+},
+{
+"nv": 2,
+"p": "Analise as afirmativas.\nI. Em estabelecimento pertencente a indústria, o Censo Agro investiga somente a parte ligada à atividade agropecuária, florestal e aquícola.\nII. Produção, vendas, trabalhadores e salários da atividade industrial são coletados por outras pesquisas do IBGE.\nIII. No confinamento de gado (boitel), os animais de terceiros são contados nos estabelecimentos dos respectivos proprietários.\nEstá correto o que se afirma em",
+"o": [
+"I, apenas",
+"II, apenas",
+"I e II, apenas",
+"II e III, apenas",
+"I, II e III"
+],
+"c": 4,
+"e": "As três estão na p. 59."
+},
+{
+"nv": 2,
+"p": "Mais de uma propriedade rural pode formar um único estabelecimento agropecuário quando",
+"o": [
+"um mesmo produtor explora áreas de diferentes proprietários, por aluguel, parceria, comodato ou outra forma, formando uma mesma unidade de produção",
+"as propriedades são vizinhas, ainda que exploradas por produtores diferentes",
+"os proprietários são da mesma família, mesmo sem produção",
+"as propriedades ficam no mesmo setor censitário",
+"o supervisor decide juntar as áreas"
+],
+"c": 0,
+"e": "Na p. 60: o que une as áreas é o mesmo produtor explorando-as como uma só unidade de produção."
 }
 ],
 "t04": [
@@ -330,6 +460,71 @@
 ],
 "c": 4,
 "e": "Quando ocorre o caso de produtor sem área, registra-se a atividade e aplica-se o questionário (p. 57)."
+},
+{
+"nv": 2,
+"p": "Complete: 'A data de referência indica o ___ ao qual determinadas informações devem se referir; o período de referência corresponde ao ___ considerado para o levantamento.'",
+"o": [
+"intervalo de tempo / momento específico",
+"dia da entrevista / mês da coleta",
+"ano da coleta / dia da entrevista",
+"momento específico / intervalo de tempo",
+"prazo final / prazo inicial"
+],
+"c": 3,
+"e": "Definições da p. 51: data = momento específico; período = intervalo de tempo."
+},
+{
+"nv": 2,
+"p": "São exemplos de produtor sem área citados na apostila:\nI. produtor de mel que instala colmeias em matas ou em áreas de outros estabelecimentos;\nII. extrativista que coleta babaçu, castanha-do-brasil, látex ou lenha;\nIII. produtor que trabalhou em vazantes de rios, mas na data de referência não ocupava mais a área;\nIV. morador que mantém horta apenas para lazer.\nEstá correto o que se afirma em",
+"o": [
+"I e II, apenas",
+"I, II e III, apenas",
+"II, III e IV, apenas",
+"I, III e IV, apenas",
+"I, II, III e IV"
+],
+"c": 1,
+"e": "I, II e III estão na p. 57. A horta só de lazer não é atividade recenseável (p. 52)."
+},
+{
+"nv": 3,
+"p": "Julgue as afirmativas sobre produtores sem área como verdadeiras (V) ou falsas (F).\n( ) Basta anotar a atividade; não se aplica questionário.\n( ) A atividade desenvolvida pelo produtor deve ser registrada.\n( ) No caso de quem arrendou e saiu antes da data de referência, assinala-se no questionário o item que identifica o produtor sem área.\n( ) Produtor sem área é apenas quem nunca teve terra.\nA sequência correta é",
+"o": [
+"V, V, V, F",
+"F, F, V, V",
+"F, V, V, F",
+"F, V, F, F",
+"V, F, V, F"
+],
+"c": 2,
+"e": "Registra-se a atividade E aplica-se o questionário (p. 57). O caso do Sr. Jorge está na p. 58. Quem produziu em terra própria, arrendada ou em comodato e saiu antes da data de referência também é produtor sem área."
+},
+{
+"nv": 2,
+"p": "Segundo a apostila, as atividades dos produtores sem área são",
+"o": [
+"atividades industriais",
+"atividades proibidas por lei",
+"atividades sem finalidade de venda ou subsistência",
+"atividades só de lazer",
+"atividades eventuais que dependem da melhor época para ocorrer"
+],
+"c": 4,
+"e": "Na p. 57: 'Estas são atividades eventuais que dependem da melhor época para ocorrer.'"
+},
+{
+"nv": 2,
+"p": "Na data de referência, um produtor tinha 30 bois. Poucos dias depois, vendeu 10. O efetivo de bois a registrar é",
+"o": [
+"20",
+"30",
+"40",
+"10",
+"nenhum, pois houve venda"
+],
+"c": 1,
+"e": "As informações consideram a situação existente na DATA de referência (p. 51): havia 30 bois."
 }
 ],
 "t05": [
@@ -397,6 +592,71 @@
 ],
 "c": 4,
 "e": "Apenas 67,1% falam português no domicílio, por isso muitas vezes é preciso guia institucional e/ou guia-intérprete (p. 42)."
+},
+{
+"nv": 2,
+"p": "Sobre os Povos e Comunidades Tradicionais (PCTs), analise as afirmativas.\nI. São grupos culturalmente diferenciados e que se reconhecem como tais.\nII. Possuem formas próprias de organização social.\nIII. Ocupam e usam territórios e recursos naturais como condição para sua reprodução cultural, social, religiosa, ancestral e econômica.\nEstá correto o que se afirma em",
+"o": [
+"I, apenas",
+"II, apenas",
+"I e II, apenas",
+"II e III, apenas",
+"I, II e III"
+],
+"c": 4,
+"e": "As três fazem parte da definição da p. 39."
+},
+{
+"nv": 3,
+"p": "Julgue as afirmativas como verdadeiras (V) ou falsas (F).\n( ) Uma mesma pessoa pode se reconhecer como pertencente a mais de uma comunidade tradicional.\n( ) O pertencimento étnico é autodeclaratório.\n( ) O Recenseador deve corrigir a declaração quando achar que ela não combina com o informante.\n( ) Uma AIO pode ser maior que um setor e cobrir até um município inteiro.\nA sequência correta é",
+"o": [
+"V, V, V, V",
+"V, F, F, V",
+"V, V, F, V",
+"F, V, F, V",
+"V, V, F, F"
+],
+"c": 2,
+"e": "Registra-se o que o informante declara, sem questionamentos, julgamentos ou correções (p. 40). AIOs não seguem a setorização (p. 41)."
+},
+{
+"nv": 2,
+"p": "Complete: 'As áreas de Povos e Comunidades Tradicionais organizam-se em três categorias: territórios oficialmente reconhecidos pelo Estado brasileiro, ___ e ___.'",
+"o": [
+"setores urbanos / massas d'água",
+"agrovilas / quartéis",
+"municípios / distritos",
+"agrupamentos identificados pelo IBGE / áreas delimitadas para fins da operação censitária (AIOs)",
+"reservas particulares / fazendas"
+],
+"c": 3,
+"e": "Tabela da p. 40."
+},
+{
+"nv": 2,
+"p": "São exemplos de povos e comunidades tradicionais citados na apostila:\nI. Caiçaras;\nII. Vazanteiros;\nIII. Retireiros;\nIV. Cooperativas agrícolas.\nEstá correto o que se afirma em",
+"o": [
+"I e II, apenas",
+"I, II e III, apenas",
+"II, III e IV, apenas",
+"I, III e IV, apenas",
+"I, II, III e IV"
+],
+"c": 1,
+"e": "Caiçaras, vazanteiros e retireiros estão na lista das p. 39 e 40. Cooperativa é forma de organização econômica, não povo tradicional."
+},
+{
+"nv": 2,
+"p": "Complete: 'A indicação do guia institucional e/ou guia-intérprete é feita com apoio da ___ e da ___.'",
+"o": [
+"FUNAI / SESAI",
+"FAO / OIT",
+"ECT / SES",
+"CNQ / CEQ",
+"ACR / ACS"
+],
+"c": 0,
+"e": "Fundação Nacional dos Povos Indígenas (FUNAI) e Secretaria Especial de Saúde Indígena (SESAI), p. 42."
 }
 ],
 "t06": [
@@ -464,6 +724,71 @@
 ],
 "c": 4,
 "e": "São esses três os mais trabalhados; em algumas realidades pode haver estabelecimentos também em áreas urbanas de alta densidade (p. 35)."
+},
+{
+"nv": 2,
+"p": "Analise as afirmativas.\nI. A situação classifica o setor em urbano ou rural, conforme a forma de ocupação do espaço.\nII. O tipo considera características específicas, como restrições de acesso ou procedimentos diferenciados.\nIII. Setores de tipos especiais só são visitados no Censo Agro se tiverem produção agropecuária, florestal ou aquícola.\nEstá correto o que se afirma em",
+"o": [
+"I, apenas",
+"II, apenas",
+"I e II, apenas",
+"II e III, apenas",
+"I, II e III"
+],
+"c": 4,
+"e": "As três estão nas p. 35 e 36."
+},
+{
+"nv": 2,
+"p": "Complete: 'No aglomerado rural, os domicílios ficam normalmente distantes entre si não mais que ___ e separados da franja das cidades e vilas por mais de ___.'",
+"o": [
+"100 m / 5 km",
+"1 km / 50 m",
+"50 m / 1 km",
+"500 m / 10 km",
+"50 m / 10 km"
+],
+"c": 2,
+"e": "Quadro da p. 36: até 50 m entre domicílios e mais de 1 km da franja das cidades (exceto núcleos urbanos)."
+},
+{
+"nv": 3,
+"p": "Julgue as afirmativas como verdadeiras (V) ou falsas (F).\n( ) Quartel e base militar: pelo menos 50 habitantes permanentes residindo há mais de um ano.\n( ) Agrupamento quilombola: 15 ou mais indivíduos autodeclarados quilombolas.\n( ) Alojamento/acampamento: no mínimo 10 habitantes.\n( ) Setor com baixo patamar domiciliar: baixa quantidade de domicílios ou nenhum identificado.\nA sequência correta é",
+"o": [
+"V, V, V, V",
+"V, F, F, V",
+"F, V, F, V",
+"V, V, F, V",
+"V, V, F, F"
+],
+"c": 3,
+"e": "Alojamento/acampamento exige no mínimo 50 habitantes residindo há mais de um ano (p. 37). As outras estão nas p. 37 e 38."
+},
+{
+"nv": 1,
+"p": "O termo popular 'orfanato' foi substituído, nas instituições e políticas públicas, por",
+"o": [
+"Instituição de Longa Permanência para Idosos (ILPI)",
+"Instituição de Acolhimento de Crianças e Adolescentes (IACA)",
+"Agrupamento Indígena",
+"Alojamento",
+"Agrovila"
+],
+"c": 1,
+"e": "Na p. 38: asilo → ILPI; orfanato → IACA."
+},
+{
+"nv": 2,
+"p": "Área urbana com processos de expansão urbana e áreas verdes desabitadas é classificada como",
+"o": [
+"área urbana de alta densidade de edificações",
+"núcleo urbano",
+"aglomerado rural",
+"área urbana de baixa densidade de edificações",
+"massa d'água"
+],
+"c": 3,
+"e": "Quadro da p. 36. Esses setores urbanos de baixa densidade estão entre os mais trabalhados no Censo Agro (p. 35)."
 }
 ],
 "t07": [
@@ -531,6 +856,71 @@
 ],
 "c": 2,
 "e": "A escala ajuda a calcular distâncias e planejar o deslocamento, principalmente a pé (p. 26)."
+},
+{
+"nv": 2,
+"p": "Sobre a interpretação de imagens de satélite, julgue como verdadeiras (V) ou falsas (F).\n( ) Forma: rotatórias aparecem como círculos.\n( ) Tamanho: galpões aparecem maiores que casas.\n( ) Cores: telhados aparecem sempre em azul.\n( ) Localização: estradas podem acompanhar rios.\nA sequência correta é",
+"o": [
+"V, V, V, V",
+"V, F, F, V",
+"F, V, F, V",
+"V, V, F, F",
+"V, V, F, V"
+],
+"c": 4,
+"e": "Telhados aparecem em vermelho, laranja, cinza ou branco; pastagem, em tons de verde (p. 26 e 27)."
+},
+{
+"nv": 1,
+"p": "Complete: 'A ___ apresenta símbolos ou referências a elementos do mapa por meio de cores e estilos de representação gráfica.'",
+"o": [
+"escala",
+"legenda",
+"rosa dos ventos",
+"imagem de satélite",
+"descritivo"
+],
+"c": 1,
+"e": "Definição de legenda (p. 23). Nunca interprete um símbolo sem consultá-la (p. 24)."
+},
+{
+"nv": 2,
+"p": "Sobre a navegação em campo, analise as afirmativas.\nI. Em áreas rurais, envolve grandes distâncias e baixa densidade de ocupação.\nII. O mapa e o descritivo devem ser usados durante todo o trabalho de campo.\nIII. Com o GPS do DMC, o mapa em papel pode ser deixado de lado.\nEstá correto o que se afirma em",
+"o": [
+"I, apenas",
+"II, apenas",
+"I e II, apenas",
+"II e III, apenas",
+"I, II e III"
+],
+"c": 2,
+"e": "I e II estão na p. 23. III é falsa: confiar só no GPS ou deixar o mapa em papel é erro (p. 50)."
+},
+{
+"nv": 2,
+"p": "Num mapa na escala 1:50.000, um caminho mede 7 cm. No terreno, ele tem",
+"o": [
+"350 m",
+"3,5 km",
+"35 km",
+"7 km",
+"0,35 km"
+],
+"c": 1,
+"e": "7 × 50.000 = 350.000 cm = 3.500 m = 3,5 km. Mesmo raciocínio do exemplo da p. 25."
+},
+{
+"nv": 1,
+"p": "Segundo a apostila, a imagem de satélite ou orbital é",
+"o": [
+"a imagem real do terreno vista de cima",
+"um desenho feito à mão pelo Recenseador",
+"uma tabela de coordenadas",
+"o texto com os limites do setor",
+"a lista prévia de endereços"
+],
+"c": 0,
+"e": "Definição da p. 26. Compará-la com o que se vê no campo ajuda na orientação."
 }
 ],
 "t08": [
@@ -598,6 +988,71 @@
 ],
 "c": 0,
 "e": "Linhas secas podem representar uma distância fixa a partir de um elemento visível no terreno, como a faixa de 10 km ao norte de um rio (p. 29)."
+},
+{
+"nv": 2,
+"p": "Sobre os delimitadores de setor, julgue como verdadeiras (V) ou falsas (F).\n( ) Rodovias e estradas só servem de limite se forem asfaltadas.\n( ) Caminhos, ramais e acessos também são usados como limite.\n( ) Corpos hídricos facilitam identificar o limite entre setores.\n( ) Linhas secas estão sempre materializadas no terreno.\nA sequência correta é",
+"o": [
+"F, V, V, F",
+"V, V, V, F",
+"F, V, F, F",
+"F, F, V, V",
+"V, F, V, F"
+],
+"c": 0,
+"e": "Estradas valem asfaltadas ou não; linhas secas NÃO estão materializadas no terreno (p. 29)."
+},
+{
+"nv": 2,
+"p": "São partes do descritivo do setor:\nI. ponto inicial e ponto final;\nII. descrição do perímetro;\nIII. setores a serem excluídos;\nIV. lista de produtores do setor.\nEstá correto o que se afirma em",
+"o": [
+"I e II, apenas",
+"I, II e III, apenas",
+"II, III e IV, apenas",
+"I, III e IV, apenas",
+"I, II, III e IV"
+],
+"c": 1,
+"e": "As cinco partes (p. 28 a 31): ponto inicial e final; perímetro; setores a serem excluídos; estruturas territoriais não setorizadas; acessibilidade e observações. Lista de produtores não é uma delas."
+},
+{
+"nv": 2,
+"p": "Complete: 'A correta observação do perímetro do setor garante que o Recenseador não ___ a área de coleta de outro setor nem ___ parte da área sob sua responsabilidade.'",
+"o": [
+"visite / registre",
+"altere / amplie",
+"mapeie / divida",
+"invada / omita",
+"exclua / duplique"
+],
+"c": 3,
+"e": "Frase da p. 30. Lembre: o Recenseador não pode alterar o perímetro em hipótese alguma."
+},
+{
+"nv": 2,
+"p": "Dentro do seu setor rural há um setor urbano listado em 'Setores a serem excluídos'. O Recenseador deve",
+"o": [
+"coletar ali normalmente, por estar dentro do perímetro",
+"coletar apenas os estabelecimentos agropecuários desse setor",
+"não realizar a coleta ali, pois outro Recenseador será o responsável",
+"pedir ao produtor que decida",
+"juntar os dois setores no DMC"
+],
+"c": 2,
+"e": "Na p. 30: setores contidos no seu perímetro e listados como excluídos não são de sua responsabilidade."
+},
+{
+"nv": 2,
+"p": "Sobre o item 'Acessibilidade e Observações', analise as afirmativas.\nI. Registra informações sobre o acesso e o percurso do setor.\nII. Acesso fluvial pode exigir embarcação e aumentar o tempo de deslocamento.\nIII. Essas situações exigem planejamento logístico prévio junto à supervisão.\nEstá correto o que se afirma em",
+"o": [
+"I, apenas",
+"II, apenas",
+"I e II, apenas",
+"II e III, apenas",
+"I, II e III"
+],
+"c": 4,
+"e": "As três estão na p. 31."
 }
 ],
 "t09": [
@@ -665,6 +1120,71 @@
 ],
 "c": 3,
 "e": "Como componente do endereço, a coordenada deve representar o ponto de acesso à unidade (p. 49)."
+},
+{
+"nv": 1,
+"p": "Complete: 'A latitude vai de 0° a ___ e pode ser ___; a longitude vai de 0° a ___ e pode ser Leste ou Oeste.'",
+"o": [
+"180° / Leste ou Oeste / 90°",
+"90° / Norte ou Sul / 180°",
+"90° / Leste ou Oeste / 360°",
+"45° / Norte ou Sul / 90°",
+"360° / Norte ou Sul / 180°"
+],
+"c": 1,
+"e": "Quadro da p. 48: latitude, a partir do Equador, de 0° a 90°, Norte ou Sul; longitude, a partir de Greenwich, de 0° a 180°, Leste ou Oeste."
+},
+{
+"nv": 3,
+"p": "Julgue as afirmativas como verdadeiras (V) ou falsas (F).\n( ) Latitude −22,326 indica ponto ao sul do Equador.\n( ) Longitude −42,669 indica ponto a leste de Greenwich.\n( ) Na grade, a latitude é lida na linha horizontal que corta o ponto.\n( ) Em áreas rurais, a captura é automática, sem o Recenseador se posicionar.\nA sequência correta é",
+"o": [
+"V, V, V, F",
+"F, F, V, F",
+"V, F, F, F",
+"V, F, V, F",
+"V, F, V, V"
+],
+"c": 3,
+"e": "Longitude negativa é a OESTE de Greenwich (p. 49). Nas áreas rurais, a captura é manual, com o Recenseador posicionado no local correto (p. 49)."
+},
+{
+"nv": 2,
+"p": "A localização precisa das coordenadas é importante para:\nI. a visualização correta dos endereços no DMC;\nII. a qualificação das informações registradas nos bancos de dados do IBGE;\nIII. dispensar o uso do mapa em papel.\nEstá correto o que se afirma em",
+"o": [
+"I, apenas",
+"II, apenas",
+"I e II, apenas",
+"II e III, apenas",
+"I, II e III"
+],
+"c": 2,
+"e": "I e II estão na p. 49. III é falsa: deixar o mapa em papel é erro (p. 50)."
+},
+{
+"nv": 2,
+"p": "A sede de um estabelecimento fica a 2 km da porteira da propriedade. A coordenada geográfica do estabelecimento deve ser capturada, de preferência,",
+"o": [
+"na porteira da propriedade",
+"no meio da lavoura",
+"no posto censitário",
+"em qualquer ponto do setor",
+"na entrada da edificação que representa a sede"
+],
+"c": 4,
+"e": "As coordenadas representam o ponto de acesso à unidade; o local ideal é a entrada da edificação da sede, caso haja (p. 49)."
+},
+{
+"nv": 1,
+"p": "O sistema de linhas imaginárias criado para localizar qualquer ponto da superfície da Terra é o",
+"o": [
+"sistema de escala gráfica",
+"Sistema de Coordenadas Geográficas",
+"geocódigo",
+"sistema de rosa dos ventos",
+"CNEFE"
+],
+"c": 1,
+"e": "Na p. 48: o Sistema de Coordenadas Geográficas localiza pontos por dois valores, latitude e longitude."
 }
 ],
 "t10": [
@@ -732,6 +1252,71 @@
 ],
 "c": 3,
 "e": "É ponto de referência: descreve um ponto fixo e visível com expressão de posição ('em frente a') (p. 47)."
+},
+{
+"nv": 2,
+"p": "São componentes do endereço no padrão CNEFE:\nI. logradouro;\nII. localidade;\nIII. nome do proprietário;\nIV. coordenadas geográficas.\nEstá correto o que se afirma em",
+"o": [
+"I e II, apenas",
+"I, II e III, apenas",
+"II, III e IV, apenas",
+"I, II e IV, apenas",
+"I, II, III e IV"
+],
+"c": 3,
+"e": "Componentes (p. 43): logradouro, localidade, CEP, número e modificador, complemento, ponto de referência e coordenadas. Identificar pessoas no endereço fere o sigilo (p. 47)."
+},
+{
+"nv": 2,
+"p": "Sobre o logradouro, julgue como verdadeiras (V) ou falsas (F).\n( ) Deve ser registrado preferencialmente com o nome oficial, sem omissões e sem abreviações.\n( ) Pode ser estrada, rodovia, travessa, acesso ou até um rio.\n( ) Sem nome oficial, o campo fica em branco.\n( ) 'Rod. BR 101' é a forma recomendada.\nA sequência correta é",
+"o": [
+"V, V, F, F",
+"V, V, V, F",
+"V, F, F, F",
+"F, V, F, F",
+"V, V, F, V"
+],
+"c": 0,
+"e": "Sem nome oficial, usa-se o nome localmente reconhecido; e não se abrevia: 'Rodovia BR 101' (p. 44)."
+},
+{
+"nv": 1,
+"p": "O CEP é um conjunto numérico de",
+"o": [
+"seis dígitos",
+"sete dígitos",
+"oito dígitos",
+"nove dígitos",
+"dez dígitos"
+],
+"c": 2,
+"e": "Na p. 45: o CEP, mantido pelos Correios (ECT), tem oito dígitos."
+},
+{
+"nv": 2,
+"p": "No endereço, o modificador",
+"o": [
+"substitui o logradouro quando ele não tem nome",
+"é o nome do povoado",
+"identifica o morador da casa",
+"é sempre obrigatório",
+"é alfanumérico, associado ao número, e serve para diferenciar posições com a mesma numeração ou acrescentar informação"
+],
+"c": 4,
+"e": "Definição da p. 46. Exemplo: 'Rodovia BR-101, 6 Km': '6' é o número e 'Km' é o modificador (p. 47)."
+},
+{
+"nv": 2,
+"p": "Sobre o ponto de referência, é correto afirmar que ele",
+"o": [
+"pode citar o nome do morador para facilitar",
+"deve indicar pontos fixos e estáveis, de fácil visualização, sem uso redundante",
+"é obrigatório em todos os endereços",
+"pode indicar objetos móveis, como um carro estacionado",
+"substitui o logradouro"
+],
+"c": 1,
+"e": "Nas p. 46 e 47: pontos fixos e estáveis ('ao lado da igreja'); obrigatório só quando não há número ou complemento; nunca identificar pessoas."
 }
 ],
 "t11": [
@@ -799,6 +1384,71 @@
 ],
 "c": 4,
 "e": "Os quesitos citados são de identificação, localização, produtor, produção, área e uso das terras. Renda de vizinhos não é quesito."
+},
+{
+"nv": 2,
+"p": "No DMC, o Recenseador pode acessar:\nI. o Mapa do Setor Censitário digital;\nII. a Lista de Endereços;\nIII. os questionários;\nIV. o Mapa Municipal Estatístico fixado no posto.\nEstá correto o que se afirma em",
+"o": [
+"I e II, apenas",
+"II e III, apenas",
+"I, II e III, apenas",
+"I e IV, apenas",
+"I, II, III e IV"
+],
+"c": 2,
+"e": "O DMC traz o mapa digital, a lista de endereços e os questionários (p. 21). O MME fica fixado no posto de coleta (p. 20)."
+},
+{
+"nv": 2,
+"p": "Sobre o Mapa Municipal Estatístico (MME), julgue como verdadeiras (V) ou falsas (F).\n( ) Traz a visão geral de todos os setores do município e suas vias de acesso.\n( ) Fica fixado no posto de coleta.\n( ) Serve para planejar a chegada ao setor.\n( ) Substitui o Descritivo do setor.\nA sequência correta é",
+"o": [
+"V, F, V, F",
+"V, V, F, F",
+"F, V, V, F",
+"V, V, V, F",
+"V, V, V, V"
+],
+"c": 3,
+"e": "As três primeiras estão na p. 20. O descritivo continua necessário para confirmar o perímetro do setor."
+},
+{
+"nv": 1,
+"p": "Complete: 'O ___ é um texto com informações que definem todo o contorno do setor e deve ser consultado sempre que for preciso confirmar o perímetro.'",
+"o": [
+"Mapa Municipal Estatístico",
+"Manual do Recenseador",
+"questionário",
+"geocódigo",
+"Descritivo do setor"
+],
+"c": 4,
+"e": "Definição da p. 20."
+},
+{
+"nv": 2,
+"p": "Observar os limites do setor e garantir que ele seja totalmente percorrido é responsabilidade",
+"o": [
+"somente do ACR",
+"do Recenseador, com a ajuda do seu Agente Censitário Supervisor",
+"do Assistente Operacional Regional",
+"do produtor",
+"do Centro Estadual de Qualidade"
+],
+"c": 1,
+"e": "Nota da p. 20."
+},
+{
+"nv": 2,
+"p": "Um endereço da lista prévia não é encontrado em campo. O Recenseador deve",
+"o": [
+"excluí-lo da lista de endereços",
+"mantê-lo, pois veio de pesquisa anterior",
+"criar outro endereço parecido",
+"pedir ao vizinho que responda por ele",
+"registrar a coordenada do posto"
+],
+"c": 0,
+"e": "Atualização da lista (p. 21): confirmar os que existem, incluir os novos e excluir os não encontrados em campo."
 }
 ],
 "t12": [
@@ -931,6 +1581,71 @@
 ],
 "c": 4,
 "e": "Na apostila (p. 15), o Analista Censitário Estadual tem nível superior, supervisiona a qualidade dos dados na Unidade da Federação e coordena os Agentes Censitários de Qualidade (ACQ)."
+},
+{
+"nv": 1,
+"p": "Complete: 'A estrutura permanente do IBGE é distribuída na ___, onde estão as diretorias e coordenações-gerais, e nas ___, ambas ligadas diretamente à presidência.'",
+"o": [
+"Agência municipal / Postos censitários",
+"CNQ / CEQ",
+"Sede / Agências municipais",
+"Sede / Superintendências Estaduais (SES)",
+"Superintendência do DF / Prefeituras"
+],
+"c": 3,
+"e": "Definição da p. 12."
+},
+{
+"nv": 2,
+"p": "Sobre os centros de qualidade, analise as afirmativas.\nI. O CNQ é vinculado à Sede e orienta o trabalho dos CEQ.\nII. O CNQ é composto por Analistas Censitários Nacionais e Agentes Censitários de Qualidade, servidores temporários.\nIII. O CEQ é vinculado às Superintendências Estaduais.\nIV. O CEQ monitora a qualidade dos dados em nível nacional.\nEstá correto o que se afirma em",
+"o": [
+"I e II, apenas",
+"I, II e III, apenas",
+"II, III e IV, apenas",
+"I, III e IV, apenas",
+"I, II, III e IV"
+],
+"c": 1,
+"e": "I, II e III estão nas p. 12 e 13. IV é falsa: o CEQ atua em nível ESTADUAL; o nível nacional é do CNQ."
+},
+{
+"nv": 3,
+"p": "Sobre o Agente Censitário Regional (ACR), julgue como verdadeiras (V) ou falsas (F).\n( ) Monitora a cobertura e o cronograma da coleta.\n( ) Gere e responde a alertas no sistema.\n( ) Soluciona pendências da Supervisão de Qualidade.\n( ) É subordinado ao Agente Censitário Supervisor (ACS).\nA sequência correta é",
+"o": [
+"V, V, V, V",
+"V, F, V, F",
+"F, V, V, F",
+"V, V, F, F",
+"V, V, V, F"
+],
+"c": 4,
+"e": "Na p. 16: o ACR é subordinado ao AOR e gerencia o trabalho dos ACS, e não o contrário."
+},
+{
+"nv": 2,
+"p": "NÃO faz parte da equipe do posto censitário, segundo a apostila:",
+"o": [
+"o Analista Censitário Estadual",
+"o Assistente Operacional Regional (AOR)",
+"o Agente Censitário de Informática (ACI)",
+"o Agente Censitário Supervisor (ACS)",
+"o Recenseador"
+],
+"c": 0,
+"e": "A equipe do posto (p. 13) tem AOR, ACA, ACI, ACR, ACS e Recenseador. O Analista Censitário Estadual atua no CEQ (p. 15)."
+},
+{
+"nv": 2,
+"p": "Complete: 'Além das tarefas específicas, todo agente censitário deverá ___, sempre que necessário, e ___ necessárias para a realização da operação censitária.'",
+"o": [
+"coletar dados / fiscalizar os produtores",
+"contratar Recenseadores / aprovar os questionários",
+"definir os setores / alterar os perímetros",
+"transmitir dados / emitir CEP",
+"ministrar treinamentos / apoiar nas demais tarefas administrativas"
+],
+"c": 4,
+"e": "Frase final do quadro de funções, p. 15."
 }
 ],
 "t13": [
@@ -998,6 +1713,71 @@
 ],
 "c": 2,
 "e": "Os limites do setor delimitam a área de coleta; não se registra nada fora da área designada (p. 33)."
+},
+{
+"nv": 2,
+"p": "Analise as afirmativas.\nI. Municípios são unidades federativas autônomas que dividem integralmente os estados.\nII. Distritos têm autonomia administrativa própria.\nIII. Distritos são criados por legislação municipal.\nEstá correto o que se afirma em",
+"o": [
+"I, apenas",
+"II, apenas",
+"I e III, apenas",
+"II e III, apenas",
+"I, II e III"
+],
+"c": 2,
+"e": "I e III estão na p. 32. II é falsa: os distritos não têm autonomia, pois estão subordinados ao governo municipal."
+},
+{
+"nv": 2,
+"p": "No geocódigo 51 04104 05 00 0016, '51' identifica ___ e '0016' identifica ___.",
+"o": [
+"o município / o distrito",
+"o estado / o setor",
+"o distrito / o subdistrito",
+"o setor / o estado",
+"o subdistrito / o município"
+],
+"c": 1,
+"e": "Tabela da p. 34: estado 51, município 04104, distrito 05, subdistrito 00, setor 0016."
+},
+{
+"nv": 3,
+"p": "Julgue as afirmativas como verdadeiras (V) ou falsas (F).\n( ) Existem aproximadamente 645 subdistritos no Brasil.\n( ) A maior parte dos municípios tem subdistritos.\n( ) Há municípios com distrito único.\n( ) O Distrito Federal é a UF onde se localiza a sede do Governo Federal.\nA sequência correta é",
+"o": [
+"V, F, V, V",
+"V, V, V, V",
+"F, F, V, V",
+"V, F, F, V",
+"V, V, F, F"
+],
+"c": 0,
+"e": "A maioria dos municípios NÃO possui subdistritos (p. 33). As outras estão nas p. 32 e 33."
+},
+{
+"nv": 2,
+"p": "Segundo a apostila, os setores censitários são planejados levando em conta",
+"o": [
+"apenas o número de habitantes",
+"a vontade das prefeituras",
+"o tamanho das propriedades maiores",
+"o número de Recenseadores aprovados no concurso",
+"a extensão territorial e o número de estabelecimentos, que influenciam a carga de trabalho, respeitando a divisão político-administrativa"
+],
+"c": 4,
+"e": "Na p. 33: os setores têm dimensões adequadas ao trabalho e respeitam a divisão político-administrativa."
+},
+{
+"nv": 1,
+"p": "Os estados são",
+"o": [
+"unidades sem autonomia, subordinadas aos municípios",
+"subdivisões dos distritos",
+"criados por lei municipal",
+"as unidades federativas autônomas de maior abrangência territorial",
+"áreas definidas pelo IBGE só para pesquisa"
+],
+"c": 3,
+"e": "Definição da p. 32."
 }
 ],
 "t14": [
@@ -1130,6 +1910,71 @@
 ],
 "c": 2,
 "e": "I e II estão na apostila (p. 6), com o planejamento de uma distribuição mais equilibrada dos recursos públicos. III é falsa: o censo produz estatísticas e as informações são confidenciais, não servem para fiscalizar ninguém."
+},
+{
+"nv": 1,
+"p": "Complete: 'As 27 Superintendências Estaduais e as 566 agências são vinculadas à ___ do Instituto e encarregadas do planejamento, da coordenação, da execução e do monitoramento das atividades do IBGE.'",
+"o": [
+"Presidência",
+"Diretoria de Pesquisas",
+"Superintendência do DF",
+"Prefeitura de cada capital",
+"FAO"
+],
+"c": 0,
+"e": "Na p. 5: as unidades da rede nacional são vinculadas à Presidência do Instituto. São 26 SES nas capitais e 1 no Distrito Federal."
+},
+{
+"nv": 2,
+"p": "Sobre os termos do nome do Censo, analise as afirmativas.\nI. Agropecuário refere-se à agricultura e à pecuária, ou seja, à produção vegetal e à criação de animais.\nII. Florestal inclui o cultivo, o manejo ou a exploração de florestas nativas ou plantadas e também o extrativismo florestal.\nIII. Aquícola refere-se apenas a seres cujo ciclo de vida se dá totalmente em meio aquático.\nEstá correto o que se afirma em",
+"o": [
+"I, apenas",
+"II, apenas",
+"I e II, apenas",
+"II e III, apenas",
+"I, II e III"
+],
+"c": 2,
+"e": "I e II estão na p. 7. III é falsa: o ciclo de vida se dá total OU PARCIALMENTE em meio aquático."
+},
+{
+"nv": 3,
+"p": "Sobre o estabelecimento agropecuário, julgue como verdadeiras (V) ou falsas (F).\n( ) Só é recenseado se estiver na área rural.\n( ) É recenseado independentemente do seu tamanho e da sua forma jurídica.\n( ) Sua produção pode ser para venda ou para subsistência.\n( ) Pode ser dedicado total ou parcialmente às atividades agropecuárias, florestais e aquícolas.\nA sequência correta é",
+"o": [
+"V, V, V, V",
+"F, V, F, V",
+"V, V, V, F",
+"F, V, V, V",
+"F, F, V, V"
+],
+"c": 3,
+"e": "Na p. 6: estabelecimento na área rural OU urbana também é recenseado. As outras três estão na mesma página."
+},
+{
+"nv": 2,
+"p": "Os resultados do Censo Agro permitem análises por recortes territoriais. São recortes citados na apostila:\nI. Unidades de Conservação;\nII. Terras Indígenas e Territórios Quilombolas oficialmente delimitados;\nIII. Biomas e Projetos de Assentamento;\nIV. bairros das capitais.\nEstá correto o que se afirma em",
+"o": [
+"I e II, apenas",
+"I, II e III, apenas",
+"II, III e IV, apenas",
+"I, III e IV, apenas",
+"I, II, III e IV"
+],
+"c": 1,
+"e": "I, II e III estão na p. 10. Bairros não aparecem na lista; os resultados são referidos ao nível dos municípios."
+},
+{
+"nv": 2,
+"p": "Segundo a apostila, o Pronaf fomenta o desenvolvimento sustentável do meio rural com o objetivo de",
+"o": [
+"substituir o Censo Agropecuário",
+"cadastrar imóveis para cobrança de impostos",
+"financiar apenas grandes produtores exportadores",
+"controlar os preços nos supermercados",
+"melhorar a qualidade de vida e fortalecer o exercício da cidadania dos agricultores familiares"
+],
+"c": 4,
+"e": "Quadro da p. 10: o Pronaf amplia a capacidade produtiva, gera empregos e aumenta a renda dos agricultores familiares."
 }
 ]
 }
