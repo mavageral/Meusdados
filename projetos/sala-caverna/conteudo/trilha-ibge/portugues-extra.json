@@ -135,17 +135,17 @@
 ],
 "p03": [
 {
-"nv": 1,
-"p": "Complete: 'Entre ___ e você não há segredo.'",
+"nv": 2,
+"p": "Ao se dirigir diretamente a um juiz, o recenseador pergunta: '___ pode me informar o endereço do sítio?'",
 "o": [
-"eu",
-"mim",
-"me",
-"comigo",
-"si"
+"Vossa Excelência",
+"Sua Excelência",
+"Vossa Magnificência",
+"Vossa Santidade",
+"Vossas Excelências"
 ],
-"c": 1,
-"e": "Depois de preposição (entre), usa-se o pronome oblíquo tônico: entre mim e você."
+"c": 0,
+"e": "Juízes recebem Excelência. Falando COM a pessoa, usa-se 'Vossa'; 'Sua' é para falar DELA. O verbo fica na 3ª pessoa ('pode')."
 },
 {
 "nv": 2,
@@ -254,32 +254,32 @@
 "e": "'Estreita' caracteriza o substantivo 'estrada': adjetivo. Sol é substantivo; cedo e muito são advérbios; para é preposição."
 },
 {
-"nv": 3,
-"p": "Em 'Estudou a apostila a fim de que pudesse passar na prova', a expressão 'a fim de que' exprime",
+"nv": 1,
+"p": "O plural de 'cidadão' e o de 'pão' são, respectivamente,",
 "o": [
-"causa",
-"consequência",
-"condição",
-"concessão",
-"finalidade"
+"cidadões / pães",
+"cidadãos / pães",
+"cidadães / pãos",
+"cidadãos / pãos",
+"cidadões / pões"
 ],
-"c": 4,
-"e": "'A fim de que' = para que: finalidade."
+"c": 1,
+"e": "Cidadão faz cidadãos; pão faz pães. Os substantivos em -ão têm plurais diferentes (mãos, pães, leões): na dúvida, lembre de um exemplo conhecido."
 }
 ],
 "p05": [
 {
 "nv": 1,
-"p": "Complete com a forma correta do verbo fazer: 'Ontem eu ___ o questionário.'",
+"p": "Está no modo imperativo a frase:",
 "o": [
-"fazi",
-"fiz",
-"fazei",
-"fez",
-"fazido"
+"Ele preencheu o questionário.",
+"Se ele preenchesse o questionário, terminaria cedo.",
+"Preencha o questionário com atenção.",
+"Preenchendo o questionário, ele saiu.",
+"Talvez ele preencha o questionário amanhã."
 ],
-"c": 1,
-"e": "Pretérito perfeito de fazer: eu fiz, ele fez."
+"c": 2,
+"e": "'Preencha' dá uma orientação: é imperativo. 'Preencheu' é indicativo; 'preenchesse' e 'talvez preencha' são subjuntivo; 'preenchendo' é gerúndio (forma nominal)."
 },
 {
 "nv": 2,
@@ -376,16 +376,16 @@
 },
 {
 "nv": 2,
-"p": "Em 'Eu ia dizer que...', as reticências indicam",
+"p": "O período 'O recenseador chegou, cumprimentou o produtor e começou a entrevista' tem quantas orações?",
 "o": [
-"uma pergunta direta",
-"interrupção ou suspensão do pensamento",
-"uma enumeração",
-"uma ordem enfática",
-"uma citação"
+"Uma",
+"Duas",
+"Três",
+"Quatro",
+"Nenhuma"
 ],
-"c": 1,
-"e": "Reticências marcam interrupção, hesitação ou suspensão do pensamento."
+"c": 2,
+"e": "Cada verbo forma uma oração: chegou, cumprimentou e começou. São três orações: é um período composto."
 },
 {
 "nv": 3,
@@ -497,16 +497,16 @@
 },
 {
 "nv": 2,
-"p": "Está escrita corretamente a palavra:",
+"p": "Está escrita de acordo com o Acordo Ortográfico a palavra:",
 "o": [
-"enxente",
-"chícara",
-"enchente",
-"xuveiro",
-"enxer"
+"microondas",
+"anti-social",
+"micro-ondas",
+"auto-escola",
+"infra-estrutura"
 ],
 "c": 2,
-"e": "Grafias corretas: enchente, xícara, chuveiro, encher."
+"e": "Prefixo terminado em vogal + mesma vogal pede hífen: micro-ondas. Os outros ficam juntos: antissocial (dobra o s), autoescola e infraestrutura (vogais diferentes)."
 },
 {
 "nv": 2,
