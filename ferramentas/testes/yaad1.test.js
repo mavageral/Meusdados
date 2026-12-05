@@ -456,7 +456,7 @@ const CENARIOS = {
     const rod = await p.evaluate(() => { const r = []; for (const n of [2, 3]) { closeSheet(); M.trilha.p03 = { st: "reforco", tent: Array.from({ length: n }, () => ({})) }; openLicao("p03"); r.push(FLOW.ordem.map(o => o.i).join(",")); } closeSheet(); delete M.trilha.p03; return { n: licao("p03").qs.length, r }; });
     const af = await p.evaluate(() => { closeSheet(); M.trilha.t12 = { st: "reforco", tent: [{}, {}] }; openLicao("t12"); FLOW.next(); const el = document.querySelector("#trq0"); const r = { ws: getComputedStyle(el).whiteSpace, h: el.getBoundingClientRect().height, linhas: el.querySelectorAll("span[style*=block]").length, txt: el.textContent }; closeSheet(); delete M.trilha.t12; return r; });
     ok(af.ws === "pre-line" && af.linhas >= 4 && af.h > 100, "afirmativas I, II, III não aparecem em linhas separadas: " + JSON.stringify({ ws: af.ws, h: af.h, linhas: af.linhas }));
-    ok(rod.n === 15 && rod.r[0] === "10,11,12,13,14" && rod.r[1] === "0,1,2,3,4", "aula com 15 questões não fez a 3ª rodada e depois voltou à 1ª: " + JSON.stringify(rod));
+    ok(rod.n === 20 && rod.r[0] === "10,11,12,13,14" && rod.r[1] === "15,16,17,18,19", "aula com 20 questões não fez a 3ª e a 4ª rodadas: " + JSON.stringify(rod));
     ok(c.rv.includes("t02") && c.n === 3 && c.st.step === 1 && c.st.prox === "2026-11-30", "revisão não avançou para 3 dias: " + JSON.stringify(c));
     await p.clock.setFixedTime(new Date(2026, 10, 30, 8, 30));
     const d = await p.evaluate(() => { closeSheet(); const ibge = blocksOf(new Date(2026, 10, 30)).find(b => b.foco); return { prox: proximaLicao("tec").id, passo: passoHoje(frenteIBGE()).topico || "" }; });
@@ -465,7 +465,7 @@ const CENARIOS = {
   "IBGE: simulado completo, chance estatística, plano e regra de não contar duas vezes": async (p) => {
     const a = await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); openSimulado(); const S = M.simulado.atual, B = Object.fromEntries(bancoIBGE().map(b => [b.key, b]));
       const mats = S.qs.map(q => B[q.key].mat); return { n: S.qs.length, tec: mats.filter(m => m === "Conhecimentos Técnicos").length, mat: mats.filter(m => m === "Matemática").length, por: mats.filter(m => m === "Língua Portuguesa").length, banco: bancoIBGE().length }; });
-    ok(a.n === 60 && a.tec === 30 && a.mat === 15 && a.por === 15 && a.banco === 429, "simulado fora do formato do edital: " + JSON.stringify(a));
+    ok(a.n === 60 && a.tec === 30 && a.mat === 15 && a.por === 15 && a.banco === 554, "simulado fora do formato do edital: " + JSON.stringify(a));
     const b = await p.evaluate(() => { const S = M.simulado.atual, B = Object.fromEntries(bancoIBGE().map(b => [b.key, b]));
       S.qs.forEach((q, i) => S.resp[q.key] = i % 3 === 0 ? (B[q.key].c + 1) % 5 : B[q.key].c); FLOW.next();
       const h = M.simulado.hist.slice(-1)[0]; return { pts: h.pts, atual: M.simulado.atual, erros: M.erros.filter(e => e.id.startsWith("esim-")).length, marco: marcosDe(frenteIBGE()).find(m => /Simulado completo 1/.test(m.r)).ok, txt: document.querySelector("#shb").textContent }; });

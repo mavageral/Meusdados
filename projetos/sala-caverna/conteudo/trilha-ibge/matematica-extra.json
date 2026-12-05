@@ -4,7 +4,12 @@
 {"nv":1,"p":"O resultado de 1,25 + 0,8 é","o":["1,33","2,05","2,5","1,105","20,5"],"c":1,"e":"Alinhe as vírgulas: 1,25 + 0,80 = 2,05."},
 {"nv":2,"p":"O resultado de 3/4 ÷ 3/8 é","o":["2","9/32","1/2","3/2","6/32"],"c":0,"e":"Multiplique pelo inverso: 3/4 × 8/3 = 24/12 = 2."},
 {"nv":2,"p":"Uma lata de 20 litros está com 3/5 da sua capacidade ocupada por leite. Quantos litros de leite há na lata?","o":["15","8","12","4","3"],"c":2,"e":"20 ÷ 5 = 4; 4 × 3 = 12 litros."},
-{"nv":3,"p":"Um produtor gastou 1/3 do seu dinheiro em sementes e 1/4 em adubo, e ainda lhe sobraram R$ 500,00. Quanto ele tinha no início?","o":["R$ 1.000,00","R$ 1.500,00","R$ 2.000,00","R$ 1.200,00","R$ 900,00"],"c":3,"e":"Gastou 1/3 + 1/4 = 7/12; sobrou 5/12. Se 5/12 = 500, então 1/12 = 100 e o total = 1.200."}
+{"nv":3,"p":"Um produtor gastou 1/3 do seu dinheiro em sementes e 1/4 em adubo, e ainda lhe sobraram R$ 500,00. Quanto ele tinha no início?","o":["R$ 1.000,00","R$ 1.500,00","R$ 2.000,00","R$ 1.200,00","R$ 900,00"],"c":3,"e":"Gastou 1/3 + 1/4 = 7/12; sobrou 5/12. Se 5/12 = 500, então 1/12 = 100 e o total = 1.200."},
+{"nv":1,"p":"Qual das frações abaixo é a MENOR?","o":["1/2","1/3","1/5","1/4","1/6"],"c":4,"e":"Mesmo numerador: quanto maior o denominador, menor a fração (o inteiro foi dividido em mais partes). A menor é 1/6."},
+{"nv":2,"p":"A ordem crescente dos números 0,5; 2/5 e 3/4 é","o":["0,5 < 2/5 < 3/4","3/4 < 0,5 < 2/5","2/5 < 3/4 < 0,5","2/5 < 0,5 < 3/4","0,5 < 3/4 < 2/5"],"c":3,"e":"Passe tudo para decimal: 2/5 = 0,4; 0,5; 3/4 = 0,75. Crescente: 0,4 < 0,5 < 0,75."},
+{"nv":2,"p":"No sítio A, 3/8 da área é pasto; no sítio B, 2/5 da área é pasto. Qual sítio tem a maior FRAÇÃO da área com pasto?","o":["O sítio A, pois 8 é maior que 5","O sítio A, pois 3/8 = 0,38 e 2/5 = 0,25","Os dois têm a mesma fração","Não é possível comparar frações diferentes","O sítio B, pois 2/5 = 0,4 e 3/8 = 0,375"],"c":4,"e":"3 ÷ 8 = 0,375 e 2 ÷ 5 = 0,4. Como 0,4 > 0,375, o sítio B tem a maior fração. Pelo produto cruzado: 2 × 8 = 16 > 3 × 5 = 15."},
+{"nv":1,"p":"O número decimal 0,75 corresponde à fração","o":["3/4","7/5","75/10","1/75","4/3"],"c":0,"e":"0,75 = 75/100. Dividindo os dois por 25: 3/4."},
+{"nv":2,"p":"Dividindo 7,5 kg de sementes em pacotes de 0,25 kg, quantos pacotes se obtêm?","o":["3","300","18,75","30","1,875"],"c":3,"e":"7,5 ÷ 0,25: multiplique os dois por 100 para tirar a vírgula: 750 ÷ 25 = 30 pacotes."}
 ],
 "m02":[
 {"nv":1,"p":"O valor de √81 + 2³ é","o":["15","17","89","12","25"],"c":1,"e":"√81 = 9 (porque 9 × 9 = 81) e 2³ = 2 × 2 × 2 = 8. Então 9 + 8 = 17."},
@@ -68,14 +73,24 @@
 {"nv":2,"p":"Um tanque de resfriamento de leite com capacidade de 1,2 m³ está com 3/4 da capacidade ocupada. Quantos litros de leite há nele?","o":["90 L","900 L","9.000 L","1.200 L","300 L"],"c":1,"e":"1 m³ = 1.000 L, então 1,2 m³ = 1.200 L. Três quartos disso: 1.200 ÷ 4 × 3 = 900 L."},
 {"nv":2,"p":"Um recenseador começou as entrevistas às 7 h 45 min e terminou às 16 h 20 min. Quanto tempo ele trabalhou?","o":["9 h 25 min","8 h 25 min","9 h 35 min","8 h 35 min","8 h 75 min"],"c":3,"e":"De 7 h 45 min até 8 h são 15 min; de 8 h até 16 h são 8 h; mais 20 min. Total: 8 h + 15 min + 20 min = 8 h 35 min."},
 {"nv":2,"p":"Uma colheita rendeu 4,2 toneladas de café. Quantas sacas de 60 kg isso representa?","o":["7","42","252","700","70"],"c":4,"e":"1 t = 1.000 kg, então 4,2 t = 4.200 kg. Dividindo em sacas de 60 kg: 4.200 ÷ 60 = 70 sacas."},
-{"nv":3,"p":"Um pasto retangular mede 250 m por 160 m. Sua área, em hectares, é","o":["4 ha","40 ha","0,4 ha","400 ha","41 ha"],"c":0,"e":"Área = 250 × 160 = 40.000 m². Como 1 ha = 10.000 m², são 40.000 ÷ 10.000 = 4 ha. Cuidado para não dividir por 1.000 (daria 40)."}
+{"nv":3,"p":"Um pasto retangular mede 250 m por 160 m. Sua área, em hectares, é","o":["4 ha","40 ha","0,4 ha","400 ha","41 ha"],"c":0,"e":"Área = 250 × 160 = 40.000 m². Como 1 ha = 10.000 m², são 40.000 ÷ 10.000 = 4 ha. Cuidado para não dividir por 1.000 (daria 40)."},
+{"nv":1,"p":"1,5 m corresponde a","o":["150 cm","15 cm","1.500 cm","0,15 cm","1,5 cm"],"c":0,"e":"De m para cm são 2 degraus para a direita: × 100. 1,5 × 100 = 150 cm."},
+{"nv":2,"p":"Na escada km, hm, dam, m, dm, cm, mm, cada degrau descido (para a direita) multiplica a medida por","o":["100","1.000","2","10","0,1"],"c":3,"e":"No comprimento, cada degrau vale 10: descer multiplica por 10, subir divide por 10. Na área, o degrau vale 100; no volume, 1.000."},
+{"nv":2,"p":"Uma cerca tem 3 hm de comprimento. Em metros, ela mede","o":["30 m","3.000 m","0,3 m","3 m","300 m"],"c":4,"e":"De hm para m são 2 degraus (hm → dam → m): × 100. 3 × 100 = 300 m."},
+{"nv":2,"p":"Somando 2,4 km + 350 m + 25 dam, o total, em metros, é","o":["2.775 m","3.000 m","2.625 m","27,75 m","600 m"],"c":1,"e":"Converta tudo para metros: 2,4 km = 2.400 m; 25 dam = 250 m. Soma: 2.400 + 350 + 250 = 3.000 m."},
+{"nv":3,"p":"Na área, cada degrau da escada vale 100. Assim, 1 m² corresponde a","o":["100 cm²","1.000 cm²","10.000 cm²","10 cm²","1.000.000 cm²"],"c":2,"e":"De m² para cm² são 2 degraus (m² → dm² → cm²), cada um × 100: 1 × 100 × 100 = 10.000 cm²."}
 ],
 "m09":[
 {"nv":1,"p":"A área de um terreno quadrado com 15 m de lado é","o":["60 m²","225 m²","30 m²","150 m²","2.250 m²"],"c":1,"e":"15 × 15 = 225 m²."},
 {"nv":1,"p":"O perímetro de um terreno quadrado com 15 m de lado é","o":["60 m","225 m","30 m","45 m","120 m"],"c":0,"e":"4 × 15 = 60 m."},
 {"nv":2,"p":"Um viveiro circular tem raio de 10 m. Usando π = 3,14, sua área é de","o":["31,4 m²","62,8 m²","314 m²","628 m²","100 m²"],"c":2,"e":"π × r² = 3,14 × 100 = 314 m²."},
 {"nv":2,"p":"Um terreno é formado por dois retângulos encostados, sem sobreposição: um de 20 m por 10 m e outro de 10 m por 5 m. A área total é","o":["200 m²","350 m²","45 m²","250 m²","300 m²"],"c":3,"e":"20 × 10 = 200 e 10 × 5 = 50; total 250 m²."},
-{"nv":3,"p":"Um silo cilíndrico tem 2 m de raio e 5 m de altura. Usando π = 3,14, o seu volume é","o":["31,4 m³","125,6 m³","20 m³","6,28 m³","62,8 m³"],"c":4,"e":"Área da base: 3,14 × 2² = 12,56 m². Volume: 12,56 × 5 = 62,8 m³."}
+{"nv":3,"p":"Um silo cilíndrico tem 2 m de raio e 5 m de altura. Usando π = 3,14, o seu volume é","o":["31,4 m³","125,6 m³","20 m³","6,28 m³","62,8 m³"],"c":4,"e":"Área da base: 3,14 × 2² = 12,56 m². Volume: 12,56 × 5 = 62,8 m³."},
+{"nv":2,"p":"Um terreno tem a forma de um trapézio, com bases de 30 m e 20 m e altura de 12 m. Sua área é","o":["600 m²","360 m²","250 m²","62 m²","300 m²"],"c":4,"e":"Trapézio: (base maior + base menor) × altura ÷ 2 = (30 + 20) × 12 ÷ 2 = 50 × 12 ÷ 2 = 300 m². Quem esquece de dividir por 2 marca 600."},
+{"nv":3,"p":"Um canteiro em forma de trapézio tem 70 m² de área, 7 m de altura e base maior de 12 m. A base menor mede","o":["8 m","10 m","6 m","4 m","14 m"],"c":0,"e":"(12 + b) × 7 ÷ 2 = 70 → (12 + b) × 7 = 140 → 12 + b = 20 → b = 8 m."},
+{"nv":2,"p":"Um terreno tem lados de 25 m, 40 m, 30 m e 45 m e será cercado com 3 voltas de arame. Quantos metros de arame serão usados?","o":["140 m","280 m","560 m","420 m","3.000 m"],"c":3,"e":"Perímetro: 25 + 40 + 30 + 45 = 140 m. Três voltas: 3 × 140 = 420 m."},
+{"nv":1,"p":"O volume de uma caixa d'água cúbica com 2 m de aresta é","o":["4 m³","6 m³","8 m³","12 m³","24 m³"],"c":2,"e":"Cubo: aresta × aresta × aresta = 2 × 2 × 2 = 8 m³ (que são 8.000 L)."},
+{"nv":2,"p":"Um terreno retangular de 60 m por 40 m tem um galpão de 15 m por 10 m. A área livre do terreno é","o":["2.250 m²","2.400 m²","150 m²","2.550 m²","2.100 m²"],"c":0,"e":"Terreno: 60 × 40 = 2.400 m². Galpão: 15 × 10 = 150 m². Área livre: 2.400 − 150 = 2.250 m²."}
 ],
 "m10":[
 {"nv":1,"p":"Uma tabela mostra a colheita de feijão, em sacas, de quatro sítios: A, 45; B, 60; C, 38; D, 52. O sítio que colheu menos foi o","o":["A","B","C","D","nenhum: todos colheram igual"],"c":2,"e":"38 sacas, no sítio C, é o menor valor."},
@@ -89,6 +104,11 @@
 {"nv":2,"p":"Num mapa na escala 1:25.000, um caminho mede 12 cm. O comprimento real é de","o":["30 km","300 m","3 km","1,2 km","2,5 km"],"c":2,"e":"12 × 25.000 = 300.000 cm = 3.000 m = 3 km."},
 {"nv":2,"p":"A escala gráfica de um mapa indica que 1 cm corresponde a 500 m. Uma distância de 9 cm no mapa corresponde a","o":["4,5 km","45 km","450 m","9 km","5 km"],"c":0,"e":"9 × 500 = 4.500 m = 4,5 km."},
 {"nv":2,"p":"Na rosa dos ventos, a direção intermediária entre o Norte e o Leste é o","o":["Noroeste","Sudeste","Sudoeste","Nordeste","Oeste"],"c":3,"e":"Entre Norte e Leste fica o Nordeste (NE)."},
-{"nv":3,"p":"Num mapa, dois pontos que estão a 6 km de distância no terreno aparecem a 12 cm um do outro. A escala do mapa é","o":["1:5.000","1:500.000","1:72.000","1:20.000","1:50.000"],"c":4,"e":"6 km = 600.000 cm; 600.000 ÷ 12 = 50.000. Escala 1:50.000."}
+{"nv":3,"p":"Num mapa, dois pontos que estão a 6 km de distância no terreno aparecem a 12 cm um do outro. A escala do mapa é","o":["1:5.000","1:500.000","1:72.000","1:20.000","1:50.000"],"c":4,"e":"6 km = 600.000 cm; 600.000 ÷ 12 = 50.000. Escala 1:50.000."},
+{"nv":1,"p":"Croqui é","o":["uma foto de satélite com coordenadas","um desenho simples, sem precisão de medida, que mostra a posição de caminhos, construções e pontos de referência","um mapa oficial com escala numérica obrigatória","uma tabela de distâncias entre cidades","um gráfico de setores"],"c":1,"e":"O croqui é feito à mão, de forma simples, para mostrar onde ficam os elementos (estrada, rio, casa, porteira), sem medidas exatas."},
+{"nv":2,"p":"Num croqui com o Norte para cima, a casa fica à direita do posto e a escola fica abaixo do posto. Em relação ao posto, a casa e a escola ficam, respectivamente, a","o":["Oeste e Norte","Leste e Norte","Oeste e Sul","Leste e Sul","Sul e Leste"],"c":3,"e":"Com o Norte para cima: direita = Leste, esquerda = Oeste, embaixo = Sul. Casa a Leste; escola ao Sul."},
+{"nv":2,"p":"Num croqui, para ir da porteira à sede, segue-se 300 m para o Norte e depois 400 m para o Leste. A distância PERCORRIDA é","o":["700 m","500 m","100 m","1.200 m","350 m"],"c":0,"e":"Distância percorrida é a soma dos trechos: 300 + 400 = 700 m. (Em linha reta seriam 500 m, mas a pergunta é sobre o caminho feito.)"},
+{"nv":2,"p":"Um recenseador está de frente para o Sul. À sua esquerda fica o","o":["Norte","Oeste","Leste","Nordeste","Sul"],"c":2,"e":"De frente para o Sul, as costas ficam para o Norte; a direita é o Oeste e a esquerda é o Leste (o contrário de quem olha para o Norte)."},
+{"nv":3,"p":"Um recenseador de moto percorre 45 km em 1 h 30 min. Sua velocidade média é","o":["45 km/h","67,5 km/h","15 km/h","35 km/h","30 km/h"],"c":4,"e":"1 h 30 min = 1,5 h. Velocidade = distância ÷ tempo = 45 ÷ 1,5 = 30 km/h."}
 ]
 }

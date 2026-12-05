@@ -109,3 +109,44 @@ Com esses passos, toda a apostila fica com 2 questões ou mais por página nas a
 
   Contas conferidas pelo `conferir-contas.py`: 0 erradas.
 - **Ainda pendentes:** passo 4 (croqui, degraus do sistema métrico, trapézio) e passo 5 (9 subtemas de Português).
+
+## Execução dos passos 4 e 5 e reforço de todos os técnicos (05/12/2026)
+
+**Questões por parte:**
+
+| Parte | Antes da análise | Agora |
+|---|---:|---:|
+| Conhecimentos Técnicos | 140 | **220** |
+| Língua Portuguesa | 145 | 165 |
+| Matemática | 115 | 145 |
+| **Total** | 400 | **530** |
+
+O app também conta as 20 questões das aulas de texto (p12 a p15). Com elas, o curso tem 550 questões.
+
+**Técnicos:**
+- Todas as 14 aulas passam de 2 questões por página; antes eram só 7 de 14.
+- t12 e t14, as mais cobradas pela IBFC, agora têm 20 questões cada:
+  - t12: de 1,1 para 2,2 questões por página;
+  - t14: de 1,2 para 2,5.
+- As outras 12 aulas têm 15 questões cada.
+- **57 questões nos formatos da banca** (antes nenhuma):
+  - "analise as afirmativas I, II, III";
+  - verdadeiro ou falso;
+  - completar lacunas.
+- Cada aula técnica tem questões de afirmativas (em t02, a lista das 4 condições) e de verdadeiro ou falso. Toda questão nova cita a página da apostila no comentário.
+
+**Matemática (passo 4):**
+- croqui e orientação (m11);
+- degraus do sistema métrico, de km a mm (m08, agora com 20 questões);
+- trapézio e figuras compostas (m09);
+- comparar frações (m01);
+- novos blocos curtos nas aulas m08, m09, m10 e m11.
+
+**Português (passo 5):** os 9 subtemas que tinham só 1 questão agora têm 3 ou mais:
+- p03, p04 e p05 com 20 questões;
+- p01, p06, p08, p10 e p11 com 15;
+- blocos novos: regência nominal, crase, outros sinais de pontuação, advérbio, valor dos tempos verbais, linguagem figurada, e tipos e gêneros de texto.
+
+**App:** cada tentativa da aula usa a rodada seguinte de 5 questões (até 4 rodadas, com 20 questões) e depois volta à 1ª.
+
+**Resultado:** todo subtema do Anexo III tem 2 ou mais questões, e toda aula técnica passa de 2 questões por página.

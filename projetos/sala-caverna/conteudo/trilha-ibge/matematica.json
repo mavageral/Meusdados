@@ -863,6 +863,10 @@
 {
 "t": "Tempo",
 "txt": "O tempo não é decimal: 1 h = 60 min; 1 min = 60 s; 1 dia = 24 h. 3 h 15 min = 3 × 60 + 15 = 195 min. 50 min = 50 × 60 = 3.000 s. Cuidado: 1,5 h é 1 h 30 min, e não 1 h 50 min."
+},
+{
+"t": "Massa e tempo no campo",
+"txt": "Massa: 1 t = 1.000 kg; 1 kg = 1.000 g. No campo: a saca de café ou de soja tem 60 kg; a arroba, usada para gado, vale 15 kg.\nTempo não é decimal: 1 h = 60 min; 1 min = 60 s; 1 dia = 24 h. 0,5 h = 30 min; 0,25 h = 15 min; 1,2 h = 1 h 12 min (0,2 × 60 = 12).\nIntervalo entre horários: conte até a próxima hora cheia, depois as horas inteiras, depois os minutos (de 7 h 45 min a 16 h 20 min: 15 min + 8 h + 20 min = 8 h 35 min)."
 }
 ],
 "exemplos": [
@@ -1041,6 +1045,10 @@
 {
 "t": "Unidades",
 "txt": "Perímetro em m; área em m² ou ha; volume em m³ ou litros. Converta antes de calcular se as medidas estiverem em unidades diferentes."
+},
+{
+"t": "Trapézio e figuras compostas na prática",
+"txt": "Trapézio: some as duas bases, multiplique pela altura e divida por 2. Bases 30 e 20, altura 12: 50 × 12 ÷ 2 = 300 m².\nFigura composta: divida em retângulos e triângulos, calcule cada parte e some. Se houver um 'buraco' (galpão, lago, casa), subtraia a área dele.\nCerca com várias voltas: perímetro × número de voltas."
 }
 ],
 "exemplos": [
@@ -1157,6 +1165,10 @@
 {
 "t": "Gráfico de linhas",
 "txt": "Mostra evolução no tempo. Subida = aumento; descida = queda; o ponto mais alto é o máximo do período."
+},
+{
+"t": "Média e gráficos: passo a passo",
+"txt": "Média aritmética: some todos os valores e divida pela quantidade de valores (45 + 60 + 38 + 52 = 195; 195 ÷ 4 = 48,75).\nSetores: parte = porcentagem × total (45% de 800 = 0,45 × 800 = 360). As fatias somam 100%.\nLinhas: a maior subida é o trecho em que a diferença entre dois meses seguidos é maior; calcule as diferenças, não confie só no desenho.\nBarras: para 'quanto a mais', subtraia; para 'o total', some todas as barras."
 }
 ],
 "exemplos": [
@@ -1274,6 +1286,10 @@
 {
 "t": "Distância e tempo",
 "txt": "Depois de converter a escala, use velocidade para estimar o tempo: tempo = distância ÷ velocidade. 3,5 km a 5 km/h = 0,7 h = 42 min."
+},
+{
+"t": "Orientação sem mapa",
+"txt": "Com o Norte para cima: Leste à direita, Oeste à esquerda, Sul embaixo.\nDe frente para o Norte, a direita é o Leste. De frente para o Sul, a direita é o Oeste e a esquerda é o Leste.\nO Sol nasce a Leste e se põe a Oeste.\nColaterais: Nordeste (entre Norte e Leste), Sudeste, Sudoeste e Noroeste.\nNo croqui, marque sempre a seta do Norte e os pontos de referência (estrada, rio, porteira, igreja)."
 }
 ],
 "exemplos": [
