@@ -361,7 +361,7 @@
 "blocos": [
 {
 "t": "As dez classes",
-"txt": "Variáveis: substantivo (nomeia), adjetivo (caracteriza), artigo (o, a, um, uma), numeral, pronome e verbo. Invariáveis: advérbio (circunstância de tempo, lugar, modo, intensidade: cedo, aqui, bem, muito), preposição (liga palavras: a, ante, após, até, com, contra, de, desde, em, entre, para, perante, por, sem, sob, sobre, trás) e conjunção (liga orações). A interjeição exprime emoção (ah!, ufa!)."
+"txt": "Variáveis: substantivo (nomeia), adjetivo (caracteriza), artigo (o, a, um, uma), numeral, pronome e verbo. Invariáveis: advérbio (circunstância de tempo, lugar, modo, intensidade: cedo, aqui, bem, muito), preposição (liga palavras: a, ante, após, até, com, contra, de, desde, em, entre, para, per, perante, por, sem, sob, sobre, trás) e conjunção (liga orações). A interjeição exprime emoção (ah!, ufa!).\nAtenção: essas 18 são as preposições essenciais da gramática tradicional (Cunha & Cintra; Bechara). 'Per' e 'trás' são de uso antigo e hoje aparecem quase só em expressões ('de per si', 'por trás de'), mas continuam na lista. 'Trás' também pode ser advérbio, como em 'ficou para trás'."
 },
 {
 "t": "A classe depende do uso",
@@ -393,13 +393,15 @@
 "pegadinhas": [
 "'Pois' antes do verbo explica; 'porque' pode explicar ou indicar causa.",
 "Artigo antes da palavra pode transformá-la em substantivo.",
-"Portanto (conclusão) não é o mesmo que porém (oposição)."
+"Portanto (conclusão) não é o mesmo que porém (oposição).",
+"Questão que mostra a lista completa (a, ante, após, até, com, contra, de, desde, em, entre, para, per, perante, por, sem, sob, sobre, trás) e pergunta quais NÃO são preposições: nenhuma. 'Per' e 'trás' são antigas, mas são preposições."
 ],
 "resumo": [
 "Oposição: mas, porém, contudo, todavia, entretanto, no entanto.",
 "Conclusão: logo, portanto, por isso.",
 "Concessão: embora, ainda que, mesmo que.",
-"A classe depende do contexto."
+"A classe depende do contexto.",
+"Preposições essenciais (18): a, ante, após, até, com, contra, de, desde, em, entre, para, per, perante, por, sem, sob, sobre, trás."
 ],
 "qs": [
 {

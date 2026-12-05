@@ -56,3 +56,32 @@
 ## Limites honestos
 - O Português depende da norma-padrão. Em pontos em que gramáticos divergem, a Cesgranrio segue a gramática tradicional, e o curso também. A resposta da banca em casos-limite pode variar.
 - Os textos de interpretação (p12 a p15) foram escritos para o curso. As respostas foram conferidas contra esses próprios textos.
+
+## Adendo de 05/12/2026: o caso "trás" e a confiabilidade do tutor
+
+**Origem:** o Renner escreveu um artigo de reflexão ("A confiabilidade da IA na educação"). Ele descreve uma IA que classificou errado as preposições de uma lista. A pergunta era quais palavras, entre "a, ante, até, após, em, entre, com, contra, para, per, perante, trás, de, desde, por, sem, sob, sobre", não são preposições. A IA tirou "a" e "trás", insistiu no erro e só corrigiu diante de uma fonte (Ciberdúvidas).
+
+**Fato:** todas as 18 são preposições essenciais da gramática tradicional (Cunha & Cintra; Bechara). "Per" e "trás" são de uso antigo, mas continuam na lista.
+
+**O que se achou no Yaad1:**
+1. **Lacuna no conteúdo:** a lista de preposições da p04 não tinha "per".
+   - Corrigido: a aula ganhou a lista completa das 18, a nota sobre o uso antigo e "trás" também como advérbio.
+   - Entraram ainda uma pegadinha, um item de resumo e uma questão no formato do artigo, que substituiu uma repetida.
+2. **Falha do tutor, encontrada em teste real com o Gemini:** numa aula de Português, ele disse que "a apostila oficial do IBGE mantém 'trás' e 'per' na lista", o que é falso, porque a apostila só trata dos Técnicos.
+   - A causa: o app enviava a apostila inteira em qualquer aula.
+   - Corrigido: em Português e Matemática a apostila não é mais enviada, e o tutor recebe a regra de nunca atribuir a ela algo sobre gramática ou contas.
+
+**Recomendações do artigo aplicadas ao tutor:**
+
+| Recomendação do artigo | Como o Yaad1 atende |
+|---|---|
+| Identificar incertezas (5.3) | Cada resposta traz "Certeza: alta, média ou baixa". Média e baixa vêm em amarelo, com "confira na gramática, na apostila ou pergunte de outro jeito" |
+| Diferenciar regra consolidada de divergência (8.2 e 8.3) | O campo "Atenção" (ressalva) aparece quando há divergência, uso antigo ou exceção. Ex.: "namorar com" saiu com certeza média |
+| Permitir a correção de respostas anteriores (8.5) | Nova regra de CONTESTAÇÃO: se o aluno contesta ou traz uma fonte, o tutor reavalia, diz "Você tem razão" quando é o caso e nunca insiste só para manter a posição |
+| Fundamentar em fontes (5.4) | Técnicos: trecho conferido letra por letra na apostila (selo). Português e Matemática: base declarada na aula e na norma ou na matemática, sem fonte falsa |
+| Verificação contínua (5.5 e etapa 5) | Teste real com o Gemini para cada mudança no tutor, teste automático novo, e as ferramentas `conferir-apostila.py` e `conferir-contas.py` |
+| Autonomia do estudante (seção 6) | O jogo bate e volta e os testes não usam IA. O conteúdo foi conferido antes de chegar ao aluno |
+
+**Testes reais com o Gemini (gemini-3.5-flash-lite), depois das correções:**
+- A pergunta do artigo foi respondida certo: "nenhuma delas deixa de ser preposição", com as 18 listadas.
+- Na contestação com o Ciberdúvidas, o tutor reconheceu a fonte, explicou o uso antigo, marcou certeza média e não citou a apostila.

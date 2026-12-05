@@ -416,6 +416,15 @@ const CENARIOS = {
       return { over, inv, t06, frase: termos.filter(t => /,|\s(é|são|exige|houve|concorda|chegou|pediu)\s/.test(t)), porQue: termos.includes("Por que:") }; });
     ok(!g.over.length && !g.inv.length && g.t06 && g.t06.includes("5") && !g.frase.length && g.porQue, "leitor didático com rolagem, citação invertida, lista quebrada ou frase destacada como termo: " + JSON.stringify(g));
   },
+  "Tutor confiável: certeza, ressalva, contestação e apostila só nos Técnicos (caso 'trás')": async (p) => {
+    const r = await p.evaluate(async () => { window.__SEM_SEMENTE = false; semearIBGE(); window.YAAD_SITE = true; window.YAAD_GEMINI = () => true; let pr = "";
+      SAMPLE = { limits: async () => ({}), json: async (x) => { pr = x; return { entendi: "Você quer saber se trás é preposição.", explicacao: ["Sim, está na lista das 18 essenciais."], lembrar: "", certeza: "media", ressalva: "Uso antigo; hoje é mais advérbio.", fonte: "aula", paginas: [], trecho: "" }; } };
+      openLicao("p04"); const T = FLOW.tutor; await tutorPerguntar(T, licao("p04"), "Você está errado, trás é preposição", () => {}); T.aberto = true;
+      const box = document.createElement("div"); box.innerHTML = tutorPainel(T); const html = box.innerHTML;
+      const aula = licao("p04").blocos.map(b => b.txt).join(" "); closeSheet(); delete window.YAAD_SITE; delete window.YAAD_GEMINI;
+      return { semApostila: /APOSTILA OFICIAL \(páginas nenhuma\): \[\]/.test(pr), naoAtribui: /NÃO trata desta matéria/.test(pr), contest: /CONTESTAÇÃO/.test(pr) && /Você tem razão/.test(pr), cert: /Certeza: média/.test(html) && /tt-ress/.test(html), per: /para, per, perante/.test(aula) }; });
+    ok(Object.values(r).every(Boolean), "tutor sem certeza/ressalva, sem regra de contestação, mandando a apostila em Português ou aula sem 'per': " + JSON.stringify(r));
+  },
   "Tutor: jogo bate e volta sem IA, com correção e placar": async (p) => {
     await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); SAMPLE = null; openLicao("t01"); });
     await p.waitForSelector(".tutor-fab"); await p.click(".tutor-fab"); await p.click('[data-tt="jogo"]');

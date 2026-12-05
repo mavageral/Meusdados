@@ -202,17 +202,17 @@
 ],
 "p04": [
 {
-"nv": 1,
-"p": "Em 'Infelizmente, a estrada estava fechada', a palavra 'infelizmente' é",
+"nv": 2,
+"p": "Considere a lista: a, ante, após, até, com, contra, de, desde, em, entre, para, per, perante, por, sem, sob, sobre, trás. Quais dessas palavras NÃO são preposições?",
 "o": [
-"advérbio",
-"adjetivo",
-"conjunção",
-"substantivo",
-"preposição"
+"Nenhuma: todas são preposições essenciais",
+"Apenas 'a' e 'trás'",
+"Apenas 'per'",
+"Apenas 'trás'",
+"Apenas 'a', 'per' e 'trás'"
 ],
 "c": 0,
-"e": "Indica circunstância de modo/opinião sobre o fato: advérbio."
+"e": "Todas estão na lista das preposições essenciais da gramática tradicional (Cunha & Cintra; Bechara). 'Per' e 'trás' são de uso antigo ('de per si', 'por trás de'), mas continuam sendo preposições; e 'a' é a preposição mais usada da língua."
 },
 {
 "nv": 2,

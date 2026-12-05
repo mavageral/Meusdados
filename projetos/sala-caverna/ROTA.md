@@ -1042,3 +1042,17 @@ Ficaram de fora, de propósito:
   - p03 ficou mais precisa sobre a mesóclise.
   - 130 de 130 questões coerentes.
 - **Ferramentas novas:** `conferir-apostila.py` (cópia x PDF) e `conferir-contas.py`. Estão na skill `auditar-cobertura`.
+
+## 59. Caso "trás": tutor mais confiável (05/12/2026)
+- **Origem:** artigo do Renner sobre uma IA que errou a classificação das preposições ("a" e "trás") e só corrigiu diante do Ciberdúvidas.
+- **Fato:** as 18 da lista são preposições essenciais. "Per" e "trás" são de uso antigo.
+- **Conteúdo (p04):**
+  - a lista não tinha "per", agora tem as 18;
+  - entraram a nota sobre o uso antigo e uma pegadinha;
+  - uma questão no formato do artigo substituiu uma repetida.
+- **Tutor:**
+  - cada resposta mostra a certeza (alta, média ou baixa) e o campo "Atenção" para divergência, uso antigo ou exceção;
+  - nova regra de contestação: reavaliar e dizer "Você tem razão" quando é o caso;
+  - em Português e Matemática a apostila não é mais enviada, porque o teste real mostrou que o tutor dizia que a apostila do IBGE tratava de preposições;
+  - a mensagem de erro no modo Gemini não fala mais em "Claude".
+- **Validação:** teste real com o Gemini e um cenário automático novo. O registro está no adendo de `docs/iad1/ANALISE_DE_COERENCIA.md`.
