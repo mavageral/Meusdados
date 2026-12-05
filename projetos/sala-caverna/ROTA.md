@@ -1083,3 +1083,12 @@ Ficaram de fora, de propósito:
 - **20 questões novas e originais:** 5 em cada ponto fraco (p03 pronomes, p04 classes, p05 verbos, m08 medidas). Essas aulas passam a ter 15 questões.
 - **App:** cada tentativa da aula usa a rodada seguinte de 5 questões (1ª, 2ª e 3ª) e depois volta à 1ª. O validador aceita 5, 10 ou 15 questões.
 - **Aptidão para o treino:** Português 91% → 99% e Matemática 98% → 100%. Detalhes no adendo de `docs/iad1/ANALISE_DE_COERENCIA.md`.
+
+## 62. Análise de profundidade de todos os tópicos do edital (05/12/2026)
+- **Pedido:** achar tópicos fracos, pouco abrangentes ou pouco desenvolvidos.
+- **Achados:**
+  - Técnicos valem 30 de 60 questões, mas t12, t14 e t01, as aulas mais cobradas na prova da IBFC, têm de 1,1 a 1,7 questão por página.
+  - Nenhuma questão técnica no formato afirmativas, verdadeiro ou falso ou lacunas.
+  - Matemática não tem questão de juros em parcelamento nem de fuso horário, que caíram em 2009; também faltam croqui, degraus do sistema métrico e trapézio.
+  - Português tem 9 subtemas com só 1 questão.
+- Relatório completo em `docs/iad1/ANALISE_DE_PROFUNDIDADE.md`, com plano em 5 passos.
