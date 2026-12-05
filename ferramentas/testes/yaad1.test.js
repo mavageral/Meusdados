@@ -422,7 +422,7 @@ const CENARIOS = {
       openLicao("p04"); const T = FLOW.tutor; await tutorPerguntar(T, licao("p04"), "Você está errado, trás é preposição", () => {}); T.aberto = true;
       const box = document.createElement("div"); box.innerHTML = tutorPainel(T); const html = box.innerHTML;
       const aula = licao("p04").blocos.map(b => b.txt).join(" "); closeSheet(); delete window.YAAD_SITE; delete window.YAAD_GEMINI;
-      return { semApostila: /APOSTILA OFICIAL \(páginas nenhuma\): \[\]/.test(pr), naoAtribui: /NÃO trata desta matéria/.test(pr), contest: /CONTESTAÇÃO/.test(pr) && /Você tem razão/.test(pr), cert: /Certeza: média/.test(html) && /tt-ress/.test(html), per: /para, per, perante/.test(aula) }; });
+      return { semApostila: /APOSTILA OFICIAL \(páginas nenhuma\)/.test(pr) && !/\[p\. \d+\]/.test(pr), naoAtribui: /NÃO trata desta matéria/.test(pr), contest: /CONTESTAÇÃO/.test(pr) && /Você tem razão/.test(pr), cert: /Certeza: média/.test(html) && /tt-ress/.test(html), per: /para, per, perante/.test(aula) }; });
     ok(Object.values(r).every(Boolean), "tutor sem certeza/ressalva, sem regra de contestação, mandando a apostila em Português ou aula sem 'per': " + JSON.stringify(r));
   },
   "Tutor: jogo bate e volta sem IA, com correção e placar": async (p) => {
