@@ -1,0 +1,91 @@
+# Análise de profundidade: cada tópico do edital, um por um (05/12/2026)
+
+**Pergunta do Renner:** além de "o assunto está no curso?", onde o curso está **raso**, pouco abrangente ou pouco desenvolvido?
+
+**Método.** A análise de coerência anterior mediu se cada subtema aparece. Esta mede **quanto** cada um foi trabalhado:
+- as 260 questões de Português e Matemática foram lidas e classificadas **à mão** por subtema (a contagem por palavra-chave errava);
+- nas aulas técnicas, comparei páginas da apostila, palavras da aula, questões, frases e questões da prova real da IBFC 2026 (31 questões sobre a mesma apostila);
+- regra de "raso": subtema com **0 ou 1 questão** para treinar, ou aula técnica com **menos de 1,5 questão por página** e muito cobrada na prova real.
+
+Esta medida é mais rígida que a "aptidão" de 99%/100% do adendo anterior. Aquela contava o total de questões de cada item; esta conta subtema por subtema.
+
+## Peso de cada parte na prova
+
+| Parte | Questões na prova | Questões no curso |
+|---|---:|---:|
+| Conhecimentos Técnicos | **30 de 60** | 140 |
+| Língua Portuguesa | 15 de 60 | 145 |
+| Matemática | 15 de 60 | 115 |
+
+Metade da prova é Conhecimentos Técnicos, mas o curso tem menos questões dessa parte do que de Português.
+
+## 1. Conhecimentos Técnicos (14 aulas, apostila de 68 páginas)
+
+Cobertura de páginas: 64 de 68. Ficam de fora só a capa, o sumário e o encerramento (p. 1, 2, 67 e 68), corretamente.
+
+| Aula | Págs. | Questões/pág. | Texto da apostila ensinado | Na prova IBFC 2026 | Situação |
+|---|---:|---:|---:|---:|---|
+| t12 Estrutura e papel do Recenseador | 9 | **1,1** | 52% | **5 de 31** | ⚠️ rasa e muito cobrada |
+| t14 IBGE e o Censo Agro | 8 | **1,2** | **39%** | 3 | ⚠️ rasa |
+| t01 Estabelecimento agropecuário | 6 | 1,7 | 63% | **5** | ⚠️ conceito nº 1 da prova |
+| t07 Leitura de mapa | 6 | 1,7 | 56% | 1 | atenção |
+| t03 Situações especiais | 5 | 2,0 | **42%** | 1 | atenção |
+| t08 Descritivo do setor | 5 | 2,0 | **44%** | 1 | atenção |
+| t10 Endereço CNEFE | 5 | 2,0 | 52% | 2 | ok |
+| t06 Setores censitários | 4 | 2,5 | 66% | **4** | ok |
+| t05 Povos e Comunidades Tradicionais | 4 | 2,5 | 93% | 3 | ok |
+| t11 Instrumentos de trabalho | 3 | 3,3 | 52% | 3 | ok |
+| t02, t04, t09, t13 | 3 cada | 3,3 | 56% a 82% | 0 a 2 | ok |
+
+**Formato das questões.** As 140 questões técnicas são todas diretas ou casos práticos. A prova real da IBFC usou cerca de 1 em cada 3 nos formatos abaixo, e a Cesgranrio também os usa:
+- "analise as afirmativas I, II e III";
+- verdadeiro ou falso;
+- completar lacunas.
+
+O curso não tem **nenhuma** questão nesses formatos.
+
+## 2. Língua Portuguesa (9 itens do Anexo III, 49 subtemas)
+
+**40 de 49 subtemas (82%) têm 2 ou mais questões.** Os fortes: crase (4), vírgula (8), conectivos (6), concordância, regência verbal, vozes (5), interpretação (9 de ideia principal e 9 de inferência).
+
+**Rasos (só 1 questão):**
+
+| Item | Subtema | Questões |
+|---|---|---:|
+| III | Outros sinais (ponto e vírgula, travessão, aspas, reticências) | 1 |
+| III | Frase, oração e período | 1 |
+| IV | Hífen | 1 |
+| II | Denotação e conotação | 1 |
+| V | Grau do substantivo e do adjetivo | 1 |
+| V | Advérbio | 1 |
+| VIII | Tempos e correlação verbal (inclui o valor do imperfeito, que caiu em 2009) | 1 |
+| VIII | Formas nominais | 1 |
+| IX | Pronomes de tratamento | 1 |
+
+No limite: regência nominal (2), gêneros e tipos de texto (2), sinônimos (2) e referência de pronomes (3).
+
+## 3. Matemática (8 itens do Anexo III, 36 subtemas)
+
+**30 de 36 subtemas (83%) têm 2 ou mais questões.** Os fortes: regra de três (10), escala (8), MMC e MDC (6), porcentagem (9), equações (10), áreas (6).
+
+**Rasos ou vazios:**
+
+| Item | Subtema | Questões | Observação |
+|---|---|---:|---|
+| III | **Juros em parcelamento** | **0** | caíram **2 questões** na prova de 2009 (q18 e q19) |
+| II | **Fuso horário** | **0** | caiu na prova de 2009 (q17). Há questões de saldo e temperatura, mas não de fuso |
+| VIII | Croquis e esquemas | **0** | é o dia a dia do recenseador |
+| V | Sistema métrico em degraus (km, hm, dam, m, dm, cm, mm) | **0** | só há 1 conversão de comprimento (km → m) |
+| VI | Área do trapézio | **0** | os outros formatos têm questões |
+| I | Propriedades das operações | 1 | |
+| II | Comparar e ordenar frações | 1 | |
+
+## 4. O que fazer (por ordem de impacto na nota)
+
+1. **Técnicos, onde a prova mais cobra:** 5 questões novas em t12, t14 e t01, tiradas só da apostila e com página citada, incluindo os formatos de afirmativas, verdadeiro ou falso e lacunas.
+2. **Formatos da banca nas outras aulas técnicas:** trocar ou somar questões para que cada aula tenha ao menos 1 de afirmativas I, II e III. Reforçar t03, t07 e t08.
+3. **Matemática, o que já caiu e o curso não treina:** juros em parcelamento e fuso horário (m06 e m02), com bloco explicando, exemplo e questões.
+4. **Matemática, o que falta:** croqui (m11), degraus do sistema métrico (m08) e trapézio (m09).
+5. **Português, os 9 subtemas com 1 questão:** 1 ou 2 questões a mais em cada (p03, p04, p05, p06, p08, p10).
+
+Com esses passos, toda a apostila fica com 2 questões ou mais por página nas aulas mais cobradas, e todo subtema do Anexo III fica com 2 questões ou mais.
