@@ -260,6 +260,10 @@
 {
 "t": "Possessivos e o 'lhe' com valor de posse",
 "txt": "Possessivos indicam a quem algo pertence: meu, teu, seu, nosso, vosso (e femininos e plurais). 'Seu' pode ficar ambíguo ('Ana falou com Pedro sobre seu carro': de quem?); para desfazer, use 'dele' ou 'dela'. O oblíquo 'lhe' às vezes vale um possessivo: 'A brisa tocava-lhe o corpo' = tocava o corpo dela. Teste: troque por 'seu/sua' ou 'dele/dela'. Se a frase continuar com o mesmo sentido, é posse. Em 'Faltava-lhe vontade', 'lhe' é 'a ele' ou 'a ela' (falta a alguém), sem posse."
+},
+{
+"t": "Pronomes de tratamento",
+"txt": "Servem para se dirigir a alguém com respeito: você (informal), o senhor ou a senhora, Vossa Senhoria (V. Sa., tratamento formal em documentos), Vossa Excelência (V. Exa., altas autoridades: presidente, ministros, governadores, parlamentares, juízes), Vossa Magnificência (reitores), Vossa Santidade (papa).\nRegra que cai: verbo e possessivos ficam na 3ª pessoa. 'Vossa Excelência está satisfeito?' e 'Vossa Senhoria trouxe seus documentos?' (e não 'vossos').\nUse 'Vossa' falando COM a pessoa e 'Sua' falando DELA: 'Sua Excelência, o governador, chegou.'\nComplemento, fora da gramática: desde o Decreto 9.758/2019, entre agentes públicos federais usa-se só 'senhor' ou 'senhora'. A prova de Português continua cobrando as formas e a concordância acima."
 }
 ],
 "exemplos": [
@@ -282,7 +286,8 @@
 "O/a: objeto direto; lhe: objeto indireto ou posse.",
 "Este = aqui ou o que vem; esse = aí ou o que foi dito.",
 "Cujo sem artigo; onde só para lugar.",
-"'Lhe' indica posse quando dá para trocar por seu/sua ou dele/dela."
+"'Lhe' indica posse quando dá para trocar por seu/sua ou dele/dela.",
+"Vossa Excelência (falando com), Sua Excelência (falando de); verbo sempre na 3ª pessoa."
 ],
 "qs": [
 {
@@ -378,6 +383,14 @@
 {
 "t": "Como responder 'substituir sem mudar o sentido'",
 "txt": "Identifique a relação (oposição? causa? conclusão?) e escolha outra conjunção do mesmo grupo. 'Mas' pode virar 'porém'; 'portanto' pode virar 'logo'; 'embora' pode virar 'ainda que'."
+},
+{
+"t": "Substantivo e adjetivo: as flexões",
+"txt": "Gênero: masculino e feminino (o produtor, a produtora). Alguns têm uma só forma, e o artigo mostra o gênero: o estudante, a estudante; o colega, a colega.\nNúmero: singular e plural (estabelecimento → estabelecimentos; animal → animais; cidadão → cidadãos; pão → pães; mão → mãos).\nGrau do substantivo: aumentativo (casarão) e diminutivo (casinha). Grau do adjetivo: comparativo (mais alto que, tão alto quanto, menos alto que) e superlativo (altíssimo, muito alto, o mais alto de todos).\nFormas especiais: bom → melhor → ótimo; mau → pior → péssimo; grande → maior → máximo; pequeno → menor → mínimo.\nColetivo: palavra no singular que indica um conjunto: rebanho (gado), cardume (peixes), enxame (abelhas), arquipélago (ilhas), frota (veículos)."
+},
+{
+"t": "Artigo e numeral",
+"txt": "Artigo definido (o, a, os, as) indica um ser determinado: 'o recenseador do setor'. Artigo indefinido (um, uma, uns, umas) indica um ser qualquer: 'um recenseador chegou'.\nNumeral: cardinal (um, dois, cem), ordinal (primeiro, décimo, centésimo), multiplicativo (dobro, triplo) e fracionário (metade, um terço).\nAtenção: 'um' pode ser artigo ('Chegou um recenseador') ou numeral ('Chegou um recenseador, e não dois')."
 }
 ],
 "exemplos": [
@@ -401,7 +414,8 @@
 "Conclusão: logo, portanto, por isso.",
 "Concessão: embora, ainda que, mesmo que.",
 "A classe depende do contexto.",
-"Preposições essenciais (18): a, ante, após, até, com, contra, de, desde, em, entre, para, per, perante, por, sem, sob, sobre, trás."
+"Preposições essenciais (18): a, ante, após, até, com, contra, de, desde, em, entre, para, per, perante, por, sem, sob, sobre, trás.",
+"bom → melhor → ótimo; mau → pior → péssimo. Coletivos: rebanho, cardume, enxame, frota."
 ],
 "qs": [
 {
@@ -497,6 +511,10 @@
 {
 "t": "Tempos verbais e correlação",
 "txt": "Cada tempo combina com outro. Se + pretérito do subjuntivo pede futuro do pretérito: 'Se o homem cuidasse da natureza, teria mais saúde'. Se + futuro do subjuntivo pede futuro do presente: 'Se o homem cuidar da natureza, terá mais saúde'. O pretérito imperfeito do indicativo (cantava, esmurrava, fazia) mostra ação que durava ou se repetia no passado: 'Todo verão a família ia à praia'. Repetido ('esmurrava e esmurrava'), dá ideia de ação contínua e insistente. O pretérito perfeito (cantou, fez) mostra ação acabada: 'Ontem ele chegou'. O mais-que-perfeito (cantara, tinha cantado) mostra ação anterior a outra já passada."
+},
+{
+"t": "Modos verbais e formas nominais",
+"txt": "Indicativo: fato certo (ele estuda, estudou, estudará). Subjuntivo: dúvida, desejo ou hipótese (que ele estude, se ele estudasse, quando ele estudar).\nImperativo: ordem, pedido ou conselho. Afirmativo: 'Preencha o questionário.' Negativo, que vem do subjuntivo: 'Não preencha a lápis.'\nFormas nominais: infinitivo (estudar, fazer), gerúndio (estudando, fazendo) e particípio (estudado, feito).\nCuidado: o gerundismo ('vou estar enviando') é vício de linguagem. Na escrita formal, prefira 'enviarei' ou 'vou enviar'."
 }
 ],
 "exemplos": [
@@ -520,7 +538,8 @@
 "Passiva analítica: ser + particípio; sintética: VTD + se.",
 "Mesmo tempo verbal na transformação.",
 "Se cuidasse → teria; se cuidar → terá.",
-"Pretérito imperfeito = ação que durava ou se repetia no passado."
+"Pretérito imperfeito = ação que durava ou se repetia no passado.",
+"Imperativo negativo vem do subjuntivo: 'Não preencha'. Formas nominais: infinitivo, gerúndio, particípio."
 ],
 "qs": [
 {
@@ -637,6 +656,10 @@
 {
 "t": "Outros sinais",
 "txt": "Ponto e vírgula: separa partes longas ou que já têm vírgulas. Dois-pontos: anunciam enumeração, explicação ou fala ('Levou três itens: o DMC, o crachá e o manual'). Travessão: fala de personagem ou destaque. Aspas: citação. Reticências: interrupção ou suspense."
+},
+{
+"t": "Frase, oração e período",
+"txt": "Frase: todo enunciado com sentido completo, com ou sem verbo ('Socorro!', 'Que calor!', 'O recenseador chegou.').\nOração: enunciado organizado em torno de um verbo ou locução verbal.\nPeríodo: frase com uma ou mais orações. Período simples tem um verbo ('O recenseador chegou.'); período composto tem dois ou mais ('O recenseador chegou e começou a entrevista.').\nDica: conte os verbos para saber quantas orações há. No período composto, as orações se ligam por coordenação, quando são independentes ('e', 'mas', 'portanto'), ou por subordinação, quando uma depende da outra ('Quando choveu, a coleta parou.')."
 }
 ],
 "exemplos": [
@@ -657,7 +680,8 @@
 "resumo": [
 "Sujeito | verbo | complemento: sem vírgula entre eles.",
 "Vírgula: enumeração, vocativo, aposto, adjunto deslocado, antes de 'mas'.",
-"Explicativa (com vírgulas) x restritiva (sem)."
+"Explicativa (com vírgulas) x restritiva (sem).",
+"Período simples: 1 verbo; composto: 2 ou mais. Conte os verbos para contar as orações."
 ],
 "qs": [
 {
@@ -941,6 +965,10 @@
 {
 "t": "Outros pares",
 "txt": "Mas (porém) x mais (quantidade). Onde (lugar em que se está) x aonde (lugar a que se vai, com verbos de movimento). Sessão (reunião) x seção (divisão) x cessão (ato de ceder). A fim de (finalidade) x afim (semelhante)."
+},
+{
+"t": "Hífen pelo Acordo Ortográfico",
+"txt": "Prefixo terminado em vogal + palavra que começa com a MESMA vogal: hífen (micro-ondas, anti-inflamatório, contra-ataque).\nPrefixo terminado em vogal + vogal DIFERENTE: junta (autoescola, infraestrutura, extraoficial).\nPrefixo terminado em vogal + palavra com r ou s: dobra a letra e junta (antirrugas, antissocial, contrarregra, minissaia).\nPalavra que começa com h: hífen (anti-higiênico, super-homem). Ex-, vice-, pré-, pós- e pró- (com acento): sempre hífen (ex-diretor, vice-prefeito, pré-escola, pós-graduação). Sub- antes de r ou b: hífen (sub-região, sub-base). Co- junta sempre (coautor, cooperar).\nCompostos que perderam a ideia de composição se escrevem juntos: girassol, paraquedas, mandachuva. Dias da semana têm hífen: segunda-feira."
 }
 ],
 "exemplos": [
@@ -961,7 +989,8 @@
 "resumo": [
 "Mal/bem; mau/bom.",
 "Por que (pergunta), por quê (fim), porque (resposta), porquê (substantivo).",
-"Há = passado; a = futuro ou distância."
+"Há = passado; a = futuro ou distância.",
+"Hífen: vogal igual separa (micro-ondas); diferente junta (autoescola); r/s dobra (antissocial); h separa (anti-higiênico)."
 ],
 "qs": [
 {

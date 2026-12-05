@@ -1056,3 +1056,20 @@ Ficaram de fora, de propósito:
   - em Português e Matemática a apostila não é mais enviada, porque o teste real mostrou que o tutor dizia que a apostila do IBGE tratava de preposições;
   - a mensagem de erro no modo Gemini não fala mais em "Claude".
 - **Validação:** teste real com o Gemini e um cenário automático novo. O registro está no adendo de `docs/iad1/ANALISE_DE_COERENCIA.md`.
+
+## 60. Coerência com o Anexo III oficial: de 88% para 100% (05/12/2026)
+- **Pedido:** analisar cada item do conteúdo programático (imagem do Anexo III) e dar a porcentagem de coerência e aptidão.
+- **Achado:** o Anexo III oficial tem 9 itens de Português. Os itens X e XI vinham de uma cópia não oficial; o curso continua ensinando os dois.
+- **`auditar-edital.py --resumo`:** agora mede 85 subtemas e calcula a porcentagem de cada item.
+  - Antes: 75/85 = 88%.
+  - Depois: 85/85 = 100%.
+- **10 subtemas preenchidos:**
+  - frase, oração e período;
+  - hífen;
+  - flexões, grau, artigo e numeral;
+  - modos, imperativo e formas nominais;
+  - pronomes de tratamento;
+  - potência e raiz;
+  - comparar frações.
+- **7 questões novas,** resolvidas antes de entrar, no lugar de questões repetidas.
+- **Aptidão para o treino** (2 ou mais questões por subtema): Português 91% e Matemática 98%. Abaixo da meta: Port. V, IX e VIII e Mat. V.

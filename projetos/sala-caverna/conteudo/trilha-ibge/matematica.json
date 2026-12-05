@@ -25,6 +25,10 @@
 {
 "t": "Como a banca cobra",
 "txt": "Problema típico: uma parte vendida, outra guardada, quanto sobrou? Calcule cada parte do total e subtraia. Ou: um preço é uma fração de outro (o litro numa região custa 1/4 do preço de outra). Leia devagar, anote cada valor e confira a unidade (reais, litros, sacas)."
+},
+{
+"t": "Comparar e ordenar frações",
+"txt": "Mesmo denominador: maior numerador, maior fração (5/8 > 3/8).\nMesmo numerador: maior denominador, MENOR fração (1/3 > 1/5), porque dividir em mais partes deixa cada parte menor.\nDenominadores diferentes: iguale pelo MMC ou passe para decimal. 2/3 ≈ 0,67 e 3/5 = 0,6, então 2/3 > 3/5. Pelo produto cruzado: 2 × 5 = 10 e 3 × 3 = 9; como 10 > 9, 2/3 > 3/5.\nFração, decimal e porcentagem: 1/2 = 0,5 = 50%; 1/4 = 0,25 = 25%; 3/4 = 0,75 = 75%; 1/5 = 0,2 = 20%; 1/10 = 0,1 = 10%."
 }
 ],
 "exemplos": [
@@ -46,7 +50,8 @@
 "Fração de um número: divide pelo de baixo, multiplica pelo de cima.",
 "Soma e subtração: mesmo denominador antes.",
 "Divisão: multiplica pelo inverso.",
-"0,5 = 1/2; 0,25 = 1/4; 0,75 = 3/4; 0,2 = 1/5."
+"0,5 = 1/2; 0,25 = 1/4; 0,75 = 3/4; 0,2 = 1/5.",
+"Mesmo numerador: denominador maior, fração menor. Na dúvida, passe para decimal."
 ],
 "qs": [
 {
@@ -142,6 +147,10 @@
 {
 "t": "Fuso horário: contas com horas e sinais",
 "txt": "Fuso é a diferença de horas em relação a uma referência (no Brasil, Brasília). +4 = 4 horas à frente; −2 = 2 horas atrás. Para ir de uma cidade a outra, passe por Brasília: 16h em Dubai (+7) são 16 − 7 = 9h em Brasília; Nova York (−2) fica 9 − 2 = 7h. A prova traz os fusos da época (o horário de verão de outros países muda a diferença); use sempre os números do enunciado.\nAtalho: a diferença entre as cidades é 7 − (−2) = 9 horas. Se passar de 24h, subtraia 24 (dia seguinte); se ficar negativo, some 24 (dia anterior)."
+},
+{
+"t": "Potência e raiz quadrada",
+"txt": "Potência é multiplicação repetida: 2³ = 2 × 2 × 2 = 8. Número elevado a 1 é ele mesmo; elevado a 0 (menos o zero) é 1.\nBase negativa com expoente par dá positivo: (−2)² = 4. Com expoente ímpar, dá negativo: (−2)³ = −8. Atenção: −2² = −4, porque o expoente só pega o 2.\nRaiz quadrada é o número que, multiplicado por ele mesmo, dá o valor: √49 = 7, porque 7 × 7 = 49. Quadrados para decorar: 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144.\nNo campo: um terreno quadrado de 400 m² tem lado √400 = 20 m."
 }
 ],
 "exemplos": [
@@ -163,7 +172,8 @@
 "Ordem: parênteses, potência, × e ÷, + e −.",
 "Sinais iguais no produto: +; diferentes: −.",
 "Distributiva ajuda nas contas de cabeça.",
-"Fuso: converta para Brasília e depois para a outra cidade; passou de 24, tire 24."
+"Fuso: converta para Brasília e depois para a outra cidade; passou de 24, tire 24.",
+"(−2)² = 4; (−2)³ = −8; −2² = −4. √ = número que, vezes ele mesmo, dá o valor."
 ],
 "qs": [
 {

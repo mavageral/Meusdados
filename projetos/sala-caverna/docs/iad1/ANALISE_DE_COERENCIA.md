@@ -85,3 +85,46 @@
 **Testes reais com o Gemini (gemini-3.5-flash-lite), depois das correções:**
 - A pergunta do artigo foi respondida certo: "nenhuma delas deixa de ser preposição", com as 18 listadas.
 - Na contestação com o Ciberdúvidas, o tutor reconheceu a fonte, explicou o uso antigo, marcou certeza média e não citou a apostila.
+
+## Adendo de 05/12/2026: coerência com o Anexo III oficial, subtema por subtema
+
+**Fonte:** imagem do Anexo III enviada pelo Renner, igual ao PDF do IBGE de 05/11.
+- Português tem **9 itens**. Os itens X (reescrita) e XI (manuais) apareciam só numa cópia não oficial de 11/11.
+- O curso continua ensinando esses dois, mas eles não entram na medida.
+
+**Método (reproduzível):** `python3 -I ferramentas/auditar-edital.py --resumo`.
+- Cada item foi quebrado nos subtemas que a banca cobra nesse nível: 49 em Português e 36 em Matemática.
+- Cada subtema conta como coberto quando a aula correspondente traz as palavras que provam o ensino.
+
+| Item | Antes | Depois | Lacuna preenchida |
+|---|---|---|---|
+| Port. I, Compreensão de texto | 6/6 | 6/6 | — |
+| Port. II, Significação | 4/4 | 4/4 | — |
+| Port. III, Pontuação e estrutura | 4/5 | 5/5 | Frase, oração e período (p06) |
+| Port. IV, Ortografia e acentuação | 5/6 | 6/6 | Hífen pelo Acordo (p08) |
+| Port. V, Classes das palavras | 5/8 | 8/8 | Flexões, grau, artigo e numeral (p04) |
+| Port. VI, Concordância | 4/4 | 4/4 | — |
+| Port. VII, Regência | 3/3 | 3/3 | — |
+| Port. VIII, Verbos e vozes | 4/6 | 6/6 | Modos, imperativo e formas nominais (p05) |
+| Port. IX, Pronomes | 6/7 | 7/7 | Pronomes de tratamento (p03) |
+| Mat. I, Naturais | 5/6 | 6/6 | Potência e raiz quadrada (m02) |
+| Mat. II, Inteiros e racionais | 4/5 | 5/5 | Comparar e ordenar frações (m01) |
+| Mat. III a VIII | 25/25 | 25/25 | — |
+| **Total** | **75/85 = 88%** | **85/85 = 100%** | |
+
+**Novas questões, todas resolvidas antes de entrar, no lugar de questões repetidas:**
+- pronome de tratamento (p03);
+- imperativo (p05);
+- orações do período (p06);
+- hífen (p08);
+- plural em -ão (p04);
+- maior fração (m01);
+- raiz e potência (m02).
+
+**Aptidão do curso para o treino:** meta de 2 ou mais questões por subtema. Ficam abaixo da meta: Port. V (10 questões para 8 subtemas, 62%), Port. IX (10 para 7, 71%), Port. VIII (10 para 6, 83%) e Mat. V (10 para 6, 83%). Média: Português 91% e Matemática 98%. Somam-se ao treino o jogo bate e volta, os simulados e as provas reais.
+
+**Conhecimentos Técnicos:** 368 frases-chave da apostila.
+- 337 (91%) com cobertura automática.
+- As outras 31 foram lidas à mão: são introduções e transições.
+- A cópia da apostila bate 100% com o PDF oficial.
+- As 140 questões estão apoiadas na apostila.
