@@ -53,7 +53,12 @@
 {"nv":1,"p":"2 m³ correspondem a","o":["200 L","2.000 L","20.000 L","20 L","2 L"],"c":1,"e":"1 m³ = 1.000 L; 2 × 1.000 = 2.000 L."},
 {"nv":2,"p":"Um quilômetro quadrado (1 km²) corresponde a","o":["10 ha","1.000 ha","100 ha","10.000 ha","1 ha"],"c":2,"e":"1 km² = 1.000.000 m²; 1 ha = 10.000 m²; então 1 km² = 100 ha."},
 {"nv":2,"p":"2,5 horas correspondem a","o":["2 h 50 min","2 h 30 min","2 h 05 min","2 h 25 min","3 h"],"c":1,"e":"0,5 h = 30 min. Então 2,5 h = 2 h 30 min."},
-{"nv":3,"p":"Uma fazenda tem área de 2,4 km². Em hectares, essa área corresponde a","o":["24 ha","2.400 ha","24.000 ha","0,24 ha","240 ha"],"c":4,"e":"1 km² = 100 ha; 2,4 × 100 = 240 ha."}
+{"nv":3,"p":"Uma fazenda tem área de 2,4 km². Em hectares, essa área corresponde a","o":["24 ha","2.400 ha","24.000 ha","0,24 ha","240 ha"],"c":4,"e":"1 km² = 100 ha; 2,4 × 100 = 240 ha."},
+{"nv":1,"p":"Uma propriedade rural tem 36.000 m². Em hectares, essa área corresponde a","o":["0,36 ha","3,6 ha","36 ha","360 ha","3.600 ha"],"c":1,"e":"1 hectare = 10.000 m². Então 36.000 ÷ 10.000 = 3,6 ha."},
+{"nv":2,"p":"Um tanque de resfriamento de leite com capacidade de 1,2 m³ está com 3/4 da capacidade ocupada. Quantos litros de leite há nele?","o":["90 L","900 L","9.000 L","1.200 L","300 L"],"c":1,"e":"1 m³ = 1.000 L, então 1,2 m³ = 1.200 L. Três quartos disso: 1.200 ÷ 4 × 3 = 900 L."},
+{"nv":2,"p":"Um recenseador começou as entrevistas às 7 h 45 min e terminou às 16 h 20 min. Quanto tempo ele trabalhou?","o":["9 h 25 min","8 h 25 min","9 h 35 min","8 h 35 min","8 h 75 min"],"c":3,"e":"De 7 h 45 min até 8 h são 15 min; de 8 h até 16 h são 8 h; mais 20 min. Total: 8 h + 15 min + 20 min = 8 h 35 min."},
+{"nv":2,"p":"Uma colheita rendeu 4,2 toneladas de café. Quantas sacas de 60 kg isso representa?","o":["7","42","252","700","70"],"c":4,"e":"1 t = 1.000 kg, então 4,2 t = 4.200 kg. Dividindo em sacas de 60 kg: 4.200 ÷ 60 = 70 sacas."},
+{"nv":3,"p":"Um pasto retangular mede 250 m por 160 m. Sua área, em hectares, é","o":["4 ha","40 ha","0,4 ha","400 ha","41 ha"],"c":0,"e":"Área = 250 × 160 = 40.000 m². Como 1 ha = 10.000 m², são 40.000 ÷ 10.000 = 4 ha. Cuidado para não dividir por 1.000 (daria 40)."}
 ],
 "m09":[
 {"nv":1,"p":"A área de um terreno quadrado com 15 m de lado é","o":["60 m²","225 m²","30 m²","150 m²","2.250 m²"],"c":1,"e":"15 × 15 = 225 m²."},

@@ -128,3 +128,26 @@
 - As outras 31 foram lidas à mão: são introduções e transições.
 - A cópia da apostila bate 100% com o PDF oficial.
 - As 140 questões estão apoiadas na apostila.
+
+## Adendo de 05/12: reforço com base nos 7 PDFs enviados
+
+O Renner enviou 7 PDFs: questões resolvidas de Matemática (ESAF e IBGE/2000), apostilas de Português e de Matemática para concursos, a apostila de Matemática básica da UFV, um módulo da OBMEP e duas apostilas comerciais de prefeituras. Nenhum trouxe assunto fora dos 85 subtemas que o curso já cobre. Os mais úteis serviram de **referência de estilo**: questões com dados de pesquisa e de campo, conversões de m³ em litros e de m² em hectares, e os capítulos de pronomes, verbos e classes de palavras. **Nenhum texto nem questão foi copiado** (o repositório é público e o material tem direitos autorais).
+
+**20 questões novas, escritas para o Yaad1** (5 por aula), cada uma conferida antes de entrar:
+- **Port. IX, pronomes (p03):** *mim* x *eu*, *o* x *lhe*, relativo com preposição (*a que*), possessivo ambíguo, posição do pronome.
+- **Port. V, classes (p04):** superlativo sintético, numeral multiplicativo, artigo x preposição, comum de dois gêneros, *bem* como substantivo.
+- **Port. VIII, verbos (p05):** *mantiver*, correlação de tempos, particípios, imperativo negativo, passiva sintética.
+- **Mat. V, medidas (m08):** m² para hectares, m³ para litros com fração, intervalo de horas, toneladas em sacas e área do pasto em hectares.
+
+Essas aulas passam a ter 15 questões. Cada nova tentativa usa a rodada seguinte de 5 (1ª, 2ª e 3ª) e depois volta à 1ª.
+
+**Aptidão do curso para o treino** (meta: 2 questões por subtema):
+
+| Item | Antes | Agora |
+|---|---:|---:|
+| Port. V | 10/16 = 62% | 15/16 = 94% |
+| Port. IX | 10/14 = 71% | 100% |
+| Port. VIII | 10/12 = 83% | 100% |
+| Mat. V | 10/12 = 83% | 100% |
+| **Média Português** | 91% | **99%** |
+| **Média Matemática** | 98% | **100%** |

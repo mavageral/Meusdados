@@ -198,6 +198,71 @@
 ],
 "c": 4,
 "e": "No futuro do presente, sem palavra que atraia o pronome, usa-se a mesóclise: entregar-lhe-ei."
+},
+{
+"nv": 2,
+"p": "Está de acordo com a norma-padrão a frase:",
+"o": [
+"Entre eu e você não há segredo.",
+"Entre mim e você não há segredo.",
+"Isto é para mim fazer.",
+"Ele trouxe o mapa para mim preencher.",
+"Vou com tu ao posto."
+],
+"c": 1,
+"e": "Depois de preposição sem verbo em seguida, usa-se o oblíquo tônico: 'entre mim e você', 'comigo'. Quando o pronome é sujeito de um verbo, usa-se 'eu': 'para eu fazer', 'para eu preencher'."
+},
+{
+"nv": 2,
+"p": "Complete: 'O produtor estava no curral, e o recenseador ___ encontrou lá.'",
+"o": [
+"o",
+"lhe",
+"ele",
+"a",
+"lhes"
+],
+"c": 0,
+"e": "Quem encontra, encontra alguém (sem preposição): o complemento é objeto direto, então se usa 'o'. 'Lhe' é para objeto indireto (dar algo A alguém). 'Ele' não pode ser objeto na norma-padrão."
+},
+{
+"nv": 3,
+"p": "Complete: 'Este é o questionário ___ o supervisor se referiu na reunião.'",
+"o": [
+"que",
+"de que",
+"onde",
+"a que",
+"cujo"
+],
+"c": 3,
+"e": "Quem se refere, se refere A algo. A preposição vem antes do relativo: 'a que' (ou 'ao qual'). 'Onde' só serve para lugar; 'cujo' indica posse."
+},
+{
+"nv": 2,
+"p": "Apresenta duplo sentido (ambiguidade) por causa do pronome possessivo a frase:",
+"o": [
+"Guardei meus documentos na pasta.",
+"Nossa equipe terminou o setor.",
+"Minha supervisora aprovou o relatório.",
+"Os produtores mostraram suas notas de venda.",
+"O recenseador falou com o produtor sobre sua propriedade."
+],
+"c": 4,
+"e": "'Sua propriedade' pode ser do recenseador ou do produtor: há dois possíveis donos. Para desfazer, diga 'a propriedade dele' ou 'a propriedade do produtor'. Nas outras, só existe um dono possível."
+},
+{
+"nv": 2,
+"p": "Segue a norma-padrão, quanto à posição do pronome oblíquo, a frase:",
+"o": [
+"Me entregue o crachá, por favor.",
+"Ninguém avisou-me da mudança.",
+"Quando se aproximou, o cão latiu.",
+"Jamais esquecerei-me do primeiro setor.",
+"Eu não preocupo-me com isso."
+],
+"c": 2,
+"e": "Conjunção subordinativa (quando), palavras negativas (não, ninguém, jamais) atraem o pronome para antes do verbo: 'quando se aproximou', 'ninguém me avisou'. Na norma-padrão, não se começa frase com pronome oblíquo ('Entregue-me')."
 }
 ],
 "p04": [
@@ -265,6 +330,71 @@
 ],
 "c": 1,
 "e": "Cidadão faz cidadãos; pão faz pães. Os substantivos em -ão têm plurais diferentes (mãos, pães, leões): na dúvida, lembre de um exemplo conhecido."
+},
+{
+"nv": 2,
+"p": "Está no grau superlativo absoluto sintético o adjetivo destacado em:",
+"o": [
+"A estrada é MUITO ESTREITA.",
+"O sítio é MAIOR que a chácara.",
+"O produtor é o MAIS ANTIGO da região.",
+"O questionário era FACÍLIMO.",
+"A casa era TÃO GRANDE quanto o galpão."
+],
+"c": 3,
+"e": "Sintético é numa palavra só, com sufixo: facílimo, altíssimo. 'Muito estreita' é superlativo analítico (duas palavras); 'o mais antigo da região' é superlativo relativo; 'maior que' e 'tão grande quanto' são comparativos."
+},
+{
+"nv": 1,
+"p": "Em 'O produtor colheu o triplo da safra do vizinho', a palavra 'triplo' é numeral",
+"o": [
+"cardinal",
+"ordinal",
+"multiplicativo",
+"fracionário",
+"pronome"
+],
+"c": 2,
+"e": "Dobro, triplo e quádruplo indicam multiplicação: são numerais multiplicativos. Cardinal é quantidade (três), ordinal é ordem (terceiro), fracionário é parte (um terço)."
+},
+{
+"nv": 2,
+"p": "Em 'Entreguei A ficha A ela', as palavras destacadas são, respectivamente,",
+"o": [
+"artigo e preposição",
+"preposição e artigo",
+"artigo e artigo",
+"pronome e preposição",
+"preposição e preposição"
+],
+"c": 0,
+"e": "'A ficha': o 'a' acompanha o substantivo e o determina, é artigo. 'A ela': quem entrega, entrega algo A alguém, então é preposição. Como 'ela' é pronome, não recebe artigo, e por isso não há crase."
+},
+{
+"nv": 2,
+"p": "Tem uma só forma para os dois gêneros, e só o artigo mostra se é masculino ou feminino, o substantivo:",
+"o": [
+"a criança",
+"o agente",
+"o jacaré",
+"a testemunha",
+"o cavalo"
+],
+"c": 1,
+"e": "Diz-se 'o agente' e 'a agente': é comum de dois gêneros, como estudante e colega. 'A criança' e 'a testemunha' têm um só artigo para homem e mulher; 'o jacaré' precisa de 'macho' ou 'fêmea'; 'cavalo' tem feminino próprio (égua)."
+},
+{
+"nv": 3,
+"p": "A palavra 'bem' é SUBSTANTIVO em:",
+"o": [
+"O produtor cuida bem da terra.",
+"Ele está bem de saúde.",
+"Bem que avisei sobre a chuva.",
+"Muito bem, terminamos o setor!",
+"A terra é o maior bem da família."
+],
+"c": 4,
+"e": "Com artigo e adjetivo ('o maior bem'), a palavra dá nome a algo: virou substantivo. Nas outras, 'bem' modifica verbo ou expressa reação (advérbio, palavra de realce ou interjeição). A classe depende do uso na frase."
 }
 ],
 "p05": [
@@ -332,6 +462,71 @@
 ],
 "c": 3,
 "e": "Na reflexiva, o sujeito pratica e sofre a ação: ele cortou a si mesmo."
+},
+{
+"nv": 2,
+"p": "Complete: 'Se a equipe ___ o ritmo, terminará o setor na sexta-feira.'",
+"o": [
+"manter",
+"mantiver",
+"mantesse",
+"mantém",
+"manteve"
+],
+"c": 1,
+"e": "Manter segue o verbo ter: se ela tiver → se ela mantiver (futuro do subjuntivo). 'Se manter' é erro comum; 'mantesse' não existe (o certo seria 'mantivesse')."
+},
+{
+"nv": 2,
+"p": "A correlação entre os tempos verbais está correta em:",
+"o": [
+"Se eu tivesse tempo, revisarei a aula.",
+"Se eu tiver tempo, revisaria a aula.",
+"Se eu tenho tempo, revisaria a aula.",
+"Se eu tivesse tempo, revisaria a aula.",
+"Se eu tiver tempo, revisasse a aula."
+],
+"c": 3,
+"e": "Os pares que combinam: 'se tivesse' + 'revisaria' (hipótese) e 'se tiver' + 'revisarei' (possibilidade futura). Misturar os pares quebra a correlação."
+},
+{
+"nv": 2,
+"p": "A forma do particípio está correta em:",
+"o": [
+"O produtor tinha trazido as notas.",
+"O produtor tinha trago as notas.",
+"A porteira foi abrida pelo vaqueiro.",
+"O relatório foi fazido ontem.",
+"O questionário foi escrevido a lápis."
+],
+"c": 0,
+"e": "Trazer → trazido; abrir → aberto; fazer → feito; escrever → escrito. 'Trago' é presente do verbo (eu trago), não particípio."
+},
+{
+"nv": 2,
+"p": "Falando com alguém tratado por 'você', a ordem no imperativo negativo está correta em:",
+"o": [
+"Não responde a lápis.",
+"Não respondas a lápis.",
+"Não responda a lápis.",
+"Não respondeu a lápis.",
+"Não respondendo a lápis."
+],
+"c": 2,
+"e": "O imperativo negativo vem do presente do subjuntivo. Para 'você': 'não responda'. 'Não respondas' é a forma de 'tu'; 'não responde' mistura as pessoas."
+},
+{
+"nv": 3,
+"p": "Está de acordo com a norma-padrão a frase:",
+"o": [
+"Vende-se terrenos na beira da estrada.",
+"Precisam-se de recenseadores.",
+"Aluga-se casas no centro.",
+"Colheu-se muitas sacas de milho.",
+"Consertam-se cercas e porteiras."
+],
+"c": 4,
+"e": "Na voz passiva sintética (verbo + se, sem preposição), o verbo concorda com o sujeito: 'cercas e porteiras são consertadas' → 'consertam-se'. Com preposição ('precisar de'), o 'se' indetermina o sujeito e o verbo fica no singular: 'precisa-se de recenseadores'."
 }
 ],
 "p06": [
