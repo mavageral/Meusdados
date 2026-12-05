@@ -64,6 +64,71 @@
 ],
 "c": 2,
 "e": "Produção de subsistência atende às necessidades vitais do produtor e da família; eventualmente parte é vendida ou trocada (p. 53)."
+},
+{
+"nv": 2,
+"p": "Complete: 'São consideradas unidades recenseáveis somente aquelas que tenham ___ e/ou ___, total ou parcial, dedicada à atividade agropecuária, florestal e aquícola.'",
+"o": [
+"moradia / quintal",
+"registro / escritura",
+"venda / lucro",
+"produção / exploração",
+"empregados / máquinas"
+],
+"c": 3,
+"e": "É a frase da apostila (p. 51): produção e/ou exploração, total ou parcial. Lojas, escolas, igrejas e domicílios não fazem parte da coleta."
+},
+{
+"nv": 2,
+"p": "Sobre os exemplos de atividades da apostila, analise as afirmativas.\nI. Lavoura temporária nasce, cresce e é colhida no mesmo ano, e precisa ser replantada.\nII. Café, laranja e uva são exemplos de lavoura permanente.\nIII. A horticultura inclui plantas medicinais, condimentares e cogumelos.\nIV. A criação de abelhas é um exemplo de aquicultura.\nEstá correto o que se afirma em",
+"o": [
+"I e II, apenas",
+"I, II e III, apenas",
+"II, III e IV, apenas",
+"I, III e IV, apenas",
+"I, II, III e IV"
+],
+"c": 1,
+"e": "I, II e III estão nas p. 55 e 56. IV é falsa: abelhas estão em 'criação de animais'. Aquicultura é peixes, camarões, moluscos, jacarés e rãs."
+},
+{
+"nv": 3,
+"p": "Julgue se cada local deve ser automaticamente excluído do Censo Agro, independentemente do que cultiva: verdadeiro (V) ou falso (F).\n( ) Hospitais, asilos e orfanatos.\n( ) Prisões e reformatórios.\n( ) Sítio familiar que vende o excedente da produção.\n( ) Conventos e igrejas.\nA sequência correta é",
+"o": [
+"V, V, V, V",
+"F, V, F, V",
+"V, F, F, V",
+"V, V, F, F",
+"V, V, F, V"
+],
+"c": 4,
+"e": "A figura da p. 55 lista os locais excluídos: hortos, postos zootécnicos e estações experimentais; hotéis-fazenda; conventos e igrejas; hospitais, asilos e orfanatos; escolas profissionalizantes e patronatos; prisões e reformatórios. O sítio que vende o excedente é estabelecimento agropecuário."
+},
+{
+"nv": 2,
+"p": "Depois que a propriedade rural é caracterizada como estabelecimento agropecuário, o Recenseador deve registrar",
+"o": [
+"apenas a cultura principal da propriedade",
+"apenas o que foi vendido no período",
+"todos os efetivos de animais, todas as culturas, os produtos coletados e extraídos e tudo mais que for produzido, com finalidade de venda ou subsistência",
+"apenas os animais de grande porte",
+"somente o que conseguir observar de fora da cerca"
+],
+"c": 2,
+"e": "Na p. 53: depois de caracterizar o estabelecimento, registram-se todos os efetivos de animais, todas as culturas (temporárias e permanentes), todos os produtos coletados e extraídos e tudo mais que for produzido, para venda ou subsistência."
+},
+{
+"nv": 2,
+"p": "Sobre a produção de subsistência, analise as afirmativas.\nI. É voltada para atender às necessidades vitais do produtor e de sua família.\nII. Eventualmente, parte dela pode ser vendida ou trocada.\nIII. Se uma parte for vendida, deixa de ser subsistência e o estabelecimento não é recenseado.\nEstá correto o que se afirma em",
+"o": [
+"I, apenas",
+"I e II, apenas",
+"I e III, apenas",
+"II e III, apenas",
+"I, II e III"
+],
+"c": 1,
+"e": "I e II estão na p. 53. III é falsa: a apostila admite venda ou troca eventual de parte da produção, e o estabelecimento é recenseado tanto para venda quanto para subsistência."
 }
 ],
 "t02": [
@@ -801,6 +866,71 @@
 ],
 "c": 1,
 "e": "O ACQ supervisiona a qualidade e orienta ACS e Recenseadores na correção de erros ou em reforço de treinamento (p. 15)."
+},
+{
+"nv": 2,
+"p": "Sobre a estrutura organizacional censitária, analise as afirmativas.\nI. Divide-se em estrutura permanente e estrutura temporária.\nII. A estrutura permanente fica na Sede e nas Superintendências Estaduais, ambas ligadas à presidência do IBGE.\nIII. Os postos censitários fazem parte da estrutura permanente do IBGE.\nEstá correto o que se afirma em",
+"o": [
+"I, apenas",
+"I e II, apenas",
+"I e III, apenas",
+"II e III, apenas",
+"I, II e III"
+],
+"c": 1,
+"e": "I e II estão na apostila (p. 11 e 12). III está errada: o posto censitário faz parte da estrutura TEMPORÁRIA, criado temporariamente para dar suporte à operação (p. 13 e 19)."
+},
+{
+"nv": 2,
+"p": "Complete: 'O posto censitário atende a ___ e funciona como base operacional para a equipe de ___ e Recenseadores.'",
+"o": [
+"um município ou a um conjunto de municípios / supervisão",
+"uma Unidade da Federação inteira / qualidade",
+"um único setor censitário / informática",
+"uma Grande Região / coordenação nacional",
+"uma Superintendência Estadual / analistas nacionais"
+],
+"c": 0,
+"e": "Segundo a apostila (p. 13), os postos atendem a um município ou a um conjunto de municípios e são a base operacional para a equipe de supervisão e os Recenseadores."
+},
+{
+"nv": 3,
+"p": "Sobre o Agente Censitário Supervisor (ACS), julgue as afirmativas como verdadeiras (V) ou falsas (F).\n( ) Serve de elo entre quem coleta as informações e quem gerencia o posto censitário.\n( ) Gere e responde alertas no Sistema de Indicadores de Desempenho (SIGC).\n( ) É subordinado diretamente ao Analista Censitário Nacional.\n( ) Ministra treinamento aos Recenseadores.\nA sequência correta é",
+"o": [
+"V, F, F, V",
+"F, V, V, V",
+"V, V, V, F",
+"V, V, F, V",
+"F, F, V, V"
+],
+"c": 3,
+"e": "1ª, 2ª e 4ª estão na apostila (p. 17). A 3ª é falsa: quem gerencia o trabalho dos ACS é o Agente Censitário Regional (ACR), no posto (p. 16)."
+},
+{
+"nv": 2,
+"p": "Analise as atividades abaixo.\nI. Agendar entrevistas, se solicitado pelo informante.\nII. Registrar e transmitir fotos, parcelas, coordenadas e questionários respondidos.\nIII. Analisar relatórios e indicadores operacionais do posto.\nIV. Zelar pela integridade do Dispositivo Móvel de Coleta.\nSão atribuições do Recenseador, segundo a apostila,",
+"o": [
+"I e II, apenas",
+"II, III e IV, apenas",
+"I, II e IV, apenas",
+"I, III e IV, apenas",
+"I, II, III e IV"
+],
+"c": 2,
+"e": "I, II e IV são atribuições do Recenseador (p. 18). Analisar relatórios e indicadores operacionais é atribuição do ACR (p. 16)."
+},
+{
+"nv": 2,
+"p": "Complete: 'O Analista Censitário Estadual é servidor com nível ___ de ensino e coordena as atividades dos ___.'",
+"o": [
+"médio / Recenseadores",
+"superior / Agentes Censitários Supervisores (ACS)",
+"fundamental / Agentes Censitários de Informática (ACI)",
+"médio / Assistentes Operacionais Regionais (AOR)",
+"superior / Agentes Censitários de Qualidade (ACQ)"
+],
+"c": 4,
+"e": "Na apostila (p. 15), o Analista Censitário Estadual tem nível superior, supervisiona a qualidade dos dados na Unidade da Federação e coordena os Agentes Censitários de Qualidade (ACQ)."
 }
 ],
 "t13": [
@@ -935,6 +1065,71 @@
 ],
 "c": 2,
 "e": "Missão: retratar o Brasil com informações necessárias ao conhecimento de sua realidade e ao exercício da cidadania (p. 4)."
+},
+{
+"nv": 2,
+"p": "Sobre a história do Censo Agropecuário, analise as afirmativas.\nI. De 1940 a 1970, foi realizado a cada dez anos.\nII. A partir de então, passou a ocorrer a cada cinco anos: 1975, 1980 e 1985.\nIII. No século XXI, foram realizados censos em 2007 e em 2017.\nEstá correto o que se afirma em",
+"o": [
+"I, apenas",
+"II, apenas",
+"I e III, apenas",
+"II e III, apenas",
+"I, II e III"
+],
+"c": 4,
+"e": "As três estão na apostila (p. 8). Lembre também: o primeiro foi em 1920, e o de 1990 não pôde ser feito, sendo realizado só em 1996."
+},
+{
+"nv": 1,
+"p": "Complete com o termo definido na apostila: '___: relativo à criação e à multiplicação de plantas e animais cujo ciclo de vida, em condições naturais, se dá total ou parcialmente em meio aquático.'",
+"o": [
+"Agropecuário",
+"Florestal",
+"Aquícola",
+"Extrativista",
+"Hortícola"
+],
+"c": 2,
+"e": "É a definição de aquícola (p. 7). Agropecuário: agricultura e pecuária. Florestal: cultivo, manejo ou exploração de florestas e matas, inclusive o extrativismo florestal."
+},
+{
+"nv": 2,
+"p": "Complete: 'Os resultados do Censo Agro são referidos ao nível dos ___ e permitem análises por outros recortes, como Terras Indígenas, Biomas e Projetos de Assentamentos.'",
+"o": [
+"Municípios",
+"setores censitários",
+"estabelecimentos",
+"distritos",
+"bairros"
+],
+"c": 0,
+"e": "Abrangência (p. 10): resultados referidos ao nível dos Municípios, com agregações por Unidades de Conservação, Terras Indígenas, Territórios Quilombolas, Biomas e Projetos de Assentamentos."
+},
+{
+"nv": 3,
+"p": "Sobre o que se espera do Censo Agro, julgue as afirmativas como verdadeiras (V) ou falsas (F).\n( ) Produzir informações que permitam comparar com os Censos Agropecuários anteriores.\n( ) Estruturar um cadastro de estabelecimentos para a implementação de pesquisas amostrais.\n( ) Oferecer informações estratificadas por tipologias, como agricultura familiar e patronal.\n( ) Substituir as pesquisas amostrais, que deixarão de ser feitas.\nA sequência correta é",
+"o": [
+"V, F, V, F",
+"F, V, V, V",
+"V, V, F, F",
+"V, V, V, F",
+"V, V, V, V"
+],
+"c": 3,
+"e": "As três primeiras estão na apostila (p. 9). A última é falsa: o cadastro serve justamente para IMPLEMENTAR pesquisas amostrais."
+},
+{
+"nv": 2,
+"p": "Segundo a apostila, com as informações obtidas pelos censos o governo consegue:\nI. identificar as áreas que mais precisam de investimentos em saúde, educação e outros setores;\nII. localizar regiões que necessitam de programas de estímulo ao desenvolvimento econômico;\nIII. fiscalizar e multar produtores que não declararem a produção.\nEstá correto o que se afirma em",
+"o": [
+"I, apenas",
+"II, apenas",
+"I e II, apenas",
+"II e III, apenas",
+"I, II e III"
+],
+"c": 2,
+"e": "I e II estão na apostila (p. 6), com o planejamento de uma distribuição mais equilibrada dos recursos públicos. III é falsa: o censo produz estatísticas e as informações são confidenciais, não servem para fiscalizar ninguém."
 }
 ]
 }

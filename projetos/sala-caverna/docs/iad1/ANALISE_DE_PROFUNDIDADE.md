@@ -89,3 +89,23 @@ No limite: regência nominal (2), gêneros e tipos de texto (2), sinônimos (2) 
 5. **Português, os 9 subtemas com 1 questão:** 1 ou 2 questões a mais em cada (p03, p04, p05, p06, p08, p10).
 
 Com esses passos, toda a apostila fica com 2 questões ou mais por página nas aulas mais cobradas, e todo subtema do Anexo III fica com 2 questões ou mais.
+
+## Execução dos passos 1 a 3 (05/12/2026)
+
+- **Passo 1 (técnicos mais cobrados):** 5 questões novas em t12, t14 e t01. Cada uma tem a página da apostila no comentário. Essas aulas passam a 15 questões. Por página:
+  - t12: de 1,1 para 1,7;
+  - t14: de 1,2 para 1,9;
+  - t01: de 1,7 para 2,5.
+- **Passo 2 (formatos da banca):** 13 das 15 questões novas usam os formatos da prova real:
+  - 7 de "analise as afirmativas I, II, III";
+  - 3 de verdadeiro ou falso;
+  - 3 de completar lacunas.
+
+  Antes não havia nenhuma. As afirmativas aparecem uma por linha, no teste da aula, no simulado e nas provas, com a mesma função `qLinhas`. O revisor de UI aprovou.
+  Ainda falta: uma questão de afirmativas em cada uma das outras 11 aulas técnicas.
+- **Passo 3 (o que já caiu e não era treinado):**
+  - m06: 5 questões de juros em parcelamento (antes 0), mais um exemplo e uma pegadinha;
+  - m02: 3 de fuso horário (antes 0) e 2 de propriedades das operações (de 1 para 3), mais um exemplo e uma pegadinha.
+
+  Contas conferidas pelo `conferir-contas.py`: 0 erradas.
+- **Ainda pendentes:** passo 4 (croqui, degraus do sistema métrico, trapézio) e passo 5 (9 subtemas de Português).

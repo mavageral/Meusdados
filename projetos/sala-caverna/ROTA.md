@@ -1092,3 +1092,11 @@ Ficaram de fora, de propósito:
   - Matemática não tem questão de juros em parcelamento nem de fuso horário, que caíram em 2009; também faltam croqui, degraus do sistema métrico e trapézio.
   - Português tem 9 subtemas com só 1 questão.
 - Relatório completo em `docs/iad1/ANALISE_DE_PROFUNDIDADE.md`, com plano em 5 passos.
+
+## 63. Plano de profundidade, passos 1 a 3 (05/12/2026)
+- **Técnicos:** t12, t14 e t01 ganham 5 questões cada, com página da apostila. 13 das 15 vêm nos formatos da banca: afirmativas I, II e III, verdadeiro ou falso e lacunas.
+- **Matemática:**
+  - m06: juros em parcelamento, 5 questões (antes nenhuma);
+  - m02: fuso horário, 3 questões (antes nenhuma), e propriedades das operações, mais 2;
+  - novos exemplos e pegadinhas nas duas aulas.
+- **App:** `qLinhas()` mostra cada afirmativa numa linha no teste da aula, no simulado, no treino e nas provas reais. Testes: 454/454, incluindo um cenário novo.

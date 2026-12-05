@@ -161,12 +161,17 @@
 {
 "p": "Calcule 5 + 2 × (8 − 3).",
 "r": "Parênteses: 5. Depois 2 × 5 = 10. Por fim 5 + 10 = 15."
+},
+{
+"p": "Brasília 14 h. Uma cidade com fuso +4 e outra com fuso −3: que horas são em cada uma?",
+"r": "+4 = à frente: 14 + 4 = 18 h. −3 = atrás: 14 − 3 = 11 h. Diferença entre as duas: 4 − (−3) = 7 horas."
 }
 ],
 "pegadinhas": [
 "Multiplicação vem antes da soma, mesmo aparecendo depois.",
 "−(−3) = +3.",
-"Em números grandes, alinhe as casas: unidade com unidade, milhar com milhar."
+"Em números grandes, alinhe as casas: unidade com unidade, milhar com milhar.",
+"Fuso: 'à frente' soma horas, 'atrás' subtrai. Passou de 24 h, é o dia seguinte."
 ],
 "resumo": [
 "Ordem: parênteses, potência, × e ÷, + e −.",
@@ -631,12 +636,17 @@
 {
 "p": "De 800 estabelecimentos, 30% vendem o excedente e 25% produzem só para o consumo. Quantos produzem pelo menos o suficiente para o consumo?",
 "r": "30% + 25% = 55%; 0,55 × 800 = 440."
+},
+{
+"p": "Um celular custa R$ 900,00 à vista ou 10 × R$ 99,00. Quanto se paga de juros e quanto isso representa?",
+"r": "Total: 10 × 99 = 990. Juros: 990 − 900 = 90. Porcentagem: 90 ÷ 900 = 0,10 = 10% do preço à vista."
 }
 ],
 "pegadinhas": [
 "Aumento e desconto de mesmo percentual NÃO se anulam.",
 "Leia se a questão pede o desconto ou o preço final.",
-"'Pelo menos' manda somar as categorias que atendem."
+"'Pelo menos' manda somar as categorias que atendem.",
+"Juros: compare o TOTAL pago (parcelas × valor + entrada) com o preço à vista. Não compare uma parcela só."
 ],
 "resumo": [
 "p% = p/100.",
