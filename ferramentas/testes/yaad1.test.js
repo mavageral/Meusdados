@@ -454,6 +454,10 @@ const CENARIOS = {
       const salvo = !!(M.rfEstudo && M.rfEstudo[k]); SAMPLE = null; openReforcoAssunto(k); const offline = /Situação e tipo do setor/.test(document.querySelector("#rf-estudo").textContent);
       return { h, salvo, offline, fonte: /APOSTILA OFICIAL DO IBGE/.test(pr) && /SOMENTE/.test(pr) && /QUESTÕES QUE ELA ERROU/.test(pr), marcou: /Você marcou/.test(document.querySelector("#rf-estudo").textContent) }; });
     ok(ia.h.some(t => /Contexto/.test(t)) && ia.h.some(t => /Onde você se confundiu/.test(t)) && ia.h.some(t => /passo a passo/.test(t)) && ia.salvo && ia.offline && ia.fonte && ia.marcou, "com IA, o estudo completo não foi escrito, guardado ou presa à apostila: " + JSON.stringify(ia));
+    const torta = await p.evaluate(async () => { const k = FLOW.k; delete M.rfEstudo[k]; SAMPLE = { limits: async () => ({}), json: async () => ({ introducao: "<img src=x onerror=alert(1)>Texto", conceitos: [null, { termo: "A" }], desenvolvimento: ["passo", null], exemplos: [null], confusao: [null] }) };
+      openReforcoAssunto(k); await new Promise(r => setTimeout(r, 60)); const el = document.querySelector("#rf-estudo"); const r = { img: !!el.querySelector("img"), txt: /Texto/.test(el.textContent), aviso: document.querySelector("#rf-aviso").getAttribute("role") };
+      SAMPLE = null; openReforcoAssunto(k); r.reabre = !!document.querySelector("#rf-estudo"); return r; });
+    ok(!torta.img && torta.txt && torta.aviso === "status" && torta.reabre, "resposta torta da IA quebrou o estudo ou passou HTML: " + JSON.stringify(torta));
     ok(b.errou === 5 && b.blocos >= 1 && /Treinar 3 questões/.test(b.next) && b.qs.length === 3 && !b.qs.some(k => erradas.includes(k)), "o estudo do Reforço não mostrou o erro, a aula ou 3 questões novas: " + JSON.stringify(b));
     await p.click('[data-sh="next"]'); await p.waitForTimeout(60);
     for (const [n, c] of await p.evaluate(() => FLOW.qs.map((q, n) => [n, q.b.c]))) await p.click(`[data-rq="${n}"][data-j="${c}"]`);

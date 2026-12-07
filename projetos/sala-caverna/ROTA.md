@@ -1153,4 +1153,10 @@ Ficaram de fora, de propósito:
   - o texto inteiro da página da apostila;
   - exemplos, pegadinhas e resumo.
 - **Depois do estudo:** vem o treino de 3 questões.
-- **Testes:** 472/472.
+- **Revisores:**
+  - segurança: a resposta da IA é conferida e cortada antes de ser guardada;
+  - "Você marcou" e "Certa" vêm do gabarito do app, não da IA;
+  - a página citada pela IA precisa ser da aula;
+  - a IA tem 60 s para responder;
+  - interface: o estudo da IA entra sem apagar o que você está lendo.
+- **Testes:** 474/474.
