@@ -1234,9 +1234,9 @@ function vEstudar(){
       ${due.length?`<div class="list">${due.map(r=>`<button class="item" data-act="revisar" data-id="${r.id}"><span class="chip" style="color:${g1(SUBJ[r.mat]?SUBJ[r.mat].a:"rev")}"><i></i>D${r.step}</span><span class="grow"><b>${esc(r.topic)}</b><small>${esc(SUBJ[r.mat]?SUBJ[r.mat].n:"")} · estudado em ${fromIso(r.d0).getDate()}/${fromIso(r.d0).getMonth()+1}</small></span><svg class="icon"><use href="#i-arrow"/></svg></button>`).join("")}</div>`:`<p class="note">Nenhuma revisão vencida. Cada assunto aprovado volta para revisão em 1, 3, 7, 14 e 30 dias.</p>`}
     </section>
     ${forjaHTML()}
-    <section style="display:grid;gap:10px"><div class="sec-h"><h2>Erros recentes</h2><span class="mono muted" style="font-size:13px">${(M.erros||[]).filter(e=>!e.ok&&meu(e)).length} abertos</span></div>
+    <details class="glass pad"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:500"><span>Caderno de erros, um por um</span><span class="mono muted" style="font-size:13px">${(M.erros||[]).filter(e=>!e.ok&&meu(e)).length} abertos</span></summary><div style="display:grid;gap:10px;margin-top:10px">
       ${er.length?`<div class="list">${er.map(e=>`<button class="item" data-act="erro" data-id="${e.id}"><svg class="icon" style="color:var(--bad)"><use href="#i-x"/></svg><span class="grow"><b>${esc(e.p)}</b><small>Certa: ${esc(e.certa)}</small></span></button>`).join("")}</div>`:`<p class="note">Nenhum erro aberto. Errar é normal; errar duas vezes pelo mesmo motivo é o que vamos evitar.</p>`}
-    </section>
+    </div></details>
   </div>`;
 }
 
@@ -2267,17 +2267,17 @@ function rfEstudo(G){ if(!G.L) return ""; const L=G.L, A=rfPal(G.ps.map(e=>[e.p,
     ${ap?`<blockquote class="tt-prova" style="margin:0">“${esc(tutorTrechoCurto(ap))}”<small>Apostila oficial, p. ${ap.p}</small></blockquote>`:""}</section>`; }
 function forjaHTML(){
   const G=reforcoGrupos(), n=reforcoN(), fixed=(M.erros||[]).filter(e=>e.ok&&meu(e)).length;
-  return `<section class="glass pad" style="display:grid;gap:12px;background:radial-gradient(90% 70% at 100% 0%,rgb(255 106 26 / .22),transparent 60%),var(--glass)">
+  return `<section class="glass pad" style="display:grid;gap:12px;background:radial-gradient(90% 70% at 100% 0%,color-mix(in srgb,var(--bad) 18%,transparent),transparent 60%),var(--glass)">
     <div class="sec-h"><div><span class="eyebrow">Reforço</span><h2 class="title-m" style="margin-top:4px">Onde o erro vira domínio</h2></div><span class="mono muted" style="font-size:13px">${fixed} ${fixed===1?"reforçado":"reforçados"}</span></div>
-    ${G.length?`<div class="list">${G.slice(0,4).map(x=>`<button class="item" data-act="forja" data-k="${esc(x.k)}"><span class="chip" style="color:var(--bad)">${x.ps.length}</span><span class="grow"><b>${esc(x.t)}</b><small>${esc(x.mat)} · ${x.ps.length} ${x.ps.length===1?"erro":"erros"} · estudar e treinar</small></span><svg class="icon"><use href="#i-flame"/></svg></button>`).join("")}</div><button class="btn" style="min-height:48px" data-act="reforco">Abrir o Reforço (${n} ${n===1?"questão":"questões"})</button>`
+    ${G.length?`<div class="list">${G.slice(0,4).map(x=>`<button class="item" data-act="forja" data-k="${esc(x.k)}"><span class="chip" style="color:var(--bad)" aria-hidden="true">${x.ps.length}</span><span class="grow"><b style="font-weight:500">${esc(x.t)}</b><small>${esc(x.mat)} · ${x.ps.length} ${x.ps.length===1?"erro":"erros"} · estudar e treinar</small></span><svg class="icon"><use href="#i-arrow"/></svg></button>`).join("")}</div><button class="btn" style="min-height:48px" data-act="reforco">Abrir o Reforço (${n} ${n===1?"questão":"questões"})</button>`
       :`<p class="muted">Cada questão errada em aula, revisão, simulado ou prova entra aqui, separada por assunto, com estudo e questões novas para treinar.</p>`}
   </section>`;
 }
 function openReforco(voltar){
   const G=reforcoGrupos(), n=reforcoN(), fixed=(M.erros||[]).filter(e=>e.ok&&meu(e)).length;
   FLOW={kind:"reforco", voltar, next:()=>G.length?openReforcoAssunto(G[0].k, voltar):(voltar?voltar():closeSheet()), back:()=>{}};
-  openSheet("radial-gradient(120% 60% at 50% 0%,rgb(255 106 26 / .30),transparent 60%),linear-gradient(170deg,#2A0A04,#05060A 60%)");
-  sheetHTML({title:"Reforço", next:G.length?"Reforçar o assunto mais fraco":(voltar?"Voltar para o curso":"Fechar"), body:`
+  openSheet("radial-gradient(120% 60% at 50% 0%,color-mix(in srgb,var(--bad) 22%,transparent),transparent 60%),var(--bg)");
+  sheetHTML({title:"Reforço", next:G.length?"Reforçar agora":(voltar?"Voltar ao curso":"Fechar"), body:`
     <h2 class="q">Reforço<small>Toda questão que você erra em aula, revisão, simulado, prova real ou treino vem para cá, separada por assunto. Você vê o que errou, estuda de novo e treina com questões novas. Acertando 2 de 3, o assunto sai da lista.</small></h2>
     ${G.length?`<p class="note" style="margin:0">${n} ${n===1?"questão errada":"questões erradas"} em ${G.length} ${G.length===1?"assunto":"assuntos"}. Comece pelo que tem mais erros.${fixed?` Você já reforçou ${fixed}.`:""}</p>
       <div class="list">${G.map(x=>`<button class="item" data-rf="${esc(x.k)}"><span class="chip" style="color:var(--bad)" aria-hidden="true">${x.ps.length}</span><span class="grow"><b style="font-weight:500">${esc(x.t)}</b><small>${esc(x.mat)} · ${x.ps.length} ${x.ps.length===1?"erro":"erros"} · último em ${esc(x.d.split("-").reverse().slice(0,2).join("/"))}</small></span><svg class="icon"><use href="#i-arrow"/></svg></button>`).join("")}</div>`
@@ -2288,10 +2288,10 @@ function openReforcoAssunto(k, voltar){
   const G=reforcoGrupos().find(x=>x.k===k); if(!G) return openReforco(voltar);
   const LT="ABCDE", F=FLOW={kind:"reforco-assunto", k, tela:"estudo", resp:{}, qs:rfQuestoes(G), back:()=>{}, next:()=>{
     if(F.tela==="estudo"){ if(!F.qs.length){ if(G.L) return openLicao(G.L.id); return openReforco(voltar); } F.tela="treino"; draw(); }
-    else if(F.tela==="treino"){ if(Object.keys(F.resp).length<F.qs.length){ toast("Responda as "+F.qs.length+" para corrigir."); return; } corrigir(); }
+    else if(F.tela==="treino"){ if(Object.keys(F.resp).length<F.qs.length){ const pend=SH.querySelector(".tr-q:not(.feita)"); if(pend){ pend.scrollIntoView({block:"center"}); const b=pend.querySelector("button"); if(b) b.focus({preventScroll:true}); } toast("Responda as "+F.qs.length+" para corrigir."); return; } corrigir(); }
     else { const R=reforcoGrupos(); if(R.length) openReforcoAssunto(R[0].k, voltar); else openReforco(voltar); } },
     guard:()=>{ if(F.tela!=="treino"||!Object.keys(F.resp).length||F.res||F.sair) return false; F.sair=true; toast("As respostas deste treino serão perdidas. Toque em fechar de novo para sair."); return true; }};
-  openSheet("radial-gradient(120% 60% at 50% 0%,rgb(255 106 26 / .26),transparent 60%),linear-gradient(170deg,#2A0A04,#05060A 60%)");
+  openSheet("radial-gradient(120% 60% at 50% 0%,color-mix(in srgb,var(--bad) 22%,transparent),transparent 60%),var(--bg)");
   function corrigir(){ const hj=iso(today()), it=F.qs.map((q,n)=>({q, j:F.resp[n], ok:F.resp[n]===q.b.c})), ac=it.filter(x=>x.ok).length, tot=it.length, passou=ac>=Math.min(2,tot);
     M.reforco=M.reforco||{}; const r=M.reforco[k]=M.reforco[k]||{n:0, hist:[]}; r.n++; r.hist=r.hist.concat([{d:hj, ac, tot}]).slice(-10);
     if(passou) G.ps.forEach(e=>{ e.ok=true; e.porque=`Reforço: acertou ${ac} de ${tot} questões novas`; e.dok=hj; });
@@ -2301,17 +2301,17 @@ function openReforcoAssunto(k, voltar){
     F.res={it, ac, tot, passou}; F.tela="res"; draw(); }
   const draw=()=>{ if(FLOW!==F) return; const cab=`<span class="tag">Reforço · ${esc(G.mat)}</span>`;
     if(F.tela==="estudo"){
-      sheetHTML({title:"Reforço", next:F.qs.length?`Treinar com ${F.qs.length} ${F.qs.length===1?"questão nova":"questões novas"}`:G.L?"Abrir a aula inteira":"Voltar", body:`${cab}<h2 class="q">${esc(G.t)}<small>${G.ps.length} ${G.ps.length===1?"questão errada":"questões erradas"}. Primeiro, veja onde errou. Depois, estude o ponto e treine.</small></h2>
-        <section style="display:grid;gap:10px"><span class="tag">O que você errou</span>${G.ps.slice(-6).reverse().map(e=>`<div class="cad-it" style="display:grid;gap:8px"><p class="pp-p" style="margin:0">${qLinhas(e.p)}</p><div class="opt wrong" style="pointer-events:none"><span class="k" aria-hidden="true">✗</span><span><span class="sr-only">Você marcou: </span>${esc(e.minha||"(sem resposta)")}</span></div><div class="opt right" style="pointer-events:none"><span class="k" aria-hidden="true">✓</span><span><span class="sr-only">Certa: </span>${esc(e.certa)}</span></div>${e.e?`<p class="muted" style="margin:0;line-height:1.55">${esc(e.e)}</p>`:""}</div>`).join("")}</section>
+      sheetHTML({title:"Reforço", next:F.qs.length?`Treinar ${F.qs.length} ${F.qs.length===1?"questão":"questões"}`:G.L?"Abrir a aula":"Voltar", body:`${cab}<h2 class="q">${esc(G.t)}<small>${G.ps.length} ${G.ps.length===1?"questão errada":"questões erradas"}. Primeiro, veja onde errou. Depois, estude o ponto e treine.</small></h2>
+        <section style="display:grid;gap:10px"><span class="tag">O que você errou</span>${(()=>{ const card=e=>`<div class="cad-it" style="display:grid;gap:8px"><p class="pp-p" style="margin:0">${qLinhas(e.p)}</p><div class="opt wrong" style="pointer-events:none"><span class="k" aria-hidden="true" style="color:var(--bad)">✗</span><span><small style="display:block;color:var(--bad);font-size:12px;letter-spacing:.04em">SUA RESPOSTA</small>${esc(e.minha||"(sem resposta)")}</span></div><div class="opt right" style="pointer-events:none"><span class="k" aria-hidden="true" style="color:var(--ok)">✓</span><span><small style="display:block;color:var(--ok);font-size:12px;letter-spacing:.04em">CERTA</small>${esc(e.certa)}</span></div>${e.e?`<p class="muted" style="margin:0;line-height:1.55">${esc(e.e)}</p>`:""}</div>`, xs=G.ps.slice().reverse(); return xs.slice(0,2).map(card).join("")+(xs.length>2?`<details class="glass pad"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:500">Ver as outras ${xs.length-2} ${xs.length-2===1?"questão errada":"questões erradas"}</summary><div style="display:grid;gap:10px;margin-top:10px">${xs.slice(2,12).map(card).join("")}</div></details>`:""); })()}</section>
         ${rfEstudo(G)}
-        ${G.L?`<div class="row wrap" style="gap:8px"><button class="btn" style="min-height:48px" data-rfa="aula">Abrir a aula inteira</button>${G.L.pag?`<button class="btn" style="min-height:48px" data-rfa="apostila">Ler na apostila (p. ${esc(G.L.pag)})</button>`:""}</div>`:""}
+        ${G.L?`<div class="row wrap" style="gap:8px">${F.qs.length?`<button class="btn" style="min-height:48px" data-rfa="aula">Abrir a aula inteira</button>`:""}${G.L.pag?`<button class="btn" style="min-height:48px" data-rfa="apostila">Ler na apostila (p. ${esc(G.L.pag)})</button>`:""}</div>`:""}
         <button class="link" style="justify-self:start;min-height:44px" data-rfa="lista">Ver todos os assuntos do Reforço</button>`});
     } else if(F.tela==="treino"){
       sheetHTML({title:"Treino do Reforço", next:"Corrigir", body:`${cab}<h2 class="q">${esc(G.t)}<small>${F.qs.length} questões que você ainda não errou, sobre o mesmo ponto. Acertando ${Math.min(2,F.qs.length)}, o assunto sai do Reforço.</small></h2>
         ${F.qs.map((q,n)=>`<div class="tr-q${F.resp[n]!=null?" feita":""}"><p class="pp-p" id="rfq${n}"><b class="mono" style="font-weight:500">${n+1}.</b> ${qLinhas(q.b.p)}</p><div class="pp-os" role="group" aria-labelledby="rfq${n}">${q.p.map((j,m)=>`<button class="opt" data-rq="${n}" data-j="${j}" aria-pressed="${F.resp[n]===j}"><span class="k">${LT[m]}</span><span>${esc(q.b.o[j])}</span></button>`).join("")}</div></div>`).join("")}`});
     } else { const R=F.res, rest=reforcoGrupos().length;
-      sheetHTML({title:"Resultado do Reforço", next:rest?"Próximo assunto":"Concluir", body:`${cab}<h2 class="q" tabindex="-1">${R.ac} de ${R.tot}<small>${esc(G.t)}</small></h2>
-        <p class="${R.passou?"note":"ponte"}" style="margin:0;animation:none">${R.passou?`Reforçado. ${G.ps.length===1?"Esse erro saiu":"Esses erros saíram"} do Reforço.${R.ac<R.tot?" A questão que você errou agora entrou no lugar, para treinar depois.":""}`:"Ainda não. As questões erradas entraram no Reforço. Releia o estudo acima e treine de novo: virão questões diferentes."}</p>
+      sheetHTML({title:"Resultado do Reforço", next:rest?"Próximo assunto":"Concluir", body:`${cab}<h2 class="q" tabindex="-1" aria-describedby="rf-msg">${R.ac} de ${R.tot}<small>${esc(G.t)}</small></h2>
+        <p id="rf-msg" class="${R.passou?"note":"ponte"}" style="margin:0;animation:none">${R.passou?`Reforçado. ${G.ps.length===1?"Esse erro saiu":"Esses erros saíram"} do Reforço.${R.ac<R.tot?" A questão que você errou agora entrou no lugar, para treinar depois.":""}`:"Ainda não. As questões erradas entraram no Reforço. Releia o estudo acima e treine de novo: virão questões diferentes."}</p>
         ${R.it.map((x,n)=>{ const o=x.q.p, letra=j=>LT[o.indexOf(j)]; return `<div class="cad-it"><small class="muted mono">Questão ${n+1} · ${x.ok?"certa":"errada"}</small><p><b style="font-weight:500">${qLinhas(x.q.b.p)}</b></p><p>${x.ok?`Você marcou ${letra(x.j)}: ${esc(x.q.b.o[x.j])}.`:`Você marcou ${letra(x.j)}: ${esc(x.q.b.o[x.j])}. A certa é ${letra(x.q.b.c)}: ${esc(x.q.b.o[x.q.b.c])}.`}</p><p class="muted">${esc(x.q.b.e)}</p></div>`; }).join("")}
         <div class="row wrap" style="gap:8px">${R.passou?"":`<button class="btn" style="min-height:48px" data-rfa="de-novo">Estudar e treinar de novo</button>`}<button class="btn" style="min-height:48px" data-rfa="lista">Ver o Reforço</button></div>`});
     }

@@ -447,7 +447,7 @@ const CENARIOS = {
     await p.click('[data-rf="L:t03"]'); await p.waitForTimeout(60);
     const b = await p.evaluate(() => ({ errou: document.querySelectorAll("#shb .opt.wrong").length, blocos: document.querySelectorAll("#shb .tr-bloco").length, next: document.querySelector("[data-sh=next]").textContent, qs: FLOW.qs.map(q => q.b.key) }));
     const erradas = await p.evaluate(() => M.erros.filter(e => /^etr-t03-/.test(e.id)).map(e => "L:t03:" + e.id.split("-")[2]));
-    ok(b.errou === 5 && b.blocos >= 1 && /Treinar com 3 questões novas/.test(b.next) && b.qs.length === 3 && !b.qs.some(k => erradas.includes(k)), "o estudo do Reforço não mostrou o erro, a aula ou 3 questões novas: " + JSON.stringify(b));
+    ok(b.errou === 5 && b.blocos >= 1 && /Treinar 3 questões/.test(b.next) && b.qs.length === 3 && !b.qs.some(k => erradas.includes(k)), "o estudo do Reforço não mostrou o erro, a aula ou 3 questões novas: " + JSON.stringify(b));
     await p.click('[data-sh="next"]'); await p.waitForTimeout(60);
     for (const [n, c] of await p.evaluate(() => FLOW.qs.map((q, n) => [n, q.b.c]))) await p.click(`[data-rq="${n}"][data-j="${c}"]`);
     await p.click('[data-sh="next"]'); await p.waitForTimeout(60);
