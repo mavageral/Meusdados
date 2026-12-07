@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
-<meta name="yaad1-versao" content="95df6b3ddc89">
+<meta name="yaad1-versao" content="56a7aaf95ef0">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#05060A">
 <meta name="description" content="Yaad1: um alvo, um caminho. O app de direção que traça a sua rota e organiza a sua rotina de estudos.">
@@ -1243,9 +1243,9 @@ function vEstudar(){
       ${due.length?`<div class="list">${due.map(r=>`<button class="item" data-act="revisar" data-id="${r.id}"><span class="chip" style="color:${g1(SUBJ[r.mat]?SUBJ[r.mat].a:"rev")}"><i></i>D${r.step}</span><span class="grow"><b>${esc(r.topic)}</b><small>${esc(SUBJ[r.mat]?SUBJ[r.mat].n:"")} · estudado em ${fromIso(r.d0).getDate()}/${fromIso(r.d0).getMonth()+1}</small></span><svg class="icon"><use href="#i-arrow"/></svg></button>`).join("")}</div>`:`<p class="note">Nenhuma revisão vencida. Cada assunto aprovado volta para revisão em 1, 3, 7, 14 e 30 dias.</p>`}
     </section>
     ${forjaHTML()}
-    <section style="display:grid;gap:10px"><div class="sec-h"><h2>Erros recentes</h2><span class="mono muted" style="font-size:13px">${(M.erros||[]).filter(e=>!e.ok&&meu(e)).length} abertos</span></div>
+    <details class="glass pad"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:500"><span>Caderno de erros, um por um</span><span class="mono muted" style="font-size:13px">${(M.erros||[]).filter(e=>!e.ok&&meu(e)).length} abertos</span></summary><div style="display:grid;gap:10px;margin-top:10px">
       ${er.length?`<div class="list">${er.map(e=>`<button class="item" data-act="erro" data-id="${e.id}"><svg class="icon" style="color:var(--bad)"><use href="#i-x"/></svg><span class="grow"><b>${esc(e.p)}</b><small>Certa: ${esc(e.certa)}</small></span></button>`).join("")}</div>`:`<p class="note">Nenhum erro aberto. Errar é normal; errar duas vezes pelo mesmo motivo é o que vamos evitar.</p>`}
-    </section>
+    </div></details>
   </div>`;
 }
 
@@ -1269,7 +1269,7 @@ const AMBIENTES = [
   ["lab","Laboratório e jogos","Operação Cidade e jogos rápidos","i-play","var(--a-op-1)"],
   ["biblioteca","Biblioteca","Apostilas, editais e cursos","i-link","var(--a-tech-1)"],
   ["plantao","Plantão do professor","Tire uma dúvida agora","i-spark","var(--a-anbima-1)"],
-  ["estudos","Sala de estudos","Revisões e a Forja de erros","i-check","var(--a-rev-1)"]];
+  ["estudos","Sala de estudos","Revisões e o Reforço dos erros","i-check","var(--a-rev-1)"]];
 function hallHTML(){
   const a=aulaHoje(), ps=presencaSemana(), np=ps.filter(x=>x.on).length, nome=(M.profile.name||"").split(" ")[0];
   const turma=["professor","assistente","curioso","anotadora","pensador","brincalhao"].map(k=>`<span class="hall-p" style="--pc:${TURMA[k].c}"><i aria-hidden="true">${esc(TURMA[k].n[0])}</i><small>${esc(TURMA[k].n)}</small></span>`).join("");
@@ -1818,7 +1818,7 @@ Seja justo e encorajador. Corrija equívocos com precisão. Responda só com JSO
   Q.qs.forEach((q,i)=>{ if(D.ans[i]!==q.c) logErro(F.mat, D.topic, q, D.ans[i]); });
   const pass = score >= 0.6;
   D.result = {score, pass, feedback:open.feedback, lacunas:open.lacunas||[], desc:cl(open.descricao), xp: pass?Math.round(20+score*20):0,
-    msg: pass ? (score>=0.9?"Excelente. Domínio demonstrado.":"Bloco confirmado. O que errou foi para a Forja.") : "Ainda abaixo de 60%. Releia a aula, veja as lacunas abaixo e faça outra prova. Aprender é isso."};
+    msg: pass ? (score>=0.9?"Excelente. Domínio demonstrado.":"Bloco confirmado. O que errou foi para o Reforço.") : "Ainda abaixo de 60%. Releia a aula, veja as lacunas abaixo e faça outra prova. Aprender é isso."};
   if(pass) saveStudy(score, false, F); else saveMain();
   if(FLOW===F) drawStudy(); else if(pass) toast("Prova corrigida e bloco confirmado.");
 }
@@ -1897,7 +1897,7 @@ function openReview(id){
       (M.revisoes).push({...r, id:"r"+Date.now(), fsrs:nx.card, step:nx.ivl, due:nx.due, done:false});
       Q.qs.forEach((q,j)=>{ if(ans[j]!==q.c) (M.erros=M.erros||[]).push({id:"e"+Date.now()+j, d:iso(today()), mat:r.mat, p:q.p, minha:q.o[ans[j]]||"", certa:q.o[q.c], e:q.e, ok:false}); });
       addXP(Math.round(10*sc)+5); saveMain();
-      SH.querySelector("#rv").innerHTML = `<div style="text-align:center"><div class="score">${Math.round(sc*100)}%</div><p class="title-m">${sc>=0.67?"Fixou.":"Ainda escapando, e os erros foram para a Forja."} Próxima revisão em ${(M.revisoes[M.revisoes.length-1]||{}).step||1} ${((M.revisoes[M.revisoes.length-1]||{}).step||1)===1?"dia":"dias"}.</p><small class="muted">O app calcula o dia em que você estaria prestes a esquecer este assunto (método FSRS)${provaLimite()?", sem passar da data da prova":""}.</small></div>` + quizHTML(Q,ans,true).replace(/<div class="mcq"><span class="tag">Questão \d+ de \d+ · aberta[\s\S]*$/,"");
+      SH.querySelector("#rv").innerHTML = `<div style="text-align:center"><div class="score">${Math.round(sc*100)}%</div><p class="title-m">${sc>=0.67?"Fixou.":"Ainda escapando, e os erros foram para o Reforço."} Próxima revisão em ${(M.revisoes[M.revisoes.length-1]||{}).step||1} ${((M.revisoes[M.revisoes.length-1]||{}).step||1)===1?"dia":"dias"}.</p><small class="muted">O app calcula o dia em que você estaria prestes a esquecer este assunto (método FSRS)${provaLimite()?", sem passar da data da prova":""}.</small></div>` + quizHTML(Q,ans,true).replace(/<div class="mcq"><span class="tag">Questão \d+ de \d+ · aberta[\s\S]*$/,"");
       Q=null; SH.querySelector('[data-sh="next"]').firstChild.textContent="Fechar "; }, back:()=>{}};
   openSheet("linear-gradient(170deg,#101540,#05060A 60%)");
   sheetHTML({title:`Revisão · ${SUBJ[r.mat]?SUBJ[r.mat].n:r.mat}`, next:"Corrigir", nextOk:false, body:`
@@ -2184,7 +2184,7 @@ function openSimulado(k){
     onDone:(Q,ans,sc)=>{ (M.simulados=M.simulados||[]).push({tipo:k.startsWith("m:")?"materia":k, proj:P().id, d:iso(today()), score:sc, n:Q.qs.length});
       Q.qs.forEach((x,i)=>{ if(ans[i]!==x.c) logErro(S.mat || (CUSTOM?Object.keys(SUBJ)[0]:(k==="anbima"?"anbima":k==="dados"?"sql":k==="eco"?"eco":"mat")), x.tema, x, ans[i]); });
       addXP(Math.round(sc*40)); saveMain();
-      return `<p class="note" style="text-align:center">${sc>=S.meta?`Acima da meta de ${S.meta*100}%.`:`Meta: ${S.meta*100}%. Os erros foram para a Forja.`}</p>`+temaHTML(porTema(Q,ans)); }});
+      return `<p class="note" style="text-align:center">${sc>=S.meta?`Acima da meta de ${S.meta*100}%.`:`Meta: ${S.meta*100}%. Os erros foram para o Reforço.`}</p>`+temaHTML(porTema(Q,ans)); }});
 }
 function evoProvas(){
   if(CUSTOM){ const sims=(M.simulados||[]).filter(x=>x.proj===P().id), al=sims.filter(x=>x.tipo==="alvo").slice(-3), avg=al.length?al.reduce((a,x)=>a+x.score,0)/al.length:null;
@@ -2223,7 +2223,7 @@ function openManha(){
   openProva({title:`Revisão de ${fromIso(d).getDate()}/${fromIso(d).getMonth()+1}`, q:"Bom dia. Lembra de ontem?", intro:"Perguntas fáceis, médias e difíceis sobre o que você estudou. Responda de memória: é isso que mostra quanto ficou.", bg:"linear-gradient(170deg,#101540,#05060A 60%)", tier:"quick",
     prompt:`Revisão matinal (recuperação ativa) do que a pessoa estudou ontem. Faça ${Math.min(6,Math.max(3,es.length*2))} questões de múltipla escolha com níveis misturados (fácil, médio e difícil) cobrindo cada assunto. Estudos: ${JSON.stringify(es.map(r=>({assunto:r.topic, materia:SUBJ[r.mat]?SUBJ[r.mat].n:"", escreveu:(r.conta||"").slice(0,500)})))}. Em "tema" ponha o assunto.`,
     onDone:(Q,ans,sc)=>{ (M.manha=M.manha||{})[pkey(iso(today()))]={d, score:sc}; Q.qs.forEach((x,i)=>{ if(ans[i]!==x.c) logErro(es[0].mat, x.tema, x, ans[i]); }); addXP(Math.round(sc*20)); saveMain();
-      return `<p class="note" style="text-align:center">Absorção de ontem: ${Math.round(sc*100)}%. ${sc>=.67?"Ficou bem.":"Os pontos errados entraram na Forja para treinar."}</p>`+temaHTML(porTema(Q,ans)); }});
+      return `<p class="note" style="text-align:center">Absorção de ontem: ${Math.round(sc*100)}%. ${sc>=.67?"Ficou bem.":"Os pontos errados entraram no Reforço para treinar."}</p>`+temaHTML(porTema(Q,ans)); }});
 }
 
 /* ---------- revisão da semana ---------- */
@@ -2238,25 +2238,96 @@ function openSemana(){
     onDone:(Q,ans,sc)=>{ const m=porTema(Q,ans); (M.semanas=M.semanas||{})[pkey(weekKey())]={score:sc, temas:m};
       Q.qs.forEach((x,i)=>{ if(ans[i]!==x.c){ const r=es.find(z=>z.topic===x.tema)||es[0]; logErro(r.mat, x.tema, x, ans[i]); } }); addXP(Math.round(sc*40)); saveMain();
       const atr=metas().map(goalInfo).filter(x=>x.behind||x.urgent);
-      return temaHTML(m)+`<p class="note">Os assuntos em vermelho são o foco desta semana. Treine-os na Forja.</p>`+(atr.length?`<div class="ponte"><span class="tag" style="color:#FFD2B0">Metas que pedem atenção esta semana</span>${atr.map(x=>`<p style="margin:0"><b style="font-weight:600">${esc(x.g.n)}</b> · ${x.left>=0?"faltam "+x.left+" dias":"prazo passou"} · ${Math.round(x.p*100)}% feito</p>`).join("")}</div>`:""); }});
+      return temaHTML(m)+`<p class="note">Os assuntos em vermelho são o foco desta semana. Treine-os no Reforço.</p>`+(atr.length?`<div class="ponte"><span class="tag" style="color:#FFD2B0">Metas que pedem atenção esta semana</span>${atr.map(x=>`<p style="margin:0"><b style="font-weight:600">${esc(x.g.n)}</b> · ${x.left>=0?"faltam "+x.left+" dias":"prazo passou"} · ${Math.round(x.p*100)}% feito</p>`).join("")}</div>`:""); }});
 }
 
-/* ---------- Forja: onde o erro vira domínio ---------- */
-function forjaGrupos(){ const g={}; (M.erros||[]).filter(e=>!e.ok&&meu(e)).forEach(e=>{ const t=e.topic||(SUBJ[e.mat]?SUBJ[e.mat].n:"Geral"); const k=e.mat+"|"+t; g[k]=g[k]||{mat:e.mat, t, n:0, ps:[]}; g[k].n++; g[k].ps.push(e); }); return Object.values(g).sort((a,b)=>b.n-a.n); }
+/* ---------- Reforço: tudo o que você errou, por assunto, com estudo e treino sem IA ----------
+   Lê M.erros (aula, revisão, simulado, prova real, frases, jogo, treino). Cada erro é ligado à aula do
+   curso; o estudo mostra a explicação da questão, os trechos da aula mais ligados ao erro e a apostila;
+   o treino usa 3 questões do banco que você ainda não errou. Com 2 de 3, o assunto sai do Reforço. */
+function rfPal(s){ return new Set(norm(String(s||"")).split(/[^a-z0-9]+/).filter(w=>w.length>=4&&!TUTOR_STOP.has(w))); }
+function rfSim(A, s){ let n=0; const B=rfPal(s); A.forEach(w=>{ if(B.has(w)) n++; }); return n; }
+function rfAula(e){ const id=String(e.id||""); let m=id.match(/^etr-(\w+)-(\d+)$/)||id.match(/^esim-L:(\w+):(\d+)$/)||id.match(/^erf-L:(\w+):(\d+)$/);
+  if(m&&licao(m[1])) return {L:licao(m[1]), i:+m[2]};
+  const L=licaoDoTopico(e.topic); if(L) return {L, i:L.qs.findIndex(q=>q.p===e.p)};
+  const A=rfPal([e.topic,e.p,e.certa,e.e].join(" ")); let best=null, sc=2;
+  Object.keys(DISC).filter(k=>!e.mat||DISC[k].n===e.mat).flatMap(k=>trilha()[k]||[]).forEach(L=>{ const s=rfSim(A, L.titulo)*3+rfSim(A, [L.porque, ...L.blocos.map(b=>b.t+" "+b.txt), ...L.resumo].join(" ")); if(s>sc){ sc=s; best=L; } });
+  return best?{L:best, i:-1}:null; }
+function reforcoGrupos(){ const g={};
+  (M.erros||[]).filter(e=>!e.ok&&meu(e)).forEach(e=>{ const a=rfAula(e), k=a?"L:"+a.L.id:"T:"+(e.mat||"")+"|"+(e.topic||"Geral");
+    g[k]=g[k]||{k, L:a?a.L:null, t:a?a.L.titulo:(e.topic||"Geral"), mat:a?DISC[a.L.disc].n:(e.mat||""), ps:[], qi:[], d:""};
+    g[k].ps.push(e); if(a&&a.i>=0) g[k].qi.push(a.i); if(e.d>g[k].d) g[k].d=e.d; });
+  return Object.values(g).sort((a,b)=>b.ps.length-a.ps.length||(b.d>a.d?1:-1)); }
+function reforcoN(){ return (M.erros||[]).filter(e=>!e.ok&&meu(e)).length; }
+function rfQuestoes(G){ const A=rfPal(G.ps.map(e=>[e.p,e.certa,e.e].join(" ")).join(" ")), feitas=new Set(G.ps.map(e=>norm(e.p).slice(0,120))), tent=((M.reforco||{})[G.k]||{}).n||0;
+  const cand=bancoIBGE().filter(b=>b.mat===G.mat && !feitas.has(norm(b.p).slice(0,120)) && !(G.L && G.qi.includes(+String(b.key).split(":")[2]) && String(b.key).startsWith("L:"+G.L.id+":")))
+    .map(b=>({b, s:(G.L&&String(b.key).startsWith("L:"+G.L.id+":")?6:0)+rfSim(A, b.p+" "+b.o[b.c]+" "+b.e)})).sort((x,y)=>y.s-x.s).slice(0,9);
+  if(!cand.length) return [];
+  return perm(cand.length, tent+3).slice(0,Math.min(3,cand.length)).map((i,n)=>({b:cand[i].b, p:perm(cand[i].b.o.length, tent*7+n+2)})); }
+function rfEstudo(G){ if(!G.L) return ""; const L=G.L, A=rfPal(G.ps.map(e=>[e.p,e.certa,e.e].join(" ")).join(" "));
+  const bl=L.blocos.map((b,i)=>({b,i,s:rfSim(A,b.t)*2+rfSim(A,b.txt)})).sort((x,y)=>y.s-x.s).slice(0,2).sort((x,y)=>x.i-y.i);
+  const pg=L.pegadinhas.map(x=>({x,s:rfSim(A,x)})).sort((a,b)=>b.s-a.s).slice(0,3).map(o=>o.x);
+  const ex=L.exemplos.map(x=>({x,s:rfSim(A,x.p+" "+x.r)})).sort((a,b)=>b.s-a.s).slice(0,2).map(o=>o.x);
+  const ap=L.disc==="tec"?tutorTrechos(G.ps.map(e=>e.p+" "+e.certa).join(" "), pagsDe(L.pag), 1)[0]:null;
+  return `<section style="display:grid;gap:10px"><span class="tag">Estude de novo este ponto</span>
+    ${bl.map(o=>`<section class="tr-bloco"><h3>${esc(o.b.t)}</h3>${fmtBloco(o.b.txt)}${o.b.tabela?tabelaHTML(o.b.tabela):""}${o.b.visual&&VIS[o.b.visual]?VIS[o.b.visual]():""}</section>`).join("")}
+    ${ex.length?`<section style="display:grid;gap:8px"><span class="tag">Mais exemplos: tente antes de abrir</span>${ex.map(x=>`<details class="glass pad"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;line-height:1.45">${esc(x.p)}</summary><p style="margin:8px 0 0;line-height:1.55"><b style="font-weight:500">Resolução:</b> ${esc(x.r)}</p></details>`).join("")}</section>`:""}
+    ${pg.length?`<section class="glass pad" style="display:grid;gap:6px"><span class="tag">Pegadinhas deste assunto</span><ul style="margin:0;padding-left:18px;display:grid;gap:6px;line-height:1.5">${pg.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section>`:""}
+    ${ap?`<blockquote class="tt-prova" style="margin:0">“${esc(tutorTrechoCurto(ap))}”<small>Apostila oficial, p. ${ap.p}</small></blockquote>`:""}</section>`; }
 function forjaHTML(){
-  const g=forjaGrupos(), fixed=(M.erros||[]).filter(e=>e.ok&&meu(e)).length;
-  return `<section class="glass pad" style="display:grid;gap:12px;background:radial-gradient(90% 70% at 100% 0%,rgb(255 106 26 / .22),transparent 60%),var(--glass)">
-    <div class="sec-h"><div><span class="eyebrow">Forja</span><h2 class="title-m" style="margin-top:4px">Onde o erro vira domínio</h2></div><span class="mono muted" style="font-size:13px">${fixed} ${fixed===1?"forjado":"forjados"}</span></div>
-    ${g.length?`<div class="list">${g.slice(0,6).map(x=>`<button class="item" data-act="forja" data-t="${esc(x.t)}" data-m="${x.mat}"><span class="chip" style="color:var(--bad)">${x.n}</span><span class="grow"><b>${esc(x.t)}</b><small>${esc(SUBJ[x.mat]?SUBJ[x.mat].n:"")} · ${x.n} erro(s) · treinar até acertar</small></span><svg class="icon"><use href="#i-flame"/></svg></button>`).join("")}</div>`
-      :`<p class="muted">Cada questão errada em aula, revisão ou simulado entra aqui agrupada por assunto. Treinar um assunto gera uma explicação nova e questões inéditas; acertando, o erro é forjado em domínio.</p>`}
+  const G=reforcoGrupos(), n=reforcoN(), fixed=(M.erros||[]).filter(e=>e.ok&&meu(e)).length;
+  return `<section class="glass pad" style="display:grid;gap:12px;background:radial-gradient(90% 70% at 100% 0%,color-mix(in srgb,var(--bad) 18%,transparent),transparent 60%),var(--glass)">
+    <div class="sec-h"><div><span class="eyebrow">Reforço</span><h2 class="title-m" style="margin-top:4px">Onde o erro vira domínio</h2></div><span class="mono muted" style="font-size:13px">${fixed} ${fixed===1?"reforçado":"reforçados"}</span></div>
+    ${G.length?`<div class="list">${G.slice(0,4).map(x=>`<button class="item" data-act="forja" data-k="${esc(x.k)}"><span class="chip" style="color:var(--bad)" aria-hidden="true">${x.ps.length}</span><span class="grow"><b style="font-weight:500">${esc(x.t)}</b><small>${esc(x.mat)} · ${x.ps.length} ${x.ps.length===1?"erro":"erros"} · estudar e treinar</small></span><svg class="icon"><use href="#i-arrow"/></svg></button>`).join("")}</div><button class="btn" style="min-height:48px" data-act="reforco">Abrir o Reforço (${n} ${n===1?"questão":"questões"})</button>`
+      :`<p class="muted">Cada questão errada em aula, revisão, simulado ou prova entra aqui, separada por assunto, com estudo e questões novas para treinar.</p>`}
   </section>`;
 }
-function openForja(t, mat){
-  const g=forjaGrupos().find(x=>x.t===t&&x.mat===mat); if(!g) return;
-  openProva({title:"Forja · "+t, q:t, intro:"Primeiro, a explicação do que confundiu. Depois, 4 questões inéditas sobre o mesmo ponto. Com 3 ou mais certas, os erros deste assunto são forjados.", bg:"radial-gradient(120% 60% at 50% 0%,rgb(255 106 26 / .35),transparent 60%),linear-gradient(170deg,#2A0A04,#05060A 60%)",
-    prompt:`Treino de ponto fraco. Assunto: "${t}" (${SUBJ[mat]?SUBJ[mat].n:""}). Erros que a pessoa cometeu: ${JSON.stringify(g.ps.slice(0,6).map(e=>({pergunta:e.p, respondeu:e.minha, certa:e.certa})))}. Faça 4 questões NOVAS (não repita as de cima) que ataquem exatamente a confusão, do fácil ao difícil; na primeira, em "e", explique com clareza o equívoco por trás dos erros.`,
-    onDone:(Q,ans,sc)=>{ const ok=Q.qs.filter((x,i)=>ans[i]===x.c).length>=3; if(ok) g.ps.forEach(e=>e.ok=true); addXP(ok?25:5); saveMain();
-      return `<p class="note" style="text-align:center">${ok?"Forjado. Esses erros viraram domínio.":"Ainda não. Leia as explicações e treine de novo amanhã."}</p>`; }});
+function openReforco(voltar){
+  const G=reforcoGrupos(), n=reforcoN(), fixed=(M.erros||[]).filter(e=>e.ok&&meu(e)).length;
+  FLOW={kind:"reforco", voltar, next:()=>G.length?openReforcoAssunto(G[0].k, voltar):(voltar?voltar():closeSheet()), back:()=>{}};
+  openSheet("radial-gradient(120% 60% at 50% 0%,color-mix(in srgb,var(--bad) 22%,transparent),transparent 60%),var(--bg)");
+  sheetHTML({title:"Reforço", next:G.length?"Reforçar agora":(voltar?"Voltar ao curso":"Fechar"), body:`
+    <h2 class="q">Reforço<small>Toda questão que você erra em aula, revisão, simulado, prova real ou treino vem para cá, separada por assunto. Você vê o que errou, estuda de novo e treina com questões novas. Acertando 2 de 3, o assunto sai da lista.</small></h2>
+    ${G.length?`<p class="note" style="margin:0">${n} ${n===1?"questão errada":"questões erradas"} em ${G.length} ${G.length===1?"assunto":"assuntos"}. Comece pelo que tem mais erros.${fixed?` Você já reforçou ${fixed}.`:""}</p>
+      <div class="list">${G.map(x=>`<button class="item" data-rf="${esc(x.k)}"><span class="chip" style="color:var(--bad)" aria-hidden="true">${x.ps.length}</span><span class="grow"><b style="font-weight:500">${esc(x.t)}</b><small>${esc(x.mat)} · ${x.ps.length} ${x.ps.length===1?"erro":"erros"} · último em ${esc(x.d.split("-").reverse().slice(0,2).join("/"))}</small></span><svg class="icon"><use href="#i-arrow"/></svg></button>`).join("")}</div>`
+      :`<div class="glass pad" style="display:grid;gap:6px"><b style="font-weight:500">Nada para reforçar agora.</b><span class="muted" style="line-height:1.5">${fixed?`Você já reforçou ${fixed} ${fixed===1?"questão":"questões"}. `:""}Quando errar uma questão em qualquer teste, ela aparece aqui.</span></div>`}`});
+  SH.querySelectorAll("[data-rf]").forEach(b=>b.onclick=()=>openReforcoAssunto(b.dataset.rf, voltar));
+}
+function openReforcoAssunto(k, voltar){
+  const G=reforcoGrupos().find(x=>x.k===k); if(!G) return openReforco(voltar);
+  const LT="ABCDE", F=FLOW={kind:"reforco-assunto", k, tela:"estudo", resp:{}, qs:rfQuestoes(G), back:()=>{}, next:()=>{
+    if(F.tela==="estudo"){ if(!F.qs.length){ if(G.L) return openLicao(G.L.id); return openReforco(voltar); } F.tela="treino"; draw(); }
+    else if(F.tela==="treino"){ if(Object.keys(F.resp).length<F.qs.length){ const pend=SH.querySelector(".tr-q:not(.feita)"); if(pend){ pend.scrollIntoView({block:"center"}); const b=pend.querySelector("button"); if(b) b.focus({preventScroll:true}); } toast("Responda as "+F.qs.length+" para corrigir."); return; } corrigir(); }
+    else { const R=reforcoGrupos(); if(R.length) openReforcoAssunto(R[0].k, voltar); else openReforco(voltar); } },
+    guard:()=>{ if(F.tela!=="treino"||!Object.keys(F.resp).length||F.res||F.sair) return false; F.sair=true; toast("As respostas deste treino serão perdidas. Toque em fechar de novo para sair."); return true; }};
+  openSheet("radial-gradient(120% 60% at 50% 0%,color-mix(in srgb,var(--bad) 22%,transparent),transparent 60%),var(--bg)");
+  function corrigir(){ const hj=iso(today()), it=F.qs.map((q,n)=>({q, j:F.resp[n], ok:F.resp[n]===q.b.c})), ac=it.filter(x=>x.ok).length, tot=it.length, passou=ac>=Math.min(2,tot);
+    M.reforco=M.reforco||{}; const r=M.reforco[k]=M.reforco[k]||{n:0, hist:[]}; r.n++; r.hist=r.hist.concat([{d:hj, ac, tot}]).slice(-10);
+    if(passou) G.ps.forEach(e=>{ e.ok=true; e.porque=`Reforço: acertou ${ac} de ${tot} questões novas`; e.dok=hj; });
+    it.filter(x=>!x.ok).forEach(x=>{ const id="erf-"+x.q.b.key; M.erros=(M.erros||[]).filter(e=>e.id!==id); M.erros.push({proj:PID(), id, d:hj, mat:x.q.b.mat, topic:x.q.b.tema, p:x.q.b.p, minha:x.q.b.o[x.j]||"", certa:x.q.b.o[x.q.b.c], e:x.q.b.e, ok:false}); });
+    const f=frenteIBGE(); if(f){ const st=prepSt({id:f.id}); it.forEach((x,n)=>st.resp.push({id:"rf-"+x.q.b.key+"-"+Date.now()+n, d:hj, mat:x.q.b.mat, tema:x.q.b.tema, ok:x.ok})); }
+    addXP(passou?20:5); saveMain();
+    F.res={it, ac, tot, passou}; F.tela="res"; draw(); }
+  const draw=()=>{ if(FLOW!==F) return; const cab=`<span class="tag">Reforço · ${esc(G.mat)}</span>`;
+    if(F.tela==="estudo"){
+      sheetHTML({title:"Reforço", next:F.qs.length?`Treinar ${F.qs.length} ${F.qs.length===1?"questão":"questões"}`:G.L?"Abrir a aula":"Voltar", body:`${cab}<h2 class="q">${esc(G.t)}<small>${G.ps.length} ${G.ps.length===1?"questão errada":"questões erradas"}. Primeiro, veja onde errou. Depois, estude o ponto e treine.</small></h2>
+        <section style="display:grid;gap:10px"><span class="tag">O que você errou</span>${(()=>{ const card=e=>`<div class="cad-it" style="display:grid;gap:8px"><p class="pp-p" style="margin:0">${qLinhas(e.p)}</p><div class="opt wrong" style="pointer-events:none"><span class="k" aria-hidden="true" style="color:var(--bad)">✗</span><span><small style="display:block;color:var(--bad);font-size:12px;letter-spacing:.04em">SUA RESPOSTA</small>${esc(e.minha||"(sem resposta)")}</span></div><div class="opt right" style="pointer-events:none"><span class="k" aria-hidden="true" style="color:var(--ok)">✓</span><span><small style="display:block;color:var(--ok);font-size:12px;letter-spacing:.04em">CERTA</small>${esc(e.certa)}</span></div>${e.e?`<p class="muted" style="margin:0;line-height:1.55">${esc(e.e)}</p>`:""}</div>`, xs=G.ps.slice().reverse(); return xs.slice(0,2).map(card).join("")+(xs.length>2?`<details class="glass pad"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:500">Ver as outras ${xs.length-2} ${xs.length-2===1?"questão errada":"questões erradas"}</summary><div style="display:grid;gap:10px;margin-top:10px">${xs.slice(2,12).map(card).join("")}</div></details>`:""); })()}</section>
+        ${rfEstudo(G)}
+        ${G.L?`<div class="row wrap" style="gap:8px">${F.qs.length?`<button class="btn" style="min-height:48px" data-rfa="aula">Abrir a aula inteira</button>`:""}${G.L.pag?`<button class="btn" style="min-height:48px" data-rfa="apostila">Ler na apostila (p. ${esc(G.L.pag)})</button>`:""}</div>`:""}
+        <button class="link" style="justify-self:start;min-height:44px" data-rfa="lista">Ver todos os assuntos do Reforço</button>`});
+    } else if(F.tela==="treino"){
+      sheetHTML({title:"Treino do Reforço", next:"Corrigir", body:`${cab}<h2 class="q">${esc(G.t)}<small>${F.qs.length} questões que você ainda não errou, sobre o mesmo ponto. Acertando ${Math.min(2,F.qs.length)}, o assunto sai do Reforço.</small></h2>
+        ${F.qs.map((q,n)=>`<div class="tr-q${F.resp[n]!=null?" feita":""}"><p class="pp-p" id="rfq${n}"><b class="mono" style="font-weight:500">${n+1}.</b> ${qLinhas(q.b.p)}</p><div class="pp-os" role="group" aria-labelledby="rfq${n}">${q.p.map((j,m)=>`<button class="opt" data-rq="${n}" data-j="${j}" aria-pressed="${F.resp[n]===j}"><span class="k">${LT[m]}</span><span>${esc(q.b.o[j])}</span></button>`).join("")}</div></div>`).join("")}`});
+    } else { const R=F.res, rest=reforcoGrupos().length;
+      sheetHTML({title:"Resultado do Reforço", next:rest?"Próximo assunto":"Concluir", body:`${cab}<h2 class="q" tabindex="-1" aria-describedby="rf-msg">${R.ac} de ${R.tot}<small>${esc(G.t)}</small></h2>
+        <p id="rf-msg" class="${R.passou?"note":"ponte"}" style="margin:0;animation:none">${R.passou?`Reforçado. ${G.ps.length===1?"Esse erro saiu":"Esses erros saíram"} do Reforço.${R.ac<R.tot?" A questão que você errou agora entrou no lugar, para treinar depois.":""}`:"Ainda não. As questões erradas entraram no Reforço. Releia o estudo acima e treine de novo: virão questões diferentes."}</p>
+        ${R.it.map((x,n)=>{ const o=x.q.p, letra=j=>LT[o.indexOf(j)]; return `<div class="cad-it"><small class="muted mono">Questão ${n+1} · ${x.ok?"certa":"errada"}</small><p><b style="font-weight:500">${qLinhas(x.q.b.p)}</b></p><p>${x.ok?`Você marcou ${letra(x.j)}: ${esc(x.q.b.o[x.j])}.`:`Você marcou ${letra(x.j)}: ${esc(x.q.b.o[x.j])}. A certa é ${letra(x.q.b.c)}: ${esc(x.q.b.o[x.q.b.c])}.`}</p><p class="muted">${esc(x.q.b.e)}</p></div>`; }).join("")}
+        <div class="row wrap" style="gap:8px">${R.passou?"":`<button class="btn" style="min-height:48px" data-rfa="de-novo">Estudar e treinar de novo</button>`}<button class="btn" style="min-height:48px" data-rfa="lista">Ver o Reforço</button></div>`});
+    }
+    SH.querySelectorAll("[data-rq]").forEach(b=>b.onclick=()=>{ const i=+b.dataset.rq, j=+b.dataset.j; F.resp[i]=j; SH.querySelectorAll(`[data-rq="${i}"]`).forEach(x=>x.setAttribute("aria-pressed", String(+x.dataset.j===j))); const q=b.closest(".tr-q"); if(q) q.classList.add("feita"); });
+    SH.querySelectorAll("[data-rfa]").forEach(b=>b.onclick=()=>{ const a=b.dataset.rfa; if(a==="aula") return openLicao(G.L.id); if(a==="apostila") return openApostila({pags:pagsDe(G.L.pag), rotulo:G.L.pag, voltar:()=>openReforcoAssunto(k, voltar), rotuloVoltar:"Voltar para o Reforço"}); if(a==="lista") return openReforco(voltar); if(a==="de-novo") return openReforcoAssunto(k, voltar); });
+  };
+  draw();
 }
 
 /* ---------- programa da matéria (sala de aula) ---------- */
@@ -3263,7 +3334,7 @@ function openFrases(voltar){ const H=frasesHoje();
   const draw=(foco)=>{ if(FLOW!==F) return;
     if(F.fim){ const D=frasesHoje();
       sheetHTML({title:"Frases da apostila", next:voltar?"Voltar para o curso":"Fechar", body:`<h2 class="q" tabindex="-1">${F.fila.length?`Rodada feita: ${F.ok} de ${F.fila.length}`:"Nada para revisar hoje"}<small>${D.firmes} de ${D.tot} frases já firmes (acertadas em 3 revisões seguidas).</small></h2>
-        <p class="note" style="margin:0">${F.fila.length?(F.ok<F.fila.length?"As frases que você errou foram para a Forja e voltam amanhã. As certas voltam em 1, 3, 7, 15 e 30 dias.":"Tudo certo. Elas voltam em dias cada vez mais espaçados."):"Volte amanhã: as próximas frases aparecem na data da revisão."}</p>
+        <p class="note" style="margin:0">${F.fila.length?(F.ok<F.fila.length?"As frases que você errou foram para o Reforço e voltam amanhã. As certas voltam em 1, 3, 7, 15 e 30 dias.":"Tudo certo. Elas voltam em dias cada vez mais espaçados."):"Volte amanhã: as próximas frases aparecem na data da revisão."}</p>
         ${D.fila.length&&F.fila.length?`<button class="btn" style="min-height:48px" data-fr="mais">Fazer mais ${D.fila.length}</button>`:""}`});
     } else { const c=F.fila[F.i], S=(M.frases||{})[c.id]||{}, ops=F.ops||(F.ops=perm(5, (+c.id.slice(1)||1)*7+(S.n||0)).map(k=>k===0?c.r:c.d[k-1])), LT="ABCDE";
       sheetHTML({title:"Frases da apostila", next:F.resp==null?null:(F.i+1<F.fila.length?"Próxima":"Ver resultado"), body:`<span class="tag">${F.i+1} de ${F.fila.length} · apostila, p. ${esc(c.pag)}</span>
@@ -3272,7 +3343,7 @@ function openFrases(voltar){ const H=frasesHoje();
         <div class="pp-os" role="group" aria-label="Opções">${ops.map((o,k)=>`<button class="opt${F.resp!=null&&o===c.r?" right":F.resp===k?" wrong":""}" data-fo="${k}" aria-pressed="${F.resp===k}" ${F.resp!=null?"disabled":""}><span class="k">${F.resp!=null&&o===c.r?"✓":F.resp===k?"✕":LT[k]}</span><span>${esc(o)}</span></button>`).join("")}</div>
         <div id="fr-fb" role="status" aria-live="polite"></div>
         ${(()=>{ const L=licao(c.aula); return L?`<small class="muted">Aula: ${esc(L.titulo)}</small>`:""; })()}`});
-      if(F.resp!=null) setTimeout(()=>{ const el=$("#fr-fb"); if(!el) return; el.innerHTML=(F.resp==null?"":ops[F.resp]===c.r?`<p class="note" style="margin:0">Certo. É a frase da página ${esc(c.pag)}.</p>`:`<p class="note" style="margin:0;border-color:var(--warn)">A apostila diz: <b style="font-weight:500">${esc(c.r)}</b>. Você marcou ${esc(ops[F.resp])}. A frase foi para a Forja.</p>` ); el.scrollIntoView({block:"nearest"}); },60);
+      if(F.resp!=null) setTimeout(()=>{ const el=$("#fr-fb"); if(!el) return; el.innerHTML=(F.resp==null?"":ops[F.resp]===c.r?`<p class="note" style="margin:0">Certo. É a frase da página ${esc(c.pag)}.</p>`:`<p class="note" style="margin:0;border-color:var(--warn)">A apostila diz: <b style="font-weight:500">${esc(c.r)}</b>. Você marcou ${esc(ops[F.resp])}. A frase foi para o Reforço.</p>` ); el.scrollIntoView({block:"nearest"}); },60);
       SH.querySelectorAll("[data-fo]").forEach(b=>b.onclick=()=>{ if(F.resp!=null) return; const k=+b.dataset.fo, ok=ops[k]===c.r, hj=iso(today());
         F.resp=k; if(ok) F.ok++;
         M.frases=M.frases||{}; const s0=M.frases[c.id]||{cx:0, n:0}; s0.n=(s0.n||0)+1; s0.cx=ok?Math.min((s0.cx||0)+1,5):0; s0.prox=iso(addDays(today(), ok?FR_PASSOS[s0.cx-1]:1)); M.frases[c.id]=s0;
@@ -3308,9 +3379,9 @@ function openProvaReal(id){ const pr=PROVAS_REAIS[id]; if(!pr) return; const st=
     } else {
       const R=F.R||corrigirProva(id);
       sheetHTML({title:"Prova real", next:"Fechar", body:`<h2 class="q" tabindex="-1">Resultado<small>${esc(pr.n)} · corrigido pelo gabarito oficial</small></h2>
-        ${R.soTec?(R.pode?`<div class="pp-est"><b>${R.pct}%</b><span>de acerto nas questões técnicas (${R.nm} marcadas de ${R.nt})<br><small class="muted">No formato de 2027, esse ritmo daria cerca de ${R.est} dos 30 pontos de Conhecimentos Técnicos. Meta segura: 80% ou mais. É uma estimativa, não uma garantia.</small></span></div>`:`<p class="note" style="margin:0">Marque ao menos 5 questões para ver a estimativa. O que você marcou já foi corrigido abaixo.</p>`):R.pode?`<div class="pp-est"><b>${R.est}</b><span>de 60 pontos no formato de 2027, pelo seu acerto em cada matéria<br><small class="muted">Com base em ${R.nm} de ${R.nt} questões marcadas. Corte: 18 pontos e pelo menos 1 em cada matéria. ${R.passa&&!R.firme?"Por enquanto, sinal bom. Marque mais da metade de cada matéria para uma estimativa mais firme.":R.passa?"Nesse ritmo, você passaria do corte.":R.zero.length?`Atenção: zero em ${esc(R.zero.join(" e "))}.`:"Ainda abaixo do corte: os erros já estão na Forja."} É uma estimativa, não uma garantia.</small></span></div>`:`<p class="note" style="margin:0">Para estimar sua nota no formato de 2027, marque ao menos 5 questões em Português, em Matemática e em Técnicos. O que você marcou já foi corrigido abaixo.</p>`}
+        ${R.soTec?(R.pode?`<div class="pp-est"><b>${R.pct}%</b><span>de acerto nas questões técnicas (${R.nm} marcadas de ${R.nt})<br><small class="muted">No formato de 2027, esse ritmo daria cerca de ${R.est} dos 30 pontos de Conhecimentos Técnicos. Meta segura: 80% ou mais. É uma estimativa, não uma garantia.</small></span></div>`:`<p class="note" style="margin:0">Marque ao menos 5 questões para ver a estimativa. O que você marcou já foi corrigido abaixo.</p>`):R.pode?`<div class="pp-est"><b>${R.est}</b><span>de 60 pontos no formato de 2027, pelo seu acerto em cada matéria<br><small class="muted">Com base em ${R.nm} de ${R.nt} questões marcadas. Corte: 18 pontos e pelo menos 1 em cada matéria. ${R.passa&&!R.firme?"Por enquanto, sinal bom. Marque mais da metade de cada matéria para uma estimativa mais firme.":R.passa?"Nesse ritmo, você passaria do corte.":R.zero.length?`Atenção: zero em ${esc(R.zero.join(" e "))}.`:"Ainda abaixo do corte: os erros já estão no Reforço."} É uma estimativa, não uma garantia.</small></span></div>`:`<p class="note" style="margin:0">Para estimar sua nota no formato de 2027, marque ao menos 5 questões em Português, em Matemática e em Técnicos. O que você marcou já foi corrigido abaixo.</p>`}
         ${R.blocos.map(b=>`<div class="pp-m"><div class="row" style="justify-content:space-between;gap:8px"><span>${esc(b.n)}${b.fora?" (fora de 2027)":""}</span><span class="mono" style="font-size:12px;white-space:nowrap">${b.marc?`${b.ok} certas de ${b.marc}`:"nenhuma marcada"}${b.marc<b.tot?` · ${b.tot-b.marc} sem marcar`:""}</span></div><span class="b" aria-hidden="true"><i style="width:${b.marc?Math.round(b.ok/b.marc*100):0}%;${b.marc&&b.ok/b.marc<.5?"background:var(--warn)":""}"></i></span></div>`).join("")}
-        ${R.blocos.some(b=>b.erros.length)?`<section style="display:grid;gap:8px"><span class="tag">Onde você errou · já foi para a Forja</span>${R.blocos.flatMap(b=>b.erros.map(e=>`<div class="cad-it"><small class="muted mono">Questão ${e.n} · ${esc(b.n)}</small>${(()=>{ const q=pr.qs&&pr.qs[e.n], tx=k=>q?` (${esc(q.o["ABCDE".indexOf(k)]||"")})`:""; return `<p>${e.tema&&e.tema!==b.n?`<b style="font-weight:500">${esc(e.tema)}</b>: `:""}você marcou ${e.minha}${tx(e.minha)}, a certa é ${e.certa}${tx(e.certa)}.</p>`; })()}${pr.qs&&pr.qs[e.n]?`<small class="muted" style="line-height:1.5">${esc(pr.qs[e.n].e)}</small>`:""}</div>`)).join("")}</section>`:`<p class="note">Nenhum erro nas questões marcadas.</p>`}
+        ${R.blocos.some(b=>b.erros.length)?`<section style="display:grid;gap:8px"><span class="tag">Onde você errou · já foi para o Reforço</span>${R.blocos.flatMap(b=>b.erros.map(e=>`<div class="cad-it"><small class="muted mono">Questão ${e.n} · ${esc(b.n)}</small>${(()=>{ const q=pr.qs&&pr.qs[e.n], tx=k=>q?` (${esc(q.o["ABCDE".indexOf(k)]||"")})`:""; return `<p>${e.tema&&e.tema!==b.n?`<b style="font-weight:500">${esc(e.tema)}</b>: `:""}você marcou ${e.minha}${tx(e.minha)}, a certa é ${e.certa}${tx(e.certa)}.</p>`; })()}${pr.qs&&pr.qs[e.n]?`<small class="muted" style="line-height:1.5">${esc(pr.qs[e.n].e)}</small>`:""}</div>`)).join("")}</section>`:`<p class="note">Nenhum erro nas questões marcadas.</p>`}
         <p class="muted" style="margin:0">${(()=>{ const ms=R.blocos.filter(b=>b.mat&&b.marc).map(b=>b.n); return ms.length?`${esc(ms.join(", "))}: as respostas entraram nas barras de "Sua preparação".`:"Nenhuma questão marcada ainda."; })()}</p>
         <div class="row wrap" style="gap:8px"><button class="btn" style="min-height:48px" data-pr="continuar">Continuar marcando</button><button class="btn ghost" style="min-height:48px" data-pr="refazer">Refazer do zero</button></div>`});
       if(foco){ const h=SH.querySelector("h2.q"); if(h) h.focus({preventScroll:true}); }
@@ -3326,7 +3397,7 @@ function openProvaReal(id){ const pr=PROVAS_REAIS[id]; if(!pr) return; const st=
    CURSO DA PROVA (Recenseador IBGE 2027): 40 aulas escritas e conferidas a partir do edital nº 03/2026 (Anexo III)
    e da apostila oficial do Censo Agro, embutidas em #trilha-ibge (fonte: projetos/sala-caverna/conteudo/trilha-ibge).
    Regras fixas: teste de 5 questões, 80% para aprovar; aprovada entra em revisão (1, 3, 7, 15, 30 dias);
-   dominada depois de passar nas revisões de 1, 3 e 7 dias; erro vai para a Forja. Nada disso depende da IA.
+   dominada depois de passar nas revisões de 1, 3 e 7 dias; erro vai para o Reforço. Nada disso depende da IA.
    ==================================================================== */
 let TRILHA=null;
 function trilha(){ if(TRILHA) return TRILHA; try{ TRILHA=JSON.parse(document.getElementById("trilha-ibge").textContent); }catch(e){ TRILHA={tec:[],mat:[],por:[]}; } return TRILHA; }
@@ -3383,7 +3454,7 @@ function perm(n, seed){ const a=[...Array(n).keys()]; let x=(seed*9301+49297)%23
 function frenteIBGE(){ return frentes().find(f=>f.modelo==="ibge2027"||f.id==="ibge2027") || null; }
 function trRegistrar(L, ac, tot, ctx){ const f=frenteIBGE(), hj=iso(today()), mat=DISC[L.disc].n;
   const st=prepSt({id:f?f.id:"ibge2027"}); (ctx.qs||[]).forEach(q=>{ const id="tr-"+L.id+"-"+q.i; st.resp=st.resp.filter(r=>r.id!==id); st.resp.push({id, mat, ok:q.ok, d:hj}); });
-  M.erros=(M.erros||[]).filter(e=>!(String(e.id).startsWith("etr-"+L.id+"-") && !e.ok));
+  (ctx.qs||[]).forEach(q=>{ const eid="etr-"+L.id+"-"+q.i; if(q.ok) (M.erros||[]).forEach(e=>{ if(e.id===eid && !e.ok){ e.ok=true; e.porque="Acertou a mesma questão depois"; e.dok=hj; } }); else M.erros=(M.erros||[]).filter(e=>!(e.id===eid && !e.ok)); });
   (ctx.qs||[]).filter(q=>!q.ok).forEach(q=>{ const Q=L.qs[q.i]; M.erros.push({proj:PID(), id:"etr-"+L.id+"-"+q.i, d:hj, mat, topic:L.titulo, p:Q.p, minha:Q.o[q.j]||"", certa:Q.o[Q.c], e:Q.e, ok:false}); });
   const rec={st:"feito", mat:mat+(f?" · "+f.titulo:""), topic:L.titulo, score:tot?ac/tot:null, trilha:L.id, frente:f?f.id:undefined, proj:PID(), ts:Date.now(), min:Math.max(10, Math.min(120, Math.round((Date.now()-(ctx.t0||Date.now()))/60000)))};
   if(ctx.dstr && ctx.b){ if(!day(ctx.dstr).blocks[bkey(ctx.b)]){ day(ctx.dstr).blocks[bkey(ctx.b)]=rec; saveDay(ctx.dstr); } }
@@ -3398,16 +3469,17 @@ function openTrilha(foco){
   sheetHTML({title:"Curso da prova", next: rv.length?`Revisar ${rv.length} aula${rv.length>1?"s":""} de hoje`:prox?"Começar a próxima aula":"Fechar", body:`
     <h2 class="q">Curso da prova<small>Recenseador IBGE 2027. ${T.tec.length+T.mat.length+T.por.length} aulas escritas a partir do edital e da apostila oficial do IBGE, do assunto mais difícil para o mais fácil.</small></h2>
     ${rv.length?`<p class="note" style="margin:0">Hoje há ${rv.length} revisão${rv.length>1?"ões":""}: ${esc(rv.map(L=>L.titulo).slice(0,3).join("; "))}${rv.length>3?"…":""}. Revisar antes de aprender coisa nova segura o que você já estudou.</p>`:prox?`<div class="glass pad" style="display:grid;gap:4px"><span class="tag">Próxima aula · ${esc(DISC[k].n)}</span><b style="font-weight:500">${esc(prox.titulo)}</b><small class="muted">${esc(nivTxt(prox.nivel)).replace(/^d/,"D")}${prox.pag?` · apostila, p. ${esc(prox.pag)}`:""}</small></div>`:`<p class="note" style="margin:0">Todas as aulas já foram aprovadas. Agora é revisar nas datas e treinar questões.</p>`}
+    ${(()=>{ const n=reforcoN(), g=n?reforcoGrupos():[]; return n?`<button class="item glass rf-card" data-tr="reforco"><span class="chip" style="color:var(--bad)" aria-hidden="true">${n}</span><span class="grow"><b style="font-weight:500">Reforço</b><small>${n} ${n===1?"questão errada":"questões erradas"} em ${g.length} ${g.length===1?"assunto":"assuntos"}. Estude e treine o que errou.</small></span><svg class="icon"><use href="#i-arrow"/></svg></button>`:""; })()}
     ${termometroHTML()}
     ${planoHTML()}
-    <details class="glass pad"><summary style="cursor:pointer;font-weight:500;min-height:44px;display:flex;align-items:center">Como o curso funciona</summary><ol style="margin:8px 0 0;padding-left:18px;display:grid;gap:6px;line-height:1.5"><li>Revisão do que venceu hoje.</li><li>Aula nova: por que cai, explicação do zero, exemplos, pegadinhas e resumo.</li><li>Teste de 5 questões no estilo da banca, com 5 alternativas.</li><li>Correção comentada. Com 4 acertos ou mais (80%), a aula é aprovada; com menos, os erros vão para a Forja e você refaz.</li><li>Aprovada, ela volta para revisão em 1, 3, 7, 15 e 30 dias. Depois de passar nas de 1, 3 e 7 dias, fica dominada.</li></ol></details>
+    <details class="glass pad"><summary style="cursor:pointer;font-weight:500;min-height:44px;display:flex;align-items:center">Como o curso funciona</summary><ol style="margin:8px 0 0;padding-left:18px;display:grid;gap:6px;line-height:1.5"><li>Revisão do que venceu hoje.</li><li>Aula nova: por que cai, explicação do zero, exemplos, pegadinhas e resumo.</li><li>Teste de 5 questões no estilo da banca, com 5 alternativas.</li><li>Correção comentada. Com 4 acertos ou mais (80%), a aula é aprovada; com menos, os erros vão para o Reforço e você refaz.</li><li>Aprovada, ela volta para revisão em 1, 3, 7, 15 e 30 dias. Depois de passar nas de 1, 3 e 7 dias, fica dominada.</li></ol></details>
     ${Object.keys(DISC).map(d=>{ const r=trResumo(d); return `<section style="display:grid;gap:8px" aria-label="${esc(DISC[d].n)}"><div class="row" style="justify-content:space-between;gap:8px;align-items:baseline"><h3 style="margin:0;font-weight:500;font-size:18px">${esc(DISC[d].n)}</h3><span class="mono muted" style="font-size:12px">${r.dominado} de ${r.tot} dominadas</span></div>${trilhaBarHTML(d)}
       <div class="list">${(T[d]||[]).map((L,i)=>{ const e=trEstado(L.id), [en,ec]=TR_EST[e]; return `<button class="item" data-tl="${L.id}"><span class="mono muted" style="font-size:12px;min-width:22px">${i+1}</span><span class="grow"><b style="font-weight:500">${esc(L.titulo)}</b><small>${en} · ${esc(nivTxt(L.nivel))}</small></span>${e!=="nao"?`<span class="tr-dot" style="background:${ec}" aria-hidden="true"></span>`:""}</button>`; }).join("")}</div></section>`; }).join("")}
     ${chanceHTML()}
     ${estrategiaHTML()}
-    <div class="row wrap" style="gap:8px"><button class="btn" style="min-height:48px" data-tr="simulado">${M.simulado&&M.simulado.atual?"Continuar o simulado completo":"Simulado completo (60 questões)"}</button><button class="btn" style="min-height:48px" data-tr="apostila">Apostila oficial</button><button class="btn" style="min-height:48px" data-tr="treino">Treino de questões</button><button class="btn" style="min-height:48px" data-tr="frases">Frases da apostila${(()=>{ const n=frasesHoje().fila.length; return n?` (${n} para hoje)`:""; })()}</button>${f?`<button class="btn" style="min-height:48px" data-tr="provas">Provas reais de Recenseador</button>`:""}</div>`});
+    <div class="row wrap" style="gap:8px"><button class="btn" style="min-height:48px" data-tr="simulado">${M.simulado&&M.simulado.atual?"Continuar o simulado completo":"Simulado completo (60 questões)"}</button><button class="btn" style="min-height:48px" data-tr="reforco">Reforço${(()=>{ const n=reforcoN(); return n?` (${n})`:""; })()}</button><button class="btn" style="min-height:48px" data-tr="apostila">Apostila oficial</button><button class="btn" style="min-height:48px" data-tr="treino">Treino de questões</button><button class="btn" style="min-height:48px" data-tr="frases">Frases da apostila${(()=>{ const n=frasesHoje().fila.length; return n?` (${n} para hoje)`:""; })()}</button>${f?`<button class="btn" style="min-height:48px" data-tr="provas">Provas reais de Recenseador</button>`:""}</div>`});
   SH.querySelectorAll("[data-tl],[data-fraca]").forEach(b=>b.onclick=()=>openLicao(b.dataset.tl||b.dataset.fraca));
-  SH.querySelectorAll("[data-tr]").forEach(b=>b.onclick=()=>{ const t=b.dataset.tr; if(t==="provas") return openProvasLista(); if(t==="frases") return openFrases(()=>openTrilha()); if(t==="simulado") return openSimulado(); if(t==="apostila") return openApostila({voltar:()=>openTrilha(), rotuloVoltar:"Voltar para o curso"}); closeSheetSoft(); TAB="hoje"; PAINEL=false; PREP_ABERTO=true; PREP_FOCO=true; render(); const al=alvoPrep(); if(!prepSt(al).pool.length) gerarPrep(al); setTimeout(()=>{ const el=document.querySelector(".prep"); if(el){ el.scrollIntoView({block:"start"}); const q=el.querySelector(".pp-p")||el; q.tabIndex=-1; q.focus({preventScroll:true}); } },80); });
+  SH.querySelectorAll("[data-tr]").forEach(b=>b.onclick=()=>{ const t=b.dataset.tr; if(t==="reforco") return openReforco(()=>openTrilha()); if(t==="provas") return openProvasLista(); if(t==="frases") return openFrases(()=>openTrilha()); if(t==="simulado") return openSimulado(); if(t==="apostila") return openApostila({voltar:()=>openTrilha(), rotuloVoltar:"Voltar para o curso"}); closeSheetSoft(); TAB="hoje"; PAINEL=false; PREP_ABERTO=true; PREP_FOCO=true; render(); const al=alvoPrep(); if(!prepSt(al).pool.length) gerarPrep(al); setTimeout(()=>{ const el=document.querySelector(".prep"); if(el){ el.scrollIntoView({block:"start"}); const q=el.querySelector(".pp-p")||el; q.tabIndex=-1; q.focus({preventScroll:true}); } },80); });
   if(foco){ const el=SH.querySelector(`[data-tl="${foco}"]`); if(el) el.focus(); }
 }
 /* Tutor da aula: bolinha que abre meia tela para tirar dúvidas. Responde só com a aula e a apostila oficial;
@@ -3539,10 +3611,10 @@ function openLicao(id, ctx){ const L=licao(id); if(!L) return openTrilha(); ctx=
   function corrigir(){ if(F.res) return; const qs=F.ordem.map(o=>({i:o.i, j:F.resp[o.i], ok:F.resp[o.i]===L.qs[o.i].c})), ac=qs.filter(q=>q.ok).length, tot=qs.length, hj=iso(today()), t=trSt(id);
     let msg;
     if(F.rev){ if(ac>=2){ const step=(t.step||0)+1; trSet(id,{step, prox:step<TR_PASSOS.length?iso(addDays(today(),TR_PASSOS[step])):null, st:step>=3?"dominado":"revisao"}); msg=step>=3?"Revisão aprovada. Esta aula agora está dominada.":`Revisão aprovada. Próxima revisão em ${TR_PASSOS[Math.min(step,TR_PASSOS.length-1)]} dias.`; }
-      else { trSet(id,{st:"reforco", step:0, prox:null}); msg="Esta aula precisa de reforço: releia e refaça o teste. Os erros foram para a Forja."; } }
+      else { trSet(id,{st:"reforco", step:0, prox:null}); msg="Esta aula precisa de reforço: releia e refaça o teste. Os erros foram para o Reforço."; } }
     else { const tentativas=(t.tent||[]).concat([{d:hj, ac, tot}]).slice(-10);
       if(ac/tot>=.8){ const ja=["revisao","dominado"].includes(t.st); trSet(id,{tent:tentativas, motivo:null, ...(ja?{}:{st:"revisao", step:0, prox:iso(addDays(today(),1))})}); msg=ja?"Aprovada de novo.":"Aprovada. Ela volta para revisão amanhã, e depois em 3, 7, 15 e 30 dias."; }
-      else { trSet(id,{tent:tentativas, st:"reforco"}); msg="Ainda não chegou a 80%. Os erros foram para a Forja: releia a aula e refaça o teste."; } }
+      else { trSet(id,{tent:tentativas, st:"reforco"}); msg="Ainda não chegou a 80%. Os erros foram para o Reforço: releia a aula e refaça o teste."; } }
     trRegistrar(L, ac, tot, {qs, dstr:F.dstr, b:F.b, t0:F.t0}); saveMain();
     F.res={qs, ac, tot, msg}; F.tela="res"; draw(true); }
   const draw=(foco)=>{ drawL(foco); if(FLOW===F && F.tela==="aula") tutorLigar(F, L); };
@@ -3568,7 +3640,7 @@ function openLicao(id, ctx){ const L=licao(id); if(!L) return openTrilha(); ctx=
       sheetHTML({title:"Resultado", next:trEstado(id)==="reforco"?"Refazer o teste":"Concluir", body:`${cab}<h2 class="q" tabindex="-1" aria-describedby="tr-msg">${R.ac} de ${R.tot}<small>${esc(L.titulo)}</small></h2>
         <p id="tr-msg" class="${R.ac/R.tot>=(F.rev?.66:.8)?"note":"ponte"}" style="margin:0;animation:none">${esc(R.msg)}</p>
         ${R.qs.map((q,n)=>{ const Q=L.qs[q.i], o=F.ordem.find(x=>x.i===q.i), letra=j=>LT[o.p.indexOf(j)]; return `<div class="cad-it"><small class="muted mono">Questão ${n+1} · ${q.ok?"certa":"errada"}</small><p><b style="font-weight:500">${esc(Q.p)}</b></p><p>${q.ok?`Você marcou ${letra(q.j)}: ${esc(Q.o[q.j])}.`:`Você marcou ${letra(q.j)}: ${esc(Q.o[q.j])}. A certa é ${letra(Q.c)}: ${esc(Q.o[Q.c])}.`}</p><p class="muted">${esc(Q.e)}</p></div>`; }).join("")}
-        <div class="row wrap" style="gap:8px"><button class="btn" style="min-height:48px" data-ta="rever">Rever a aula</button>${trEstado(id)==="reforco"?`<button class="btn" style="min-height:48px" data-ta="refazer">Refazer o teste</button>`:proximaLicao(L.disc)?`<button class="btn" style="min-height:48px" data-ta="proxima">Próxima aula de ${esc(DISC[L.disc].n)}</button>`:""}<button class="btn" style="min-height:48px" data-ta="curso">Ver o curso</button></div>`});
+        <div class="row wrap" style="gap:8px"><button class="btn" style="min-height:48px" data-ta="rever">Rever a aula</button>${trEstado(id)==="reforco"?`<button class="btn" style="min-height:48px" data-ta="refazer">Refazer o teste</button>`:proximaLicao(L.disc)?`<button class="btn" style="min-height:48px" data-ta="proxima">Próxima aula de ${esc(DISC[L.disc].n)}</button>`:""}${R.ac<R.tot?`<button class="btn" style="min-height:48px" data-ta="reforco">Ir para o Reforço</button>`:""}<button class="btn" style="min-height:48px" data-ta="curso">Ver o curso</button></div>`});
     }
     SH.querySelectorAll("[data-tq]").forEach(b=>b.onclick=()=>{ const i=+b.dataset.tq, j=+b.dataset.j; F.resp[i]=j; SH.querySelectorAll(`[data-tq="${i}"]`).forEach(x=>x.setAttribute("aria-pressed", String(+x.dataset.j===j))); const q=b.closest(".tr-q"); if(q) q.classList.add("feita"); });
     SH.querySelectorAll("[data-ta]").forEach(b=>b.onclick=async()=>{ const k=b.dataset.ta;
@@ -3584,6 +3656,7 @@ APOSTILA OFICIAL DO IBGE, páginas ${L.pag} (fonte oficial; em caso de dúvida, 
       else if(k==="rever"){ F.tela="aula"; F.resp={}; F.res=null; draw(true); }
       else if(k==="refazer"){ openLicao(id, {dstr:F.dstr, b:F.b}); }
       else if(k==="curso"){ openTrilha(id); }
+      else if(k==="reforco"){ openReforco(()=>openTrilha(id)); }
       else if(k==="proxima"){ const N=proximaLicao(L.disc); if(N) openLicao(N.id, {dstr:F.dstr, b:F.b}); } });
     if(foco){ document.querySelectorAll(".toast").forEach(t=>t.remove()); const h=SH.querySelector("h2.q"); if(h){ h.tabIndex=-1; h.focus({preventScroll:true}); } $("#shb").scrollTop=0; }
   };
@@ -3677,13 +3750,13 @@ function openSimulado(){ M.simulado=M.simulado||{hist:[]}; if(!M.simulado.atual)
         ${grupos.map(([g,a,z])=>`<section style="display:grid;gap:14px" aria-label="${esc(g)}"><span class="tag">${esc(g)} · questões ${a+1} a ${z}</span>${S.qs.slice(a,z).map((q,n)=>{ const b=B[q.key], k=a+n+1; return `<div class="tr-q${S.resp[q.key]!=null?" feita":""}"><p class="pp-p" id="smq${k}"><b class="mono" style="font-weight:500">${k}.</b> ${qLinhas(b.p)}</p><div class="pp-os" role="group" aria-labelledby="smq${k}">${q.ord.map((j,x)=>`<button class="opt" data-sq="${esc(q.key)}" data-j="${j}" aria-pressed="${S.resp[q.key]===j}"><span class="k">${L[x]}</span><span>${esc(b.o[j])}</span></button>`).join("")}</div></div>`; }).join("")}</section>`).join("")}
         <button class="link" data-sm="novo" style="justify-self:start;min-height:44px">Descartar e montar outro simulado</button>`});
     } else { const R=F.R;
-      sheetHTML({title:"Resultado do simulado", next:"Concluir", body:`<h2 class="q" tabindex="-1">${R.pts} de 60<small>${R.passa?"Passaria do corte (18 e pelo menos 1 em cada matéria).":R.zero.length?`Zerou ${esc(R.zero.join(" e "))}: isso elimina da prova. Reforce já essa matéria.`:"Abaixo do corte de 18. Os erros foram para a Forja."} Meta para garantir a vaga: 45 ou mais.</small></h2>
+      sheetHTML({title:"Resultado do simulado", next:"Concluir", body:`<h2 class="q" tabindex="-1">${R.pts} de 60<small>${R.passa?"Passaria do corte (18 e pelo menos 1 em cada matéria).":R.zero.length?`Zerou ${esc(R.zero.join(" e "))}: isso elimina da prova. Reforce já essa matéria.`:"Abaixo do corte de 18. Os erros foram para o Reforço."} Meta para garantir a vaga: 45 ou mais.</small></h2>
         ${Object.entries(R.por).map(([k,v])=>`<div class="pp-m"><div class="row" style="justify-content:space-between;gap:8px"><span>${esc(k)}</span><span class="mono" style="font-size:12px">${v.ok} de ${v.tot}</span></div><span class="b" aria-hidden="true"><i style="width:${Math.round(v.ok/v.tot*100)}%;${v.ok/v.tot<.5?"background:var(--warn)":""}"></i></span></div>`).join("")}
         <small class="muted">Tempo: ${R.dur} min. Em caso de empate, conta primeiro a nota de Técnicos e depois a de Matemática.</small>
         ${R.ajuste&&(R.ajuste.reforco.length||R.ajuste.antecipada.length)?`<div class="ponte" style="animation:none"><b style="font-weight:500">O app ajustou o seu estudo</b><p style="margin:0">${R.ajuste.reforco.length?`Voltaram para reforço: ${esc(R.ajuste.reforco.map(i=>licao(i).titulo).join("; "))}. `:""}${R.ajuste.antecipada.length?`Revisão antecipada para amanhã: ${esc(R.ajuste.antecipada.map(i=>licao(i).titulo).join("; "))}.`:""}</p></div>`:""}
         ${termometroHTML()}
         ${chanceHTML()}
-        ${R.it.some(x=>!x.ok)?`<section style="display:grid;gap:8px"><span class="tag">Correção das que você errou · já estão na Forja</span>${R.it.map((x,i)=>x.ok?"":`<details class="cad-it"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center"><span><b style="font-weight:500">Questão ${i+1}</b> · ${esc(x.b.tema)}</span></summary><p><b style="font-weight:500">${esc(x.b.p)}</b></p><p>${x.j!=null?`Você marcou: ${esc(x.b.o[x.j])}.`:"Em branco."} Certa: ${esc(x.b.o[x.b.c])}.</p><p class="muted">${esc(x.b.e)}</p></details>`).join("")}</section>`:""}`});
+        ${R.it.some(x=>!x.ok)?`<section style="display:grid;gap:8px"><span class="tag">Correção das que você errou · já estão no Reforço</span>${R.it.map((x,i)=>x.ok?"":`<details class="cad-it"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center"><span><b style="font-weight:500">Questão ${i+1}</b> · ${esc(x.b.tema)}</span></summary><p><b style="font-weight:500">${esc(x.b.p)}</b></p><p>${x.j!=null?`Você marcou: ${esc(x.b.o[x.j])}.`:"Em branco."} Certa: ${esc(x.b.o[x.b.c])}.</p><p class="muted">${esc(x.b.e)}</p></details>`).join("")}</section>`:""}`});
       if(foco){ const h=SH.querySelector("h2.q"); if(h) h.focus({preventScroll:true}); $("#shb").scrollTop=0; } }
     SH.querySelectorAll("[data-sq]").forEach(b=>b.onclick=()=>{ const k=b.dataset.sq, j=+b.dataset.j; S.resp[k]=j; F.conf=false; saveMain(); SH.querySelectorAll(`[data-sq="${CSS.escape(k)}"]`).forEach(x=>x.setAttribute("aria-pressed", String(+x.dataset.j===j))); const q=b.closest(".tr-q"); if(q) q.classList.add("feita"); const ct=$("#sm-cont"); if(ct) ct.firstChild.textContent=`${Object.keys(S.resp).length} de ${S.qs.length} respondidas`; });
     SH.querySelectorAll("[data-fraca]").forEach(b=>b.onclick=()=>openLicao(b.dataset.fraca));
@@ -4150,7 +4223,7 @@ function openCidade(){
       body=`${cidadeCena(S)}<span class="tag">Missão 03 concluída</span><h2 class="q" style="font-size:clamp(26px,7vw,36px)">${r.dominio?"Porcentagem: domínio demonstrado":"Porcentagem: em desenvolvimento"}</h2>
       <p style="margin:0">${r.dominio?"Você calculou o desconto, montou a obra dentro do orçamento e resolveu uma situação nova sem ajuda.":"Você terminou a obra. Para contar como domínio, falta resolver a situação nova com até 1 pista e 2 tentativas. O app marcou uma revisão para amanhã."}</p>
       <div class="cid-dec" role="group" aria-label="Evidências"><div><span>Tentativas</span><b>${r.tentativas}</b></div><div><span>Pistas usadas</span><b>${r.pistas}</b></div><div><span>Situação nova</span><b>${r.transferencia?"resolvida":"não resolvida"}</b></div><div><span>Confiança da avaliação</span><b>${r.confianca}</b></div></div>
-      ${r.dificuldades.length?`<div class="cid-dec"><span class="tag">O que o jogo percebeu</span>${r.dificuldades.map(k=>`<div><span>${esc(DIAG_NOME[k])}</span></div>`).join("")}<small class="muted">Isso foi para a Forja.</small></div>`:""}
+      ${r.dificuldades.length?`<div class="cid-dec"><span class="tag">O que o jogo percebeu</span>${r.dificuldades.map(k=>`<div><span>${esc(DIAG_NOME[k])}</span></div>`).join("")}<small class="muted">Isso foi para o Reforço.</small></div>`:""}
       <small class="muted">A conclusão vale pelas regras acima, não pela IA. Revisão marcada para ${r.dominio?"daqui a 3 dias":"amanhã"}.</small>
       <div class="row wrap" style="gap:8px"><button class="btn primary" style="min-height:48px" data-cd="denovo" data-foco>Jogar de novo</button><button class="btn" style="min-height:48px" data-cd="mapa">Ver a cidade</button></div>`; }
     sheetHTML({title:"Operação Cidade Inteligente", body});
@@ -4540,7 +4613,7 @@ function rotaCandidatos(){ const f=frenteIBGE(); if(!f) return []; const out=[],
     add({tipo:"aula", pri:sem?72-i/10:i===0?70:60-i, min:20, titulo:L.titulo, det:`${DISC[k].n} · aula ${Math.min(n+1,tot)} de ${tot} · leitura curta e teste de 5 questões`,
       motivo: sem?`${DISC[k].n} ainda tem poucas respostas suas (${cnt[k]}). Estudar essa matéria agora é o que mais ajuda.`: i===0?`${DISC[k].n} é onde há mais pontos a ganhar (${DISC[k].peso} questões na prova).`:`Próxima aula de ${DISC[k].n}.`,
       act:"licao", id:L.id, btn:n===0?"Começar a primeira aula":"Começar a aula", fatores:[`${cnt[k]} respostas em ${DISC[k].n}`, `${DISC[k].peso} questões na prova`]}); });
-  if(etapaIBGE()===3) add({tipo:"simulado", pri:65, min:60, titulo:"Simulado completo", det:"60 questões no formato da prova", motivo:"Etapa de testar: o simulado mostra onde você está e manda os erros para a Forja.", act:"simulado", btn:"Abrir o simulado", fatores:["etapa 3 do caminho"]});
+  if(etapaIBGE()===3) add({tipo:"simulado", pri:65, min:60, titulo:"Simulado completo", det:"60 questões no formato da prova", motivo:"Etapa de testar: o simulado mostra onde você está e manda os erros para o Reforço.", act:"simulado", btn:"Abrir o simulado", fatores:["etapa 3 do caminho"]});
   return out; }
 function proximaAcao(o){ const t=(o&&o.min)||tempoDisp(), lim=t<=2?3:t<=10?12:Infinity, bonus={2:{frases:30}, 10:{jogo:15, revisao:10}, 30:{aula:25, simulado:10}}[t<=2?2:t<=10?10:30];
   const chave=c=>c.tipo+":"+(c.id||""), todos=rotaCandidatos().filter(c=>c.tipo==="urgente"||c.min<=lim).map(c=>({...c, score:c.pri+((bonus||{})[c.tipo]||0)})).sort((a,b)=>b.score-a.score);
@@ -4920,7 +4993,8 @@ document.addEventListener("click", e => {
   else if(act==="retomar") resumeSession();
   else if(act==="manha") openManha();
   else if(act==="semana") openSemana();
-  else if(act==="forja") openForja(a.dataset.t, a.dataset.m);
+  else if(act==="forja") openReforcoAssunto(a.dataset.k);
+  else if(act==="reforco") openReforco();
   else if(act==="zoom"){ ZOOM=Math.max(0,Math.min(4,ZOOM+(+a.dataset.z))); paintRibbon(); }
   else if(act==="rseg"){ const k=a.dataset.k; if(a.dataset.d){ SELDAY=a.dataset.d===iso(today())?null:a.dataset.d; render(); } else if(k) openBlock(iso(today()),k); }
   else if(act==="rday") openDay(a.dataset.d);

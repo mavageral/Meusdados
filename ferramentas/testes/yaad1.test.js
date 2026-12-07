@@ -436,6 +436,28 @@ const CENARIOS = {
     const c = await p.evaluate(async () => { const T = FLOW.tutor; T.jogo = null; await tutorPerguntar(T, licao("t01"), "faz um bate e volta comigo", () => {}); return !!T.jogo; });
     ok(c, "pedir 'bate e volta' por escrito não abriu o jogo");
   },
+  "Reforço: o que errei vira estudo e treino com questões novas, sem IA": async (p) => {
+    const a = await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); M.erros = [];
+      openLicao("t03"); FLOW.tela = "teste"; licao("t03").qs.forEach((q, i) => FLOW.resp[i] = (q.c + 1) % 5); FLOW.next(); closeSheet();
+      M.erros.push({ proj: PID(), id: "esim-L:m02:3", d: "2026-11-27", mat: "Matemática", topic: "x", p: licao("m02").qs[3].p, minha: "", certa: "", e: "", ok: false });
+      openTrilha(); const card = document.querySelector(".rf-card"); const txtCard = card ? card.textContent : "";
+      openReforco(); const itens = [...document.querySelectorAll("[data-rf]")].map(b => b.dataset.rf);
+      return { txtCard, itens, n: reforcoN() }; });
+    ok(/6 questões erradas em 2 assuntos/.test(a.txtCard) && a.itens[0] === "L:t03" && a.itens.includes("L:m02") && a.n === 6, "erros da aula e do simulado não chegaram ao Reforço por aula: " + JSON.stringify(a));
+    await p.click('[data-rf="L:t03"]'); await p.waitForTimeout(60);
+    const b = await p.evaluate(() => ({ errou: document.querySelectorAll("#shb .opt.wrong").length, blocos: document.querySelectorAll("#shb .tr-bloco").length, next: document.querySelector("[data-sh=next]").textContent, qs: FLOW.qs.map(q => q.b.key) }));
+    const erradas = await p.evaluate(() => M.erros.filter(e => /^etr-t03-/.test(e.id)).map(e => "L:t03:" + e.id.split("-")[2]));
+    ok(b.errou === 5 && b.blocos >= 1 && /Treinar 3 questões/.test(b.next) && b.qs.length === 3 && !b.qs.some(k => erradas.includes(k)), "o estudo do Reforço não mostrou o erro, a aula ou 3 questões novas: " + JSON.stringify(b));
+    await p.click('[data-sh="next"]'); await p.waitForTimeout(60);
+    for (const [n, c] of await p.evaluate(() => FLOW.qs.map((q, n) => [n, q.b.c]))) await p.click(`[data-rq="${n}"][data-j="${c}"]`);
+    await p.click('[data-sh="next"]'); await p.waitForTimeout(60);
+    const c = await p.evaluate(() => ({ txt: document.querySelector("#shb").textContent, abertos: M.erros.filter(e => /^etr-t03-/.test(e.id) && !e.ok).length, grupos: reforcoGrupos().map(g => g.k), tent: M.reforco["L:t03"].n }));
+    ok(/3 de 3/.test(c.txt) && /Reforçado/.test(c.txt) && c.abertos === 0 && !c.grupos.includes("L:t03") && c.tent === 1, "acertar o treino não tirou o assunto do Reforço: " + JSON.stringify(c));
+    const d = await p.evaluate(() => { closeSheet(); openReforcoAssunto("L:m02"); FLOW.next(); FLOW.qs.forEach((q, n) => FLOW.resp[n] = (q.b.c + 1) % 5); FLOW.next(); return { st: M.erros.filter(e => /^erf-/.test(e.id) && !e.ok).length, ainda: reforcoGrupos().some(g => g.k === "L:m02"), txt: document.querySelector("#shb").textContent }; });
+    ok(d.st === 3 && d.ainda && /Ainda não/.test(d.txt), "errar o treino não manteve o assunto no Reforço: " + JSON.stringify(d));
+    const e = await p.evaluate(() => { closeSheet(); M.erros = []; const L = licao("t04"); trRegistrar(L, 0, 2, { qs: [{ i: 0, j: (L.qs[0].c + 1) % 5, ok: false }, { i: 1, j: (L.qs[1].c + 1) % 5, ok: false }] }); trRegistrar(L, 2, 2, { qs: [{ i: 0, j: L.qs[0].c, ok: true }, { i: 5, j: L.qs[5].c, ok: true }] }); return M.erros.filter(e => !e.ok).map(e => e.id); });
+    ok(e.length === 1 && e[0] === "etr-t04-1", "refazer a aula apagou erros que ainda não foram reforçados: " + JSON.stringify(e));
+  },
   "Curso da prova: 40 aulas, teste com 80%, Forja, revisões e agenda": async (p) => {
     await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); openTrilha(); });
     ok((await p.$$("[data-tl]")).length === 40, "o curso não lista as 40 aulas");
