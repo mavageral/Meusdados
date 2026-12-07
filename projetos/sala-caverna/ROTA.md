@@ -1202,3 +1202,37 @@ Ficaram de fora, de propósito:
   - teclado e leitor de tela;
   - cenário de teste novo com todas as contas conferidas.
 - **Próximo:** etapa 5, os outros 14 tópicos, depois que o Renner validar estes três.
+
+## 68. Laboratórios visuais: etapa 5, os 14 tópicos restantes, e as duas análises (07/12/2026)
+- **Pedido do Renner:** seguir para os outros 14 tópicos, publicar ao terminar e depois analisar (1) a coerência e a precisão do conteúdo e (2) a percepção do estudante: aprendizagem, leitura e interpretação.
+- **Resultado:** as 22 aulas de Português e Matemática agora têm laboratório. Conhecimentos Técnicos ficaram como estavam.
+- **Matemática (etapa 5):**
+  - reta e sinais (m02);
+  - divisão proporcional com barra e legenda (m04);
+  - regra de três com quadro, setas e "direta ou inversa?" antes da conta (m05);
+  - porcentagem no quadriculado de 100 (m06);
+  - áreas com malha de 1 m² (m09);
+  - escala com régua calculada e croqui com rosa dos ventos, caminho e tempo a pé (m11).
+- **Português (etapa 5):**
+  - leitura com 5 lentes e questões que acendem a frase que prova ou desmente (p11);
+  - significação, com homônimos e parônimos em abas separadas (p10);
+  - vírgula que se põe e tira (p06);
+  - sequência lógica e conectivos (p07);
+  - ortografia pela família da palavra (p08);
+  - acentuação: sílaba forte → classificação → regra (p09);
+  - concordância (p02); regência e crase desmontada (p01); verbos e vozes (p05); pronomes (p03).
+- **Motor de prática (`vq*`):** lacuna, opções e a explicação de cada opção; conta os acertos de primeira.
+- **Análise 1, precisão:**
+  - regras conferidas item a item pela norma-padrão; contas conferidas pelo teste;
+  - ajustes:
+    - a lente de causa dizia "vende" o leite, mas o texto diz "leva"; a venda é conclusão;
+    - a pista "a entrevista" retoma a ação de entrevistar;
+    - a régua do modo "calcular a escala" usava a escala escondida (já corrigido antes de publicar).
+- **Análise 2, percepção do estudante:**
+  - a resposta certa era a 1ª opção em 79 de 82 questões da prática; agora as opções são embaralhadas a cada questão e a cada refazer;
+  - no fim da prática aparecem as regras das questões que não saíram de primeira.
+- **Sugestões que dependem do Renner:**
+  - erros da prática dos laboratórios entrarem no Reforço;
+  - "prever antes de ver" na vírgula e na concordância;
+  - ouvir a sílaba forte na acentuação.
+- **Validação:** bateria completa em 375 e 390 px com dois cenários novos (contas da Matemática e fluxos do Português); revisor de interface em 375 e 1280 px.

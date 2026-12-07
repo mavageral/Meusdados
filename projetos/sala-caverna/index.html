@@ -875,6 +875,7 @@ a.item{text-decoration:none;color:inherit}
 .vq-o.errada{border-color:var(--bad);color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,transparent);opacity:1}
 .vq-fb{display:grid;gap:6px;padding:12px 14px;border-left:3px solid var(--vx-con);border-radius:0 14px 14px 0;background:var(--glass);line-height:1.55;font-size:15px}
 .vq-fb p{margin:0}
+.vq-rev{margin:0;padding-left:20px;display:grid;gap:6px}.vq-rev li{line-height:1.5}
 .vq-fb.ok{border-left-color:var(--ok)}.vq-fb.erro{border-left-color:var(--bad)}.vq-fb.at{border-left-color:var(--vx-at)}
 .vq-fb:empty,.vq-nav:empty{display:none}
 .vq .nuc{color:var(--vx-con);font-weight:600;border-bottom:2px solid var(--vx-con)}
@@ -4706,25 +4707,29 @@ VIS.croqui=()=>VXL.croqui.html();
 
 /* ---------- Português: motor de prática (lacuna, opções e a explicação de cada opção) ----------
    Item: {q:"frase com ___", o:[[texto, certo, porquê, extra?]], r:"regra mostrada no acerto"}. Conta os acertos de primeira. */
-const vqNovo=()=>({i:0, tent:[], res:null, prim:0, fim:false});
+const vqNovo=()=>({i:0, tent:[], res:null, prim:0, fim:false, rev:[]});
 const vqHTML=rot=>`<section class="vq" aria-label="${rot||"Pratique"}"><div class="vq-top"><span class="vq-n"></span><span class="vq-pl"></span></div><p class="vq-q"></p><div class="vq-ops" role="group" aria-label="Opções de resposta"></div><div class="vq-fb" aria-live="polite"></div><div class="vq-nav"></div></section>`;
 const vqTxt=h=>String(h).replace(/<[^>]+>/g,"");
+/* as opções aparecem embaralhadas a cada questão (e de novo ao refazer): quem acerta, acerta pela regra, não pela posição */
+const vqEmb=n=>{ const a=[...Array(n).keys()]; for(let i=n-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
 function vqPinta(r,Q,B,foco){ const el=r.querySelector(".vq"); if(!el) return; const $q=s=>el.querySelector(s), fb=$q(".vq-fb");
   if(Q.fim){ $q(".vq-n").textContent="Fim da prática"; $q(".vq-pl").textContent=""; $q(".vq-q").innerHTML=`Acertos de primeira: <b>${Q.prim} de ${B.length}</b>.`; $q(".vq-ops").innerHTML="";
-    fb.className="vq-fb "+(Q.prim===B.length?"ok":"at"); fb.innerHTML=Q.prim===B.length?`<p class="vx-ok">✓ Tudo certo de primeira.</p>`:`<p>Refaça para fixar: a explicação aparece de novo em cada erro.</p>`;
+    fb.className="vq-fb "+(Q.prim===B.length?"ok":"at"); const rv=(Q.rev||[]).map(i=>B[i]&&B[i].r).filter(Boolean);
+    fb.innerHTML=Q.prim===B.length?`<p class="vx-ok">✓ Tudo certo de primeira.</p>`:`<p>Antes de refazer, releia a regra das questões que não saíram de primeira:</p>${rv.length?`<ul class="vq-rev">${rv.map(t=>`<li>${t}</li>`).join("")}</ul>`:""}<p class="vx-dica">Refaça para fixar: as opções mudam de lugar.</p>`;
     $q(".vq-nav").innerHTML=`<button type="button" class="vx-b" data-vxa="qr">↺ Refazer a prática</button>`; vxFoco(r,foco); return; }
   const it=B[Q.i], feito=Q.res!=null, lac=feito?`<b class="vq-lac ok">${it.o[Q.res][0]}</b>`:`<span class="vq-lac"><span class="sr-only">lacuna</span></span>`;
   $q(".vq-n").textContent=`Questão ${Q.i+1} de ${B.length}`; $q(".vq-pl").textContent=`De primeira: ${Q.prim}`;
   $q(".vq-q").innerHTML=it.q.includes("___")?it.q.replace("___",lac):it.q;
   const ops=$q(".vq-ops"); ops.classList.toggle("longas",it.o.some(o=>vqTxt(o[0]).length>24));
-  ops.innerHTML=it.o.map((o,k)=>{ const t=Q.tent.includes(k); return `<button type="button" class="vx-b vq-o${t?(o[1]?" certa":" errada"):""}" data-vxa="qo" data-k="${k}"${feito||t?' aria-disabled="true"':""}>${t?(o[1]?"✓ ":"✗ "):""}${o[0]}</button>`; }).join("");
+  if(!Q.ord||Q.oi!==Q.i||Q.ord.length!==it.o.length){ Q.oi=Q.i; Q.ord=vqEmb(it.o.length); }
+  ops.innerHTML=Q.ord.map(k=>{ const o=it.o[k], t=Q.tent.includes(k); return `<button type="button" class="vx-b vq-o${t?(o[1]?" certa":" errada"):""}" data-vxa="qo" data-k="${k}"${feito||t?' aria-disabled="true"':""}>${t?(o[1]?"✓ ":"✗ "):""}${o[0]}</button>`; }).join("");
   $q(".vq-nav").innerHTML=feito?`<button type="button" class="vx-b pri" data-vxa="qn">${Q.i<B.length-1?"Próxima questão →":"Ver resultado"}</button>`:"";
   vxFoco(r,foco); }
 function vqAcao(r,Q,B,a,b){ const fb=r.querySelector(".vq-fb"), limpa=()=>{ fb.innerHTML=""; fb.className="vq-fb"; };
   if(a==="qr"){ Object.assign(Q,vqNovo()); limpa(); vqPinta(r,Q,B,".vq-o"); return; }
   if(a==="qn"){ if(Q.i<B.length-1){ Q.i++; Q.tent=[]; Q.res=null; limpa(); } else Q.fim=true; vqPinta(r,Q,B,Q.fim?'[data-vxa="qr"]':".vq-o"); return; }
   if(a!=="qo"||Q.res!=null||Q.fim) return; const k=+b.dataset.k, it=B[Q.i], o=it.o[k]; if(!o||Q.tent.includes(k)) return; Q.tent.push(k);
-  if(o[1]){ Q.res=k; if(Q.tent.length===1) Q.prim++; fb.className="vq-fb ok"; fb.innerHTML=`<p class="vx-ok">✓ Certo.</p><p>${o[2]}</p>${it.r?`<p class="vx-dica"><b>Regra:</b> ${it.r}</p>`:""}`; vqPinta(r,Q,B,'[data-vxa="qn"]'); }
+  if(o[1]){ Q.res=k; if(Q.tent.length===1) Q.prim++; else (Q.rev=Q.rev||[]).push(Q.i); fb.className="vq-fb ok"; fb.innerHTML=`<p class="vx-ok">✓ Certo.</p><p>${o[2]}</p>${it.r?`<p class="vx-dica"><b>Regra:</b> ${it.r}</p>`:""}`; vqPinta(r,Q,B,'[data-vxa="qn"]'); }
   else { fb.className="vq-fb erro"; fb.innerHTML=`<p class="vx-err">✗ Não é “${vqTxt(o[0])}”.</p><p>${o[2]}</p><p class="vx-dica">Tente outra opção.</p>`; vqPinta(r,Q,B,'.vq-o:not([aria-disabled="true"])'); } }
 const vqEh=a=>a==="qo"||a==="qn"||a==="qr";
 /* abas e botões de escolha com prefixo próprio (o prefixo "p:" é do passo a passo) */
@@ -4755,8 +4760,8 @@ const VX_LT={
     fim:"No texto, a única opinião é a fala de Dona Lurdes. Pistas de opinião: generalizações (‘mais um’, ‘sempre’, ‘nunca’) e palavras de valor (bom, ruim, injusto)."},
   cau:{n:"Causa e consequência", d:"Procure o que provoca e o que resulta. Às vezes não há conectivo: a ordem das frases mostra a ligação.", t:[
     ["Situação","neu","Sem relação de causa aqui: a frase só situa a cena."],
-    ["Causa","con","Causa: ela vende o restante do leite na cooperativa. A consequência vem na frase seguinte."],
-    ["Consequência","at","Consequência: ‘Com o dinheiro’ retoma a venda do leite. Por causa da venda, ela compra sal, óleo e café."],
+    ["Causa","con","Causa: ela leva o restante do leite à cooperativa. O texto não diz “vende”, mas a frase seguinte começa com “Com o dinheiro”: é aí que se conclui a venda e aparece a consequência."],
+    ["Consequência","at","Consequência: ‘Com o dinheiro’ retoma o que ela recebe pelo leite. Por causa desse dinheiro, ela compra sal, óleo e café."],
     ["Consequência","at","A desconfiança é consequência de algo que o texto não diz com todas as letras: ‘mais um que vem perguntar e some’ sugere visitas anteriores sem retorno (veja a lente Escrito ou concluído)."],
     ["Causa","con","Causa da mudança de atitude: a explicação sobre sigilo e utilidade."],
     ["Consequência","at","Consequência: convencida, ela chama o rapaz para o café e responde a tudo. Pista: a frase vem logo depois da explicação."],
@@ -4921,7 +4926,7 @@ VIS.pontuacao=p=>VXL.pontuacao.html(p);
 /* ---------- Português: sequência lógica (reordenar frases pelas pistas de coesão) ---------- */
 const VX_SQ=[["O Censo Agropecuário investiga como funcionam os estabelecimentos rurais do país.","","Abre o texto: apresenta o assunto e não retoma nada que viria antes."],
   ["Para isso, o recenseador visita cada estabelecimento e entrevista o produtor.","Para isso","“Para isso” retoma o objetivo da frase anterior (investigar os estabelecimentos)."],
-  ["Durante a entrevista, ele registra as respostas sobre área, produção e criação de animais.","a entrevista|ele","“a entrevista” e “ele” retomam “entrevista” e “o recenseador”, da frase anterior."],
+  ["Durante a entrevista, ele registra as respostas sobre área, produção e criação de animais.","a entrevista|ele","“a entrevista” retoma a ação de entrevistar (“entrevista o produtor”), e “ele” retoma “o recenseador”, da frase anterior."],
   ["Depois, esses dados são conferidos e reunidos com os de todo o Brasil.","Depois|esses dados","“Depois” marca a sequência no tempo; “esses dados” retoma “as respostas”."],
   ["Assim, cada resposta bem registrada ajuda a planejar ações para o campo.","Assim","“Assim” introduz a conclusão; por isso fecha o texto."]];
 const VX_SQ0=[2,0,4,1,3];
