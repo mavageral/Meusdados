@@ -1267,4 +1267,9 @@ Ficaram de fora, de propósito:
 - **Prática no Reforço:** o erro de primeira na prática dos laboratórios entra no Reforço marcado como treino. Não entra no termômetro nem nas sugestões do plano, e sai quando a pessoa acerta a mesma questão de primeira.
 - **Índice:** aulas com 3 ou mais laboratórios ganham no topo a lista deles (8 aulas). Cada laboratório tem um botão para voltar à lista.
 - **De quebra:** a régua da aula de Medidas e o relógio do tempo tinham texto de 11 px no celular; agora ficam com 12 px ou mais.
-- **Validação:** cenário novo na bateria (crase, instrução, as duas previsões, treino no Reforço e índice), em 375 e 390 px; revisor de interface.
+- **Ajustes do revisor de interface:**
+  - no leitor de tela, "a" e "à" soam iguais: os botões agora dizem "a, sem acento" e "à, com crase" (no laboratório e em todas as práticas);
+  - na vírgula, a explicação só aparece depois da previsão, e o veredito é anunciado; tocar na vírgula travada avisa "responda a previsão primeiro";
+  - na concordância, a palavra marcada fica azul com ✓ escrito, separada do laranja de "mudou";
+  - na crase, depois de errar, a opção certa aparece marcada.
+- **Validação:** cenário novo na bateria (crase, instrução, as duas previsões, treino no Reforço e índice), em 375 e 390 px; revisor de interface em 375 e 1280 px.

@@ -508,7 +508,7 @@ const CENARIOS = {
     ok(/Inferência/.test(lente) && /mais um’ = houve outros/.test(lente) && /Contradiz o texto/.test(e1) && /ev-err/.test(ev1) && /Certo/.test(e2) && /ev-ok/.test(ev2) && foco === "qn", "leitura com lentes: a lente, a prova no texto, a explicação do erro ou o foco no 'Próxima' falharam: " + JSON.stringify({ lente: lente.slice(0, 80), e1: e1.slice(0, 60), ev1, e2: e2.slice(0, 40), ev2, foco }));
     await ab("p06"); const P = S("pontuacao", "ouro"); const p0 = await txt(P, ".vx-saida"); await p.click(P + ' [data-vxa="pv"][data-j="0"]'); const p1 = await txt(P, ".vx-saida");
     await p.click(P + ' [data-vxa="ex"][data-k="0"]'); const v0 = await txt(P, ".vx-saida"); await p.click(P + ' [data-vxa="pv"][data-j="0"]'); const v1 = await txt(P, ".vx-saida");
-    ok(/Erro/.test(p0) && /ponte, responderam/.test(p0) && /Correto/.test(p1) && /Muda o sentido/.test(v0) && /Vamos comer, crianças!/.test(v1) && /Vocativo/.test(v1), "vírgula: a regra de ouro ou o vocativo não mudaram de leitura: " + [p0, p1, v0, v1].map(x => x.slice(0, 50)).join(" | "));
+    ok(!/Erro/.test(p0) && /ponte, responderam/.test(p0) && /A explicação aparece depois/.test(p0) && /Correto/.test(p1) && /Vamos comer crianças!/.test(v0) && !/Muda o sentido/.test(v0) && /Vamos comer, crianças!/.test(v1) && /Vocativo/.test(v1), "vírgula: a regra de ouro ou o vocativo não mudaram de leitura: " + [p0, p1, v0, v1].map(x => x.slice(0, 50)).join(" | "));
     await ab("p09"); const A = S("acento"); await p.click(A + ' [data-vxa="sb"][data-i="0"]'); const a0 = await txt(A, ".vx-saida"); await p.click(A + ' [data-vxa="sb"][data-i="1"]'); const a1 = await txt(A, ".vx-saida"); await p.click(A + ' [data-vxa="ac:1"]'); const a2 = await txt(A, ".vx-saida");
     ok(/sílaba fraca/.test(a0) && /Oxítona/.test(a1) && /Certo: leva acento\. Escreve-se café/.test(a2), "acentuação: tônica, classificação ou regra falharam: " + [a0, a1, a2].map(x => x.slice(0, 60)).join(" | "));
     await ab("p02"); const K = S("concordancia", ""); await p.click(K + ' [data-vxa="g:1"]'); await p.click(K + ' [data-vxa="n:1"]'); const k1 = await txt(K, ".vx-ccf"), k2 = await txt(K, ".vx-saida");
@@ -543,12 +543,13 @@ const CENARIOS = {
     // 1. crase: escolher antes, depois o teste do masculino
     await ab("p01"); const labs = await p.evaluate(() => [...document.querySelectorAll("#shb .vx[data-vx]")].map(r => r.dataset.vx + ":" + (r.dataset.p || "")));
     const CR = S("crase", ""); const f0 = await txt(CR, ".vx-crp"); await p.click(CR + ' [data-vxa="cr"][data-v="a"]'); const c1 = await txt(CR, ".vx-saida"), t1 = await txt(CR, ".vx-crp");
+    const fala = await p.evaluate(s => [...document.querySelectorAll(s + ' [data-vxa="cr"]')].map(b => b.getAttribute("aria-label") + "|" + b.className), CR);
     await p.click(CR + ' [data-vxa="crp"]'); await p.click(CR + ' [data-vxa="crp"]'.replace("crp", "cr") + '[data-v="à"]'); const c2 = await txt(CR, ".vx-saida"), n2 = await txt(CR, ".vx-crn");
     await p.click(CR + ' [data-vxa="crp"]'); await p.click(CR + ' [data-vxa="cr"][data-v="a"]'); const c3 = await txt(CR, ".vx-saida"), t3 = await txt(CR, ".vx-crp");
     const CC = S("crase", "casos"); await p.click(CC + ' [data-vxa="c:pro"]'); const cc = await txt(CC, ".vx-crc"); const fac = await p.evaluate(() => VQ_CR.filter(q => q.o.filter(o => o[1]).length === 2).length);
     ok(labs.join(",") === "regencia:ver,regencia:nom,crase:,crase:casos" && /Fui lacuna feira\./.test(f0) && /✗ Você escolheu “a”/.test(c1) && /Tem crase/.test(c1) && /Fui ao mercado/.test(t1) && /preposição/.test(t1)
-      && /✓ Certo/.test(c2) && /acertos de primeira: 1/.test(n2) && /Sem crase/.test(c3) && /Apareceu só o/.test(t3) && /a pé, a cavalo/.test(cc) && fac === 2,
-      "crase: o teste do masculino, a contagem ou os casos falharam: " + JSON.stringify({ labs, f0: f0.slice(0, 40), c1: c1.slice(0, 60), t1: t1.slice(0, 80), c2: c2.slice(0, 30), n2, c3: c3.slice(0, 60), t3: t3.slice(0, 120), cc: cc.slice(0, 60), fac }));
+      && /✓ Certo/.test(c2) && /acertos de primeira: 1/.test(n2) && /Sem crase/.test(c3) && /Apareceu só o/.test(t3) && /a pé, a cavalo/.test(cc) && fac === 2 && /errada: a, sem acento\|.*errada/.test(fala[0]) && /certa: à, com crase\|.*certa/.test(fala[1]),
+      "crase: o teste do masculino, a contagem ou os casos falharam: " + JSON.stringify({ labs, f0: f0.slice(0, 40), c1: c1.slice(0, 60), t1: t1.slice(0, 80), c2: c2.slice(0, 30), n2, c3: c3.slice(0, 60), t3: t3.slice(0, 120), cc: cc.slice(0, 60), fac, fala }));
     // 2. texto de instrução: lentes, deve × pode e a frase-prova citada
     await ab("p11"); const I = S("instrucao"); await p.click(I + ' [data-vxa="l:cnd"]'); await p.click(I + ' [data-vxa="s"][data-i="6"]'); const ic = await txt(I, ".vx-saida");
     await p.click(I + ' [data-vxa="qo"][data-k="1"]'); const ie = await txt(I, ".vq-fb"), iev = await p.evaluate(s => document.querySelector(s + ' [data-vxa="s"][data-i="3"]').className, I), nota = await txt(I, ".vx-palco");
@@ -557,11 +558,11 @@ const CENARIOS = {
       "texto de instrução: lente de condição, explicação deve × pode ou frase-prova falharam: " + JSON.stringify({ lab2, ic: ic.slice(0, 60), ie: ie.slice(0, 160), iev }));
     // 3. prever antes de ver: vírgula
     await ab("p06"); const P = S("pontuacao", "ouro"); const d0 = await p.evaluate(s => document.querySelector(s + ' [data-vxa="v"]').getAttribute("aria-disabled"), P), np = await p.evaluate(s => document.querySelectorAll(s + ' [data-vxa="pv"]').length, P);
-    await p.click(P + ' [data-vxa="v"]', { force: true }); const ainda = await txt(P, ".vx-saida");
+    await p.click(P + ' [data-vxa="v"]', { force: true }); const ainda = await txt(P, ".vx-saida"), aviso = await txt(P, ".vx-prst");
     await p.click(P + ' [data-vxa="pv"][data-j="1"]'); const pr = await txt(P, ".vx-prev"), ps = await txt(P, ".vx-saida"), d1 = await p.evaluate(s => document.querySelector(s + ' [data-vxa="v"]').getAttribute("aria-disabled"), P);
     await p.click(P + ' [data-vxa="v"]'); const pv2 = await txt(P, ".vx-saida");
-    ok(d0 === "true" && np === 3 && /Erro/.test(ainda) && /✗ Previsão errada/.test(pr) && /continua com erro/.test(pr) && /O certo: fica correta/.test(pr) && /Correto/.test(ps) && d1 === null && /Erro/.test(pv2),
-      "prever na vírgula: a vírgula não esperou a previsão ou a previsão não foi conferida: " + JSON.stringify({ d0, np, ainda: ainda.slice(0, 30), pr: pr.slice(0, 120), ps: ps.slice(0, 30), d1, pv2: pv2.slice(0, 30) }));
+    ok(d0 === "true" && np === 3 && !/Erro/.test(ainda) && /A explicação aparece depois/.test(ainda) && /Responda a previsão primeiro/.test(aviso) && /✗ Previsão errada/.test(pr) && /continua com erro/.test(pr) && /O certo: fica correta/.test(pr) && /Correto/.test(ps) && d1 === null && /Erro/.test(pv2),
+      "prever na vírgula: a vírgula não esperou a previsão ou a previsão não foi conferida: " + JSON.stringify({ d0, np, ainda: ainda.slice(0, 90), aviso, pr: pr.slice(0, 120), ps: ps.slice(0, 30), d1, pv2: pv2.slice(0, 30) }));
     // 3b. prever antes de ver: concordância (marcar as palavras que vão mudar)
     await ab("p02"); const K = S("concordancia", ""); await p.click(K + ' [data-vxa="pw"][data-j="1"]'); await p.click(K + ' [data-vxa="pw"][data-j="3"]'); const kp = await txt(K, ".vx-ccp");
     await p.click(K + ' [data-vxa="n:1"]'); const k1 = await txt(K, ".vx-saida");

@@ -895,9 +895,9 @@ a.item{text-decoration:none;color:inherit}
 .vx-crs{padding:0 3px;border-bottom:2px solid var(--k);color:var(--k);--k:var(--muted)}.vx-crs.ok{--k:var(--ok)}.vx-crs.at{--k:var(--vx-at)}
 .vx-crl{margin:0;padding:0;list-style:none;display:grid;gap:8px}.vx-crl li{display:grid;gap:2px;padding:8px 10px;border-radius:10px;background:var(--glass-2)}.vx-crl small{color:var(--muted);font-size:14px}
 .vx-prev{display:grid;gap:8px}.vx-prev:empty{display:none}.vx-pq{margin:0;font-weight:500}.vx-pops{display:grid;gap:8px}.vx-pops .vx-b{white-space:normal;text-align:left;justify-content:flex-start}
-.vx-prev.ok,.vx-prev.err{padding:8px 10px;border-radius:10px;background:var(--glass-2)}.vx-prv{margin:0}.vx-prv.ok b,.vx-prev.ok .vx-prv b{color:var(--ok)}.vx-prv.err b,.vx-prev.err .vx-prv b{color:var(--bad)}
-.vx-vg[aria-disabled="true"]{cursor:not-allowed;border-style:dotted}
-.vx-ccf .vx-w[aria-pressed="true"]{border:2px dashed var(--vx-at);background:color-mix(in srgb,var(--vx-at) 10%,transparent)}
+.vx-prev.ok,.vx-prev.err{padding:8px 10px;border-radius:10px;background:var(--glass-2)}.vx-prv{margin:0}.vx-prv.ok>b:first-child,.vx-prev.ok .vx-prv>b:first-child{color:var(--ok)}.vx-prv.err>b:first-child,.vx-prev.err .vx-prv>b:first-child{color:var(--bad)}
+.vx-pg .vx-vg[aria-disabled="true"]{cursor:not-allowed;border-style:dotted;opacity:.6}.vx-prev.pisca{outline:2px solid var(--vx-at);outline-offset:4px;border-radius:10px}
+.vx-ccf .vx-w[aria-pressed="true"]{border:2px dashed var(--vx-con);background:color-mix(in srgb,var(--vx-con) 12%,transparent)}.vx-ccf .vx-w[aria-pressed="true"] .cl::before{content:"✓ "}
 .tr-ind{display:grid;gap:8px}.tr-indl{display:flex;flex-wrap:wrap;gap:8px}.tr-indl .btn{min-height:44px;white-space:normal;text-align:left;height:auto}
 .tr-bloco{scroll-margin-top:72px}.tr-vlt{justify-self:start;min-height:44px;margin-top:4px}
 .vx-vup{text-transform:uppercase}.vx-cit{padding:8px 10px;border-radius:10px;background:var(--glass-2)}.vx-cit.ok b{color:var(--ok)}.vx-cit.err b{color:var(--bad)}.vx-evt{font:600 12px var(--mono)}.ev-ok .vx-evt{color:var(--ok)}.ev-err .vx-evt{color:var(--bad)}
@@ -3894,7 +3894,7 @@ function vxTocar(r,st,man){ vxPara(r,st); if(!man&&matchMedia("(prefers-reduced-
   const tick=()=>{ if(!r.isConnected||st.i>=st.n-1){ vxPara(r,st); return; } vxIr(r,st,st.i+1); if(st.i>=st.n-1){ vxPara(r,st); return; } st.timer=setTimeout(tick, st.ms||1800); }; st.timer=setTimeout(tick, st.ms||1800); }
 function vxPlay(r,st,a){ if(a==="play"){ if(st.timer) return vxPara(r,st); if(st.i>=st.n-1) vxIr(r,st,0); else vxIr(r,st,st.i+1); if(st.i<st.n-1) vxTocar(r,st,true); return; }
   vxPara(r,st); if(a==="prev") vxIr(r,st,st.i-1); else if(a==="next") vxIr(r,st,st.i+1); else if(a==="rep"){ vxIr(r,st,0); vxTocar(r,st,true); } }
-document.addEventListener("click",e=>{ const b=e.target.closest("[data-vxa]"); if(!b) return; const r=b.closest(".vx[data-vx]"); if(!r||!VXL[r.dataset.vx]) return; if(b.getAttribute("aria-disabled")==="true") return;
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-vxa]"); if(!b) return; const r=b.closest(".vx[data-vx]"); if(!r||!VXL[r.dataset.vx]) return; if(b.getAttribute("aria-disabled")==="true"){ if(VXL[r.dataset.vx].bloq) VXL[r.dataset.vx].bloq(r,vxSt(r),b); return; }
   const st=vxSt(r), a=b.dataset.vxa; if(a.startsWith("p:")) vxPlay(r,st,a.slice(2)); else VXL[r.dataset.vx].acao(r,st,a,b); });
 document.addEventListener("change",e=>{ const i=e.target.closest("[data-vxi]"); if(!i) return; const r=i.closest(".vx[data-vx]"); if(r&&VXL[r.dataset.vx]&&VXL[r.dataset.vx].campo) VXL[r.dataset.vx].campo(r,vxSt(r),i,false); });
 document.addEventListener("keydown",e=>{ if(e.key!=="Enter") return; const i=e.target.closest("input[data-vxi]"); if(!i) return; const r=i.closest(".vx[data-vx]"); if(!r||!VXL[r.dataset.vx]||!VXL[r.dataset.vx].campo) return; e.preventDefault(); VXL[r.dataset.vx].campo(r,vxSt(r),i,true); });
@@ -4729,6 +4729,9 @@ VIS.croqui=()=>VXL.croqui.html();
 const vqNovo=()=>({i:0, tent:[], res:null, prim:0, fim:false, rev:[]});
 const vqHTML=rot=>`<section class="vq" aria-label="${rot||"Pratique"}"><div class="vq-top"><span class="vq-n"></span><span class="vq-pl"></span></div><p class="vq-q"></p><div class="vq-ops" role="group" aria-label="Opções de resposta"></div><div class="vq-fb" aria-live="polite"></div><div class="vq-nav"></div></section>`;
 const vqTxt=h=>String(h).replace(/<[^>]+>/g,"");
+/* "a" e "à" soam iguais na voz do leitor de tela: o nome do botão diz qual é */
+const VQ_FALA={"à":"à, com crase","às":"às, com crase","a":"a, sem acento","as":"as, sem acento"};
+const vqFala=(t,pre)=>{ const f=VQ_FALA[vqTxt(t).trim()]; return f?` aria-label="${pre||""}${f}"`:""; };
 /* as opções aparecem embaralhadas a cada questão (e de novo ao refazer): quem acerta, acerta pela regra, não pela posição */
 const vqEmb=n=>{ const a=[...Array(n).keys()]; for(let i=n-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
 function vqPinta(r,Q,B,foco){ const el=r.querySelector(".vq"); if(!el) return; const $q=s=>el.querySelector(s), fb=$q(".vq-fb");
@@ -4741,7 +4744,7 @@ function vqPinta(r,Q,B,foco){ const el=r.querySelector(".vq"); if(!el) return; c
   $q(".vq-q").innerHTML=it.q.includes("___")?it.q.replace("___",lac):it.q;
   const ops=$q(".vq-ops"); ops.classList.toggle("longas",it.o.some(o=>vqTxt(o[0]).length>24));
   if(!Q.ord||Q.oi!==Q.i||Q.ord.length!==it.o.length){ Q.oi=Q.i; Q.ord=vqEmb(it.o.length); }
-  ops.innerHTML=Q.ord.map(k=>{ const o=it.o[k], t=Q.tent.includes(k); return `<button type="button" class="vx-b vq-o${t?(o[1]?" certa":" errada"):""}" data-vxa="qo" data-k="${k}"${feito||t?' aria-disabled="true"':""}>${t?(o[1]?"✓ ":"✗ "):""}${o[0]}</button>`; }).join("");
+  ops.innerHTML=Q.ord.map(k=>{ const o=it.o[k], t=Q.tent.includes(k); return `<button type="button" class="vx-b vq-o${t?(o[1]?" certa":" errada"):""}" data-vxa="qo" data-k="${k}"${feito||t?' aria-disabled="true"':""}${vqFala(o[0],t?(o[1]?"certa: ":"errada: "):"")}>${t?(o[1]?"✓ ":"✗ "):""}${o[0]}</button>`; }).join("");
   $q(".vq-nav").innerHTML=feito?`<button type="button" class="vx-b pri" data-vxa="qn">${Q.i<B.length-1?"Próxima questão →":"Ver resultado"}</button>`:"";
   vxFoco(r,foco); }
 /* erro de primeira na prática do laboratório vai ao Reforço como "treino": não entra no termômetro nem nas sugestões do plano.
@@ -5026,7 +5029,7 @@ VXL.pontuacao={
   init:p=>{ const k=p==="ouro"?4:p==="exp"?2:0; return {k, on:VX_PN[k].i0, q:vqNovo(), pv:{}, pord:null}; },
   html(p){ const st=this.init(p); return `<figure class="vx" data-vx="pontuacao" data-p="${p||""}" aria-label="Laboratório: a vírgula muda o sentido">${vxCab("Pontuação","Ponha e tire a vírgula","Antes de mexer, diga o que você acha que muda. Depois toque na vírgula (ou no espaço marcado) e compare.")}
     <div class="vx-seg tri" role="group" aria-label="Casos">${VX_PN.map((x,k)=>`<button type="button" class="vx-b" data-vxa="ex" data-k="${k}" aria-pressed="${k===st.k}">${x.n}</button>`).join("")}</div>
-    <div class="vx-palco"><p class="vx-pfr"></p></div><div class="vx-prev"></div><div class="vx-saida" aria-live="polite"></div><h5 class="vx-sub">Pratique</h5>${vqHTML("Prática de pontuação")}</figure>`; },
+    <div class="vx-palco"><p class="vx-pfr"></p></div><div class="vx-prev" role="status"></div><div class="vx-saida" aria-live="polite"></div><h5 class="vx-sub">Pratique</h5>${vqHTML("Prática de pontuação")}</figure>`; },
   montar(r,st){ this.pinta(r,st); vqPinta(r,st.q,VQ_PN); },
   frase(st){ const F=VX_PN[st.k].f; let t=""; F.forEach((x,i)=>{ if(typeof x==="number") t+=st.on?",":""; else t+=(i?" ":"")+x; }); return t; },
   pinta(r,st,foco){ r.querySelectorAll('[data-vxa="ex"]').forEach(x=>x.setAttribute("aria-pressed",String(+x.dataset.k===st.k))); const C=VX_PN[st.k], F=C.f, pv=st.pv[st.k], V=VX_PNV[st.k];
@@ -5034,9 +5037,11 @@ VXL.pontuacao={
     r.querySelector(".vx-pfr").innerHTML=Pz.join("");
     const pr=r.querySelector(".vx-prev");
     if(!pv){ if(!st.pord||st.pord.k!==st.k) st.pord={k:st.k, o:vqEmb(V[1].length)};
-      pr.className="vx-prev"; pr.innerHTML=`<p class="vx-lb">Antes de tocar: o que você acha?</p><p class="vx-pq">${V[0]}</p><div class="vx-pops" role="group" aria-label="Sua previsão">${st.pord.o.map(j=>`<button type="button" class="vx-b" data-vxa="pv" data-j="${j}">${V[1][j][0]}</button>`).join("")}</div>`; }
+      pr.className="vx-prev"; pr.innerHTML=`<p class="vx-lb">Antes de tocar: o que você acha?</p><p class="vx-pq">${V[0]}</p><div class="vx-pops" role="group" aria-label="Sua previsão">${st.pord.o.map(j=>`<button type="button" class="vx-b" data-vxa="pv" data-j="${j}">${V[1][j][0]}</button>`).join("")}</div><p class="vx-dica vx-prst" style="margin:0"></p>`; }
     else { pr.className="vx-prev "+(pv.ok?"ok":"err"); pr.innerHTML=`<p class="vx-prv"><b>${pv.ok?"✓ Previsão certa":"✗ Previsão errada"}:</b> você disse “${V[1][pv.j][0]}”.${pv.ok?"":` O certo: ${V[1].find(x=>x[1])[0]}.`}</p><p class="vx-dica" style="margin:0">Agora a vírgula está livre: ponha e tire para comparar.</p>`; }
-    const [tg,c,t]=st.on?C.on:C.off; vxSaida(r,`<p>${vxTg(tg,c==="err"?"err":c==="ok"?"ok":c)}</p><p class="vx-lei">“${esc(this.frase(st))}”</p><p>${t}</p>${pv?`<p class="vx-dica"><b>Regra:</b> ${C.r}</p>`:""}`, c==="err"?"erro":c==="ok"?"ok":c==="at"?"at":""); vxFoco(r,foco); },
+    if(!pv){ vxSaida(r,`<p class="vx-lei">“${esc(this.frase(st))}”</p><p class="vx-dica">Leia a frase e responda a previsão. A explicação aparece depois.</p>`); vxFoco(r,foco); return; }
+    const [tg,c,t]=st.on?C.on:C.off; vxSaida(r,`<p>${vxTg(tg,c==="err"?"err":c==="ok"?"ok":c)}</p><p class="vx-lei">“${esc(this.frase(st))}”</p><p>${t}</p><p class="vx-dica"><b>Regra:</b> ${C.r}</p>`, c==="err"?"erro":c==="ok"?"ok":c==="at"?"at":""); vxFoco(r,foco); },
+  bloq(r,st,b){ if(b.dataset.vxa!=="v"||st.pv[st.k]) return; const pr=r.querySelector(".vx-prev"), m=pr&&pr.querySelector(".vx-prst"); if(!pr) return; pr.classList.add("pisca"); if(m) m.textContent="Responda a previsão primeiro: depois a vírgula fica livre."; vxFoco(r,'[data-vxa="pv"]'); },
   acao(r,st,a,b){
     if(a==="ex"){ st.k=+b.dataset.k; st.on=VX_PN[st.k].i0; this.pinta(r,st,`[data-vxa="ex"][data-k="${st.k}"]`); return; }
     if(a==="pv"){ if(st.pv[st.k]) return; const j=+b.dataset.j; st.pv[st.k]={j, ok:!!VX_PNV[st.k][1][j][1]}; st.on=!VX_PN[st.k].i0; this.pinta(r,st,'[data-vxa="v"]'); return; }
@@ -5301,7 +5306,7 @@ VXL.crase={
     r.querySelector(".vx-crp").innerHTML=`<p class="vx-lb">Frase</p><p class="vx-lei">${feito?this.lin(E.a,E.c?"à":"a",E.b,E.c?"ok":"neu"):`${esc(E.a)} <span class="vq-lac"><span class="sr-only">lacuna</span></span> ${esc(E.b)}`}</p>
       ${feito?`<p class="vx-lb">${E.tr}</p><p class="vx-lei">${this.lin(E.m[0],E.m[1],E.m[2],E.m[1]==="ao"?"at":"neu")}</p>
       ${E.m[1]==="ao"?`<p class="vx-crd"><span class="vx-lb">No masculino</span>${vxDec("a","o","ao")}</p><p class="vx-crd"><span class="vx-lb">No feminino</span>${vxDec("a","a","à")}</p>`:`<p>${E.m[1]==="o"?"Apareceu só <b>o</b>: é artigo, sem preposição.":"Apareceu só <b>a</b>: é a preposição, sem artigo."}</p>`}`:""}`;
-    r.querySelector(".vx-crop").innerHTML=["a","à"].map(x=>`<button type="button" class="vx-b vx-cro${feito&&st.esc===x?(ok?" certa":" errada"):""}" data-vxa="cr" data-v="${x}"${feito?' aria-disabled="true"':""}>${feito&&st.esc===x?(ok?"✓ ":"✗ "):""}${x}</button>`).join("");
+    r.querySelector(".vx-crop").innerHTML=["a","à"].map(x=>{ const certa=(x==="à")===E.c, m=feito&&(certa||st.esc===x)?(certa?"certa":"errada"):""; return `<button type="button" class="vx-b vx-cro${m?" "+m:""}" data-vxa="cr" data-v="${x}"${feito?' aria-disabled="true"':""}${vqFala(x,m?(m==="certa"?"certa: ":"errada: "):"")}>${m?(m==="certa"?"✓ ":"✗ "):""}${x}</button>`; }).join("");
     r.querySelector(".vx-crx").innerHTML=feito?`<button type="button" class="vx-b pri" data-vxa="crp">${st.i<VX_CR.length-1?"Próxima frase →":"Recomeçar"}</button>`:"";
     if(!feito) vxSaida(r,`<p>Leia a frase: a palavra de antes pede a? A palavra depois aceita artigo a? Escolha e confira com o teste.</p>`);
     else vxSaida(r,`<p>${ok?`<span class="vx-ok">✓ Certo:</span>`:`<span class="vx-err">✗ Você escolheu “${st.esc}”.</span>`} ${vxTg(E.c?"Tem crase":"Sem crase",E.c?"ok":"neu")}</p><p>${E.why}</p>`, ok?"ok":"erro");
