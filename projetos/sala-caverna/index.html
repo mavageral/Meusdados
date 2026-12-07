@@ -26,6 +26,7 @@
   --a-pausa-1:#9AA2B8;  --a-pausa-2:#1D2230;
   --a-rev-1:#9AA5FF;    --a-rev-2:#222C77;
   --a-op-1:#3DDBA4;     --a-op-2:#0B3B33;   /* oportunidades: mundo real */
+  --k-verbo:#F07CF0; --k-conj:#D9B48C; --k-art:#B8BDCC;   /* classes de palavras (laboratório .vx) */
   color-scheme:dark;
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -608,13 +609,13 @@ a.item{text-decoration:none;color:inherit}
   margin:16px 0 0;padding:16px;border-radius:var(--r);border:1px solid var(--vx-ln);background:linear-gradient(180deg,var(--vx-sf2),var(--vx-sf));box-shadow:inset 0 1px 0 rgb(255 255 255 / .06),0 22px 44px -30px rgb(0 0 0 / .9);display:grid;gap:14px;min-width:0;color:var(--text)}
 .vx>*{min-width:0}
 .vx-h{display:grid;gap:4px}
-.vx-eb{font:500 11px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--vx-at)}
+.vx-eb{font:500 11px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .vx-h h4{margin:0;font-size:18px;font-weight:600;letter-spacing:-.01em;line-height:1.25}
 .vx-h p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
 .vx-palco{position:relative;border-radius:16px;border:1px solid var(--vx-ln);padding:14px 10px;display:grid;gap:12px;
   background:linear-gradient(var(--vx-gd) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,var(--vx-gd) 1px,transparent 1px) 0 0/24px 24px,color-mix(in srgb,var(--bg) 60%,transparent)}
 .vx-b{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:44px;padding:0 14px;border-radius:12px;border:1px solid var(--edge-2);background:var(--glass-2);font-size:14px;font-weight:500;line-height:1.2;text-align:center;transition:background .15s,border-color .15s}
-.vx-b[aria-pressed="true"]{background:var(--text);color:var(--on-light);border-color:transparent}
+.vx-b[aria-pressed="true"]{background:color-mix(in srgb,var(--text) 14%,transparent);border-color:var(--text);font-weight:600}
 .vx-b[aria-disabled="true"]{opacity:.38;cursor:default}
 .vx-b.pri{background:var(--c);color:var(--on-c);border-color:transparent;font-weight:600}
 .vx-seg{display:flex;flex-wrap:wrap;gap:6px}
@@ -639,21 +640,21 @@ a.item{text-decoration:none;color:inherit}
 .vx-eq{font:500 clamp(22px,6.4vw,30px)/1.25 var(--mono);text-align:center;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .vx-x{color:var(--vx-con);font-style:italic}.vx-op{color:var(--vx-at)}
 .vx-res{font:600 clamp(20px,5.6vw,26px)/1.3 var(--mono);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-.vx-res b{color:var(--vx-at);font-weight:600}
+.vx-res b{color:var(--ok);font-weight:600}
 .vx-tag{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;border:1px solid var(--k,var(--edge-2));color:var(--k,var(--text));font:600 12px/1.6 var(--mono);letter-spacing:.06em;text-transform:uppercase}
 @media (min-width:720px){.vx{padding:20px;gap:16px}.vx-duo{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}}
 /* classes de palavras: cada classe tem cor e nome escrito */
-.vx [data-c=sub]{--k:var(--a-grad-1)}.vx [data-c=adj]{--k:var(--a-tech-1)}.vx [data-c=art]{--k:var(--a-rev-1)}.vx [data-c=num]{--k:var(--a-op-1)}.vx [data-c=pron]{--k:var(--a-biblia-1)}
-.vx [data-c=verbo]{--k:var(--c-2)}.vx [data-c=adv]{--k:var(--a-anbima-1)}.vx [data-c=prep]{--k:var(--a-min-1)}.vx [data-c=conj]{--k:var(--a-oracao-1)}.vx [data-c=interj]{--k:var(--a-pausa-1)}
+.vx [data-c=sub]{--k:var(--a-grad-1)}.vx [data-c=adj]{--k:var(--a-tech-1)}.vx [data-c=art]{--k:var(--k-art)}.vx [data-c=num]{--k:var(--a-anbima-1)}.vx [data-c=pron]{--k:var(--a-biblia-1)}
+.vx [data-c=verbo]{--k:var(--k-verbo)}.vx [data-c=adv]{--k:var(--a-op-1)}.vx [data-c=prep]{--k:var(--a-min-1)}.vx [data-c=conj]{--k:var(--k-conj)}.vx [data-c=interj]{--k:var(--a-rev-1)}
 .vx-frase{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 2px;padding:6px 2px}
 .vx-frase.aberta{gap:14px 12px}
-.vx-w{display:inline-grid;justify-items:center;gap:6px;min-height:44px;padding:6px 6px 5px;border-radius:12px;border:1px solid transparent;background:none;--k:var(--muted)}
+.vx-w{display:inline-grid;justify-items:center;gap:6px;min-height:44px;min-width:44px;padding:6px 6px 5px;border-radius:12px;border:1px solid transparent;background:none;--k:var(--muted)}
 .vx-w .pal{font-size:clamp(21px,5.6vw,27px);font-weight:500;line-height:1.15;padding-bottom:3px;border-bottom:3px solid color-mix(in srgb,var(--text) 18%,transparent)}
 .vx-w .cl{font:600 11px/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--k);min-height:11px;visibility:hidden}
 .vx-w.ver .cl{visibility:visible}.vx-w.ver .pal{border-bottom-color:var(--k)}
 .vx-w.sel{border-color:var(--vx-at);background:color-mix(in srgb,var(--vx-at) 12%,transparent)}
 .vx-w.lig{border:1px dashed var(--vx-con)}
-.vx-frase.filtro .vx-w:not(.fil){opacity:.32}
+.vx-frase.filtro .vx-w:not(.fil){opacity:.5}
 .vx-frase.filtro .vx-w.fil{border-color:var(--k)}
 .vx-pt{font-size:clamp(21px,5.6vw,27px);line-height:1.15;padding-top:6px;margin-left:-2px}
 .vx-cls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
@@ -664,13 +665,14 @@ a.item{text-decoration:none;color:inherit}
 @media (min-width:560px){.vx-cls{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .vx-cmp{display:grid;gap:10px}
 .vx-par{display:grid;gap:8px;padding:12px;border-radius:14px;border:1px solid var(--edge);background:var(--glass)}
-.vx-par h5{margin:0;font:600 15px var(--mono);color:var(--vx-at)}
+.vx-par h5{margin:0;font:600 15px var(--mono);color:var(--text)}
 .vx-lados{display:grid;gap:8px}
 @media (min-width:560px){.vx-lados{grid-template-columns:1fr 1fr}}
 .vx-lado{display:grid;gap:6px;padding:10px 12px;border-radius:12px;border-left:3px solid var(--k);background:color-mix(in srgb,var(--bg) 40%,transparent)}
 .vx-lado p{margin:0;line-height:1.5;font-size:16px}
 .vx-lado mark{background:none;color:var(--k);font-weight:600;border-bottom:2px solid var(--k)}
 .vx-lado small{color:var(--muted);line-height:1.45}
+.vx-lado .vx-tag{justify-self:start}
 /* balança algébrica */
 .vx-bal{display:block;width:100%;height:auto;max-width:520px;margin:0 auto}
 .vx-bal .est{fill:color-mix(in srgb,var(--muted) 46%,var(--bg-2))}.vx-bal .est2{fill:color-mix(in srgb,var(--muted) 26%,var(--bg-2))}.vx-bal .est3{fill:color-mix(in srgb,var(--muted) 64%,var(--bg-2))}
@@ -684,8 +686,8 @@ a.item{text-decoration:none;color:inherit}
 .vx-bal .ix .f{fill:var(--vx-con)}.vx-bal .ix .t{fill:color-mix(in srgb,var(--vx-con) 60%,var(--text))}.vx-bal .ix .s{fill:color-mix(in srgb,var(--vx-con) 55%,var(--bg))}
 .vx-bal .ix text{fill:var(--on-light);font-style:italic;font-size:16px}
 .vx-bal .iu .f{fill:color-mix(in srgb,var(--text) 86%,var(--bg))}.vx-bal .iu .s{fill:color-mix(in srgb,var(--text) 50%,var(--bg))}
-.vx-bal .iu text{fill:var(--on-light);font-size:12px}
-.vx-bal .iD text,.vx-bal .iN text{font-size:13px}
+.vx-bal .iu text{fill:var(--on-light);font-size:14px}
+.vx-bal .iD text,.vx-bal .iN text{font-size:14px}
 .vx-bal .fant .f,.vx-bal .fant .t,.vx-bal .fant .s{fill:color-mix(in srgb,var(--vx-at) 14%,transparent);stroke:var(--vx-at);stroke-width:1.4;stroke-dasharray:3 2}
 .vx-bal .fant text{fill:var(--vx-at)}
 .vx-bal .neg .f,.vx-bal .neg .t,.vx-bal .neg .s{fill:transparent;stroke:var(--vx-con);stroke-width:1.4;stroke-dasharray:3 2}
@@ -699,7 +701,7 @@ a.item{text-decoration:none;color:inherit}
 .vx-linha .vx-in{width:84px;flex:none;text-align:center}
 .vx-chk{display:flex;align-items:center;gap:10px;min-height:44px;font-size:14px;color:var(--muted)}
 .vx-chk input{width:22px;height:22px;accent-color:var(--c)}
-.vx-hist{margin:0;padding-left:22px;display:grid;gap:4px;font:500 15px var(--mono);color:var(--muted)}
+.vx-hist{margin:0;padding-left:3.2ch;display:grid;gap:4px;font:500 15px var(--mono);color:var(--muted)}
 .vx-hist li:last-child{color:var(--text)}
 .vx-ed{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .vx-lab{display:grid;gap:4px;font:500 12px/1.3 var(--mono);color:var(--muted);min-width:0}
@@ -714,7 +716,7 @@ a.item{text-decoration:none;color:inherit}
 .vx-deg{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:4px;height:calc(58px + (6 - var(--k)) * 15px);min-width:0;padding:8px 0 6px;border-radius:10px 10px 4px 4px;
   border:1px solid color-mix(in srgb,var(--vx-con) 34%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--vx-con) 24%,var(--bg-2)),color-mix(in srgb,var(--vx-con) 6%,var(--bg-2)));box-shadow:inset 0 3px 0 color-mix(in srgb,var(--vx-con) 46%,transparent);
   font:600 clamp(11px,3.3vw,14px)/1 var(--mono);transition:background .25s,box-shadow .25s,transform .25s}
-.vx-deg small{font:600 10px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);min-height:10px}
+.vx-deg small{font:600 11px/1 var(--mono);letter-spacing:.02em;text-transform:uppercase;color:var(--muted);min-height:11px}
 .vx-deg.de{border:2px solid var(--vx-con)}
 .vx-deg.de small{color:var(--vx-con)}
 .vx-deg.para{border:2px dashed var(--vx-at)}
@@ -728,8 +730,10 @@ a.item{text-decoration:none;color:inherit}
 .vx-hops li.cur{outline:1px solid var(--vx-at)}
 .vx-ponte{display:flex;flex-wrap:wrap;gap:6px}
 .vx-ponte span{padding:6px 10px;border-radius:10px;border:1px solid var(--vx-ln);font:500 13px var(--mono);background:color-mix(in srgb,var(--vx-con) 8%,transparent)}
-.vx-porq{margin:0;display:grid;gap:8px}
-.vx-porq svg{width:100%;height:auto;max-width:440px}
+.vx-porq{margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-items:center}
+.vx-porq:has(.vx-porq-t){grid-template-columns:minmax(110px,150px) minmax(0,1fr)}.vx-porq:has(.vx-porq-t) figcaption{grid-column:1/-1}
+.vx-porq-t{display:grid;gap:6px;font:500 14px/1.45 var(--mono)}.vx-porq-t b{font-weight:600}.vx-porq-t span:last-child{color:var(--muted)}
+.vx-porq svg{width:100%;height:auto;max-width:440px;display:block}
 .vx-porq svg text{font-family:var(--mono);fill:var(--text)}
 .vx-porq .lin{stroke:var(--text);stroke-width:1.2}.vx-porq .fin{stroke:color-mix(in srgb,var(--vx-con) 55%,transparent);stroke-width:.8}
 .vx-porq .hi{fill:color-mix(in srgb,var(--vx-at) 55%,transparent);stroke:var(--vx-at)}
@@ -743,14 +747,18 @@ a.item{text-decoration:none;color:inherit}
 .vx-no.at{border-color:var(--vx-at);box-shadow:0 0 0 3px color-mix(in srgb,var(--vx-at) 45%,transparent)}
 .vx-seta{display:grid;justify-items:center;gap:2px;font:600 12px var(--mono);color:var(--vx-at);min-width:0;white-space:nowrap}
 .vx-seta i{display:block;width:100%;height:2px;background:linear-gradient(90deg,transparent,var(--vx-at))}
-.vx-seta small{color:var(--muted);font-weight:500}
+.vx-seta small{color:var(--muted);font-weight:500;font-size:11px}
 .vx-dial{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center}
 .vx-dial svg{width:120px;height:120px}
 .vx-dial .aro{fill:color-mix(in srgb,var(--bg) 60%,transparent);stroke:var(--edge-2);stroke-width:2}
 .vx-dial .setor{fill:color-mix(in srgb,var(--vx-con) 55%,transparent);stroke:var(--vx-con)}
 .vx-dial .tk{stroke:var(--muted);stroke-width:1.5}
 .vx-dial text{font:600 14px var(--mono);fill:var(--text);text-anchor:middle;dominant-baseline:central}
-@media (max-width:380px){.vx{padding:14px 12px}.vx-dial{grid-template-columns:96px minmax(0,1fr)}.vx-dial svg{width:96px;height:96px}.vx-no{width:46px;height:46px;font-size:12px}.vx-seta{font-size:11px}}
+@media (max-width:400px){.vx{padding:14px 10px}.vx-palco{padding-inline:4px}.vx-palco:has(.vx-esc){padding-inline:2px}.vx-esc{gap:1px}}
+.vx-eq .nw,.nw{white-space:nowrap}
+.vx-saida:empty{display:block;padding:0;border:0;min-height:0}
+.vx-dial .fundo{fill:var(--bg-2)}
+@media (max-width:380px){.vx{padding:14px 10px}.vx-dial{grid-template-columns:96px minmax(0,1fr)}.vx-dial svg{width:96px;height:96px}.vx-no{width:46px;height:46px;font-size:12px}.vx-seta{font-size:11px}}
 @media (prefers-reduced-motion:no-preference){.vx-bal .trav,.vx-bal .prato{transition:transform .35s var(--ease)}.vx-bal .ent{animation:vxIn .25s var(--ease) both}@keyframes vxIn{from{opacity:0}to{opacity:1}}.vx-frase{transition:gap .25s var(--ease)}}
 details.glass>summary::after,details.cad-it>summary::after{content:"";width:8px;height:8px;margin-left:auto;flex:none;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .2s;opacity:.7}
 details[open].glass>summary::after,details[open].cad-it>summary::after{transform:rotate(-135deg)}
@@ -3646,12 +3654,12 @@ const VIS={
 function visHTML(v){ const [n,p]=String(v||"").split(":"); return VIS[n]?VIS[n](p):""; }
 const VXL={};
 const vxCab=(eb,t,d)=>`<div class="vx-h"><span class="vx-eb">${eb}</span><h4>${t}</h4>${d?`<p>${d}</p>`:""}</div>`;
-const vxPlayHTML=()=>`<div class="vx-play" role="group" aria-label="Controles do passo a passo"><button type="button" class="vx-b" data-vxa="p:prev" aria-label="Passo anterior">‹</button><button type="button" class="vx-b vx-tocar" data-vxa="p:play" aria-pressed="false">▶ Tocar</button><button type="button" class="vx-b" data-vxa="p:next" aria-label="Próximo passo">›</button><button type="button" class="vx-b" data-vxa="p:rep">↺ Repetir</button><span class="vx-pn" aria-hidden="true"></span></div>`;
+const vxPlayHTML=()=>`<div class="vx-play" role="group" aria-label="Controles do passo a passo"><button type="button" class="vx-b" data-vxa="p:prev" aria-label="Passo anterior">‹</button><button type="button" class="vx-b vx-tocar" data-vxa="p:play">▶ Tocar</button><button type="button" class="vx-b" data-vxa="p:next" aria-label="Próximo passo">›</button><button type="button" class="vx-b" data-vxa="p:rep">↺ Repetir</button><span class="vx-pn" aria-hidden="true"></span></div>`;
 const vxSt=r=>r._vx||(r._vx=VXL[r.dataset.vx].init(r.dataset.p||""));
 function vxPn(r,st){ const e=r.querySelector(".vx-pn"); if(e) e.textContent=`Passo ${st.i+1} de ${st.n}`; r.querySelectorAll('[data-vxa="p:prev"]').forEach(b=>b.setAttribute("aria-disabled",String(st.i<=0))); r.querySelectorAll('[data-vxa="p:next"]').forEach(b=>b.setAttribute("aria-disabled",String(st.i>=st.n-1))); }
 function vxIr(r,st,i){ st.i=Math.max(0,Math.min(st.n-1,i)); VXL[r.dataset.vx].passo(r,st); vxPn(r,st); }
-function vxPara(r,st){ clearTimeout(st.timer); st.timer=null; const b=r.querySelector(".vx-tocar"); if(b){ b.setAttribute("aria-pressed","false"); b.textContent="▶ Tocar"; } }
-function vxTocar(r,st){ vxPara(r,st); const b=r.querySelector(".vx-tocar"); if(b){ b.setAttribute("aria-pressed","true"); b.textContent="❚❚ Pausar"; }
+function vxPara(r,st){ clearTimeout(st.timer); st.timer=null; const b=r.querySelector(".vx-tocar"); if(b) b.textContent="▶ Tocar"; }
+function vxTocar(r,st){ vxPara(r,st); const b=r.querySelector(".vx-tocar"); if(b) b.textContent="❚❚ Pausar";
   const tick=()=>{ if(!r.isConnected||st.i>=st.n-1){ vxPara(r,st); return; } vxIr(r,st,st.i+1); st.timer=setTimeout(tick, st.ms||1800); }; st.timer=setTimeout(tick, st.ms||1800); }
 function vxPlay(r,st,a){ if(a==="play"){ if(st.timer) return vxPara(r,st); if(st.i>=st.n-1) vxIr(r,st,0); else vxIr(r,st,st.i+1); if(st.i<st.n-1) vxTocar(r,st); return; }
   vxPara(r,st); if(a==="prev") vxIr(r,st,st.i-1); else if(a==="next") vxIr(r,st,st.i+1); else if(a==="rep"){ vxIr(r,st,0); vxTocar(r,st); } }
@@ -3711,9 +3719,9 @@ const VX_FR=[
 const vxClR=w=>w[5]||VX_CL[w[1]][0];
 VXL.classes={
   init:()=>({f:0, sel:-1, ver:[], aberta:false, modo:"exp", fil:"", ok:[], err:0}),
-  frase(st){ const F=VX_FR[st.f], des=st.modo==="des", lig=st.sel>=0&&!des?F.w[st.sel][3]:[];
-    return `<div class="vx-frase${st.aberta?" aberta":""}${st.fil?" filtro":""}" role="group" aria-label="Frase: ${esc(F.w.map(w=>w[0]+(w[4]||"")).join(" "))}">${F.w.map((w,i)=>{ const ver=des?st.ok.includes(i):(st.aberta||st.ver.includes(i)), cl=vxClR(w);
-      return `<button type="button" class="vx-w${ver?" ver":""}${st.sel===i?" sel":""}${lig.includes(i)?" lig":""}${st.fil===w[1]?" fil":""}" data-c="${w[1]}" data-vxa="w" data-i="${i}" aria-pressed="${st.sel===i}" aria-label="${esc(w[0])}${ver?": "+esc(cl):""}"><span class="pal">${esc(w[0])}</span><span class="cl" aria-hidden="true">${ver?esc(cl):"·"}</span></button>${w[4]?`<span class="vx-pt" aria-hidden="true">${w[4]}</span>`:""}`; }).join("")}</div>`; },
+  frase(st){ const F=VX_FR[st.f], des=st.modo==="des", lig=st.sel>=0&&!des?F.w[st.sel][3]:[], fil=des?"":st.fil;
+    return `<div class="vx-frase${st.aberta?" aberta":""}${fil?" filtro":""}" role="group" aria-label="Frase: ${esc(F.w.map(w=>w[0]+(w[4]||"")).join(" "))}">${F.w.map((w,i)=>{ const ver=des?st.ok.includes(i):(st.aberta||st.ver.includes(i)), cl=vxClR(w);
+      return `<button type="button" class="vx-w${ver?" ver":""}${st.sel===i?" sel":""}${lig.includes(i)?" lig":""}${fil===w[1]?" fil":""}" data-c="${w[1]}" data-vxa="w" data-i="${i}" aria-pressed="${st.sel===i}" aria-label="${esc(w[0])}${ver?": "+esc(cl):""}"><span class="pal">${esc(w[0])}</span><span class="cl" aria-hidden="true">${ver?esc(cl):"·"}</span></button>${w[4]?`<span class="vx-pt" aria-hidden="true">${w[4]}</span>`:""}`; }).join("")}</div>`; },
   topo(st){ const des=st.modo==="des", F=VX_FR[st.f];
     return `<div class="vx-seg qua" role="group" aria-label="Escolha a frase">${VX_FR.map((f,i)=>`<button type="button" class="vx-b" data-vxa="f" data-i="${i}" aria-pressed="${st.f===i}">${i+1}. ${esc(f.n)}</button>`).join("")}</div>
       <div class="vx-seg duo" role="group" aria-label="Modo"><button type="button" class="vx-b" data-vxa="m:exp" aria-pressed="${!des}">Explorar</button><button type="button" class="vx-b" data-vxa="m:des" aria-pressed="${des}">Desafio: classifique você</button></div>
@@ -3722,29 +3730,30 @@ VXL.classes={
     return `<div class="vx-cls" role="group" aria-label="As dez classes de palavras">${VX_CLG.map(([g,ks])=>`<h5>${g}</h5>${ks.map(k=>{ const n=F.w.filter(w=>w[1]===k).length; return `<button type="button" class="vx-c" data-c="${k}" data-vxa="cl" data-k="${k}" aria-pressed="${st.fil===k}">${VX_CL[k][0]}${des?"":`<small>${n?n+" na frase":"fora desta frase"}</small>`}</button>`; }).join("")}`).join("")}</div>`; },
   html(p){ const st=this.init(p);
     return `<figure class="vx" data-vx="classes" aria-label="Laboratório: anatomia da frase">${vxCab("Anatomia da frase","Cada palavra tem uma classe e um papel","Toque numa palavra para ver a classe dela e o que ela faz <b>nesta</b> frase. As palavras ligadas a ela ganham contorno tracejado.")}
-      <div class="vx-a">${this.topo(st)}</div><div class="vx-saida" aria-live="polite"><p>Comece por “estudantes”: é a palavra em torno da qual as outras giram.</p></div>
-      <details class="vx-det" open><summary>As dez classes: toque para achar na frase</summary><div class="vx-c-in">${this.legenda(st)}</div></details></figure>`; },
-  pinta(r,st,foco){ r.querySelector(".vx-a").innerHTML=this.topo(st); const c=r.querySelector(".vx-c-in"); if(c) c.innerHTML=this.legenda(st); vxFoco(r,foco); },
+      <div class="vx-a">${this.topo(st)}</div><div class="vx-saida" aria-live="polite"><p>Comece por “estudantes”: é a palavra em torno da qual as outras giram.</p></div><div class="vx-resp"></div>
+      <details class="vx-det vx-leg" open><summary>As dez classes: toque para achar na frase</summary><div class="vx-c-in">${this.legenda(st)}</div></details></figure>`; },
+  pinta(r,st,foco){ r.querySelector(".vx-a").innerHTML=this.topo(st); const c=r.querySelector(".vx-c-in"); if(c) c.innerHTML=this.legenda(st); const lg=r.querySelector(".vx-leg"); if(lg) lg.hidden=st.modo==="des"; if(st.modo!=="des"||st.sel<0) r.querySelector(".vx-resp").innerHTML=""; vxFoco(r,foco); },
   explica(r,st){ const F=VX_FR[st.f], w=F.w[st.sel], C=VX_CL[w[1]];
     vxSaida(r,`<p><b style="font-size:19px;font-weight:600">${esc(w[0])}</b> <span class="vx-tag" data-c="${w[1]}">${esc(vxClR(w))}</span></p><p>${esc(w[2])}</p><p class="vx-dica"><b>Como reconhecer:</b> ${esc(C[2])}.</p>${w[3].length?`<p class="vx-dica"><b>Liga-se a:</b> ${w[3].map(j=>"“"+esc(F.w[j][0])+"”").join(", ")} (contorno tracejado).</p>`:`<p class="vx-dica"><b>Liga-se a:</b> nenhuma palavra; ela vale sozinha.</p>`}`); },
   pergunta(r,st,msg,tipo){ const w=VX_FR[st.f].w[st.sel];
-    vxSaida(r,`${msg||""}<p>Qual é a classe de <b>“${esc(w[0])}”</b> nesta frase?</p><div class="vx-cls" role="group" aria-label="Escolha a classe">${Object.keys(VX_CL).map(k=>`<button type="button" class="vx-c" data-c="${k}" data-vxa="esc" data-k="${k}">${VX_CL[k][0]}</button>`).join("")}</div>`, tipo); },
+    vxSaida(r,`${msg||""}<p>Qual é a classe de <b>“${esc(w[0])}”</b> nesta frase?</p>`, tipo);
+    r.querySelector(".vx-resp").innerHTML=`<div class="vx-cls" role="group" aria-label="Escolha a classe de “${esc(w[0])}”">${Object.keys(VX_CL).map(k=>`<button type="button" class="vx-c" data-c="${k}" data-vxa="esc" data-k="${k}">${VX_CL[k][0]}</button>`).join("")}</div>`; },
   acao(r,st,a,b){ const F=VX_FR[st.f];
     if(a==="f"){ Object.assign(st,{f:+b.dataset.i, sel:-1, ver:[], ok:[], err:0, fil:""}); this.pinta(r,st,`[data-vxa="f"][data-i="${st.f}"]`); vxSaida(r,`<p>Frase ${st.f+1}: ${esc(VX_FR[st.f].n)}. Toque numa palavra.</p>`); return; }
     if(a.startsWith("m:")){ Object.assign(st,{modo:a.slice(2), sel:-1, fil:"", ok:[], err:0}); this.pinta(r,st,`[data-vxa="${a}"]`);
       vxSaida(r, st.modo==="des"?`<p>Desafio: toque em cada palavra e escolha a classe. O app explica cada acerto e cada erro.</p>`:`<p>Toque numa palavra para ver a classe e o papel dela.</p>`); return; }
     if(a==="abrir"){ st.aberta=!st.aberta; if(st.aberta) st.ver=F.w.map((w,i)=>i); else st.ver=[]; this.pinta(r,st,'[data-vxa="abrir"]'); vxSaida(r,st.aberta?`<p>Frase desmontada: cada palavra mostra a sua classe. Toque em uma para ver o papel dela.</p>`:`<p>Frase montada de novo.</p>`); return; }
-    if(a==="cl"){ const k=b.dataset.k; st.fil=st.fil===k?"":k; this.pinta(r,st,`[data-vxa="cl"][data-k="${k}"]`); if(!st.fil){ vxSaida(r,`<p>Filtro desligado.</p>`); return; }
+    if(a==="cl"){ const k=b.dataset.k; st.fil=st.fil===k?"":k; st.sel=-1; this.pinta(r,st,`[data-vxa="cl"][data-k="${k}"]`); if(!st.fil){ vxSaida(r,`<p>Filtro desligado.</p>`); return; }
       const ws=F.w.filter(w=>w[1]===k).map(w=>"“"+esc(w[0])+"”"), C=VX_CL[k];
       vxSaida(r,`<p><span class="vx-tag" data-c="${k}">${C[0]}</span></p><p>${C[0]}: ${esc(C[1])}.</p><p class="vx-dica"><b>Como reconhecer:</b> ${esc(C[2])}.</p><p class="vx-dica"><b>Nesta frase:</b> ${ws.length&&st.modo!=="des"?ws.join(", ")+" (destacadas)":st.modo==="des"?"descubra no desafio.":"não aparece. Troque de frase para ver."}</p>`); return; }
     if(a==="w"){ const i=+b.dataset.i; st.sel=i; if(st.modo==="des"){ this.pinta(r,st,`[data-vxa="w"][data-i="${i}"]`); if(st.ok.includes(i)) this.explica(r,st); else this.pergunta(r,st); return; }
       if(!st.ver.includes(i)) st.ver.push(i); this.pinta(r,st,`[data-vxa="w"][data-i="${i}"]`); this.explica(r,st); return; }
     if(a==="esc"&&st.sel>=0){ const w=F.w[st.sel], k=b.dataset.k, certo=k===w[1]||(w[6]||[]).includes(k);
-      if(certo){ if(!st.ok.includes(st.sel)) st.ok.push(st.sel); this.pinta(r,st);
+      if(certo){ if(!st.ok.includes(st.sel)) st.ok.push(st.sel); this.pinta(r,st); r.querySelector(".vx-resp").innerHTML="";
         const fim=st.ok.length===F.w.length;
         vxSaida(r,`<p class="vx-ok">✓ Certo: ${esc(vxClR(w))}.</p><p>${esc(w[2])}</p>${fim?`<p class="vx-ok">Frase completa: ${F.w.length} de ${F.w.length} palavras classificadas${st.err?`, com ${st.err} tentativa${st.err>1?"s":""} errada${st.err>1?"s":""}`:" sem errar"}.</p>`:`<p class="vx-dica">Toque na próxima palavra.</p>`}`,"ok");
-        vxFoco(r, fim?`[data-vxa="f"][data-i="${(st.f+1)%VX_FR.length}"]`:`[data-vxa="w"][data-i="${F.w.findIndex((x,j)=>!st.ok.includes(j))}"]`); }
-      else { st.err++; this.pinta(r,st); this.pergunta(r,st,`<p class="vx-err">✗ Ainda não: aqui “${esc(w[0])}” não é ${VX_CL[k][0].toLowerCase()}.</p><p class="vx-dica"><b>Pense:</b> ${esc(VX_CL[k][0])} ${esc(VX_CL[k][1])}. Isso acontece com “${esc(w[0])}” nesta frase? Olhe a palavra ao lado dela.</p>`,"erro"); vxFoco(r,`.vx-saida [data-k="${k}"]`); } } }
+        vxFoco(r, fim?`[data-vxa="f"][data-i="${(st.f+1)%VX_FR.length}"]`:`[data-vxa="w"][data-i="${F.w.findIndex((x,j)=>!st.ok.includes(j))}"]`); if(fim){ const nx=r.querySelector(`[data-vxa="f"][data-i="${(st.f+1)%VX_FR.length}"]`); if(nx) nx.scrollIntoView({block:"nearest"}); } }
+      else { st.err++; this.pinta(r,st); this.pergunta(r,st,`<p class="vx-err">✗ Ainda não: aqui “${esc(w[0])}” não é ${VX_CL[k][0].toLowerCase()}.</p><p class="vx-dica"><b>Pense:</b> ${esc(VX_CL[k][0])} ${esc(VX_CL[k][1])}. Isso acontece com “${esc(w[0])}” nesta frase? Olhe a palavra ao lado dela.</p>`,"erro"); vxFoco(r,`.vx-resp [data-k="${k}"]`); } } }
 };
 VIS.classes=()=>VXL.classes.html();
 VIS["classes-uso"]=()=>{ const par=(pal,a,b)=>`<div class="vx-par"><h5>“${pal}”</h5><div class="vx-lados">${[a,b].map(([fr,c,rot,porq])=>`<div class="vx-lado" data-c="${c}"><p>${fr}</p><span class="vx-tag" data-c="${c}">${rot}</span><small>${porq}</small></div>`).join("")}</div></div>`;
@@ -3766,7 +3775,7 @@ function vxLado(s,h){ const c=vfEq(s.x,[1,1])?"":vfEq(s.x,[-1,1])?"−":vfInt(s.
   if(s.x[0]) t+=h?`<span class="vx-x">${c}x</span>`:c+"x";
   if(s.n[0]||!s.x[0]) t+=!s.x[0]?vfT(s.n):` ${s.n[0]<0?"−":"+"} ${vfT([Math.abs(s.n[0]),s.n[1]])}`; return t; }
 const vxPar=s=>s.x[0]&&s.n[0]?`(${vxLado(s,1)})`:vxLado(s,1);
-const vxEqT=(E,h)=>`${vxLado(E.L,h)} = ${vxLado(E.R,h)}`;
+const vxEqT=(E,h)=>`<span class="nw">${vxLado(E.L,h)}</span> = <span class="nw">${vxLado(E.R,h)}</span>`;
 const vxTermo=t=>t.x[0]?(vfEq(t.x,[1,1])?"x":vfT(t.x)+"x"):vfT(t.n);
 const vxOpT=P=>P.o==="-"||P.o==="+"?`${P.o==="-"?"−":"+"} ${vxTermo(P.t)}`:`${P.o} ${vfT(P.k)}`;
 const vxSol=E=>vfEq(E.L.x,E.R.x)?null:vfD(vfS(E.R.n,E.L.n),vfS(E.L.x,E.R.x));
@@ -3841,7 +3850,7 @@ VXL.balanca={
       <div class="vx-linha"><button type="button" class="vx-b pri" data-vxa="aplicar">Aplicar</button><button type="button" class="vx-b" data-vxa="desfazer" aria-disabled="${!st.hist.length}">Desfazer</button><button type="button" class="vx-b" data-vxa="dica">Dica</button><button type="button" class="vx-b" data-vxa="zerar">Recomeçar</button></div>
       ${st.hist.length?`<ol class="vx-hist" aria-label="O que você fez">${[{E:st.E0}].concat(st.hist).map(h=>`<li>${h.P?`<span class="vx-op">${vxOpT(h.P)}${h.um?" (só à esquerda)":""}</span> → `:""}${vxEqT(h.E)}</li>`).join("")}</ol>`:""}</div>`; },
   passo(r,st){ const q=st.Q[st.i], sol=vxSol(st.E0);
-    r.querySelector(".vx-eq").innerHTML=q.eq; r.querySelector(".vx-anat").innerHTML=q.anat?this.anat(st.E0):"";
+    r.querySelector(".vx-eq").innerHTML=String(q.eq).split(" = ").map(x=>`<span class="nw">${x}</span>`).join(" = "); r.querySelector(".vx-anat").innerHTML=q.anat?this.anat(st.E0):"";
     vxBalPinta(r,q.E,q.gh,sol&&vfV(sol)>0?sol:[1,1]);
     vxSaida(r,`<p><span class="sr-only">Passo ${st.i+1} de ${st.n}. </span>${q.txt}</p>`, q.fim?"ok":q.gh?"at":""); },
   anat(E){ const s=E.L; return `${s.x[0]?`<span><b>${vfT(s.x)}</b> coeficiente</span><span><b class="vx-x">x</b> incógnita</span>`:""}${s.n[0]?`<span><b>${vfT(s.n)}</b> termo independente</span>`:""}<span><b>${vxLado(E.L)}</b> 1º membro</span><span><b>${vxLado(E.R)}</b> 2º membro</span>`; },
@@ -3887,7 +3896,7 @@ const VX_PB=[
   e:["Cada prato vira um lado da equação: 3x + 2 = 2x + 6. Tirando 2x dos dois lados: x + 2 = 6, x = 4. Cada caixa pesa 4 kg.","Os dois pratos não se somam: cada um é um lado da igualdade, separado pelo sinal de igual.","Os números trocaram de lugar: 3 caixas são 3x, e os 2 kg são o número solto (+ 2)."]}];
 VXL.eqtexto={
   init:()=>({i:0, esc:-1}),
-  corpo(st){ const P=VX_PB[st.i]; return `<p class="vx-dica" style="margin:0">Problema ${st.i+1} de ${VX_PB.length} · chame de x o que a pergunta quer saber.</p><div class="vx-pb"><p>${esc(P.t)}</p><div class="vx-alts" role="group" aria-label="Qual equação representa o problema?">${P.o.map((o,j)=>`<button type="button" class="vx-b${st.esc>=0&&j===P.c&&st.esc===j?" certa":st.esc===j?" errada":""}" data-vxa="esc" data-j="${j}" aria-pressed="${st.esc===j}">${esc(o)}</button>`).join("")}</div></div>`; },
+  corpo(st){ const P=VX_PB[st.i]; return `<div class="vx-pb"><p class="vx-dica">Problema ${st.i+1} de ${VX_PB.length} · chame de x o que a pergunta quer saber.</p><p>${esc(P.t)}</p><div class="vx-alts" role="group" aria-label="Qual equação representa o problema?">${P.o.map((o,j)=>`<button type="button" class="vx-b${st.esc>=0&&j===P.c&&st.esc===j?" certa":st.esc===j?" errada":""}" data-vxa="esc" data-j="${j}" aria-pressed="${st.esc===j}">${st.esc===j?(j===P.c?"✓ ":"✗ "):""}${esc(o)}</button>`).join("")}</div></div>`; },
   html(){ const st=this.init(); return `<figure class="vx" data-vx="eqtexto" aria-label="Exercício: do texto para a equação">${vxCab("Aplicação","Do texto para a equação","Leia, escolha a equação que traduz o problema e, se quiser, resolva na balança da aula.")}<div class="vx-pbc">${this.corpo(st)}</div><div class="vx-saida" aria-live="polite"><p>Escolha uma das equações.</p></div><div class="vx-linha"><button type="button" class="vx-b" data-vxa="prox">Próximo problema</button></div></figure>`; },
   acao(r,st,a,b){ const P=VX_PB[st.i];
     if(a==="prox"){ st.i=(st.i+1)%VX_PB.length; st.esc=-1; r.querySelector(".vx-pbc").innerHTML=this.corpo(st); vxSaida(r,`<p>Problema ${st.i+1}. Escolha uma das equações.</p>`); vxFoco(r,'[data-vxa="esc"]'); return; }
@@ -3916,14 +3925,14 @@ function vxPonteHTML(g){ return g==="vol"?`<div class="vx-ponte" aria-label="Pon
   :g==="massa"?`<div class="vx-ponte" aria-label="Outras medidas de massa"><span>1 t = 1.000 kg</span><span>1 kg = 1.000 g</span><span>1 arroba = 15 kg</span><span>1 saca = 60 kg</span></div>`
   :`<div class="vx-ponte" aria-label="Relações mais usadas"><span>1 km = 1.000 m</span><span>1 m = 100 cm</span><span>1 cm = 10 mm</span></div>`; }
 function vxPorqHTML(g){
-  if(g==="comp"){ let t=""; for(let i=0;i<=100;i++){ const x=10+i*3, h=i%10===0?16:i%5===0?11:6; t+=`<line class="${i%10===0?"lin":"fin"}" x1="${x}" y1="20" x2="${x}" y2="${20+h}"/>`; if(i%10===0) t+=`<text x="${x}" y="50" font-size="11" text-anchor="middle">${i/10}</text>`; }
+  if(g==="comp"){ let t=""; for(let i=0;i<=100;i++){ const x=10+i*3, h=i%10===0?16:i%5===0?11:6; t+=`<line class="${i%10===0?"lin":"fin"}" x1="${x}" y1="20" x2="${x}" y2="${20+h}"/>`; if(i%10===0) t+=`<text x="${x}" y="52" font-size="13" text-anchor="middle">${i/10}</text>`; }
     return `<figure class="vx-porq"><svg viewBox="0 0 320 80" role="img" aria-label="Régua de 10 centímetros: cada centímetro tem 10 milímetros; 10 centímetros formam 1 decímetro"><rect x="6" y="14" width="308" height="44" rx="4" fill="none" class="lin"/>${t}<line class="lin" x1="10" y1="68" x2="310" y2="68"/><text x="160" y="76" font-size="11" text-anchor="middle">1 dm = 10 cm = 100 mm</text></svg><figcaption>Por que 10? Entre um degrau e o seguinte cabem 10 partes iguais: 1 cm tem 10 mm, 1 dm tem 10 cm.</figcaption></figure>`; }
   if(g==="area"){ let gr=""; for(let i=0;i<=10;i++){ gr+=`<line class="${i%10?"fin":"lin"}" x1="${10+i*13}" y1="10" x2="${10+i*13}" y2="140"/><line class="${i%10?"fin":"lin"}" x1="10" y1="${10+i*13}" x2="140" y2="${10+i*13}"/>`; }
-    return `<figure class="vx-porq"><svg viewBox="0 0 320 150" role="img" aria-label="Quadrado de 1 decímetro de lado dividido em 10 por 10 quadradinhos de 1 centímetro: 100 centímetros quadrados"><rect class="hi" x="10" y="10" width="13" height="13"/>${gr}<text x="156" y="40" font-size="13">1 dm² = 10 cm × 10 cm</text><text x="156" y="64" font-size="13">= 100 cm²</text><text x="156" y="100" font-size="12" style="fill:var(--vx-at)">■ 1 cm²</text><text x="156" y="124" font-size="11" style="fill:var(--muted)">10 por lado, 100 na área</text></svg><figcaption>Por que 100? A área é comprimento × comprimento: 10 de um lado vezes 10 do outro.</figcaption></figure>`; }
+    return `<figure class="vx-porq"><svg viewBox="0 0 150 150" role="img" aria-label="Quadrado de 1 decímetro de lado dividido em 10 por 10 quadradinhos de 1 centímetro: 100 centímetros quadrados"><rect class="hi" x="10" y="10" width="13" height="13"/>${gr}</svg><div class="vx-porq-t"><b>1 dm² = 10 cm × 10 cm = 100 cm²</b><span class="vx-att">■ 1 cm²</span><span>10 por lado, 100 na área</span></div><figcaption>Por que 100? A área é comprimento × comprimento: 10 de um lado vezes 10 do outro.</figcaption></figure>`; }
   if(g==="vol"){ const L=100, dx=40, dy=-28, x0=14, y0=50; let gr="";
     for(let i=1;i<10;i++){ const t=i*L/10; gr+=`<line class="fin" x1="${x0+t}" y1="${y0}" x2="${x0+t}" y2="${y0+L}"/><line class="fin" x1="${x0}" y1="${y0+t}" x2="${x0+L}" y2="${y0+t}"/><line class="fin" x1="${x0+t}" y1="${y0}" x2="${x0+t+dx}" y2="${y0+dy}"/><line class="fin" x1="${x0+i*dx/10}" y1="${y0+i*dy/10}" x2="${x0+L+i*dx/10}" y2="${y0+i*dy/10}"/><line class="fin" x1="${x0+L}" y1="${y0+t}" x2="${x0+L+dx}" y2="${y0+t+dy}"/><line class="fin" x1="${x0+L+i*dx/10}" y1="${y0+i*dy/10}" x2="${x0+L+i*dx/10}" y2="${y0+L+i*dy/10}"/>`; }
-    return `<figure class="vx-porq"><svg viewBox="0 0 320 160" role="img" aria-label="Cubo de 1 decímetro de aresta dividido em 10 por 10 por 10 cubinhos de 1 centímetro: 1.000 centímetros cúbicos, que cabem 1 litro"><polygon class="face2" points="${x0},${y0} ${x0+dx},${y0+dy} ${x0+L+dx},${y0+dy} ${x0+L},${y0}"/><polygon class="face3" points="${x0+L},${y0} ${x0+L+dx},${y0+dy} ${x0+L+dx},${y0+L+dy} ${x0+L},${y0+L}"/><rect class="face" x="${x0}" y="${y0}" width="${L}" height="${L}"/>${gr}<rect class="hi" x="${x0}" y="${y0}" width="10" height="10"/>
-      <text x="170" y="44" font-size="13">1 dm³ = 10 × 10 × 10 cm³</text><text x="170" y="68" font-size="13">= 1.000 cm³ = 1 L</text><text x="170" y="104" font-size="12" style="fill:var(--vx-at)">■ 1 cm³ = 1 mL</text><text x="170" y="128" font-size="11" style="fill:var(--muted)">10 de largura, 10 de altura</text><text x="170" y="144" font-size="11" style="fill:var(--muted)">e 10 de profundidade</text></svg><figcaption>Por que 1.000? O volume tem três medidas: 10 × 10 × 10. E um cubo de 1 dm de aresta comporta exatamente 1 litro.</figcaption></figure>`; }
+    return `<figure class="vx-porq"><svg viewBox="0 0 160 160" role="img" aria-label="Cubo de 1 decímetro de aresta dividido em 10 por 10 por 10 cubinhos de 1 centímetro: 1.000 centímetros cúbicos, que cabem 1 litro"><polygon class="face2" points="${x0},${y0} ${x0+dx},${y0+dy} ${x0+L+dx},${y0+dy} ${x0+L},${y0}"/><polygon class="face3" points="${x0+L},${y0} ${x0+L+dx},${y0+dy} ${x0+L+dx},${y0+L+dy} ${x0+L},${y0+L}"/><rect class="face" x="${x0}" y="${y0}" width="${L}" height="${L}"/>${gr}<rect class="hi" x="${x0}" y="${y0}" width="10" height="10"/>
+      </svg><div class="vx-porq-t"><b>1 dm³ = 10 × 10 × 10 cm³ = 1.000 cm³ = 1 L</b><span class="vx-att">■ 1 cm³ = 1 mL</span><span>10 de largura, 10 de altura e 10 de profundidade</span></div><figcaption>Por que 1.000? O volume tem três medidas: 10 × 10 × 10. E um cubo de 1 dm de aresta comporta exatamente 1 litro.</figcaption></figure>`; }
   return `<figure class="vx-porq"><figcaption>Na massa, cada degrau vale 10, como no comprimento: 1 g = 10 dg = 100 cg = 1.000 mg. Acima do kg, a tonelada vale 1.000 kg.</figcaption></figure>`; }
 VXL.escada={
   init:(g)=>{ const G=VX_GR[g]||VX_GR.comp; return {g:VX_GR[g]?g:"comp", v:G.ex[0], de:G.ex[1], para:G.ex[2], i:0, n:Math.abs(G.ex[2]-G.ex[1])+1, ms:1300, des:null, erros:0}; },
@@ -3936,7 +3945,7 @@ VXL.escada={
       <div class="vx-palco"><div class="vx-esc" role="group" aria-label="Escada de unidades: toque num degrau para escolher o destino">${this.degraus(st)}</div><p class="vx-fat"><span>↘ descer: <b>× ${vxPot(G.f)}</b> por degrau</span><span>↖ subir: <b>÷ ${vxPot(G.f)}</b> por degrau</span></p></div>
       ${vxPlayHTML()}<ol class="vx-hops" aria-label="Contas da conversão"></ol><div class="vx-saida" aria-live="polite"></div>${vxPonteHTML(st.g)}
       <details class="vx-det"><summary>Por que o fator é ${vxPot(G.f)}?</summary>${vxPorqHTML(st.g)}</details>
-      <details class="vx-det"><summary>Desafio: converta você</summary><div class="vx-desafio vx-ops"></div></details></figure>`; },
+      <details class="vx-det"><summary>Desafio: converta você</summary><div class="vx-ops"><div class="vx-desafio vx-ops"></div><div class="vx-saida vx-dsai" aria-live="polite"></div></div></details></figure>`; },
   passo(r,st){ const G=VX_GR[st.g], H=vxHops(st.g,st.v,st.de,st.para), u=G.us;
     r.querySelector(".vx-esc").innerHTML=this.degraus(st);
     r.querySelector(".vx-hops").innerHTML=H.slice(0,st.i).map((h,j)=>`<li${j===st.i-1?' class="cur"':""}><span>${vdFmt(h.va)} ${u[h.a]}</span><span class="vx-op">${h.b>h.a?"×":"÷"} ${vxPot(G.f)}</span><span>= <b>${vdFmt(h.vb)} ${u[h.b]}</b></span></li>`).join("");
@@ -3957,19 +3966,19 @@ VXL.escada={
     if(a==="conv"){ vxPara(r,st); if(!this.ler(r,st)) return; vxIr(r,st,0); if(st.n>1) vxTocar(r,st); return; }
     if(a==="deg"){ vxPara(r,st); if(!this.ler(r,st)) return; st.para=+b.dataset.k; r.querySelector('[data-vxi="para"]').value=st.para; st.n=Math.abs(st.para-st.de)+1; vxIr(r,st,0); vxFoco(r,`[data-vxa="deg"][data-k="${st.para}"]`); return; }
     if(a==="dnovo"){ const G=VX_GR[st.g], R=n=>Math.floor(Math.random()*n), vs=["2.5","0.8","3","1.25","45","0.06","7.2","12","0.5"]; let de, para; do{ de=R(7); para=de+(R(2)?1:-1)*(1+R(3)); }while(para<0||para>6);
-      st.des={v:vs[R(vs.length)],de,para}; this.desafio(r,st); vxFoco(r,'[data-vxi="resp"]'); return; }
+      st.des={v:vs[R(vs.length)],de,para}; st.erros=0; this.desafio(r,st); const ds=r.querySelector(".vx-dsai"); if(ds){ ds.className="vx-saida vx-dsai"; ds.innerHTML=""; } vxFoco(r,'[data-vxi="resp"]'); return; }
     if(a==="dver"&&st.des){ const d=st.des; r.querySelector('[data-vxi="v"]').value=vdFmt(d.v); r.querySelector('[data-vxi="de"]').value=d.de; r.querySelector('[data-vxi="para"]').value=d.para; this.acao(r,st,"conv"); r.querySelector(".vx-esc").scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}); return; }
     if(a==="dok"&&st.des) this.corrige(r,st); },
   desafio(r,st,fb){ const G=VX_GR[st.g], d=st.des, box=r.querySelector(".vx-desafio"); if(!box) return;
     box.innerHTML=!d?`<p class="vx-dica" style="margin:0">O app sorteia uma conversão; você responde e recebe a explicação.</p><button type="button" class="vx-b pri" data-vxa="dnovo">Sortear conversão</button>`
-      :`<p style="margin:0;font-size:17px">Converta <b class="mono">${vdFmt(d.v)} ${G.us[d.de]}</b> em <b class="mono">${G.us[d.para]}</b>.</p><div class="vx-linha"><input class="vx-in" style="width:min(220px,100%)" type="text" inputmode="decimal" data-vxi="resp" aria-label="Sua resposta em ${G.us[d.para]}"><button type="button" class="vx-b pri" data-vxa="dok">Verificar</button></div>${fb||""}<div class="vx-linha"><button type="button" class="vx-b" data-vxa="dver">Ver na escada</button><button type="button" class="vx-b" data-vxa="dnovo">Outra conversão</button></div>`; },
+      :`<p style="margin:0;font-size:17px">Converta <b class="mono">${vdFmt(d.v)} ${G.us[d.de]}</b> em <b class="mono">${G.us[d.para]}</b>.</p><div class="vx-linha"><input class="vx-in" style="width:min(220px,100%)" type="text" inputmode="decimal" data-vxi="resp" aria-label="Sua resposta em ${G.us[d.para]}"><button type="button" class="vx-b pri" data-vxa="dok">Verificar</button></div><div class="vx-linha"><button type="button" class="vx-b" data-vxa="dver">Ver na escada</button><button type="button" class="vx-b" data-vxa="dnovo">Outra conversão</button></div>`; },
   corrige(r,st){ const G=VX_GR[st.g], d=st.des, inp=r.querySelector('[data-vxi="resp"]'), dado=inp?inp.value:"", u=vdLer(dado), m=d.para-d.de, certa=vdDesl(d.v,G.f*m);
     let fb;
     if(u===null) fb=`<p class="vx-err">✗ Escreva um número (ex.: 2,5 ou 2.500).</p>`;
     else if(u===certa){ fb=`<p class="vx-ok">✓ Certo: ${vdFmt(d.v)} ${G.us[d.de]} = ${vdFmt(certa)} ${G.us[d.para]}.</p><p class="vx-dica">${Math.abs(m)} degrau${Math.abs(m)>1?"s":""} ${m>0?"para baixo":"para cima"}, ${G.f} casa${G.f>1?"s":""} por degrau: a vírgula andou ${G.f*Math.abs(m)} casa${G.f*Math.abs(m)>1?"s":""}.</p>`; st.erros=0; }
     else { st.erros++; const ff=[1,2,3].find(f=>f!==G.f&&vdDesl(d.v,f*m)===u), inv=vdDesl(d.v,-G.f*m)===u;
-      fb=`<p class="vx-err">✗ Ainda não. A resposta é ${vdFmt(certa)} ${G.us[d.para]}.</p><p>${ff?`Você andou ${ff} casa${ff>1?"s":""} por degrau, mas em ${G.n.toLowerCase()} cada degrau vale ${vxPot(G.f)}: são ${G.f} casa${G.f>1?"s":""} por degrau.`:inv?`Você fez o caminho ao contrário: de ${G.us[d.de]} para ${G.us[d.para]} a escada ${m>0?"desce, então multiplica":"sobe, então divide"}.`:`Conte os degraus de ${G.us[d.de]} até ${G.us[d.para]} (${Math.abs(m)}) e ande ${G.f} casa${G.f>1?"s":""} por degrau, ${m>0?"para a direita":"para a esquerda"}.`}</p>${st.erros>=2?`<p class="vx-att">Errou duas vezes seguidas: toque em “Ver na escada” e acompanhe degrau por degrau.</p>`:""}`; }
-    this.desafio(r,st,`<div class="vx-saida ${u===certa?"ok":"erro"}" role="status">${fb}</div>`); const i2=r.querySelector('[data-vxi="resp"]'); if(i2){ i2.value=dado; } vxFoco(r, u===certa?'[data-vxa="dnovo"]':'[data-vxi="resp"]'); },
+      fb=`<p class="vx-err">✗ Ainda não${st.erros>=2?`. A resposta é ${vdFmt(certa)} ${G.us[d.para]}`:""}.</p><p>${ff?`Você andou ${ff} casa${ff>1?"s":""} por degrau, mas em ${G.n.toLowerCase()} cada degrau vale ${vxPot(G.f)}: são ${G.f} casa${G.f>1?"s":""} por degrau.`:inv?`Você fez o caminho ao contrário: de ${G.us[d.de]} para ${G.us[d.para]} a escada ${m>0?"desce, então multiplica":"sobe, então divide"}.`:`Conte os degraus de ${G.us[d.de]} até ${G.us[d.para]} (${Math.abs(m)}) e ande ${G.f} casa${G.f>1?"s":""} por degrau, ${m>0?"para a direita":"para a esquerda"}.`}</p>${st.erros>=2?`<p class="vx-att">Errou duas vezes seguidas: toque em “Ver na escada” e acompanhe degrau por degrau.</p>`:""}`; }
+    this.desafio(r,st); const ds=r.querySelector(".vx-dsai"); if(ds){ ds.className="vx-saida vx-dsai "+(u===certa?"ok":"erro"); ds.innerHTML=fb; } const i2=r.querySelector('[data-vxi="resp"]'); if(i2){ i2.value=dado; } vxFoco(r, u===certa?'[data-vxa="dnovo"]':'[data-vxi="resp"]'); },
   campo(r,st,i,enter){ const k=i.dataset.vxi; if(k==="resp"){ if(enter) this.corrige(r,st); return; } if(k==="de"||k==="para"||k==="v"){ vxPara(r,st); if(!this.ler(r,st)) return; vxIr(r,st,0); if(enter&&st.n>1) vxTocar(r,st); } }
 };
 VIS.escada=(g)=>VXL.escada.html(g);
@@ -3988,18 +3997,18 @@ VXL.tempo={
       <div class="vx-palco"><div class="vx-cad" role="img" aria-label="1 dia = 24 horas; 1 hora = 60 minutos; 1 minuto = 60 segundos">${VX_TU.map((u,k)=>`<span class="vx-no" data-k="${k}">${u[0]}</span>${k<3?`<span class="vx-seta"><span>× ${VX_TF[k]}</span><i></i><small>÷ ${VX_TF[k]}</small></span>`:""}`).join("")}</div></div>
       <div class="vx-form"><label>Valor<input type="text" inputmode="decimal" value="3,25" data-vxi="v" aria-label="Valor de tempo"></label><label>De<select data-vxi="de">${opt(st.de)}</select></label><label>Para<select data-vxi="para">${opt(st.para)}</select></label></div>
       <button type="button" class="vx-b pri" data-vxa="conv">Converter passo a passo</button>${vxPlayHTML()}<ol class="vx-hops" aria-label="Contas da conversão"></ol><div class="vx-saida" aria-live="polite"></div>
-      <details class="vx-det" open><summary>Hora com vírgula: a pegadinha do 1,5 h</summary><div class="vx-ops"><div class="vx-linha"><label class="vx-dica" style="display:flex;align-items:center;gap:8px;margin:0">Horas <input class="vx-in" type="text" inputmode="decimal" value="1,5" data-vxi="dh" style="width:96px"></label><button type="button" class="vx-b" data-vxa="dh">Mostrar no relógio</button></div><div class="vx-dial">${this.dial(st.dh)}</div></div></details></figure>`; },
+      <details class="vx-det" open><summary>Hora com vírgula: a pegadinha do 1,5 h</summary><div class="vx-ops"><div class="vx-linha"><label class="vx-dica" style="display:flex;align-items:center;gap:8px;margin:0">Horas <input class="vx-in" type="text" inputmode="decimal" value="1,5" data-vxi="dh" style="width:96px"></label><button type="button" class="vx-b" data-vxa="dh">Mostrar no relógio</button></div><div class="vx-dial" aria-live="polite">${this.dial(st.dh)}</div></div></details></figure>`; },
   dial(v){ const d=vtLer(v)||{n:15n,e:1}, {q,r}=vtDivMod(d,1), m=vtMul(r,60), mm=vtDivMod(m,1), s=vtMul(mm.r,60), sTxt=vdFmt(vtTxt(s)), mins=Number(vtTxt(m)), ang=mins/60*2*Math.PI;
     const p=(a,R)=>`${(60+R*Math.sin(a)).toFixed(2)},${(60-R*Math.cos(a)).toFixed(2)}`, setor=mins>0?`<path class="setor" d="M60,60 L${p(0,50)} A50,50 0 ${ang>Math.PI?1:0} 1 ${p(ang,50)} Z"/>`:"";
     const tk=Array.from({length:12},(_,i)=>{ const [a,b]=p(i*Math.PI/6,50).split(","), [c,d2]=p(i*Math.PI/6,43).split(","); return `<line class="tk" x1="${a}" y1="${b}" x2="${c}" y2="${d2}"/>`; }).join("");
     const minTxt=`${mm.q} min${sTxt!=="0"?" "+sTxt+" s":""}`, frac=vdFmt(vtTxt(r));
-    return `<svg viewBox="0 0 120 120" role="img" aria-label="Relógio de uma hora com ${mins} de 60 minutos preenchidos"><circle class="aro" cx="60" cy="60" r="54"/>${setor}${tk}<text x="60" y="60">${mm.q} min</text></svg>
-      <div class="vx-dica" style="color:var(--text);display:grid;gap:6px"><p style="margin:0" class="vx-res">${vdFmt(vtTxt(d))} h = <b>${[q?q+" h":"", mm.q||sTxt!=="0"?minTxt:""].filter(Boolean).join(" ")||"0 h"}</b></p>${frac==="0"?`<p style="margin:0">Número inteiro de horas: não sobram minutos.</p>`:`<p style="margin:0">${q?q+" h + "+frac+" h. ":""} A parte depois da vírgula é <b>fração da hora</b>: ${frac} × 60 = ${vdFmt(vtTxt(m))} min.</p>`}${frac==="0,5"?`<p class="vx-att" style="margin:0">Por isso 1,5 h é 1 h 30 min, e não 1 h 50 min.</p>`:""}</div>`; },
+    return `<svg viewBox="0 0 120 120" role="img" aria-label="Relógio de uma hora com ${mins} de 60 minutos preenchidos"><circle class="aro" cx="60" cy="60" r="54"/>${setor}${tk}<circle class="fundo" cx="60" cy="60" r="24"/><text x="60" y="60">${mm.q} min</text></svg>
+      <div class="vx-dica" style="color:var(--text);display:grid;gap:6px"><p style="margin:0" class="vx-res">${vdFmt(vtTxt(d))} h = <b class="nw">${[q?q+" h":"", mm.q||sTxt!=="0"?minTxt.replace(/ /g," "):""].filter(Boolean).join(" ")||"0 h"}</b></p>${frac==="0"?`<p style="margin:0">Número inteiro de horas: não sobram minutos.</p>`:`<p style="margin:0">${q?q+" h + "+frac+" h. ":""} A parte depois da vírgula é <b>fração da hora</b>: ${frac} × 60 = ${vdFmt(vtTxt(m))} min.</p>`}${frac==="0,5"?`<p class="vx-att" style="margin:0">Por isso 1,5 h é 1 h 30 min, e não 1 h 50 min.</p>`:""}</div>`; },
   quadros(st){ const d0=vtLer(st.v), Q=[]; if(!d0) return Q; const U=VX_TU;
     if(st.para>st.de){ let d=d0; for(let k=st.de;k<st.para;k++){ const d2=vtMul(d,VX_TF[k]); Q.push(`<span>${vdFmt(vtTxt(d))} ${vtU(k,vtTxt(d))}</span><span class="vx-op">× ${VX_TF[k]}</span><span>= <b>${vdFmt(vtTxt(d2))} ${U[k+1][0]}</b></span>`); d=d2; } return {Q, fim:`${vdFmt(vtTxt(d0))} ${vtU(st.de,vtTxt(d0))} = <b>${vdFmt(vtTxt(d))} ${U[st.para][0]}</b>`}; }
-    if(st.para<st.de){ let d=d0, sob=[]; for(let k=st.de;k>st.para;k--){ const {q,r}=vtDivMod(d,VX_TF[k-1]); const rt=vdFmt(vtTxt(r)); Q.push(`<span>${vdFmt(vtTxt(d))} ${U[k][0]}</span><span class="vx-op">÷ ${VX_TF[k-1]}</span><span>= <b>${q} ${vtU(k-1,q)}</b>${rt!=="0"?` e sobram <b>${rt} ${U[k][0]}</b>`:""}</span>`); if(rt!=="0") sob.unshift(`${rt} ${U[k][0]}`); d={n:q,e:0}; }
+    if(st.para<st.de){ let d=d0, sob=[]; for(let k=st.de;k>st.para;k--){ const {q,r}=vtDivMod(d,VX_TF[k-1]); const rt=vdFmt(vtTxt(r)); Q.push(`<span>${vdFmt(vtTxt(d))} ${U[k][0]}</span><span class="vx-op">÷ ${VX_TF[k-1]}</span><span>= <b>${vdFmt(String(q))} ${vtU(k-1,q)}</b>${rt!=="0"?` e sobram <b>${rt} ${U[k][0]}</b>`:""}</span>`); if(rt!=="0") sob.unshift(`${rt} ${U[k][0]}`); d={n:q,e:0}; }
       let f=1; for(let k=st.para;k<st.de;k++) f*=VX_TF[k]; const dec=vtExata(d0,f);
-      return {Q, fim:`${vdFmt(vtTxt(d0))} ${U[st.de][0]} = <b>${d.n} ${vtU(st.para,d.n)}${sob.length?" "+sob.join(" "):""}</b>${dec&&sob.length?` (ou ${dec} ${vtU(st.para,dec)})`:""}`}; }
+      return {Q, fim:`${vdFmt(vtTxt(d0))} ${U[st.de][0]} = <b class="nw">${vdFmt(String(d.n))} ${vtU(st.para,d.n)}${sob.length?" "+sob.join(" "):""}</b>${dec&&sob.length?` (ou ${dec} ${vtU(st.para,dec)})`:""}`}; }
     return {Q, fim:"Mesma unidade: nada muda."}; },
   passo(r,st){ const R=this.quadros(st); if(!R.Q){ return; } r.querySelector(".vx-hops").innerHTML=R.Q.slice(0,st.i).map((q,j)=>`<li${j===st.i-1?' class="cur"':""}>${q}</li>`).join("");
     const k=st.para>st.de?st.de+st.i:st.de-st.i; r.querySelectorAll(".vx-no").forEach(n=>n.classList.toggle("at",+n.dataset.k===k));
