@@ -733,7 +733,8 @@
 "blocos": [
 {
 "t": "O que é",
-"txt": "Equação é uma igualdade com um valor desconhecido (x). Resolver é achar o x que torna a igualdade verdadeira. Regra: o que se faz de um lado se faz do outro. Ex.: 3x + 5 = 20 → 3x = 15 → x = 5."
+"txt": "Equação é uma igualdade com um valor desconhecido (x). Resolver é achar o x que torna a igualdade verdadeira. Regra: o que se faz de um lado se faz do outro. Ex.: 3x + 5 = 20 → 3x = 15 → x = 5.",
+"visual": "balanca"
 },
 {
 "t": "Passo a passo",
@@ -741,7 +742,8 @@
 },
 {
 "t": "Do texto para a equação",
-"txt": "Chame de x o que a pergunta quer. 'O dobro' = 2x; 'a metade' = x/2; '12 a mais' = x + 12; 'a soma' = +; 'o restante' = total − parte. Ex.: três cafés e um sorvete custaram R$ 13,60 e o sorvete custa R$ 2,00 a mais que o café: 3x + (x + 2) = 13,60 → 4x = 11,60 → x = 2,90."
+"txt": "Chame de x o que a pergunta quer. 'O dobro' = 2x; 'a metade' = x/2; '12 a mais' = x + 12; 'a soma' = +; 'o restante' = total − parte. Ex.: três cafés e um sorvete custaram R$ 13,60 e o sorvete custa R$ 2,00 a mais que o café: 3x + (x + 2) = 13,60 → 4x = 11,60 → x = 2,90.",
+"visual": "eqtexto"
 },
 {
 "t": "Frações na equação",
@@ -846,23 +848,27 @@
 {
 "t": "Comprimento",
 "txt": "km, hm, dam, m, dm, cm, mm. Cada degrau vale 10 vezes o seguinte. Para descer um degrau, multiplique por 10; para subir, divida por 10. 2,5 km = 2.500 m; 150.000 cm = 1.500 m = 1,5 km.",
-"visual": "medidas"
+"visual": "escada:comp"
 },
 {
 "t": "Área (medidas de superfície)",
-"txt": "Na área, cada degrau vale 100 (porque é comprimento × comprimento): 1 m² = 10.000 cm². No campo: 1 hectare (ha) = 10.000 m² (um quadrado de 100 m × 100 m). 1 km² = 100 ha. 4,5 ha = 45.000 m²."
+"txt": "Na área, cada degrau vale 100 (porque é comprimento × comprimento): 1 m² = 10.000 cm². No campo: 1 hectare (ha) = 10.000 m² (um quadrado de 100 m × 100 m). 1 km² = 100 ha. 4,5 ha = 45.000 m².",
+"visual": "escada:area"
 },
 {
 "t": "Volume e capacidade",
-"txt": "No volume, cada degrau vale 1.000: 1 m³ = 1.000 dm³. Ligação com litros: 1 dm³ = 1 L e 1 m³ = 1.000 L. 1 L = 1.000 mL."
+"txt": "No volume, cada degrau vale 1.000: 1 m³ = 1.000 dm³. Ligação com litros: 1 dm³ = 1 L e 1 m³ = 1.000 L. 1 L = 1.000 mL.",
+"visual": "escada:vol"
 },
 {
 "t": "Massa",
-"txt": "kg, hg, dag, g, dg, cg, mg, cada degrau valendo 10. 1 kg = 1.000 g; 1 tonelada (t) = 1.000 kg."
+"txt": "kg, hg, dag, g, dg, cg, mg, cada degrau valendo 10. 1 kg = 1.000 g; 1 tonelada (t) = 1.000 kg.",
+"visual": "escada:massa"
 },
 {
 "t": "Tempo",
-"txt": "O tempo não é decimal: 1 h = 60 min; 1 min = 60 s; 1 dia = 24 h. 3 h 15 min = 3 × 60 + 15 = 195 min. 50 min = 50 × 60 = 3.000 s. Cuidado: 1,5 h é 1 h 30 min, e não 1 h 50 min."
+"txt": "O tempo não é decimal: 1 h = 60 min; 1 min = 60 s; 1 dia = 24 h. 3 h 15 min = 3 × 60 + 15 = 195 min. 50 min = 50 × 60 = 3.000 s. Cuidado: 1,5 h é 1 h 30 min, e não 1 h 50 min.",
+"visual": "tempo"
 },
 {
 "t": "Massa e tempo no campo",

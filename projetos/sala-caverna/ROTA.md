@@ -1160,3 +1160,45 @@ Ficaram de fora, de propósito:
   - a IA tem 60 s para responder;
   - interface: o estudo da IA entra sem apagar o que você está lendo.
 - **Testes:** 474/474.
+
+## 67. Laboratórios visuais nas aulas de Português e Matemática: etapas 1 a 4 (07/12/2026)
+- **Pedido do Renner:** projeto de evolução pedagógica e visual. As aulas de Português e Matemática deixam de ser só texto e passam a mostrar, demonstrar e deixar o estudante mexer. Conhecimentos Técnicos ficam como estão.
+- **Etapa 1, auditoria:**
+  - as aulas moram em `conteudo/trilha-ibge/*.json` e são desenhadas por `openLicao`;
+  - cada bloco da aula já aceitava um campo `visual`, desenhado também no estudo do Reforço (`rfBaseHTML`);
+  - só a aula m08 tinha figura, e era estática;
+  - por isso os laboratórios entram pelo mesmo campo `visual`, sem plataforma paralela e sem biblioteca nova.
+- **Etapa 2, sistema visual (`.vx`):**
+  - painel técnico azul-marinho com quadriculado leve;
+  - cores com sentido: laranja = atenção, azul = conceito, verde = certo, vermelho = erro, sempre com texto ou símbolo junto;
+  - fórmula em fonte mono, com o x em azul e a operação em laranja;
+  - explicação viva (`aria-live`);
+  - passo a passo com voltar, tocar/pausar, avançar e repetir;
+  - movimento de 250 a 350 ms, desligado quando o aparelho pede menos movimento;
+  - tudo é HTML, CSS e SVG de verdade, nada de texto dentro de imagem.
+- **Etapa 3, os 3 protótipos:**
+  - **Classes de palavras (p04), frase desmontável:**
+    - 4 frases; tocar numa palavra mostra a classe, o papel nela e as palavras ligadas;
+    - modo Desafio, em que o estudante classifica e recebe a explicação do erro;
+    - painel das 10 classes (variáveis e invariáveis) que acha cada classe na frase;
+    - comparação "mesma palavra, outra classe": andar, um, meio.
+  - **Equações do 1º grau (m07), balança de dois pratos:**
+    - 2x + 3 = 11: tirar 3 dos dois lados, dividir por 2, x = 4 e a conferência;
+    - modo "Resolver você mesmo": operações, dica e desfazer;
+    - mexer num prato só desequilibra a balança, e o app explica por quê;
+    - casos especiais (sem solução e infinitas soluções);
+    - 4 problemas escritos que viram equação e podem ser levados à balança.
+  - **Medidas (m08), escadas de conversão:**
+    - uma escada em cada bloco: comprimento (× 10), área (× 100), volume (× 1.000) e massa (× 10);
+    - o estudante escolhe valor, origem e destino e vê degrau por degrau, com quantas casas a vírgula anda;
+    - pontes: litros, hectares e toneladas;
+    - "por que o fator": régua, quadriculado e cubo;
+    - desafio que reconhece o erro de fator e o de direção;
+    - tempo à parte (24, 60, 60), subindo com resto e com o relógio da hora decimal (1,5 h = 1 h 30 min).
+  - **Contas exatas:** frações na balança e decimais em texto nas escadas, sem erro de arredondamento.
+- **Etapa 6, integração já feita:** se a aula do erro tem laboratório, o estudo do Reforço inclui o mais ligado à questão errada. Exemplo: errou hectare → escada de área.
+- **Etapa 4, validação:**
+  - 375, 390 e 1280 px sem rolagem lateral;
+  - teclado e leitor de tela;
+  - cenário de teste novo com todas as contas conferidas.
+- **Próximo:** etapa 5, os outros 14 tópicos, depois que o Renner validar estes três.

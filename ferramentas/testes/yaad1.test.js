@@ -436,6 +436,48 @@ const CENARIOS = {
     const c = await p.evaluate(async () => { const T = FLOW.tutor; T.jogo = null; await tutorPerguntar(T, licao("t01"), "faz um bate e volta comigo", () => {}); return !!T.jogo; });
     ok(c, "pedir 'bate e volta' por escrito não abriu o jogo");
   },
+  "Laboratórios das aulas: frase desmontável, balança da equação e escadas de conversão funcionam": async (p) => {
+    const sai = (sel) => p.evaluate(s => document.querySelector(s + " .vx-saida").textContent.replace(/\s+/g, " "), sel);
+    await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); closeSheet(); openLicao("p04"); }); await p.waitForTimeout(60);
+    const C = '.vx[data-vx="classes"]';
+    await p.focus(C + ' [data-vxa="w"][data-i="3"]'); await p.keyboard.press("Enter");
+    const a = await p.evaluate(s => ({ txt: document.querySelector(s + " .vx-saida").textContent, lig: document.querySelector(s + ' [data-vxa="w"][data-i="2"]').classList.contains("lig"), pares: document.querySelectorAll(".vx-par").length }), C);
+    ok(/Adjetivo/.test(a.txt) && /Caracteriza “estudantes”/.test(a.txt) && a.lig && a.pares === 3, "frase desmontável: tocar (ou Enter) em 'dedicados' não mostrou a classe, a função e a ligação: " + JSON.stringify(a));
+    await p.click(C + ' [data-vxa="m:des"]'); await p.click(C + ' [data-vxa="w"][data-i="5"]'); const leg = await p.evaluate(s => document.querySelector(s + " .vx-leg").hidden, C);
+    await p.click(C + ' .vx-resp [data-k="adj"]'); const e1 = await sai(C);
+    await p.click(C + ' .vx-resp [data-k="adv"]'); const e2 = await sai(C);
+    ok(leg, "desafio das classes: a legenda continuou à mostra e podia entregar a resposta");
+    ok(/Ainda não: aqui “bastante” não é adjetivo/.test(e1) && /Certo: Advérbio/.test(e2) && /estudaram quanto\? Bastante/.test(e2), "desafio das classes sem explicação do erro ou do acerto: " + e1 + " | " + e2);
+    await p.evaluate(() => { closeSheet(); openLicao("m07"); }); await p.waitForTimeout(60);
+    const B = '.vx[data-vx="balanca"]', eqs = [];
+    for (let i = 0; i < 6; i++) { eqs.push(await p.evaluate(s => document.querySelector(s + " .vx-eq").textContent.trim(), B)); await p.click(B + ' [data-vxa="p:next"]', { force: true }); }
+    const fim = await sai(B);
+    ok(eqs.join("|") === "2x + 3 = 11|2x + 3 − 3 = 11 − 3|2x = 8|2x ÷ 2 = 8 ÷ 2|x = 4|x = 4" && /2 · 4 \+ 3 = 11/.test(fim), "balança: a demonstração de 2x + 3 = 11 não chegou em x = 4 com conferência: " + eqs.join("|") + " / " + fim);
+    const tocou = await p.evaluate(async s => { const r = document.querySelector(s); vxIr(r, r._vx, 0); r._vx.ms = 20; r.querySelector('[data-vxa="p:play"]').click(); const pausa = r.querySelector(".vx-tocar").textContent; await new Promise(z => setTimeout(z, 400)); return { i: r._vx.i, n: r._vx.n, pausa, depois: r.querySelector(".vx-tocar").textContent }; }, B);
+    ok(tocou.i === tocou.n - 1 && /Pausar/.test(tocou.pausa) && /Tocar/.test(tocou.depois), "balança: tocar não avançou até o fim ou o botão não virou Pausar/Tocar: " + JSON.stringify(tocou));
+    await p.click(B + ' [data-vxa="m:sol"]'); await p.check(B + ' [data-vxi="um"]'); await p.fill(B + ' [data-vxi="k"]', "3"); await p.click(B + ' [data-vxa="aplicar"]');
+    const d1 = await sai(B), inc = await p.evaluate(s => document.querySelector(s + " .trav").style.transform, B);
+    await p.click(B + ' [data-vxa="desfazer"]'); await p.uncheck(B + ' [data-vxi="um"]'); await p.click(B + ' [data-vxa="aplicar"]'); await p.click(B + ' [data-vxa="o:÷"]'); await p.fill(B + ' [data-vxi="k"]', "2"); await p.click(B + ' [data-vxa="aplicar"]'); const d2 = await sai(B);
+    ok(/Desequilibrou/.test(d1) && inc !== "rotate(0deg)" && /Resolvida: x = 4/.test(d2), "balança: mexer num lado só não desequilibrou, ou resolver dos dois lados não chegou em x = 4: " + d1 + " | " + inc + " | " + d2);
+    const E = '.vx[data-vx="eqtexto"]'; await p.click(E + ' [data-vxa="esc"][data-j="1"]'); const pe = await sai(E); await p.click(E + ' [data-vxa="esc"][data-j="0"]'); await p.click(E + ' [data-vxa="bal"]');
+    const pb = await p.evaluate(s => document.querySelector(s + " .vx-eq").textContent.trim(), B);
+    ok(/como se fossem 3 cadernos/.test(pe) && pb === "2x + 3 = 11", "problema escrito: sem explicação do erro ou não levou a equação para a balança: " + pe + " | " + pb);
+    await p.evaluate(() => { closeSheet(); openLicao("m08"); }); await p.waitForTimeout(60);
+    const conv = async (g, v, de, para) => { const S = `.vx[data-vx="escada"][data-p="${g}"]`; await p.fill(S + ' [data-vxi="v"]', v); await p.selectOption(S + ' [data-vxi="de"]', de); await p.selectOption(S + ' [data-vxi="para"]', para); await p.click(S + ' [data-vxa="conv"]');
+      return p.evaluate(s => { const r = document.querySelector(s); vxPara(r, r._vx); vxIr(r, r._vx, r._vx.n - 1); return { hops: r.querySelectorAll(".vx-hops li").length, txt: r.querySelector(".vx-saida").textContent.replace(/\s+/g, " ") }; }, S); };
+    const c1 = await conv("comp", "2,5", "0", "3"), c2 = await conv("area", "4,5", "1", "3"), c3 = await conv("vol", "2,5", "3", "4"), c4 = await conv("comp", "150.000", "5", "0"), c5 = await conv("massa", "1,2", "0", "3");
+    ok(c1.hops === 3 && /2,5 km = 2\.500 m/.test(c1.txt) && /3 casas para a direita/.test(c1.txt) && /4,5 hm² = 45\.000 m²/.test(c2.txt) && /× 10\.000/.test(c2.txt) && /4,5 ha/.test(c2.txt)
+      && /2,5 m³ = 2\.500 dm³/.test(c3.txt) && /2\.500 L/.test(c3.txt) && /150\.000 cm = 1,5 km/.test(c4.txt) && /1,2 kg = 1\.200 g/.test(c5.txt), "escadas de conversão com conta ou fator errado: " + JSON.stringify([c1, c2, c3, c4, c5].map(c => c.txt.slice(0, 120))));
+    const A = '.vx[data-vx="escada"][data-p="area"]'; await p.click(A + " details:last-of-type summary"); await p.click(A + ' [data-vxa="dnovo"]');
+    const des = await p.evaluate(s => { const r = document.querySelector(s), d = r._vx.des; r.querySelector('[data-vxi="resp"]').value = vdFmt(vdDesl(d.v, d.para - d.de)); r.querySelector('[data-vxa="dok"]').click(); const t1 = r.querySelector(".vx-dsai").textContent;
+      r.querySelector('[data-vxi="resp"]').value = vdFmt(vdDesl(d.v, 2 * (d.para - d.de))); r.querySelector('[data-vxa="dok"]').click(); return { t1, t2: r.querySelector(".vx-dsai").textContent }; }, A);
+    ok(/1 casa por degrau, mas em área cada degrau vale 100/.test(des.t1) && /Certo/.test(des.t2), "desafio de conversão não apontou o erro de fator: " + JSON.stringify(des));
+    const T = '.vx[data-vx="tempo"]'; await p.fill(T + ' [data-vxi="v"]', "200"); await p.selectOption(T + ' [data-vxi="de"]', "2"); await p.selectOption(T + ' [data-vxi="para"]', "1"); await p.click(T + ' [data-vxa="conv"]');
+    const tm = await p.evaluate(s => { const r = document.querySelector(s); vxPara(r, r._vx); vxIr(r, r._vx, r._vx.n - 1); const a = r.querySelector(".vx-saida").textContent; r.querySelector('[data-vxi="dh"]').value = "1,5"; r.querySelector('[data-vxa="dh"]').click(); return { a, dial: r.querySelector(".vx-dial").textContent }; }, T);
+    ok(/200 min = 3\sh 20\smin/.test(tm.a) && /1,5 h = 1\sh 30\smin/.test(tm.dial) && /não 1 h 50 min/.test(tm.dial), "tempo: conversão ou hora decimal errada: " + JSON.stringify(tm));
+    const rf = await p.evaluate(() => { closeSheet(); const L = licao("m08"), i = L.qs.findIndex(q => /hectare|ha\b/.test(q.p)); M.erros = [{ proj: PID(), id: "etr-m08-" + i, d: "2026-11-27", mat: "Matemática", topic: "x", p: L.qs[i].p, minha: "", certa: "", e: "", ok: false }]; openReforcoAssunto("L:m08"); const v = [...document.querySelectorAll("#rf-estudo .vx[data-vx]")].map(x => x.dataset.vx); closeSheet(); M.erros = []; return v; });
+    ok(rf.includes("escada"), "o Reforço de Medidas não trouxe a escada de conversão: " + JSON.stringify(rf));
+  },
   "Reforço: o que errei vira estudo e treino com questões novas, sem IA": async (p) => {
     const a = await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); M.erros = []; SAMPLE = null;
       openLicao("t03"); FLOW.tela = "teste"; licao("t03").qs.forEach((q, i) => FLOW.resp[i] = (q.c + 1) % 5); FLOW.next(); closeSheet();

@@ -374,11 +374,13 @@
 "blocos": [
 {
 "t": "As dez classes",
-"txt": "Variáveis: substantivo (nomeia), adjetivo (caracteriza), artigo (o, a, um, uma), numeral, pronome e verbo. Invariáveis: advérbio (circunstância de tempo, lugar, modo, intensidade: cedo, aqui, bem, muito), preposição (liga palavras: a, ante, após, até, com, contra, de, desde, em, entre, para, per, perante, por, sem, sob, sobre, trás) e conjunção (liga orações). A interjeição exprime emoção (ah!, ufa!).\nAtenção: essas 18 são as preposições essenciais da gramática tradicional (Cunha & Cintra; Bechara). 'Per' e 'trás' são de uso antigo e hoje aparecem quase só em expressões ('de per si', 'por trás de'), mas continuam na lista. 'Trás' também pode ser advérbio, como em 'ficou para trás'."
+"txt": "Variáveis: substantivo (nomeia), adjetivo (caracteriza), artigo (o, a, um, uma), numeral, pronome e verbo. Invariáveis: advérbio (circunstância de tempo, lugar, modo, intensidade: cedo, aqui, bem, muito), preposição (liga palavras: a, ante, após, até, com, contra, de, desde, em, entre, para, per, perante, por, sem, sob, sobre, trás) e conjunção (liga orações). A interjeição exprime emoção (ah!, ufa!).\nAtenção: essas 18 são as preposições essenciais da gramática tradicional (Cunha & Cintra; Bechara). 'Per' e 'trás' são de uso antigo e hoje aparecem quase só em expressões ('de per si', 'por trás de'), mas continuam na lista. 'Trás' também pode ser advérbio, como em 'ficou para trás'.",
+"visual": "classes"
 },
 {
 "t": "A classe depende do uso",
-"txt": "A mesma palavra muda de classe conforme a função. 'O andar do produtor era lento': 'andar' é substantivo (vem com artigo). 'Visitou toda a área': 'toda' é pronome indefinido, não preposição. 'Ele chegou cedo': 'cedo' é advérbio."
+"txt": "A mesma palavra muda de classe conforme a função. 'O andar do produtor era lento': 'andar' é substantivo (vem com artigo). 'Visitou toda a área': 'toda' é pronome indefinido, não preposição. 'Ele chegou cedo': 'cedo' é advérbio.",
+"visual": "classes-uso"
 },
 {
 "t": "Conjunções coordenativas",
