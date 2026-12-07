@@ -478,6 +478,63 @@ const CENARIOS = {
     const rf = await p.evaluate(() => { closeSheet(); const L = licao("m08"), i = L.qs.findIndex(q => /hectare|ha\b/.test(q.p)); M.erros = [{ proj: PID(), id: "etr-m08-" + i, d: "2026-11-27", mat: "Matemática", topic: "x", p: L.qs[i].p, minha: "", certa: "", e: "", ok: false }]; openReforcoAssunto("L:m08"); const v = [...document.querySelectorAll("#rf-estudo .vx[data-vx]")].map(x => x.dataset.vx); closeSheet(); M.erros = []; return v; });
     ok(rf.includes("escada"), "o Reforço de Medidas não trouxe a escada de conversão: " + JSON.stringify(rf));
   },
+  "Laboratórios da etapa 5 (Matemática): contas exatas em reta, divisão proporcional, regra de três, porcentagem, áreas, escala e croqui": async (p) => {
+    const lab = (id, vx, passos) => p.evaluate(([id, vx, passos]) => { closeSheet(); openLicao(id); vxMontar(document.querySelector("#shb")); const [n, pr] = vx.split(":"); const r = [...document.querySelectorAll("#shb .vx[data-vx]")].find(x => x.dataset.vx === n && (x.dataset.p || "") === (pr || "")); if (!r) return "SEM " + vx;
+      for (const s of passos) { if (s === "fim") { for (let k = 0; k < 12; k++) { const b = r.querySelector('[data-vxa="p:next"]'); if (!b || b.getAttribute("aria-disabled") === "true") break; b.click(); } } else if (s.startsWith("in:")) { const [, k, v] = s.split(":"); const i = r.querySelector(`[data-vxi="${k}"]`); i.value = v; i.dispatchEvent(new Event("change", { bubbles: true })); } else { const [a, k] = s.split("|"); r.querySelector(`[data-vxa="${a}"]${k !== undefined ? `[data-k="${k}"]` : ""}`).click(); } }
+      vxPara(r, r._vx || {}); return [...r.querySelectorAll(".vx-saida,.vx-hops")].map(e => e.textContent).join(" ").replace(/\s+/g, " "); }, [id, vx, passos]);
+    await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); });
+    const reta = await lab("m02", "reta", ["fim"]), dp = await lab("m04", "divprop", ["fim"]);
+    const r3 = await lab("m05", "regra3", ["t:d", "fim"]), r3i = await lab("m05", "regra3", ["ex|2", "t:d", "fim"]), r3p = await p.evaluate(() => (document.querySelector('#shb .vx[data-vx="regra3"] .vx-r3p') || {}).textContent || "");
+    const pc = await lab("m06", "porcento:de", []), fat = await lab("m06", "porcento:fat", []), qto = await lab("m06", "porcento:qto", []);
+    const tri = await lab("m09", "geom", ["f:tri", "fim"]), cir = await lab("m09", "geom", ["f:cir", "fim"]);
+    const mapa = await lab("m11", "mapa", ["fim"]), esc = await lab("m11", "mapa", ["m:esc", "in:rk:3", "in:rc:4", "ir", "fim"]), cq = await lab("m11", "croqui", []);
+    ok(/−3 \+ 5 = 2/.test(reta) && /R\$ 1\.500/.test(dp) && /R\$ 3\.000/.test(dp) && /R\$ 4\.500/.test(dp), "reta ou divisão proporcional com conta errada: " + reta.slice(0, 120) + " | " + dp.slice(0, 160));
+    ok(/x = R\$ 90,00/.test(r3) && /Não: inversamente/.test(r3p) && /x = 1,5 h/.test(r3i), "regra de três: café não deu R$ 90 ou a escolha errada (direta numa inversa) não foi corrigida: " + r3.slice(-80) + " | " + r3i.slice(-80) + " | " + r3p.slice(0, 80));
+    ok(/25% de 240 = 0,25 × 240 = 60/.test(pc) && /240 × 0,75 = 180/.test(fat) && /36 ÷ 240 = 0,15/.test(qto) && /15%/.test(qto), "porcentagem com conta errada: " + [pc, fat, qto].map(x => x.slice(0, 90)).join(" | "));
+    ok(/A = 12 m²/.test(tri) && /A = 28,26 m²/.test(cir), "áreas do triângulo ou do círculo erradas: " + tri.slice(-90) + " | " + cir.slice(-90));
+    ok(/150\.000 cm = 1\.500 m = 1,5 km/.test(mapa) && /3 cm no mapa = 1,5 km no terreno/.test(mapa) && /Escala 1 : 75\.000/.test(esc) && /750 m/.test(esc), "escala: a demonstração obrigatória 1:50.000 ou o cálculo da escala falhou: " + mapa.slice(-160) + " | " + esc.slice(-120));
+    ok(/nordeste/.test(cq) && /12 × 500 m = 6\.000 m = 6 km/.test(cq) && /1 h 12 min/.test(cq), "croqui: direção, distância pela estrada ou tempo a pé errados: " + cq.slice(0, 240));
+    const rf = await p.evaluate(() => { closeSheet(); const L = licao("m05"); M.erros = [{ proj: PID(), id: "etr-m05-0", d: "2026-12-07", mat: "Matemática", topic: "x", p: L.qs[0].p, minha: "", certa: "", e: "", ok: false }]; openReforcoAssunto("L:m05"); return [...document.querySelectorAll("#rf-estudo .vx[data-vx]")].map(x => x.dataset.vx); });
+    ok(rf.includes("regra3"), "o Reforço de regra de três não trouxe o quadro: " + JSON.stringify(rf));
+  },
+  "Laboratórios da etapa 5 (Português): leitura com lentes, vírgula, acento, concordância, verbos, pronomes e prática com explicação": async (p) => {
+    const ab = (id, vx) => p.evaluate(([id, vx]) => { closeSheet(); openLicao(id); }, [id, vx]);
+    const S = (vx, pr) => `#shb .vx[data-vx="${vx}"]${pr !== undefined ? `[data-p="${pr}"]` : ""}`;
+    const txt = (s, sub) => p.evaluate(([s, sub]) => { const e = document.querySelector(s + " " + sub); return e ? e.textContent.replace(/\s+/g, " ") : "SEM " + sub; }, [s, sub]);
+    await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); }); await ab("p11");
+    const C = S("compreensao"); await p.click(C + ' [data-vxa="l:inf"]'); await p.click(C + ' [data-vxa="s"][data-i="3"]'); const lente = await txt(C, ".vx-saida");
+    await p.click(C + ' [data-vxa="qo"][data-k="0"]'); const e1 = await txt(C, ".vq-fb"), ev1 = await p.evaluate(s => document.querySelector(s + ' [data-vxa="s"][data-i="1"]').className, C);
+    await p.focus(C + ' [data-vxa="qo"][data-k="1"]'); await p.keyboard.press("Enter"); const e2 = await txt(C, ".vq-fb"), ev2 = await p.evaluate(s => document.querySelector(s + ' [data-vxa="s"][data-i="3"]').className, C), foco = await p.evaluate(() => document.activeElement && document.activeElement.dataset.vxa);
+    ok(/Inferência/.test(lente) && /mais um’ = houve outros/.test(lente) && /Contradiz o texto/.test(e1) && /ev-err/.test(ev1) && /Certo/.test(e2) && /ev-ok/.test(ev2) && foco === "qn", "leitura com lentes: a lente, a prova no texto, a explicação do erro ou o foco no 'Próxima' falharam: " + JSON.stringify({ lente: lente.slice(0, 80), e1: e1.slice(0, 60), ev1, e2: e2.slice(0, 40), ev2, foco }));
+    await ab("p06"); const P = S("pontuacao", "ouro"); const p0 = await txt(P, ".vx-saida"); await p.click(P + ' [data-vxa="v"]'); const p1 = await txt(P, ".vx-saida");
+    await p.click(P + ' [data-vxa="ex"][data-k="0"]'); const v0 = await txt(P, ".vx-saida"); await p.click(P + ' [data-vxa="v"]'); const v1 = await txt(P, ".vx-saida");
+    ok(/Erro/.test(p0) && /ponte, responderam/.test(p0) && /Correto/.test(p1) && /Muda o sentido/.test(v0) && /Vamos comer, crianças!/.test(v1) && /Vocativo/.test(v1), "vírgula: a regra de ouro ou o vocativo não mudaram de leitura: " + [p0, p1, v0, v1].map(x => x.slice(0, 50)).join(" | "));
+    await ab("p09"); const A = S("acento"); await p.click(A + ' [data-vxa="sb"][data-i="0"]'); const a0 = await txt(A, ".vx-saida"); await p.click(A + ' [data-vxa="sb"][data-i="1"]'); const a1 = await txt(A, ".vx-saida"); await p.click(A + ' [data-vxa="ac:1"]'); const a2 = await txt(A, ".vx-saida");
+    ok(/sílaba fraca/.test(a0) && /Oxítona/.test(a1) && /Certo: leva acento\. Escreve-se café/.test(a2), "acentuação: tônica, classificação ou regra falharam: " + [a0, a1, a2].map(x => x.slice(0, 60)).join(" | "));
+    await ab("p02"); const K = S("concordancia", ""); await p.click(K + ' [data-vxa="g:1"]'); await p.click(K + ' [data-vxa="n:1"]'); const k1 = await txt(K, ".vx-ccf"), k2 = await txt(K, ".vx-saida");
+    await p.click(K + ' [data-vxa="m:er"]'); await p.click(K + ' [data-vxa="cw"][data-i="1"]'); await p.click(K + ' [data-vxa="cw"][data-i="0"]'); const k3 = await txt(K, ".vx-saida");
+    await p.click(K + ' [data-vxa="m:lg"]'); await p.click(K + ' [data-vxa="qo"][data-k="1"]'); const k4 = await txt(K, ".vq-fb");
+    ok(/As.*alunas.*dedicadas.*estudam\./.test(k1) && /estuda → estudam/.test(k2) && /Faltaram/.test(k3) && /Quem estava\? A lista/.test(k4), "concordância: frase que muda, caça ao erro ou sujeito longe falharam: " + [k1, k2, k3, k4].map(x => x.slice(0, 70)).join(" | "));
+    await ab("p05"); const V = S("verbos", ""); await p.click(V + ' [data-vxa="vb:3"]'); await p.click(V + ' [data-vxa="t:perf"]'); const irr = await p.evaluate(s => document.querySelectorAll(s + " .vx-cj .irr").length, V);
+    const Z = S("verbos", "voz"); await p.click(Z + ' [data-vxa="vt:fut"]'); await p.click(Z + ' [data-vxa="o:1"]'); await p.click(Z + ' [data-vxa="ag:1"]');
+    const vz = await p.evaluate(s => { const r = document.querySelector(s); vxPara(r, r._vx); vxIr(r, r._vx, r._vx.n - 1); return r.querySelector(".vx-saida").textContent.replace(/\s+/g, " "); }, Z);
+    ok(irr === 6 && /As entrevistas serão realizadas pelos recenseadores/.test(vz) && /Realizar-se-ão as entrevistas/.test(vz), "verbos: FAZER no perfeito não ficou todo irregular ou a passiva no futuro plural saiu errada: " + JSON.stringify({ irr, vz: vz.slice(0, 200) }));
+    await ab("p03"); const PC = S("pronomes", "col"); await p.click(PC + ' [data-vxa="qo"][data-k="1"]'); const c1 = await txt(PC, ".vq-fb"); await p.click(PC + ' [data-vxa="qo"][data-k="0"]'); const c2 = await txt(PC, ".vq-fb");
+    ok(/✗ Não é “Não preocupe-se”/.test(c1) && /Próclise/.test(c2) && /atrai/.test(c2), "colocação: sem explicação do erro ou da próclise: " + c1.slice(0, 80) + " | " + c2.slice(0, 80));
+    await ab("p10"); const tabs = await p.evaluate(() => [...document.querySelectorAll('#shb .vx[data-vx="sentidos"]')].map(r => r.dataset.p));
+    const par = await txt(S("sentidos", "par"), ".vx-sv"), hom = await txt(S("sentidos", "hom"), ".vx-sv");
+    ok(tabs.join(",") === "sin,hom,par" && /Parônimos não são homônimos/.test(par) && !/comprimento/.test(hom) && /Homófonos/.test(hom), "significação: homônimos e parônimos não ficaram separados: " + JSON.stringify(tabs));
+    await ab("p07"); const Q = S("sequencia", ""); await p.evaluate(s => { const r = document.querySelector(s); r._vx.ord = [0, 1, 2, 3, 4]; }, Q); await p.click(Q + ' [data-vxa="conf"]'); const q1 = await txt(Q, ".vx-saida");
+    ok(/Ordem certa/.test(q1), "sequência: a ordem certa não foi reconhecida: " + q1.slice(0, 80));
+    const emb = await p.evaluate(() => { const pos = new Set(); for (let i = 0; i < 12; i++) { closeSheet(); openLicao("p08"); vxMontar(document.querySelector("#shb")); pos.add([...document.querySelectorAll('#shb .vx[data-vx="ortografia"] .vq-o')].findIndex(b => b.dataset.k === "0")); } return pos.size; });
+    await ab("p08"); const O = S("ortografia"); for (let i = 0; i < 7; i++) { if (i === 0) await p.click(O + ' .vq-o[data-k="1"]'); await p.click(O + ' .vq-o[data-k="0"]'); await p.click(O + ' [data-vxa="qn"]'); }
+    const rev = await txt(O, ".vq"); ok(emb > 1 && /6 de 7/.test(rev) && /Exceção vem de exceto/.test(rev), "prática: as opções não mudam de lugar ou o fim não mostrou a regra da questão errada: " + JSON.stringify({ emb, rev: rev.slice(0, 160) }));
+    const coer = await p.evaluate(() => { const o = {}; closeSheet(); openLicao("p08"); vxMontar(document.querySelector("#shb")); let r = document.querySelector('#shb .vx[data-vx="ortografia"]'); r.querySelector('[data-vxa="aba:z"]').click(); o.z = r.querySelector(".vx-orr").textContent;
+      closeSheet(); openLicao("p11"); vxMontar(document.querySelector("#shb")); r = document.querySelector('#shb .vx[data-vx="compreensao"]'); r.querySelector('[data-vxa="qo"][data-k="2"]').click(); o.cit = r.querySelector(".vq-fb").textContent; o.nq = VX_TXQ.length; o.ce = VX_CE.length; o.adi = VQ_CON.some(q => /além disso/.test(q.o[0][0])); return o; });
+    ok(/-eza/.test(coer.z) && /Extrapola/.test(coer.cit) && /frase 4: “Quando o recenseador chegou/.test(coer.cit) && coer.nq === 4 && coer.ce === 9 && coer.adi, "coerência aula × laboratório: falta S/Z, a citação da frase-prova, a questão do pronome, os casos de concordância nominal ou a adição: " + JSON.stringify(coer).slice(0, 220));
+    const rf = await p.evaluate(() => { closeSheet(); const L = licao("p06"); M.erros = [{ proj: PID(), id: "etr-p06-0", d: "2026-12-07", mat: "Língua Portuguesa", topic: "x", p: L.qs[0].p, minha: "", certa: "", e: "", ok: false }]; openReforcoAssunto("L:p06"); return [...document.querySelectorAll("#rf-estudo .vx[data-vx]")].map(x => x.dataset.vx); });
+    ok(rf.includes("pontuacao"), "o Reforço de pontuação não trouxe o laboratório da vírgula: " + JSON.stringify(rf));
+  },
   "Reforço: o que errei vira estudo e treino com questões novas, sem IA": async (p) => {
     const a = await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); M.erros = []; SAMPLE = null;
       openLicao("t03"); FLOW.tela = "teste"; licao("t03").qs.forEach((q, i) => FLOW.resp[i] = (q.c + 1) % 5); FLOW.next(); closeSheet();

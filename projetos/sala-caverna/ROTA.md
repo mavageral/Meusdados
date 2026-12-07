@@ -1202,3 +1202,55 @@ Ficaram de fora, de propósito:
   - teclado e leitor de tela;
   - cenário de teste novo com todas as contas conferidas.
 - **Próximo:** etapa 5, os outros 14 tópicos, depois que o Renner validar estes três.
+
+## 68. Laboratórios visuais: etapa 5, os 14 tópicos restantes, e as duas análises (07/12/2026)
+- **Pedido do Renner:** seguir para os outros 14 tópicos, publicar ao terminar e depois analisar (1) a coerência e a precisão do conteúdo e (2) a percepção do estudante: aprendizagem, leitura e interpretação.
+- **Resultado:** as 22 aulas de Português e Matemática agora têm laboratório. Conhecimentos Técnicos ficaram como estavam.
+- **Matemática (etapa 5):**
+  - reta e sinais (m02);
+  - divisão proporcional com barra e legenda (m04);
+  - regra de três com quadro, setas e "direta ou inversa?" antes da conta (m05);
+  - porcentagem no quadriculado de 100 (m06);
+  - áreas com malha de 1 m² (m09);
+  - escala com régua calculada e croqui com rosa dos ventos, caminho e tempo a pé (m11).
+- **Português (etapa 5):**
+  - leitura com 5 lentes e questões que acendem a frase que prova ou desmente (p11);
+  - significação, com homônimos e parônimos em abas separadas (p10);
+  - vírgula que se põe e tira (p06);
+  - sequência lógica e conectivos (p07);
+  - ortografia pela família da palavra (p08);
+  - acentuação: sílaba forte → classificação → regra (p09);
+  - concordância (p02); regência e crase desmontada (p01); verbos e vozes (p05); pronomes (p03).
+- **Motor de prática (`vq*`):** lacuna, opções e a explicação de cada opção; conta os acertos de primeira.
+- **Análise 1, precisão:**
+  - regras conferidas item a item pela norma-padrão; contas conferidas pelo teste;
+  - ajustes:
+    - a lente de causa dizia "vende" o leite, mas o texto diz "leva"; a venda é conclusão;
+    - a pista "a entrevista" retoma a ação de entrevistar;
+    - a régua do modo "calcular a escala" usava a escala escondida (já corrigido antes de publicar).
+- **Análise 2, percepção do estudante:**
+  - a resposta certa era a 1ª opção em 79 de 82 questões da prática; agora as opções são embaralhadas a cada questão e a cada refazer;
+  - no fim da prática aparecem as regras das questões que não saíram de primeira.
+- **Sugestões que dependem do Renner:**
+  - erros da prática dos laboratórios entrarem no Reforço;
+  - "prever antes de ver" na vírgula e na concordância;
+  - ouvir a sílaba forte na acentuação.
+- **Validação:** bateria completa em 375 e 390 px com dois cenários novos (contas da Matemática e fluxos do Português); revisor de interface em 375 e 1280 px.
+
+## 69. Laboratórios: nova análise de coerência e de percepção do estudante (07/12/2026)
+- **Pedido do Renner:** nova análise da coerência e da precisão do conteúdo e da percepção do estudante (introdutória, conceitual, visual e interpretativa), com pontos positivos e possíveis melhorias, sem inventar.
+- **Coerência (aula × laboratório):**
+  - ortografia (p08): a aula ensina S ou Z (-ês, -esa × -ez, -eza); nova aba "S ou Z" com 3 regras e 5 questões;
+  - conectivos (p07): a aula cita a adição ("além disso"); nova questão de adição;
+  - concordância (p02): a aula ensina "meio" e "obrigado"; duas frases novas na caça ao erro (9 no total);
+  - interpretação (p11): as explicações agora usam os 4 motivos da aula (extrapola, reduz, contradiz, generaliza sem apoio); nova questão sobre a quem o pronome "Ele" se refere.
+- **Leitura no celular (revisor de interface):**
+  - nenhum texto abaixo de 12 px nos laboratórios; desenhos com 13 a 15 px;
+  - rótulos da reta numérica não são mais cortados nas bordas;
+  - porcentagem com legenda escrita;
+  - espaço da vírgula visível;
+  - com "menos movimento", os passos só andam com ▶;
+  - regra de três: o enunciado fica acima do quadro, e os botões de passo só aparecem depois da escolha;
+  - interpretação: a frase que prova ou não apoia vem citada no próprio retorno (antes dizia "frase destacada", que ficava fora da tela).
+- **Possíveis melhorias que dependem do Renner:** texto de instrução para interpretar (deve × pode, condição); laboratório de crase; erros da prática no Reforço; "prever antes de ver" na vírgula e na concordância; índice nas aulas com 3 a 5 laboratórios.
+- **Validação:** bateria completa 544/544 em 375 e 390 px (com as novas questões conferidas); revisor de interface em 375 e 1280 px.
