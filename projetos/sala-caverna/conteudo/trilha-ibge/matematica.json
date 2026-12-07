@@ -8,7 +8,8 @@
 "blocos": [
 {
 "t": "O que é uma fração",
-"txt": "Números racionais são os que podem ser escritos como fração (inteiro sobre inteiro, com denominador diferente de zero): frações, decimais finitos e dízimas periódicas. Fração é uma parte de um inteiro dividido em partes iguais. Em 3/4, o 4 (denominador) diz em quantas partes o inteiro foi dividido e o 3 (numerador) diz quantas partes foram tomadas. 3/4 de 120 sacas: divida por 4 e multiplique por 3: 120 ÷ 4 = 30; 30 × 3 = 90 sacas."
+"txt": "Números racionais são os que podem ser escritos como fração (inteiro sobre inteiro, com denominador diferente de zero): frações, decimais finitos e dízimas periódicas. Fração é uma parte de um inteiro dividido em partes iguais. Em 3/4, o 4 (denominador) diz em quantas partes o inteiro foi dividido e o 3 (numerador) diz quantas partes foram tomadas. 3/4 de 120 sacas: divida por 4 e multiplique por 3: 120 ÷ 4 = 30; 30 × 3 = 90 sacas.",
+"visual": "fracao"
 },
 {
 "t": "Somar e subtrair",
@@ -28,7 +29,8 @@
 },
 {
 "t": "Comparar e ordenar frações",
-"txt": "Mesmo denominador: maior numerador, maior fração (5/8 > 3/8).\nMesmo numerador: maior denominador, MENOR fração (1/3 > 1/5), porque dividir em mais partes deixa cada parte menor.\nDenominadores diferentes: iguale pelo MMC ou passe para decimal. 2/3 ≈ 0,67 e 3/5 = 0,6, então 2/3 > 3/5. Pelo produto cruzado: 2 × 5 = 10 e 3 × 3 = 9; como 10 > 9, 2/3 > 3/5.\nFração, decimal e porcentagem: 1/2 = 0,5 = 50%; 1/4 = 0,25 = 25%; 3/4 = 0,75 = 75%; 1/5 = 0,2 = 20%; 1/10 = 0,1 = 10%."
+"txt": "Mesmo denominador: maior numerador, maior fração (5/8 > 3/8).\nMesmo numerador: maior denominador, MENOR fração (1/3 > 1/5), porque dividir em mais partes deixa cada parte menor.\nDenominadores diferentes: iguale pelo MMC ou passe para decimal. 2/3 ≈ 0,67 e 3/5 = 0,6, então 2/3 > 3/5. Pelo produto cruzado: 2 × 5 = 10 e 3 × 3 = 9; como 10 > 9, 2/3 > 3/5.\nFração, decimal e porcentagem: 1/2 = 0,5 = 50%; 1/4 = 0,25 = 25%; 3/4 = 0,75 = 75%; 1/5 = 0,2 = 20%; 1/10 = 0,1 = 10%.",
+"visual": "fracao:cmp"
 }
 ],
 "exemplos": [
@@ -130,7 +132,8 @@
 "blocos": [
 {
 "t": "Naturais e inteiros",
-"txt": "Naturais: 0, 1, 2, 3... (contagem). Inteiros: incluem os negativos: ..., −3, −2, −1, 0, 1, 2... Negativos aparecem em temperatura, saldo bancário, prejuízo e altitude abaixo do nível do mar."
+"txt": "Naturais: 0, 1, 2, 3... (contagem). Inteiros: incluem os negativos: ..., −3, −2, −1, 0, 1, 2... Negativos aparecem em temperatura, saldo bancário, prejuízo e altitude abaixo do nível do mar.",
+"visual": "reta"
 },
 {
 "t": "Ordem das operações",
@@ -138,11 +141,13 @@
 },
 {
 "t": "Regra de sinais",
-"txt": "Soma com sinais iguais: some e mantenha o sinal (−3 − 5 = −8). Sinais diferentes: subtraia e fique com o sinal do maior em valor absoluto (−8 + 5 = −3). Menos com menos vira mais: −(−3) = +3. Multiplicação e divisão: sinais iguais dão positivo, diferentes dão negativo: (−4) × (−2) = 8; (−12) ÷ 3 = −4."
+"txt": "Soma com sinais iguais: some e mantenha o sinal (−3 − 5 = −8). Sinais diferentes: subtraia e fique com o sinal do maior em valor absoluto (−8 + 5 = −3). Menos com menos vira mais: −(−3) = +3. Multiplicação e divisão: sinais iguais dão positivo, diferentes dão negativo: (−4) × (−2) = 8; (−12) ÷ 3 = −4.",
+"visual": "sinais"
 },
 {
 "t": "Propriedades úteis",
-"txt": "Comutativa: a ordem não altera a soma nem o produto (3 + 5 = 5 + 3). Associativa: posso agrupar como quiser. Distributiva: 7 × 98 = 7 × (100 − 2) = 700 − 14 = 686. Elemento neutro: 0 na soma, 1 na multiplicação. Qualquer número vezes 0 é 0; não existe divisão por 0."
+"txt": "Comutativa: a ordem não altera a soma nem o produto (3 + 5 = 5 + 3). Associativa: posso agrupar como quiser. Distributiva: 7 × 98 = 7 × (100 − 2) = 700 − 14 = 686. Elemento neutro: 0 na soma, 1 na multiplicação. Qualquer número vezes 0 é 0; não existe divisão por 0.",
+"visual": "props"
 },
 {
 "t": "Fuso horário: contas com horas e sinais",
@@ -257,15 +262,18 @@
 "blocos": [
 {
 "t": "Múltiplos e divisores",
-"txt": "Múltiplos de 6: 0, 6, 12, 18, 24... (a tabuada). Divisores de 12: 1, 2, 3, 4, 6, 12 (os números que dividem 12 sem resto). Número primo tem exatamente dois divisores: 1 e ele mesmo (2, 3, 5, 7, 11, 13...). O 1 não é primo."
+"txt": "Múltiplos de 6: 0, 6, 12, 18, 24... (a tabuada). Divisores de 12: 1, 2, 3, 4, 6, 12 (os números que dividem 12 sem resto). Número primo tem exatamente dois divisores: 1 e ele mesmo (2, 3, 5, 7, 11, 13...). O 1 não é primo.",
+"visual": "divis"
 },
 {
 "t": "Critérios de divisibilidade",
-"txt": "Por 2: termina em número par. Por 3: a soma dos algarismos é divisível por 3 (2.451 → 2+4+5+1 = 12 → sim). Por 5: termina em 0 ou 5. Por 9: soma dos algarismos divisível por 9. Por 10: termina em 0."
+"txt": "Por 2: termina em número par. Por 3: a soma dos algarismos é divisível por 3 (2.451 → 2+4+5+1 = 12 → sim). Por 5: termina em 0 ou 5. Por 9: soma dos algarismos divisível por 9. Por 10: termina em 0.",
+"visual": "divis:tst"
 },
 {
 "t": "MMC: quando vão coincidir de novo",
-"txt": "Mínimo Múltiplo Comum é o menor múltiplo comum a dois ou mais números. Use quando algo se repete em ciclos e você quer saber quando coincide de novo. Ex.: um supervisor vem a cada 6 dias e outro a cada 8 dias. Múltiplos de 6: 6, 12, 18, 24...; de 8: 8, 16, 24... MMC = 24: voltam a se encontrar em 24 dias."
+"txt": "Mínimo Múltiplo Comum é o menor múltiplo comum a dois ou mais números. Use quando algo se repete em ciclos e você quer saber quando coincide de novo. Ex.: um supervisor vem a cada 6 dias e outro a cada 8 dias. Múltiplos de 6: 6, 12, 18, 24...; de 8: 8, 16, 24... MMC = 24: voltam a se encontrar em 24 dias.",
+"visual": "divis:mm"
 },
 {
 "t": "MDC: dividir em partes iguais e máximas",
@@ -381,11 +389,13 @@
 },
 {
 "t": "Grandezas diretamente e inversamente proporcionais",
-"txt": "Diretamente: uma aumenta e a outra aumenta na mesma razão (mais quilos, mais caro). Inversamente: uma aumenta e a outra diminui na mesma razão (mais trabalhadores, menos dias)."
+"txt": "Diretamente: uma aumenta e a outra aumenta na mesma razão (mais quilos, mais caro). Inversamente: uma aumenta e a outra diminui na mesma razão (mais trabalhadores, menos dias).",
+"visual": "grandezas"
 },
 {
 "t": "Divisão proporcional",
-"txt": "Para dividir um valor em partes diretamente proporcionais a números dados: some os números, divida o total por essa soma e multiplique por cada número. Ex.: R$ 9.000 entre áreas de 10, 20 e 30 ha. Soma 60; 9.000 ÷ 60 = 150 por hectare. Partes: 1.500, 3.000 e 4.500."
+"txt": "Para dividir um valor em partes diretamente proporcionais a números dados: some os números, divida o total por essa soma e multiplique por cada número. Ex.: R$ 9.000 entre áreas de 10, 20 e 30 ha. Soma 60; 9.000 ÷ 60 = 150 por hectare. Partes: 1.500, 3.000 e 4.500.",
+"visual": "divprop"
 },
 {
 "t": "Razão de partes",
@@ -489,7 +499,8 @@
 "blocos": [
 {
 "t": "Montar a regra de três",
-"txt": "Coloque as grandezas em colunas, cada uma com sua unidade. Linha 1: os valores conhecidos. Linha 2: o valor conhecido e o x. Ex.: 4 kg custam R$ 18; 10 kg custam x."
+"txt": "Coloque as grandezas em colunas, cada uma com sua unidade. Linha 1: os valores conhecidos. Linha 2: o valor conhecido e o x. Ex.: 4 kg custam R$ 18; 10 kg custam x.",
+"visual": "regra3"
 },
 {
 "t": "Direta ou inversa?",
@@ -605,7 +616,8 @@
 "blocos": [
 {
 "t": "O que é",
-"txt": "Porcentagem é uma fração de denominador 100: 20% = 20/100 = 0,20. Para achar p% de um valor, multiplique pelo decimal: 20% de 36 = 0,20 × 36 = 7,20."
+"txt": "Porcentagem é uma fração de denominador 100: 20% = 20/100 = 0,20. Para achar p% de um valor, multiplique pelo decimal: 20% de 36 = 0,20 × 36 = 7,20.",
+"visual": "porcento"
 },
 {
 "t": "Atalhos de cabeça",
@@ -613,7 +625,8 @@
 },
 {
 "t": "Aumento e desconto pelo fator",
-"txt": "Aumento de 25%: multiplique por 1,25 (80 × 1,25 = 100). Desconto de 20%: multiplique por 0,80 (36 × 0,80 = 28,80, e o desconto foi de 7,20). Aumentos e descontos sucessivos: multiplique os fatores. +10% e depois −10%: 1,10 × 0,90 = 0,99, ou seja, 1% a menos, e não 'volta ao mesmo preço'."
+"txt": "Aumento de 25%: multiplique por 1,25 (80 × 1,25 = 100). Desconto de 20%: multiplique por 0,80 (36 × 0,80 = 28,80, e o desconto foi de 7,20). Aumentos e descontos sucessivos: multiplique os fatores. +10% e depois −10%: 1,10 × 0,90 = 0,99, ou seja, 1% a menos, e não 'volta ao mesmo preço'.",
+"visual": "porcento:fat"
 },
 {
 "t": "Gráfico de setores",
@@ -621,7 +634,8 @@
 },
 {
 "t": "Quanto por cento é",
-"txt": "Para saber quanto por cento A é de B: A ÷ B × 100. Ex.: 36 de 240 → 36 ÷ 240 = 0,15 = 15%."
+"txt": "Para saber quanto por cento A é de B: A ÷ B × 100. Ex.: 36 de 240 → 36 ÷ 240 = 0,15 = 15%.",
+"visual": "porcento:qto"
 },
 {
 "t": "Juros em compras e empréstimos parcelados",
@@ -973,7 +987,8 @@
 "blocos": [
 {
 "t": "Perímetro",
-"txt": "Perímetro é o contorno: a soma de todos os lados. Retângulo de 40 m × 25 m: 40 + 25 + 40 + 25 = 130 m (ou 2 × (40 + 25)). Serve para calcular cerca, muro ou caminhada em volta."
+"txt": "Perímetro é o contorno: a soma de todos os lados. Retângulo de 40 m × 25 m: 40 + 25 + 40 + 25 = 130 m (ou 2 × (40 + 25)). Serve para calcular cerca, muro ou caminhada em volta.",
+"visual": "geom:per"
 },
 {
 "t": "Áreas das figuras",
@@ -1017,7 +1032,8 @@
 "—"
 ]
 ]
-}
+},
+"visual": "geom"
 },
 {
 "t": "Volume",
@@ -1046,7 +1062,8 @@
 "1 m³ = 1.000 L"
 ]
 ]
-}
+},
+"visual": "geom:vol"
 },
 {
 "t": "Unidades",
@@ -1154,7 +1171,8 @@
 "blocos": [
 {
 "t": "Antes de tudo",
-"txt": "Leia o título, a fonte e a unidade (mil, toneladas, %). Muitas questões erradas vêm de ignorar que os números estão 'em mil' ou que o eixo não começa no zero."
+"txt": "Leia o título, a fonte e a unidade (mil, toneladas, %). Muitas questões erradas vêm de ignorar que os números estão 'em mil' ou que o eixo não começa no zero.",
+"visual": "dados"
 },
 {
 "t": "Tabela",
@@ -1275,7 +1293,8 @@
 "blocos": [
 {
 "t": "Escala numérica",
-"txt": "1:100.000 quer dizer que 1 unidade no mapa vale 100.000 iguais no terreno: 1 cm = 100.000 cm = 1 km. Para achar a distância real: medida no mapa × denominador, depois converta. Para achar a escala: distância real (em cm) ÷ distância no mapa (em cm). Ex.: 4 km = 400.000 cm em 8 cm → 1:50.000."
+"txt": "1:100.000 quer dizer que 1 unidade no mapa vale 100.000 iguais no terreno: 1 cm = 100.000 cm = 1 km. Para achar a distância real: medida no mapa × denominador, depois converta. Para achar a escala: distância real (em cm) ÷ distância no mapa (em cm). Ex.: 4 km = 400.000 cm em 8 cm → 1:50.000.",
+"visual": "mapa"
 },
 {
 "t": "Escala gráfica",
@@ -1287,7 +1306,8 @@
 },
 {
 "t": "Croqui e esquema",
-"txt": "Croqui é um desenho simples, feito à mão, que mostra a posição dos elementos (estrada, rio, casa, porteira) sem precisão de medida. Esquema e representação gráfica mostram relações (sequência, rota, organização) de forma simplificada. Leia a legenda e as setas."
+"txt": "Croqui é um desenho simples, feito à mão, que mostra a posição dos elementos (estrada, rio, casa, porteira) sem precisão de medida. Esquema e representação gráfica mostram relações (sequência, rota, organização) de forma simplificada. Leia a legenda e as setas.",
+"visual": "croqui"
 },
 {
 "t": "Distância e tempo",
