@@ -2255,16 +2255,47 @@ function rfQuestoes(G){ const A=rfPal(G.ps.map(e=>[e.p,e.certa,e.e].join(" ")).j
     .map(b=>({b, s:(G.L&&String(b.key).startsWith("L:"+G.L.id+":")?6:0)+rfSim(A, b.p+" "+b.o[b.c]+" "+b.e)})).sort((x,y)=>y.s-x.s).slice(0,9);
   if(!cand.length) return [];
   return perm(cand.length, tent+3).slice(0,Math.min(3,cand.length)).map((i,n)=>({b:cand[i].b, p:perm(cand[i].b.o.length, tent*7+n+2)})); }
-function rfEstudo(G){ if(!G.L) return ""; const L=G.L, A=rfPal(G.ps.map(e=>[e.p,e.certa,e.e].join(" ")).join(" "));
-  const bl=L.blocos.map((b,i)=>({b,i,s:rfSim(A,b.t)*2+rfSim(A,b.txt)})).sort((x,y)=>y.s-x.s).slice(0,2).sort((x,y)=>x.i-y.i);
-  const pg=L.pegadinhas.map(x=>({x,s:rfSim(A,x)})).sort((a,b)=>b.s-a.s).slice(0,3).map(o=>o.x);
-  const ex=L.exemplos.map(x=>({x,s:rfSim(A,x.p+" "+x.r)})).sort((a,b)=>b.s-a.s).slice(0,2).map(o=>o.x);
-  const ap=L.disc==="tec"?tutorTrechos(G.ps.map(e=>e.p+" "+e.certa).join(" "), pagsDe(L.pag), 1)[0]:null;
-  return `<section style="display:grid;gap:10px"><span class="tag">Estude de novo este ponto</span>
-    ${bl.map(o=>`<section class="tr-bloco"><h3>${esc(o.b.t)}</h3>${fmtBloco(o.b.txt)}${o.b.tabela?tabelaHTML(o.b.tabela):""}${o.b.visual&&VIS[o.b.visual]?VIS[o.b.visual]():""}</section>`).join("")}
-    ${ex.length?`<section style="display:grid;gap:8px"><span class="tag">Mais exemplos: tente antes de abrir</span>${ex.map(x=>`<details class="glass pad"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;line-height:1.45">${esc(x.p)}</summary><p style="margin:8px 0 0;line-height:1.55"><b style="font-weight:500">Resolução:</b> ${esc(x.r)}</p></details>`).join("")}</section>`:""}
-    ${pg.length?`<section class="glass pad" style="display:grid;gap:6px"><span class="tag">Pegadinhas deste assunto</span><ul style="margin:0;padding-left:18px;display:grid;gap:6px;line-height:1.5">${pg.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section>`:""}
-    ${ap?`<blockquote class="tt-prova" style="margin:0">“${esc(tutorTrechoCurto(ap))}”<small>Apostila oficial, p. ${ap.p}</small></blockquote>`:""}</section>`; }
+function rfRel(G){ const A=rfPal(G.ps.map(e=>[e.p,e.certa,e.e].join(" ")).join(" ")); return A; }
+function rfParas(t){ return String(t||"").split(/\n+/).filter(x=>x.trim()).map(x=>`<p style="margin:0;line-height:1.6">${esc(x)}</p>`).join(""); }
+function rfSec(n, t, body){ return body?`<section class="rf-sec" style="display:grid;gap:8px"><h3 style="margin:0;font-weight:500;font-size:19px;line-height:1.3"><span class="mono muted" style="font-size:13px;margin-right:6px">${n}</span>${esc(t)}</h3>${body}</section>`:""; }
+function rfApostilaPags(G){ const L=G.L; if(!L||L.disc!=="tec") return []; const ps=pagsDe(L.pag), ts=tutorTrechos(G.ps.map(e=>e.p+" "+e.certa+" "+(e.e||"")).join(" "), ps, 6).filter(x=>ps.includes(x.p)).slice(0,2);
+  return (ts.length?ts.map(x=>x.p):ps.slice(0,1)).map(p=>apostila().paginas.find(x=>x.p===p)).filter(Boolean); }
+/* Estudo completo montado só com a aula e a apostila (funciona sem IA e sem internet). */
+function rfBaseHTML(G){ if(!G.L) return `<p class="note" style="margin:0">Este erro não está ligado a uma aula do curso. Leia a explicação acima e treine.</p>`;
+  const L=G.L, A=rfRel(G), sc=(t)=>rfSim(A,t);
+  let bl=L.blocos.map((b,i)=>({b,i,s:sc(b.t)*2+sc(b.txt)})).filter(o=>o.s>0).sort((x,y)=>y.s-x.s).slice(0,4); if(!bl.length) bl=L.blocos.slice(0,2).map((b,i)=>({b,i})); bl.sort((x,y)=>x.i-y.i);
+  const ex=L.exemplos.map(x=>({x,s:sc(x.p+" "+x.r)})).sort((a,b)=>b.s-a.s).slice(0,4).map(o=>o.x), pg=L.pegadinhas.map(x=>({x,s:sc(x)})).sort((a,b)=>b.s-a.s).slice(0,4).map(o=>o.x), ap=rfApostilaPags(G);
+  let n=0; const N=()=>String(++n).padStart(2,"0");
+  return [
+    rfSec(N(),"Introdução: o que é e por que cai", `<p style="margin:0;line-height:1.6">${esc(L.porque)}</p>`),
+    rfSec(N(),"Conceitos e desenvolvimento", bl.map(o=>`<section class="tr-bloco"><h3>${esc(o.b.t)}</h3>${fmtBloco(o.b.txt)}${o.b.tabela?tabelaHTML(o.b.tabela):""}${o.b.visual&&VIS[o.b.visual]?VIS[o.b.visual]():""}</section>`).join("")),
+    ap.length?rfSec(N(),"Fundamento: o que diz a apostila oficial", ap.map(pg=>`<blockquote class="tt-prova" style="margin:0;display:grid;gap:8px">${pg.t.map(x=>`<p style="margin:0;line-height:1.6">${esc(x.replace(/^#\s*/,""))}</p>`).join("")}<small>Apostila oficial do IBGE, p. ${pg.p}</small></blockquote>`).join("")):"",
+    rfSec(N(),"Exemplos resolvidos: tente antes de abrir", ex.map(x=>`<details class="glass pad"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;line-height:1.45">${esc(x.p)}</summary><p style="margin:8px 0 0;line-height:1.55"><b style="font-weight:500">Resolução:</b> ${esc(x.r)}</p></details>`).join("")),
+    rfSec(N(),"Pegadinhas e como a banca cobra", pg.length?`<ul style="margin:0;padding-left:18px;display:grid;gap:6px;line-height:1.5">${pg.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""),
+    rfSec(N(),"Resumo para o caderno", `<ul style="margin:0;padding-left:18px;display:grid;gap:6px;line-height:1.5">${L.resumo.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`)
+  ].join(""); }
+const rfArr=(x)=>Array.isArray(x)?x:[];
+function rfIAHTML(r, G){ let n=0; const N=()=>String(++n).padStart(2,"0"), S=v=>typeof v==="string"?v:"";
+  return `<span class="tag">Estudo completo do ponto que você errou</span>${S(r.titulo)?`<h3 style="margin:0;font-weight:500;font-size:22px;line-height:1.3">${esc(r.titulo)}</h3>`:""}
+    ${rfSec(N(),"Introdução", rfParas(S(r.introducao)))}
+    ${rfSec(N(),"Contexto: por que isso existe", rfParas(S(r.contexto)))}
+    ${rfSec(N(),"Conceitos", rfArr(r.conceitos).length?`<dl style="margin:0;display:grid;gap:10px">${rfArr(r.conceitos).map(c=>`<div class="cad-it"><dt style="font-weight:500">${esc(S(c.termo))}</dt><dd style="margin:0;line-height:1.55">${esc(S(c.definicao))}</dd></div>`).join("")}</dl>`:"")}
+    ${rfSec(N(),"Fundamento: o que diz a fonte oficial", rfParas(S(r.fundamento)))}
+    ${rfSec(N(),"Desenvolvimento: como raciocinar, passo a passo", rfArr(r.desenvolvimento).length?`<ol style="margin:0;padding-left:20px;display:grid;gap:8px;line-height:1.55">${rfArr(r.desenvolvimento).map(x=>`<li>${esc(S(x))}</li>`).join("")}</ol>`:"")}
+    ${rfSec(N(),"Onde você se confundiu", rfArr(r.confusao).map(c=>`<div class="cad-it" style="display:grid;gap:6px">${S(c.questao)?`<p style="margin:0;font-weight:500;line-height:1.45">${esc(c.questao)}</p>`:""}${S(c.marcou)?`<p style="margin:0;line-height:1.55"><b style="font-weight:500;color:var(--bad)">✗ Você marcou:</b> ${esc(c.marcou)}</p>`:""}${S(c.porque_parece)?`<p style="margin:0;line-height:1.55"><b style="font-weight:500">Por que engana:</b> ${esc(c.porque_parece)}</p>`:""}${S(c.porque_errada)?`<p style="margin:0;line-height:1.55"><b style="font-weight:500">Por que está errada:</b> ${esc(c.porque_errada)}</p>`:""}${S(c.certa)?`<p style="margin:0;line-height:1.55"><b style="font-weight:500;color:var(--ok)">✓ Certa:</b> ${esc(c.certa)}${S(c.porque_certa)?`. ${esc(c.porque_certa)}`:""}</p>`:""}</div>`).join(""))}
+    ${rfSec(N(),"Exemplos resolvidos: tente antes de abrir", rfArr(r.exemplos).map(x=>`<details class="glass pad"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;line-height:1.45">${esc(S(x.situacao))}</summary><p style="margin:8px 0 0;line-height:1.55"><b style="font-weight:500">Resolução:</b> ${esc(S(x.resolucao))}</p></details>`).join(""))}
+    ${rfSec(N(),"Como a banca cobra", rfParas(S(r.como_cai)))}
+    ${rfSec(N(),"Resumo para o caderno", rfArr(r.resumo).length?`<ul style="margin:0;padding-left:18px;display:grid;gap:6px;line-height:1.5">${rfArr(r.resumo).map(x=>`<li>${esc(S(x))}</li>`).join("")}</ul>`:"")}
+    <small class="muted" style="line-height:1.45">Escrito pela IA só com a aula${G.L&&G.L.disc==="tec"?" e as páginas da apostila oficial":""}. Em caso de dúvida, vale a apostila. O material original está logo abaixo.</small>`; }
+function rfSig(G){ return G.ps.map(e=>e.id).sort().join("|"); }
+async function rfGerar(G){ const L=G.L, ps=G.ps.slice(-6).map(e=>({pergunta:e.p, marcou:e.minha||"(em branco)", certa:e.certa, explicacao:e.e||""}));
+  const fonte = L ? `AULA (fonte): ${JSON.stringify({titulo:L.titulo, porque:L.porque, blocos:L.blocos.map(b=>({t:b.t, txt:b.txt})), exemplos:L.exemplos, pegadinhas:L.pegadinhas, resumo:L.resumo})}${L.disc==="tec"&&L.pag?`\nAPOSTILA OFICIAL DO IBGE, páginas ${L.pag} (fonte oficial; em caso de conflito, vale ela): ${JSON.stringify(textoPaginas(pagsDe(L.pag), 9000))}`:""}` : "";
+  const regra = L&&L.disc==="tec" ? "Use SOMENTE as informações da AULA e da APOSTILA abaixo. Não invente regras, números, órgãos ou prazos que não estejam nelas; cite a página da apostila no fundamento." : "Use a AULA abaixo como base. Pode completar com o conhecimento padrão de gramática ou de matemática do ensino médio, sem contrariar a aula.";
+  return aiJson(`Você é professor de concurso (banca Cesgranrio, prova de Recenseador do IBGE 2027). A pessoa ERROU as questões abaixo, sobre "${G.t}" (${G.mat}). Se errou, é porque não aprendeu o ponto. Escreva um ESTUDO COMPLETO e aprofundado SÓ sobre o ponto específico que ela errou, do zero, para que ela entenda de verdade: introduza, contextualize, conceitue, fundamente e desenvolva. Linguagem simples, frases curtas, português do Brasil, sem enrolação. ${regra}
+QUESTÕES QUE ELA ERROU: ${JSON.stringify(ps)}
+Responda só com JSON: {"titulo":"o ponto exato que ela errou, em uma linha","introducao":"2 ou 3 parágrafos separados por \\n: o que é e onde aparece","contexto":"1 ou 2 parágrafos: por que esse conceito ou regra existe e para que serve","conceitos":[{"termo":"","definicao":""}],"fundamento":"o que diz a fonte oficial (com a página, quando houver)","desenvolvimento":["4 a 8 passos de como raciocinar para acertar"],"confusao":[{"questao":"a questão em poucas palavras","marcou":"","porque_parece":"por que essa alternativa engana","porque_errada":"","certa":"","porque_certa":""}],"exemplos":[{"situacao":"exemplo novo","resolucao":"passo a passo"}],"como_cai":"como a banca cobra e as pegadinhas","resumo":["4 a 6 frases para o caderno"]}
+Regras: 3 a 6 conceitos; um item em "confusao" para cada questão errada; 3 exemplos novos, do fácil ao difícil.
+${fonte}`, {semPerfil:true}); }
 function forjaHTML(){
   const G=reforcoGrupos(), n=reforcoN(), fixed=(M.erros||[]).filter(e=>e.ok&&meu(e)).length;
   return `<section class="glass pad" style="display:grid;gap:12px;background:radial-gradient(90% 70% at 100% 0%,color-mix(in srgb,var(--bad) 18%,transparent),transparent 60%),var(--glass)">
@@ -2299,11 +2330,22 @@ function openReforcoAssunto(k, voltar){
     const f=frenteIBGE(); if(f){ const st=prepSt({id:f.id}); it.forEach((x,n)=>st.resp.push({id:"rf-"+x.q.b.key+"-"+Date.now()+n, d:hj, mat:x.q.b.mat, tema:x.q.b.tema, ok:x.ok})); }
     addXP(passou?20:5); saveMain();
     F.res={it, ac, tot, passou}; F.tela="res"; draw(); }
+  const cacheIA=()=>{ const c=(M.rfEstudo||{})[k]; return c&&c.sig===rfSig(G)?c.r:null; };
+  const rfEstudoCorpo=()=>{ const r=cacheIA(); const base=`<span class="tag">Estudo completo${r?": material da aula e da apostila":""}</span>${rfBaseHTML(G)}`;
+    if(r) return `${rfIAHTML(r,G)}<button class="btn sm" style="min-height:44px;justify-self:start" data-rfa="ia-de-novo">Escrever o estudo de outro jeito</button><details class="glass pad"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:500">Material original da aula e da apostila</summary><div style="display:grid;gap:14px;margin-top:10px">${base}</div></details>`;
+    if(F.iaErro) return `<p class="note" style="margin:0">${esc(F.iaErro)} Abaixo, o estudo completo com a aula e a apostila.</p>${base}`;
+    if(aiOn()&&G.L) return `${thinking("Escrevendo um estudo completo sobre o ponto que você errou…")}<details class="glass pad"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:500">Enquanto isso: material da aula e da apostila</summary><div style="display:grid;gap:14px;margin-top:10px">${base}</div></details>`;
+    return base; };
+  const gerarIA=async(forcar)=>{ if(!aiOn()||!G.L||F.iaBusy||(!forcar&&(cacheIA()||F.iaErro))) return; F.iaBusy=true;
+    try{ const r=await rfGerar(G); if(!r||typeof r!=="object"||!(typeof r.introducao==="string"&&r.introducao.trim())||!rfArr(r.desenvolvimento).length) throw {code:"bad"}; M.rfEstudo=M.rfEstudo||{}; M.rfEstudo[k]={sig:rfSig(G), d:iso(today()), r}; const ks=Object.keys(M.rfEstudo); if(ks.length>40) delete M.rfEstudo[ks[0]]; saveMain(); }
+    catch(e){ F.iaErro=aiErr(e); }
+    F.iaBusy=false; if(FLOW===F&&F.tela==="estudo"){ const el=$("#rf-estudo"); if(el){ el.innerHTML=rfEstudoCorpo(); ligar(); } } };
+  const ligar=()=>SH.querySelectorAll("[data-rfa]").forEach(b=>b.onclick=()=>{ const a=b.dataset.rfa; if(a==="aula") return openLicao(G.L.id); if(a==="apostila") return openApostila({pags:pagsDe(G.L.pag), rotulo:G.L.pag, voltar:()=>openReforcoAssunto(k, voltar), rotuloVoltar:"Voltar para o Reforço"}); if(a==="lista") return openReforco(voltar); if(a==="de-novo") return openReforcoAssunto(k, voltar); if(a==="ia-de-novo"){ if(M.rfEstudo) delete M.rfEstudo[k]; F.iaErro=null; const el=$("#rf-estudo"); if(el){ el.innerHTML=rfEstudoCorpo(); ligar(); } gerarIA(true); } });
   const draw=()=>{ if(FLOW!==F) return; const cab=`<span class="tag">Reforço · ${esc(G.mat)}</span>`;
     if(F.tela==="estudo"){
-      sheetHTML({title:"Reforço", next:F.qs.length?`Treinar ${F.qs.length} ${F.qs.length===1?"questão":"questões"}`:G.L?"Abrir a aula":"Voltar", body:`${cab}<h2 class="q">${esc(G.t)}<small>${G.ps.length} ${G.ps.length===1?"questão errada":"questões erradas"}. Primeiro, veja onde errou. Depois, estude o ponto e treine.</small></h2>
+      sheetHTML({title:"Reforço", next:F.qs.length?`Treinar ${F.qs.length} ${F.qs.length===1?"questão":"questões"}`:G.L?"Abrir a aula":"Voltar", body:`${cab}<h2 class="q">${esc(G.t)}<small>${G.ps.length} ${G.ps.length===1?"questão errada":"questões erradas"}. Primeiro, veja onde errou. Depois, estude o ponto do zero, com calma. Por último, treine.</small></h2>
         <section style="display:grid;gap:10px"><span class="tag">O que você errou</span>${(()=>{ const card=e=>`<div class="cad-it" style="display:grid;gap:8px"><p class="pp-p" style="margin:0">${qLinhas(e.p)}</p><div class="opt wrong" style="pointer-events:none"><span class="k" aria-hidden="true" style="color:var(--bad)">✗</span><span><small style="display:block;color:var(--bad);font-size:12px;letter-spacing:.04em">SUA RESPOSTA</small>${esc(e.minha||"(sem resposta)")}</span></div><div class="opt right" style="pointer-events:none"><span class="k" aria-hidden="true" style="color:var(--ok)">✓</span><span><small style="display:block;color:var(--ok);font-size:12px;letter-spacing:.04em">CERTA</small>${esc(e.certa)}</span></div>${e.e?`<p class="muted" style="margin:0;line-height:1.55">${esc(e.e)}</p>`:""}</div>`, xs=G.ps.slice().reverse(); return xs.slice(0,2).map(card).join("")+(xs.length>2?`<details class="glass pad"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:500">Ver as outras ${xs.length-2} ${xs.length-2===1?"questão errada":"questões erradas"}</summary><div style="display:grid;gap:10px;margin-top:10px">${xs.slice(2,12).map(card).join("")}</div></details>`:""); })()}</section>
-        ${rfEstudo(G)}
+        <section id="rf-estudo" style="display:grid;gap:14px" aria-live="polite">${rfEstudoCorpo()}</section>
         ${G.L?`<div class="row wrap" style="gap:8px">${F.qs.length?`<button class="btn" style="min-height:48px" data-rfa="aula">Abrir a aula inteira</button>`:""}${G.L.pag?`<button class="btn" style="min-height:48px" data-rfa="apostila">Ler na apostila (p. ${esc(G.L.pag)})</button>`:""}</div>`:""}
         <button class="link" style="justify-self:start;min-height:44px" data-rfa="lista">Ver todos os assuntos do Reforço</button>`});
     } else if(F.tela==="treino"){
@@ -2316,7 +2358,7 @@ function openReforcoAssunto(k, voltar){
         <div class="row wrap" style="gap:8px">${R.passou?"":`<button class="btn" style="min-height:48px" data-rfa="de-novo">Estudar e treinar de novo</button>`}<button class="btn" style="min-height:48px" data-rfa="lista">Ver o Reforço</button></div>`});
     }
     SH.querySelectorAll("[data-rq]").forEach(b=>b.onclick=()=>{ const i=+b.dataset.rq, j=+b.dataset.j; F.resp[i]=j; SH.querySelectorAll(`[data-rq="${i}"]`).forEach(x=>x.setAttribute("aria-pressed", String(+x.dataset.j===j))); const q=b.closest(".tr-q"); if(q) q.classList.add("feita"); });
-    SH.querySelectorAll("[data-rfa]").forEach(b=>b.onclick=()=>{ const a=b.dataset.rfa; if(a==="aula") return openLicao(G.L.id); if(a==="apostila") return openApostila({pags:pagsDe(G.L.pag), rotulo:G.L.pag, voltar:()=>openReforcoAssunto(k, voltar), rotuloVoltar:"Voltar para o Reforço"}); if(a==="lista") return openReforco(voltar); if(a==="de-novo") return openReforcoAssunto(k, voltar); });
+    ligar(); if(F.tela==="estudo") gerarIA();
   };
   draw();
 }

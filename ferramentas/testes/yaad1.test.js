@@ -437,7 +437,7 @@ const CENARIOS = {
     ok(c, "pedir 'bate e volta' por escrito não abriu o jogo");
   },
   "Reforço: o que errei vira estudo e treino com questões novas, sem IA": async (p) => {
-    const a = await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); M.erros = [];
+    const a = await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); M.erros = []; SAMPLE = null;
       openLicao("t03"); FLOW.tela = "teste"; licao("t03").qs.forEach((q, i) => FLOW.resp[i] = (q.c + 1) % 5); FLOW.next(); closeSheet();
       M.erros.push({ proj: PID(), id: "esim-L:m02:3", d: "2026-11-27", mat: "Matemática", topic: "x", p: licao("m02").qs[3].p, minha: "", certa: "", e: "", ok: false });
       openTrilha(); const card = document.querySelector(".rf-card"); const txtCard = card ? card.textContent : "";
@@ -447,6 +447,13 @@ const CENARIOS = {
     await p.click('[data-rf="L:t03"]'); await p.waitForTimeout(60);
     const b = await p.evaluate(() => ({ errou: document.querySelectorAll("#shb .opt.wrong").length, blocos: document.querySelectorAll("#shb .tr-bloco").length, next: document.querySelector("[data-sh=next]").textContent, qs: FLOW.qs.map(q => q.b.key) }));
     const erradas = await p.evaluate(() => M.erros.filter(e => /^etr-t03-/.test(e.id)).map(e => "L:t03:" + e.id.split("-")[2]));
+    const sec = await p.evaluate(() => [...document.querySelectorAll("#rf-estudo .rf-sec h3")].map(h => h.textContent));
+    ok(sec.some(t => /Introdução/.test(t)) && sec.some(t => /Conceitos e desenvolvimento/.test(t)) && sec.some(t => /apostila oficial/.test(t)) && sec.some(t => /Exemplos resolvidos/.test(t)) && sec.some(t => /Resumo/.test(t)), "sem IA, o estudo do Reforço não veio completo: " + JSON.stringify(sec));
+    const ia = await p.evaluate(async () => { let pr = ""; SAMPLE = { limits: async () => ({}), json: async (x) => { pr = x; return { titulo: "Situação e tipo do setor", introducao: "Todo setor tem situação e tipo.\nSão coisas diferentes.", contexto: "Serve para planejar a coleta.", conceitos: [{ termo: "Situação", definicao: "urbano ou rural" }], fundamento: "Apostila, p. 35.", desenvolvimento: ["Veja a ocupação.", "Veja o tipo."], confusao: [{ questao: "tipos especiais", marcou: "todos visitados", porque_parece: "parece regra geral", porque_errada: "só com produção", certa: "só com produção", porque_certa: "p. 36" }], exemplos: [{ situacao: "Quartel com horta", resolucao: "visita" }], como_cai: "Troca situação por tipo.", resumo: ["Situação: urbano ou rural."] }; } };
+      const k = FLOW.k; openReforcoAssunto(k); await new Promise(r => setTimeout(r, 60)); const h = [...document.querySelectorAll("#rf-estudo .rf-sec h3")].map(h => h.textContent);
+      const salvo = !!(M.rfEstudo && M.rfEstudo[k]); SAMPLE = null; openReforcoAssunto(k); const offline = /Situação e tipo do setor/.test(document.querySelector("#rf-estudo").textContent);
+      return { h, salvo, offline, fonte: /APOSTILA OFICIAL DO IBGE/.test(pr) && /SOMENTE/.test(pr) && /QUESTÕES QUE ELA ERROU/.test(pr), marcou: /Você marcou/.test(document.querySelector("#rf-estudo").textContent) }; });
+    ok(ia.h.some(t => /Contexto/.test(t)) && ia.h.some(t => /Onde você se confundiu/.test(t)) && ia.h.some(t => /passo a passo/.test(t)) && ia.salvo && ia.offline && ia.fonte && ia.marcou, "com IA, o estudo completo não foi escrito, guardado ou presa à apostila: " + JSON.stringify(ia));
     ok(b.errou === 5 && b.blocos >= 1 && /Treinar 3 questões/.test(b.next) && b.qs.length === 3 && !b.qs.some(k => erradas.includes(k)), "o estudo do Reforço não mostrou o erro, a aula ou 3 questões novas: " + JSON.stringify(b));
     await p.click('[data-sh="next"]'); await p.waitForTimeout(60);
     for (const [n, c] of await p.evaluate(() => FLOW.qs.map((q, n) => [n, q.b.c]))) await p.click(`[data-rq="${n}"][data-j="${c}"]`);
