@@ -1130,3 +1130,33 @@ Ficaram de fora, de propósito:
   - quadro na Sala de estudos, que substitui a antiga Forja, feita com IA.
 - **Correção:** refazer uma aula não apaga mais os erros antigos. Só sai do Reforço a questão que ele acertar depois ou o assunto que passar no treino.
 - **Testes:** 468/468, com um cenário novo do Reforço.
+
+## 66. Reforço com estudo completo, não só questões (07/12/2026)
+- **Pedido do Renner:** "se eu errei, é porque não aprendi". O Reforço precisa ensinar o ponto do zero, com introdução, contexto, conceitos, fundamento e desenvolvimento, e não só dar uma frase curta e questões novas.
+- **Com IA:** o app escreve sozinho um estudo completo do ponto exato que foi errado, em 9 seções:
+  1. introdução;
+  2. contexto;
+  3. conceitos;
+  4. fundamento na fonte oficial, com a página;
+  5. passo a passo de como raciocinar;
+  6. onde você se confundiu, alternativa por alternativa: por que engana, por que está errada e por que a certa é certa;
+  7. 3 exemplos resolvidos;
+  8. como a banca cobra;
+  9. resumo para o caderno.
+- **Regras do estudo com IA:**
+  - nos técnicos, a IA só pode usar a aula e as páginas da apostila;
+  - o estudo fica guardado no aparelho e abre de novo sem internet;
+  - há um botão para pedir outra explicação.
+- **Sem IA ou sem internet:** o estudo completo é montado com a aula e a apostila:
+  - introdução;
+  - os blocos da aula ligados ao erro, inteiros;
+  - o texto inteiro da página da apostila;
+  - exemplos, pegadinhas e resumo.
+- **Depois do estudo:** vem o treino de 3 questões.
+- **Revisores:**
+  - segurança: a resposta da IA é conferida e cortada antes de ser guardada;
+  - "Você marcou" e "Certa" vêm do gabarito do app, não da IA;
+  - a página citada pela IA precisa ser da aula;
+  - a IA tem 60 s para responder;
+  - interface: o estudo da IA entra sem apagar o que você está lendo.
+- **Testes:** 474/474.
