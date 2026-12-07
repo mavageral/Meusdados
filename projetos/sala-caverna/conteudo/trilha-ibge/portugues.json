@@ -12,11 +12,13 @@
 },
 {
 "t": "Verbos que mais caem",
-"txt": "Assistir: no sentido de ver, pede 'a' (assistir AO jogo); no sentido de ajudar, não pede (o médico assistiu o paciente). Obedecer e desobedecer: pedem 'a' (obedecer AO supervisor). Aspirar: desejar pede 'a' (aspirar AO cargo); cheirar não pede. Preferir: preferir algo A outra coisa, sem 'mais' e sem 'do que' (prefiro o mapa AO GPS). Chegar e ir: pedem 'a' (chegou AO posto, e não 'no posto'). Namorar: sem preposição (namora o vizinho). Esquecer e lembrar: sem pronome, sem preposição (esqueci o horário); com pronome, com 'de' (esqueci-me DO horário). Pagar e perdoar: a coisa vem sem preposição e a pessoa, com 'a' (pagou a conta AO funcionário)."
+"txt": "Assistir: no sentido de ver, pede 'a' (assistir AO jogo); no sentido de ajudar, não pede (o médico assistiu o paciente). Obedecer e desobedecer: pedem 'a' (obedecer AO supervisor). Aspirar: desejar pede 'a' (aspirar AO cargo); cheirar não pede. Preferir: preferir algo A outra coisa, sem 'mais' e sem 'do que' (prefiro o mapa AO GPS). Chegar e ir: pedem 'a' (chegou AO posto, e não 'no posto'). Namorar: sem preposição (namora o vizinho). Esquecer e lembrar: sem pronome, sem preposição (esqueci o horário); com pronome, com 'de' (esqueci-me DO horário). Pagar e perdoar: a coisa vem sem preposição e a pessoa, com 'a' (pagou a conta AO funcionário).",
+"visual": "regencia"
 },
 {
 "t": "Regência nominal",
-"txt": "Nomes também pedem preposição: acessível A, favorável A, obediente A, apto A ou PARA, residente EM, situado EM, contrário A, alheio A. Ex.: 'O questionário é acessível a todos.'"
+"txt": "Nomes também pedem preposição: acessível A, favorável A, obediente A, apto A ou PARA, residente EM, situado EM, contrário A, alheio A. Ex.: 'O questionário é acessível a todos.'",
+"visual": "regencia:nom"
 },
 {
 "t": "Crase",
@@ -129,7 +131,8 @@
 "blocos": [
 {
 "t": "Concordância verbal: a regra",
-"txt": "O verbo concorda com o sujeito em número e pessoa: 'Os recenseadores chegaram'. Ache o sujeito perguntando 'quem?' ou 'o que?' ao verbo, mesmo quando ele vem depois: 'Chegaram os questionários novos' (o que chegou? os questionários)."
+"txt": "O verbo concorda com o sujeito em número e pessoa: 'Os recenseadores chegaram'. Ache o sujeito perguntando 'quem?' ou 'o que?' ao verbo, mesmo quando ele vem depois: 'Chegaram os questionários novos' (o que chegou? os questionários).",
+"visual": "concordancia"
 },
 {
 "t": "Sujeito composto",
@@ -145,7 +148,8 @@
 },
 {
 "t": "Concordância nominal",
-"txt": "O adjetivo concorda com o substantivo: 'documentos anexos', 'apostila anexa'. 'Obrigado' concorda com quem fala: ela diz 'obrigada'; elas, 'obrigadas'. 'Meio' advérbio (= um pouco) não varia: 'meio preocupada'; 'meio' numeral (= metade) varia: 'meia xícara', 'meio-dia e meia'. 'Bastante' varia quando é adjetivo ('bastantes questões') e não varia quando é advérbio ('estudou bastante'). 'Menos' nunca varia."
+"txt": "O adjetivo concorda com o substantivo: 'documentos anexos', 'apostila anexa'. 'Obrigado' concorda com quem fala: ela diz 'obrigada'; elas, 'obrigadas'. 'Meio' advérbio (= um pouco) não varia: 'meio preocupada'; 'meio' numeral (= metade) varia: 'meia xícara', 'meio-dia e meia'. 'Bastante' varia quando é adjetivo ('bastantes questões') e não varia quando é advérbio ('estudou bastante'). 'Menos' nunca varia.",
+"visual": "concordancia:erro"
 }
 ],
 "exemplos": [
@@ -247,11 +251,13 @@
 "blocos": [
 {
 "t": "Pessoais retos e oblíquos",
-"txt": "Retos são sujeito: eu, tu, ele, nós, vós, eles. Oblíquos são complemento: me, te, se, o, a, lhe, nos, vos, os, as, lhes, mim, ti, si, comigo. Se a palavra é sujeito de um verbo no infinitivo, use o reto: 'Isto é para EU resolver' (eu resolvo). Depois de preposição sem verbo, use o oblíquo: 'Isto é para MIM', 'entre MIM e você'."
+"txt": "Retos são sujeito: eu, tu, ele, nós, vós, eles. Oblíquos são complemento: me, te, se, o, a, lhe, nos, vos, os, as, lhes, mim, ti, si, comigo. Se a palavra é sujeito de um verbo no infinitivo, use o reto: 'Isto é para EU resolver' (eu resolvo). Depois de preposição sem verbo, use o oblíquo: 'Isto é para MIM', 'entre MIM e você'.",
+"visual": "pronomes"
 },
 {
 "t": "O, a, lhe",
-"txt": "'O' e 'a' substituem objeto direto (sem preposição): 'Vi o produtor' → 'Vi-o'. 'Lhe' substitui objeto indireto (com 'a'): 'Entreguei ao produtor' → 'Entreguei-lhe'. 'Lhe' também pode ter valor de posse: 'A brisa tocava-lhe o rosto' = tocava o seu rosto."
+"txt": "'O' e 'a' substituem objeto direto (sem preposição): 'Vi o produtor' → 'Vi-o'. 'Lhe' substitui objeto indireto (com 'a'): 'Entreguei ao produtor' → 'Entreguei-lhe'. 'Lhe' também pode ter valor de posse: 'A brisa tocava-lhe o rosto' = tocava o seu rosto.",
+"visual": "pronomes:tro"
 },
 {
 "t": "Demonstrativos",
@@ -263,7 +269,8 @@
 },
 {
 "t": "Colocação do pronome oblíquo",
-"txt": "Próclise (antes do verbo) é obrigatória com palavra que atrai: não, nunca, ninguém, que, quem, já, sempre, também: 'Não ME disseram'. Na norma-padrão, não se começa frase com pronome oblíquo: 'Disseram-me o endereço', e não 'Me disseram'. Futuro do presente e do pretérito no início da frase, sem palavra atrativa, pedem mesóclise: 'Dir-me-ia o endereço', 'Entregar-lhe-ei o mapa'. Nunca se põe o pronome depois do futuro ('Entregarei-lhe' está errado)."
+"txt": "Próclise (antes do verbo) é obrigatória com palavra que atrai: não, nunca, ninguém, que, quem, já, sempre, também: 'Não ME disseram'. Na norma-padrão, não se começa frase com pronome oblíquo: 'Disseram-me o endereço', e não 'Me disseram'. Futuro do presente e do pretérito no início da frase, sem palavra atrativa, pedem mesóclise: 'Dir-me-ia o endereço', 'Entregar-lhe-ei o mapa'. Nunca se põe o pronome depois do futuro ('Entregarei-lhe' está errado).",
+"visual": "pronomes:col"
 },
 {
 "t": "Possessivos e o 'lhe' com valor de posse",
@@ -508,7 +515,8 @@
 "blocos": [
 {
 "t": "Regulares e irregulares",
-"txt": "Regulares seguem o modelo da conjugação sem mudar o radical: cantar (canto, cantei), vender, partir. Irregulares mudam o radical: fazer (fiz, fez), trazer (trouxe), pôr (pus, pôs), ver (vi, viu), vir (vim, veio), ter (tive), querer (quis), saber (soube)."
+"txt": "Regulares seguem o modelo da conjugação sem mudar o radical: cantar (canto, cantei), vender, partir. Irregulares mudam o radical: fazer (fiz, fez), trazer (trouxe), pôr (pus, pôs), ver (vi, viu), vir (vim, veio), ter (tive), querer (quis), saber (soube).",
+"visual": "verbos"
 },
 {
 "t": "Formas que mais confundem",
@@ -520,7 +528,8 @@
 },
 {
 "t": "Passar da ativa para a passiva",
-"txt": "O objeto direto vira sujeito; o sujeito vira agente da passiva (com 'por'); o verbo 'ser' fica no MESMO tempo do verbo da ativa, e o principal vai para o particípio. 'O recenseador visitará os estabelecimentos' (futuro) → 'Os estabelecimentos serão visitados pelo recenseador'."
+"txt": "O objeto direto vira sujeito; o sujeito vira agente da passiva (com 'por'); o verbo 'ser' fica no MESMO tempo do verbo da ativa, e o principal vai para o particípio. 'O recenseador visitará os estabelecimentos' (futuro) → 'Os estabelecimentos serão visitados pelo recenseador'.",
+"visual": "verbos:voz"
 },
 {
 "t": "Tempos verbais e correlação",
@@ -636,7 +645,8 @@
 "blocos": [
 {
 "t": "A regra de ouro da vírgula",
-"txt": "NUNCA separe com vírgula o sujeito do verbo, nem o verbo do seu complemento. Errado: 'O recenseador, visitou o sítio'. Errado: 'O supervisor explicou, as regras'. Errado: 'O recenseador, a supervisora e o motorista, chegaram juntos'."
+"txt": "NUNCA separe com vírgula o sujeito do verbo, nem o verbo do seu complemento. Errado: 'O recenseador, visitou o sítio'. Errado: 'O supervisor explicou, as regras'. Errado: 'O recenseador, a supervisora e o motorista, chegaram juntos'.",
+"visual": "pontuacao:ouro"
 },
 {
 "t": "Onde a vírgula é usada",
@@ -669,7 +679,8 @@
 "Os produtores que venderam a safra receberam"
 ]
 ]
-}
+},
+"visual": "pontuacao:exp"
 },
 {
 "t": "Outros sinais",
@@ -790,11 +801,13 @@
 },
 {
 "t": "Ordenar frases",
-"txt": "1) Ache a frase que apresenta o tema sem retomar nada. 2) Siga as pistas: quem retoma o quê? 3) Termine com a frase de conclusão (assim, portanto, por isso). 4) Leia a ordem escolhida em voz baixa e veja se faz sentido."
+"txt": "1) Ache a frase que apresenta o tema sem retomar nada. 2) Siga as pistas: quem retoma o quê? 3) Termine com a frase de conclusão (assim, portanto, por isso). 4) Leia a ordem escolhida em voz baixa e veja se faz sentido.",
+"visual": "sequencia"
 },
 {
 "t": "Escolher o conectivo",
-"txt": "Veja a relação entre as duas partes. Ideias contrárias: oposição (no entanto). Uma é consequência da outra: conclusão (por isso). Uma soma informação: adição (além disso)."
+"txt": "Veja a relação entre as duas partes. Ideias contrárias: oposição (no entanto). Uma é consequência da outra: conclusão (por isso). Uma soma informação: adição (além disso).",
+"visual": "sequencia:con"
 },
 {
 "t": "Reescrita: trocar, reorganizar e adequar",
@@ -982,7 +995,8 @@
 },
 {
 "t": "Letras que confundem",
-"txt": "X depois de ditongo e de 'en': caixa, peixe, enxada, enxame (exceções: encher e derivados, como enchente; e palavras de radical com ch, como encharcar, de charco). G nos substantivos em -agem: viagem, garagem (o verbo é com j: que eles viajem). S nos adjetivos de origem e títulos: português, francesa, princesa. Z nos substantivos abstratos derivados de adjetivos: rapidez (rápido), beleza (belo). Palavras sempre cobradas: exceção, privilégio, beneficente, mortadela, asterisco."
+"txt": "X depois de ditongo e de 'en': caixa, peixe, enxada, enxame (exceções: encher e derivados, como enchente; e palavras de radical com ch, como encharcar, de charco). G nos substantivos em -agem: viagem, garagem (o verbo é com j: que eles viajem). S nos adjetivos de origem e títulos: português, francesa, princesa. Z nos substantivos abstratos derivados de adjetivos: rapidez (rápido), beleza (belo). Palavras sempre cobradas: exceção, privilégio, beneficente, mortadela, asterisco.",
+"visual": "ortografia"
 },
 {
 "t": "Outros pares",
@@ -1091,7 +1105,8 @@
 "blocos": [
 {
 "t": "Sílaba tônica",
-"txt": "Oxítona: tônica na última (café). Paroxítona: na penúltima (fácil). Proparoxítona: na antepenúltima (lâmpada)."
+"txt": "Oxítona: tônica na última (café). Paroxítona: na penúltima (fácil). Proparoxítona: na antepenúltima (lâmpada).",
+"visual": "acento"
 },
 {
 "t": "Regras básicas",
@@ -1204,15 +1219,18 @@
 "blocos": [
 {
 "t": "Sinônimos e antônimos",
-"txt": "Sinônimos têm sentido parecido NO CONTEXTO: 'zelar pela confidencialidade' = cuidar. Antônimos têm sentido oposto: escasso x abundante. Na prova, sempre teste a troca dentro da frase."
+"txt": "Sinônimos têm sentido parecido NO CONTEXTO: 'zelar pela confidencialidade' = cuidar. Antônimos têm sentido oposto: escasso x abundante. Na prova, sempre teste a troca dentro da frase.",
+"visual": "sentidos"
 },
 {
 "t": "Homônimos",
-"txt": "Mesma pronúncia ou mesma escrita, sentidos diferentes. Homófonos (mesmo som, escrita diferente): censo (contagem) x senso (juízo, 'bom senso'); sessão (reunião) x seção (divisão, departamento) x cessão (ato de ceder); concerto (apresentação musical) x conserto (reparo); cela (cômodo de prisão) x sela (arreio do cavalo); acender (pôr fogo) x ascender (subir); caçar (animais) x cassar (anular). Homógrafos (mesma escrita, som diferente): colher (verbo) x colher (talher). Perfeitos (mesma escrita e som): são (sadio), são (verbo ser), são (santo)."
+"txt": "Mesma pronúncia ou mesma escrita, sentidos diferentes. Homófonos (mesmo som, escrita diferente): censo (contagem) x senso (juízo, 'bom senso'); sessão (reunião) x seção (divisão, departamento) x cessão (ato de ceder); concerto (apresentação musical) x conserto (reparo); cela (cômodo de prisão) x sela (arreio do cavalo); acender (pôr fogo) x ascender (subir); caçar (animais) x cassar (anular). Homógrafos (mesma escrita, som diferente): colher (verbo) x colher (talher). Perfeitos (mesma escrita e som): são (sadio), são (verbo ser), são (santo).",
+"visual": "sentidos:hom"
 },
 {
 "t": "Parônimos",
-"txt": "Palavras parecidas, mas diferentes: comprimento (medida) x cumprimento (saudação); descrição (descrever) x discrição (reserva); ratificar (confirmar) x retificar (corrigir); emigrar (sair do país) x imigrar (entrar); eminente (importante) x iminente (prestes a acontecer); tráfego (trânsito) x tráfico (comércio ilegal)."
+"txt": "Palavras parecidas, mas diferentes: comprimento (medida) x cumprimento (saudação); descrição (descrever) x discrição (reserva); ratificar (confirmar) x retificar (corrigir); emigrar (sair do país) x imigrar (entrar); eminente (importante) x iminente (prestes a acontecer); tráfego (trânsito) x tráfico (comércio ilegal).",
+"visual": "sentidos:par"
 },
 {
 "t": "Sentido no contexto",
@@ -1356,7 +1374,8 @@
 },
 {
 "t": "Texto para treino",
-"txt": "Às cinco da manhã, Dona Lurdes já está no curral. Ela tira o leite das quatro vacas, separa uma parte para os netos e leva o restante à cooperativa da vila, a três quilômetros dali. Com o dinheiro, compra o que a horta não dá: sal, óleo, café. Quando o recenseador chegou, ela desconfiou: 'Mais um que vem perguntar e some', disse. Ele explicou que as respostas eram sigilosas e que os números ajudariam a decidir onde abrir estradas e postos de saúde. Dona Lurdes pensou um pouco, chamou o rapaz para o café e respondeu a todas as perguntas. No fim, pediu só uma coisa: 'Volta para contar o que vocês descobriram.' (Texto escrito para este treino.)"
+"txt": "Às cinco da manhã, Dona Lurdes já está no curral. Ela tira o leite das quatro vacas, separa uma parte para os netos e leva o restante à cooperativa da vila, a três quilômetros dali. Com o dinheiro, compra o que a horta não dá: sal, óleo, café. Quando o recenseador chegou, ela desconfiou: 'Mais um que vem perguntar e some', disse. Ele explicou que as respostas eram sigilosas e que os números ajudariam a decidir onde abrir estradas e postos de saúde. Dona Lurdes pensou um pouco, chamou o rapaz para o café e respondeu a todas as perguntas. No fim, pediu só uma coisa: 'Volta para contar o que vocês descobriram.' (Texto escrito para este treino.)",
+"visual": "compreensao"
 },
 {
 "t": "Ler manuais, instruções e avisos",
