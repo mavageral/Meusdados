@@ -1110,3 +1110,23 @@ Ficaram de fora, de propósito:
 - **Português:** de 145 para 165 questões. Nenhum subtema fica com só 1 questão, e há 7 blocos novos de teoria.
 - **App:** o validador aceita 5, 10, 15 ou 20 questões por aula; cada tentativa usa a rodada seguinte de 5.
 - **Detalhes:** adendo em `docs/iad1/ANALISE_DE_PROFUNDIDADE.md`.
+
+## 65. Reforço: tudo o que errei vira estudo e treino (07/12/2026)
+- **Pedido do Renner:** uma tela própria, chamada Reforço, com tudo o que ele errou em aulas, revisões, simulados, provas e treinos. A tela mostra a questão errada, dá o estudo daquele ponto e treina até ele não errar mais.
+- **Telas (sem IA, funciona offline):**
+  - **Lista:** os assuntos com erros, do que tem mais erros para o que tem menos.
+  - **Estudo de cada assunto:**
+    - as questões erradas, com o que ele marcou (✗), a resposta certa (✓) e a explicação;
+    - os 2 blocos da aula mais ligados ao erro;
+    - mais exemplos, as pegadinhas do assunto e o trecho da apostila com a página.
+  - **Treino:** 3 questões do banco que ele ainda não errou, sobre o mesmo ponto. Acertando 2 de 3, o assunto sai do Reforço. Se errar, as questões erradas entram no Reforço e o próximo treino traz questões diferentes.
+- **Ligação dos erros com as aulas:**
+  - aula, revisão, simulado, frases e jogo já trazem a aula do erro;
+  - os erros das provas reais são ligados à aula pelas palavras da questão.
+- **Entradas:**
+  - cartão no Curso da prova;
+  - botão na fileira do curso;
+  - atalho no resultado da aula;
+  - quadro na Sala de estudos, que substitui a antiga Forja, feita com IA.
+- **Correção:** refazer uma aula não apaga mais os erros antigos. Só sai do Reforço a questão que ele acertar depois ou o assunto que passar no treino.
+- **Testes:** 468/468, com um cenário novo do Reforço.
