@@ -1236,3 +1236,21 @@ Ficaram de fora, de propósito:
   - "prever antes de ver" na vírgula e na concordância;
   - ouvir a sílaba forte na acentuação.
 - **Validação:** bateria completa em 375 e 390 px com dois cenários novos (contas da Matemática e fluxos do Português); revisor de interface em 375 e 1280 px.
+
+## 69. Laboratórios: nova análise de coerência e de percepção do estudante (07/12/2026)
+- **Pedido do Renner:** nova análise da coerência e da precisão do conteúdo e da percepção do estudante (introdutória, conceitual, visual e interpretativa), com pontos positivos e possíveis melhorias, sem inventar.
+- **Coerência (aula × laboratório):**
+  - ortografia (p08): a aula ensina S ou Z (-ês, -esa × -ez, -eza); nova aba "S ou Z" com 3 regras e 5 questões;
+  - conectivos (p07): a aula cita a adição ("além disso"); nova questão de adição;
+  - concordância (p02): a aula ensina "meio" e "obrigado"; duas frases novas na caça ao erro (9 no total);
+  - interpretação (p11): as explicações agora usam os 4 motivos da aula (extrapola, reduz, contradiz, generaliza sem apoio); nova questão sobre a quem o pronome "Ele" se refere.
+- **Leitura no celular (revisor de interface):**
+  - nenhum texto abaixo de 12 px nos laboratórios; desenhos com 13 a 15 px;
+  - rótulos da reta numérica não são mais cortados nas bordas;
+  - porcentagem com legenda escrita;
+  - espaço da vírgula visível;
+  - com "menos movimento", os passos só andam com ▶;
+  - regra de três: o enunciado fica acima do quadro, e os botões de passo só aparecem depois da escolha;
+  - interpretação: a frase que prova ou não apoia vem citada no próprio retorno (antes dizia "frase destacada", que ficava fora da tela).
+- **Possíveis melhorias que dependem do Renner:** texto de instrução para interpretar (deve × pode, condição); laboratório de crase; erros da prática no Reforço; "prever antes de ver" na vírgula e na concordância; índice nas aulas com 3 a 5 laboratórios.
+- **Validação:** bateria completa 544/544 em 375 e 390 px (com as novas questões conferidas); revisor de interface em 375 e 1280 px.

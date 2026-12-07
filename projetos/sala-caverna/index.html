@@ -151,7 +151,7 @@ h1,h2,h3,p{margin:0}
 @keyframes up{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
 .sheet[hidden]{display:none!important}
 .sh-top{display:flex;align-items:center;gap:10px;max-width:760px;width:100%;margin:0 auto}
-.sh-body{overflow-y:auto;overscroll-behavior:contain;max-width:760px;width:100%;margin:0 auto;padding:18px 0 28px;display:grid;align-content:start;gap:18px}
+.sh-body{overflow-y:auto;overscroll-behavior:contain;max-width:760px;width:100%;margin:0 auto;padding:18px 0 96px;display:grid;align-content:start;gap:18px}
 .sh-foot{margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px)));background:#000;border-radius:28px 28px 0 0;padding:16px max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 16px) max(16px,env(safe-area-inset-left,0px));border-top:1px solid var(--edge)}
 .sh-foot .in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:12px}
 .dots{display:flex;gap:6px;align-items:center}
@@ -609,7 +609,7 @@ a.item{text-decoration:none;color:inherit}
   margin:16px 0 0;padding:16px;border-radius:var(--r);border:1px solid var(--vx-ln);background:linear-gradient(180deg,var(--vx-sf2),var(--vx-sf));box-shadow:inset 0 1px 0 rgb(255 255 255 / .06),0 22px 44px -30px rgb(0 0 0 / .9);display:grid;gap:14px;min-width:0;color:var(--text)}
 .vx>*{min-width:0}
 .vx-h{display:grid;gap:4px}
-.vx-eb{font:500 11px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.vx-eb{font:500 12px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .vx-h h4{margin:0;font-size:18px;font-weight:600;letter-spacing:-.01em;line-height:1.25}
 .vx-h p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
 .vx-palco{position:relative;border-radius:16px;border:1px solid var(--vx-ln);padding:14px 10px;display:grid;gap:12px;
@@ -635,6 +635,7 @@ a.item{text-decoration:none;color:inherit}
 .vx-det>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:500;color:var(--text)}
 .vx-det[open]>summary{margin-bottom:8px}
 .vx-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media (max-width:560px){.vx-form{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .vx-form label{display:grid;gap:4px;font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);min-width:0}
 .vx-form input,.vx-form select,.vx-in{min-height:44px;width:100%;min-width:0;padding:0 10px;border-radius:12px;border:1px solid var(--edge-2);background:var(--bg-2);font:500 16px var(--mono);color:var(--text);text-transform:none;letter-spacing:0}
 .vx-eq{font:500 clamp(22px,6.4vw,30px)/1.25 var(--mono);text-align:center;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
@@ -650,7 +651,7 @@ a.item{text-decoration:none;color:inherit}
 .vx-frase.aberta{gap:14px 12px}
 .vx-w{display:inline-grid;justify-items:center;gap:6px;min-height:44px;min-width:44px;padding:6px 6px 5px;border-radius:12px;border:1px solid transparent;background:none;--k:var(--muted)}
 .vx-w .pal{font-size:clamp(21px,5.6vw,27px);font-weight:500;line-height:1.15;padding-bottom:3px;border-bottom:3px solid color-mix(in srgb,var(--text) 18%,transparent)}
-.vx-w .cl{font:600 11px/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--k);min-height:11px;visibility:hidden}
+.vx-w .cl{font:600 12px/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--k);min-height:12px;visibility:hidden}
 .vx-w.ver .cl{visibility:visible}.vx-w.ver .pal{border-bottom-color:var(--k)}
 .vx-w.sel{border-color:var(--vx-at);background:color-mix(in srgb,var(--vx-at) 12%,transparent)}
 .vx-w.lig{border:1px dashed var(--vx-con)}
@@ -658,7 +659,7 @@ a.item{text-decoration:none;color:inherit}
 .vx-frase.filtro .vx-w.fil{border-color:var(--k)}
 .vx-pt{font-size:clamp(21px,5.6vw,27px);line-height:1.15;padding-top:6px;margin-left:-2px}
 .vx-cls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-.vx-cls h5{grid-column:1/-1;margin:6px 0 0;font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.vx-cls h5{grid-column:1/-1;margin:6px 0 0;font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .vx-c{display:grid;gap:2px;justify-items:start;text-align:left;min-height:48px;padding:6px 10px;border-radius:12px;border:1px solid var(--edge);border-left:4px solid var(--k);background:var(--glass);font-size:14px;font-weight:500}
 .vx-c small{font:500 12px var(--mono);color:var(--muted)}
 .vx-c[aria-pressed="true"]{background:color-mix(in srgb,var(--k) 18%,transparent);border-color:var(--k)}
@@ -716,7 +717,7 @@ a.item{text-decoration:none;color:inherit}
 .vx-deg{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:4px;height:calc(58px + (6 - var(--k)) * 15px);min-width:0;padding:8px 0 6px;border-radius:10px 10px 4px 4px;
   border:1px solid color-mix(in srgb,var(--vx-con) 34%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--vx-con) 24%,var(--bg-2)),color-mix(in srgb,var(--vx-con) 6%,var(--bg-2)));box-shadow:inset 0 3px 0 color-mix(in srgb,var(--vx-con) 46%,transparent);
   font:600 clamp(11px,3.3vw,14px)/1 var(--mono);transition:background .25s,box-shadow .25s,transform .25s}
-.vx-deg small{font:600 11px/1 var(--mono);letter-spacing:.02em;text-transform:uppercase;color:var(--muted);min-height:11px}
+.vx-deg small{font:600 12px/1 var(--mono);letter-spacing:.02em;text-transform:uppercase;color:var(--muted);min-height:12px}
 .vx-deg.de{border:2px solid var(--vx-con)}
 .vx-deg.de small{color:var(--vx-con)}
 .vx-deg.para{border:2px dashed var(--vx-at)}
@@ -747,7 +748,7 @@ a.item{text-decoration:none;color:inherit}
 .vx-no.at{border-color:var(--vx-at);box-shadow:0 0 0 3px color-mix(in srgb,var(--vx-at) 45%,transparent)}
 .vx-seta{display:grid;justify-items:center;gap:2px;font:600 12px var(--mono);color:var(--vx-at);min-width:0;white-space:nowrap}
 .vx-seta i{display:block;width:100%;height:2px;background:linear-gradient(90deg,transparent,var(--vx-at))}
-.vx-seta small{color:var(--muted);font-weight:500;font-size:11px}
+.vx-seta small{color:var(--muted);font-weight:500;font-size:12px}
 .vx-dial{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center}
 .vx-dial svg{width:120px;height:120px}
 .vx-dial .aro{fill:color-mix(in srgb,var(--bg) 60%,transparent);stroke:var(--edge-2);stroke-width:2}
@@ -761,8 +762,8 @@ a.item{text-decoration:none;color:inherit}
 .vx-stp>span{font-size:13px;color:var(--muted);line-height:1.25}
 .vx-stp output{font:600 17px var(--mono);text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap}
 .vx-stp .vx-b{padding:0;font-size:20px}
-.vx-ctx{margin:0}
-.vx-lb{margin:0;font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.vx [hidden]{display:none!important}.vx-ctx{margin:0}.vx-hops:empty{display:none}.vx-r3q{font-weight:500}
+.vx-lb{margin:0;font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .vx svg text{font-family:var(--mono)}
 .vx-reta,.vx-dots,.vx-gr,.vx-barra,.vx-regua,.vx-ch,.vx-map{display:block;width:100%;height:auto}
 .vx svg text[text-anchor=end]{text-anchor:end}.vx svg text[text-anchor=start]{text-anchor:start}
@@ -775,10 +776,10 @@ a.item{text-decoration:none;color:inherit}
 .vx-reta text,.vx-dots text,.vx-gr text,.vx-barra text,.vx-regua text,.vx-ch text,.vx-map text,.vx-geo text{text-anchor:middle;font-size:13px;fill:var(--text)}
 .vx-reta .ln{stroke:var(--text);stroke-width:2}.vx-reta .ln-p{fill:var(--text)}
 .vx-reta .tk{stroke:var(--muted);stroke-width:1.5}.vx-reta .tk.z{stroke:var(--text);stroke-width:2.5}
-.vx-reta .nr{fill:var(--muted);font-size:12px}.vx-reta .nr.z{fill:var(--text);font-weight:600}
+.vx-reta .nr{fill:var(--muted);font-size:14px}.vx-reta .nr.z{fill:var(--text);font-weight:600}
 .vx-reta .hop{fill:none;stroke:var(--vx-at);stroke-width:2}.vx-reta .hop-p{fill:var(--vx-at)}.vx-reta .hl{fill:var(--vx-at);font-weight:600;font-size:14px}
 .vx-reta .pa{fill:var(--vx-con)}.vx-reta .pr{fill:var(--ok)}.vx-reta .po{fill:none;stroke:var(--muted);stroke-width:2;stroke-dasharray:3 2}
-.vx-reta .la{fill:var(--vx-con);font-size:12px}.vx-reta .lr{fill:var(--ok);font-size:12px;font-weight:600}.vx-reta .lo{fill:var(--muted);font-size:12px}
+.vx-reta .la{fill:var(--vx-con);font-size:14px}.vx-reta .lr{fill:var(--ok);font-size:14px;font-weight:600}.vx-reta .lo{fill:var(--muted);font-size:14px}
 .vx-pad{list-style:none;margin:0;padding:0;display:grid;gap:4px;font:500 clamp(16px,4.6vw,19px) var(--mono);font-variant-numeric:tabular-nums}
 .vx-pad li{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:6px 10px;border-radius:10px;background:var(--glass)}
 .vx-pad li.neg b{color:var(--ok)}.vx-pad li.cur{outline:1px solid var(--vx-at)}
@@ -816,7 +817,7 @@ a.item{text-decoration:none;color:inherit}
 .vx-gr .guia{stroke:var(--vx-at);stroke-width:1.5;stroke-dasharray:4 3}.vx-gr .tl{fill:var(--muted);font-size:13.5px}
 .vx-barra .sg.s0{fill:var(--a-grad-1)}.vx-barra .sg.s1{fill:var(--a-tech-1)}.vx-barra .sg.s2{fill:var(--a-biblia-1)}
 .vx-barra .tq{stroke:var(--bg-2);stroke-width:1.5}.vx-barra .vl{fill:var(--on-light);font-size:13px;font-weight:600}
-.vx-barra .um{fill:none;stroke:var(--vx-at);stroke-width:2.5}.vx-barra .um-t{fill:var(--vx-at);text-anchor:start;font-weight:600}.vx-barra .tt{fill:var(--muted);font-size:12px}
+.vx-barra .um{fill:none;stroke:var(--vx-at);stroke-width:2.5}.vx-barra .um-t{fill:var(--vx-at);text-anchor:start;font-weight:600}.vx-barra .tt{fill:var(--muted);font-size:13.5px}
 .vx-q3{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr) 24px;gap:8px;align-items:start;max-width:420px;margin:0 auto;width:100%}
 .vx-q3c{display:grid;gap:6px;text-align:center;min-width:0}
 .vx-q3c b{font:500 12px/1.3 var(--mono);color:var(--muted)}
@@ -824,7 +825,7 @@ a.item{text-decoration:none;color:inherit}
 .vx-q3c .vx-x3{color:var(--vx-at);border:1.5px dashed var(--vx-at)}
 .vx-seta3{width:20px;height:64px;align-self:end;margin-bottom:14px}.vx-seta3 svg{width:20px;height:64px;display:block}.vx-seta3 line{stroke:var(--vx-con);stroke-width:3}.vx-seta3 polygon{fill:var(--vx-con)}
 .vx-cem{display:block;width:100%;max-width:300px;height:auto;margin:0 auto}
-.vx-cem .cel{fill:transparent;stroke:var(--edge-2)}.vx-cem .on{fill:var(--vx-con)}.vx-cem .rm{fill:color-mix(in srgb,var(--bad) 22%,transparent);stroke:var(--bad);stroke-dasharray:2 2}.vx-cem .ad{fill:var(--vx-at)}
+.vx-cem .cel{fill:transparent;stroke:var(--faint)}.vx-pcl{margin-top:10px}.vx-cem .on{fill:var(--vx-con)}.vx-cem .rm{fill:color-mix(in srgb,var(--muted) 22%,transparent);stroke:var(--muted);stroke-dasharray:2 2}.vx-cem .ad{fill:var(--vx-at)}
 .vx-figs .vx-b{flex:1 1 auto;font-size:13px;padding:0 10px}
 .vx-geo{display:block;width:100%;height:auto;max-height:340px}
 .vx-geo .gd{stroke:color-mix(in srgb,var(--vx-con) 22%,transparent);stroke-width:1}
@@ -837,19 +838,19 @@ a.item{text-decoration:none;color:inherit}
 .vx-geo .cubo.cam polygon{stroke:var(--vx-at)}.vx-geo .cubo.cam .f1{fill:color-mix(in srgb,var(--vx-at) 40%,var(--bg-2))}.vx-geo .cubo.cam .f2{fill:color-mix(in srgb,var(--vx-at) 58%,var(--bg-2))}
 .vx-graf{gap:8px}
 .vx-gt{margin:0;font-weight:600;font-size:15px}.vx-gf{margin:0;color:var(--muted);font-size:13px}
-.vx-ptag{display:inline-block;margin-right:6px;padding:0 6px;border-radius:6px;border:1px solid var(--vx-at);color:var(--vx-at);font:600 11px/1.6 var(--mono);text-transform:uppercase;letter-spacing:.06em}
+.vx-ptag{display:inline-block;margin-right:6px;padding:0 6px;border-radius:6px;border:1px solid var(--vx-at);color:var(--vx-at);font:600 12px/1.6 var(--mono);text-transform:uppercase;letter-spacing:.06em}
 .vx-ch .ax{stroke:var(--muted);stroke-width:1.5}.vx-ch .gd{stroke:var(--edge)}.vx-ch .tx{fill:var(--muted);font-size:12px}.vx-ch .ty{fill:var(--muted);font-size:12px;text-anchor:end}
 .vx-ch .br{fill:var(--vx-con)}.vx-ch .vl{font-size:12px;font-weight:600}.vx-ch .li{fill:none;stroke:var(--vx-con);stroke-width:2.5}.vx-ch .lp{fill:var(--vx-con);stroke:var(--bg);stroke-width:2}
 .vx-ch .fat{stroke:var(--bg-2);stroke-width:2}.vx-ch .fl{fill:var(--on-light);font-size:13px;font-weight:600}.vx-ch .lg{text-anchor:start;font-size:13px}.vx-ch .parte{fill:var(--vx-at);font-size:12px;font-weight:600}
 .vx-mform .vx-in{width:min(150px,100%)}.vx-mform .vx-lab{flex:1 1 120px}
 .vx-regua .rg{fill:none;stroke:var(--text);stroke-width:1.5}.vx-regua .rg2{fill:color-mix(in srgb,var(--text) 70%,transparent)}.vx-regua .tk{stroke:var(--text)}
-.vx-regua .t1{font-size:12px}.vx-regua .t2{fill:var(--vx-con);font-size:12px}.vx-regua .med{fill:var(--vx-at)}.vx-regua .t3{fill:var(--vx-at);font-weight:600}
+.vx-regua .t1{font-size:13.5px}.vx-regua .t2{fill:var(--vx-con);font-size:13.5px}.vx-regua .med{fill:var(--vx-at)}.vx-regua .t3{fill:var(--vx-at);font-weight:600;font-size:14px}
 .vx-map .gd{stroke:color-mix(in srgb,var(--vx-con) 14%,transparent)}
 .vx-map .rio{fill:none;stroke:var(--a-tech-1);stroke-width:5;opacity:.75;stroke-linecap:round}
 .vx-map .rua{fill:none;stroke:color-mix(in srgb,var(--muted) 60%,transparent);stroke-width:7;stroke-linecap:round}
 .vx-map .rl{fill:var(--muted);font-style:italic}
 .vx-map .rosa circle{fill:color-mix(in srgb,var(--bg) 70%,transparent);stroke:var(--edge-2)}.vx-map .rosa polygon{fill:var(--vx-con)}.vx-map .rosa .rs2{fill:var(--muted)}
-.vx-map .rosa text{font-weight:600;font-size:14px}.vx-map .rosa .col{font-size:13px;font-weight:500;fill:var(--muted)}
+.vx-map text{font-size:15px}.vx-map .rosa text{font-weight:600;font-size:15px}.vx-map .rosa .col{font-size:15px;font-weight:500;fill:var(--muted)}
 .vx-map .rota{fill:none;stroke:var(--vx-at);stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
 .vx-map .lu{fill:var(--text);stroke:var(--bg);stroke-width:2}.vx-map .lu.de{fill:var(--vx-con)}.vx-map .lu.para{fill:var(--vx-at)}
 .vx-map .ln{font-weight:600;paint-order:stroke;stroke:var(--bg-2);stroke-width:4px;stroke-linejoin:round}.vx-map .ln.de{fill:var(--vx-con)}.vx-map .ln.para{fill:var(--vx-at)}
@@ -857,7 +858,7 @@ a.item{text-decoration:none;color:inherit}
 .vx-esq-n{padding:4px 10px;border-radius:999px;border:1px solid var(--edge-2);font-size:14px}.vx-esq-a{font:500 12px var(--mono);color:var(--vx-at);white-space:nowrap}
 @media (prefers-reduced-motion:no-preference){.vx-map .rota{stroke-dasharray:600;animation:vxRota .35s var(--ease) both}@keyframes vxRota{from{stroke-dashoffset:600}to{stroke-dashoffset:0}}}
 /* Português: motor de prática e laboratórios da etapa 5 */
-.vx-sub{margin:4px 0 0;font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.vx-sub{margin:4px 0 0;font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .vx-seg.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 .vx-seg.tri .vx-b{white-space:normal;padding:6px 8px;font-size:13px}
 .vx-t-con{--k:var(--vx-con)}.vx-t-at{--k:var(--vx-at)}.vx-t-ok{--k:var(--ok)}.vx-t-err{--k:var(--bad)}.vx-t-neu{--k:var(--muted)}
@@ -880,22 +881,22 @@ a.item{text-decoration:none;color:inherit}
 .vq-fb:empty,.vq-nav:empty{display:none}
 .vq .nuc{color:var(--vx-con);font-weight:600;border-bottom:2px solid var(--vx-con)}
 .vq .meio{border:1.5px dashed var(--edge-2);border-radius:6px;padding:0 4px;transition:opacity .25s}
-.vq.desp .meio{opacity:.35;text-decoration:line-through}
+.vq.desp .meio{opacity:.55;text-decoration:line-through}.vx-ccb,.vx-vbb,.vx-prb{display:grid;gap:14px;min-width:0}
 /* compreensão */
 .vx-txt{display:grid;gap:6px}
 .vx-sn{display:grid;gap:4px;text-align:left;padding:10px 12px;border-radius:12px;border:1px solid var(--edge);border-left:4px solid var(--k,var(--edge-2));background:var(--glass);font-size:16px;line-height:1.55;min-height:44px}
 .vx-sn[data-t=con]{--k:var(--vx-con)}.vx-sn[data-t=at]{--k:var(--vx-at)}.vx-sn[data-t=neu]{--k:var(--muted)}
-.vx-sn .vx-st{font:600 11px/1.2 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--k)}
+.vx-sn .vx-st{font:600 12px/1.2 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--k)}
 .vx-sn[aria-pressed=true]{border-color:var(--vx-at);background:color-mix(in srgb,var(--vx-at) 10%,transparent)}
-.vx-sn.ev-ok{outline:2px solid var(--ok);outline-offset:1px}.vx-sn.ev-err{outline:2px solid var(--bad);outline-offset:1px}
-.vx-evt{font:600 12px var(--mono)}.ev-ok .vx-evt{color:var(--ok)}.ev-err .vx-evt{color:var(--bad)}
+.vx-sn.ev-ok{box-shadow:0 0 0 2px var(--ok)}.vx-sn.ev-err{box-shadow:0 0 0 2px var(--bad)}
+.vx-vup{text-transform:uppercase}.vx-cit{padding:8px 10px;border-radius:10px;background:var(--glass-2)}.vx-cit.ok b{color:var(--ok)}.vx-cit.err b{color:var(--bad)}.vx-evt{font:600 12px var(--mono)}.ev-ok .vx-evt{color:var(--ok)}.ev-err .vx-evt{color:var(--bad)}
 /* significação */
 .vx-mz{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .vx-mz li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:2px 10px;padding:10px 12px;border-radius:12px;background:var(--glass);border:1px solid var(--edge)}
 .vx-mz p{margin:0;grid-column:2;line-height:1.5}
 .vx-mzn{grid-row:1/span 2;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:600 13px var(--mono);border:1px solid var(--vx-con);color:var(--vx-con)}
 .vx-mz .sd{color:var(--muted);font-size:14px}.vx-mz .sd b{color:var(--text);font-weight:600}
-.vx-mz mark,.vx-lado mark{background:none;color:var(--vx-at);font-weight:600;border-bottom:2px solid var(--vx-at)}
+.vx-mz mark{background:none;color:var(--vx-at);font-weight:600;border-bottom:2px solid var(--vx-at)}
 .vx-mz .pw{color:var(--vx-con)}
 .vx-ants{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .vx-ant{display:grid;gap:2px;justify-items:center;align-content:center;padding:10px;min-height:76px;border-radius:12px;border:1px solid var(--edge);background:var(--glass);font-size:16px;text-align:center}
@@ -913,8 +914,8 @@ a.item{text-decoration:none;color:inherit}
 /* pontuação */
 .vx-pfr{display:flex;flex-wrap:wrap;align-items:center;gap:4px 7px;margin:0;font-size:clamp(20px,5.4vw,26px);line-height:1.4}
 .vx-pw{padding:4px 0}.vx-pg{display:inline-flex;align-items:center;gap:2px;white-space:nowrap}.vx-grp{display:grid;gap:4px}
-.vx-vg{display:inline-grid;place-items:center;min-width:44px;min-height:44px;padding:0;border-radius:10px;border:1.5px dashed var(--edge-2);background:none;color:var(--muted);font:700 28px/1 var(--mono)}
-.vx-vg:not(.on) span{opacity:.4}
+.vx-vg{display:inline-grid;place-items:center;min-width:44px;min-height:44px;padding:0;border-radius:10px;border:1.5px dashed color-mix(in srgb,var(--muted) 75%,transparent);background:none;color:var(--muted);font:700 28px/1 var(--mono)}
+.vx-vg:not(.on) span{opacity:.7}
 .vx-vg.on{border:1.5px solid var(--vx-at);color:var(--vx-at);background:color-mix(in srgb,var(--vx-at) 12%,transparent)}
 .vx-lei{margin:0;font-size:17px;line-height:1.5}
 .vx-lei mark{background:none;color:var(--vx-at);font-weight:600;border-bottom:2px solid var(--vx-at)}
@@ -924,6 +925,7 @@ a.item{text-decoration:none;color:inherit}
 .vx-oi .n{font:600 14px var(--mono);color:var(--muted);text-align:center}
 .vx-oi>p{margin:0;line-height:1.5;font-size:15.5px}
 .vx-ordb{display:grid;gap:4px}
+@media (max-width:400px){.vx-oi{grid-template-columns:24px minmax(0,1fr)}.vx-ordb{grid-column:2;display:flex;gap:6px}}
 .vx-ordb .vx-b{min-width:44px;padding:0;font-size:18px;justify-content:center}
 .vx-oi.ok{border-color:var(--ok)}.vx-oi.err{border-color:var(--bad)}
 .vx-ordf{grid-column:1/-1;margin:0;font-size:14px;line-height:1.45;color:var(--muted)}
@@ -932,10 +934,10 @@ mark.pista{background:none;color:var(--vx-con);font-weight:600;border-bottom:2px
 /* acentuação */
 .vx-sil{display:grid;gap:8px}
 .vx-sc{display:grid;gap:6px;text-align:center}
-.vx-sc small{font:500 11px var(--mono);color:var(--muted);min-height:14px}
+.vx-sc small{font:500 12px var(--mono);color:var(--muted);min-height:14px}
 .vx-sb{min-height:64px;min-width:44px;border-radius:12px;border:1px solid var(--edge-2);background:var(--glass-2);font:600 clamp(20px,6vw,28px) var(--mono);letter-spacing:.03em;color:var(--text)}
 .vx-sb.ton{border:2px solid var(--vx-at);background:color-mix(in srgb,var(--vx-at) 16%,transparent)}
-.vx-sb.err{border-color:var(--bad);color:var(--muted)}
+.vx-sb.err{border-color:var(--bad);color:var(--muted)}.vx-sb[aria-disabled="true"]:not(.ton){opacity:.75;cursor:default}.vx-sc small.x{color:var(--bad)}
 .vx-acm{color:var(--ok)}
 /* concordância */
 .vx-cc2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -951,7 +953,7 @@ mark.pista{background:none;color:var(--vx-con);font-weight:600;border-bottom:2px
 .vx-dec{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;margin:2px 6px 2px 0;font:600 16px var(--mono);vertical-align:middle}
 .vx-dec .dp,.vx-dec .da{display:inline-grid;justify-items:center;padding:2px 8px;border-radius:8px;border:1px solid var(--vx-con)}
 .vx-dec .da{border-color:var(--vx-at)}
-.vx-dec small{font:500 11px var(--mono);color:var(--muted)}
+.vx-dec small{font:500 12px var(--mono);color:var(--muted)}
 .vx-dec b{color:var(--ok);font-size:18px}
 /* verbos */
 .vx-cj td{font:500 17px var(--mono)}
@@ -961,10 +963,10 @@ mark.pista{background:none;color:var(--vx-con);font-weight:600;border-bottom:2px
 .vx .irr{color:var(--vx-at);font-weight:600;border:1.5px solid var(--vx-at);border-radius:6px;padding:0 4px}
 .vx-vz{display:grid;gap:12px}
 .vx-vzr{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px;margin:0}
-.vx-vzl{width:100%;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.vx-vzl{width:100%;font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .vz{display:inline-grid;gap:3px;justify-items:start;padding:6px 8px;border-radius:10px;border:1px solid var(--edge);border-top:3px solid var(--k);background:var(--glass)}
 .vz .pal{font-size:clamp(17px,4.6vw,20px);font-weight:500}
-.vz small{font:500 11px var(--mono);color:var(--k)}
+.vz small{font:500 12px var(--mono);color:var(--k)}
 .vz[data-r=suj]{--k:var(--a-grad-1)}.vz[data-r=vb]{--k:var(--k-verbo)}.vz[data-r=od]{--k:var(--a-tech-1)}
 .vz-f{--k:var(--edge-2);color:var(--muted);min-width:44px;justify-items:center}
 .vx-colh{font:500 14px var(--mono)}
@@ -974,7 +976,7 @@ mark.pista{background:none;color:var(--vx-con);font-weight:600;border-bottom:2px
 .vx-eq .nw,.nw{white-space:nowrap}
 .vx-saida:empty{display:block;padding:0;border:0;min-height:0}
 .vx-dial .fundo{fill:var(--bg-2)}
-@media (max-width:380px){.vx{padding:14px 10px}.vx-dial{grid-template-columns:96px minmax(0,1fr)}.vx-dial svg{width:96px;height:96px}.vx-no{width:46px;height:46px;font-size:12px}.vx-seta{font-size:11px}}
+@media (max-width:380px){.vx{padding:14px 10px}.vx-dial{grid-template-columns:96px minmax(0,1fr)}.vx-dial svg{width:96px;height:96px}.vx-no{width:46px;height:46px;font-size:12px}.vx-seta{font-size:12px}}
 @media (prefers-reduced-motion:no-preference){.vx-bal .trav,.vx-bal .prato{transition:transform .35s var(--ease)}.vx-bal .ent{animation:vxIn .25s var(--ease) both}@keyframes vxIn{from{opacity:0}to{opacity:1}}.vx-frase{transition:gap .25s var(--ease)}}
 details.glass>summary::after,details.cad-it>summary::after{content:"";width:8px;height:8px;margin-left:auto;flex:none;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .2s;opacity:.7}
 details[open].glass>summary::after,details[open].cad-it>summary::after{transform:rotate(-135deg)}
@@ -3875,10 +3877,11 @@ const vxSt=r=>r._vx||(r._vx=VXL[r.dataset.vx].init(r.dataset.p||""));
 function vxPn(r,st){ const e=r.querySelector(".vx-pn"); if(e) e.textContent=`Passo ${st.i+1} de ${st.n}`; r.querySelectorAll('[data-vxa="p:prev"]').forEach(b=>b.setAttribute("aria-disabled",String(st.i<=0))); r.querySelectorAll('[data-vxa="p:next"]').forEach(b=>b.setAttribute("aria-disabled",String(st.i>=st.n-1))); }
 function vxIr(r,st,i){ st.i=Math.max(0,Math.min(st.n-1,i)); VXL[r.dataset.vx].passo(r,st); vxPn(r,st); }
 function vxPara(r,st){ clearTimeout(st.timer); st.timer=null; const b=r.querySelector(".vx-tocar"); if(b) b.textContent="▶ Tocar"; }
-function vxTocar(r,st){ vxPara(r,st); const b=r.querySelector(".vx-tocar"); if(b) b.textContent="❚❚ Pausar";
-  const tick=()=>{ if(!r.isConnected||st.i>=st.n-1){ vxPara(r,st); return; } vxIr(r,st,st.i+1); st.timer=setTimeout(tick, st.ms||1800); }; st.timer=setTimeout(tick, st.ms||1800); }
-function vxPlay(r,st,a){ if(a==="play"){ if(st.timer) return vxPara(r,st); if(st.i>=st.n-1) vxIr(r,st,0); else vxIr(r,st,st.i+1); if(st.i<st.n-1) vxTocar(r,st); return; }
-  vxPara(r,st); if(a==="prev") vxIr(r,st,st.i-1); else if(a==="next") vxIr(r,st,st.i+1); else if(a==="rep"){ vxIr(r,st,0); vxTocar(r,st); } }
+/* com "menos movimento" ligado no aparelho, os passos só andam quando a pessoa aperta ▶ (man = pedido da pessoa) */
+function vxTocar(r,st,man){ vxPara(r,st); if(!man&&matchMedia("(prefers-reduced-motion: reduce)").matches) return; const b=r.querySelector(".vx-tocar"); if(b) b.textContent="❚❚ Pausar";
+  const tick=()=>{ if(!r.isConnected||st.i>=st.n-1){ vxPara(r,st); return; } vxIr(r,st,st.i+1); if(st.i>=st.n-1){ vxPara(r,st); return; } st.timer=setTimeout(tick, st.ms||1800); }; st.timer=setTimeout(tick, st.ms||1800); }
+function vxPlay(r,st,a){ if(a==="play"){ if(st.timer) return vxPara(r,st); if(st.i>=st.n-1) vxIr(r,st,0); else vxIr(r,st,st.i+1); if(st.i<st.n-1) vxTocar(r,st,true); return; }
+  vxPara(r,st); if(a==="prev") vxIr(r,st,st.i-1); else if(a==="next") vxIr(r,st,st.i+1); else if(a==="rep"){ vxIr(r,st,0); vxTocar(r,st,true); } }
 document.addEventListener("click",e=>{ const b=e.target.closest("[data-vxa]"); if(!b) return; const r=b.closest(".vx[data-vx]"); if(!r||!VXL[r.dataset.vx]) return; if(b.getAttribute("aria-disabled")==="true") return;
   const st=vxSt(r), a=b.dataset.vxa; if(a.startsWith("p:")) vxPlay(r,st,a.slice(2)); else VXL[r.dataset.vx].acao(r,st,a,b); });
 document.addEventListener("change",e=>{ const i=e.target.closest("[data-vxi]"); if(!i) return; const r=i.closest(".vx[data-vx]"); if(r&&VXL[r.dataset.vx]&&VXL[r.dataset.vx].campo) VXL[r.dataset.vx].campo(r,vxSt(r),i,false); });
@@ -4263,14 +4266,15 @@ VXL.reta={ lim:{a:[-20,20],b:[-20,20]},
   mov:st=>st.op==="+"?st.b:-st.b, res(st){ return st.a+this.mov(st); },
   q(st){ const Q=["ini"]; if(st.op==="−") Q.push("opo"); if(this.mov(st)) Q.push("anda"); Q.push("fim"); return Q; },
   eq(st,fim){ const b=st.b<0?`(${vxNum(st.b)})`:vxNum(st.b); return `<span class="nw">${vxNum(st.a)} ${st.op} ${b}</span>${fim?` = <span class="nw"><b>${vxNum(this.res(st))}</b></span>`:""}`; },
-  svg(st,fase){ const r=this.res(st), m=this.mov(st), lo=Math.min(-10,st.a,r,-r), hi=Math.max(10,st.a,r,-r), W=340, x0=16, dx=(W-2*x0)/(hi-lo), X=v=>+(x0+(v-lo)*dx).toFixed(1), y=52, pas=hi-lo>24?5:2, Q=this.q(st), at=Q.indexOf(fase);
+  svg(st,fase){ const r=this.res(st), m=this.mov(st), lo=Math.min(-10,st.a,r,-r), hi=Math.max(10,st.a,r,-r), W=340, x0=16, dx=(W-2*x0)/(hi-lo), X=v=>+(x0+(v-lo)*dx).toFixed(1), y=52, pas=hi-lo>24?5:2, Q=this.q(st), at=Q.indexOf(fase),
+      LB=(c,x,yy,t)=>{ const a=x<70?"start":x>W-70?"end":"middle", xx=a==="start"?Math.max(2,x-10):a==="end"?Math.min(W-2,x+10):x; return `<text class="${c}" x="${xx}" y="${yy}" style="text-anchor:${a}">${t}</text>`; };
     let s=`<line class="ln" x1="${x0-8}" y1="${y}" x2="${W-x0+8}" y2="${y}"/><polygon class="ln-p" points="${W-x0+8},${y-4} ${W-x0+14},${y} ${W-x0+8},${y+4}"/><polygon class="ln-p" points="${x0-8},${y-4} ${x0-14},${y} ${x0-8},${y+4}"/>`;
     for(let v=lo;v<=hi;v++){ const z=v===0; s+=`<line class="tk${z?" z":""}" x1="${X(v)}" y1="${y-(z?9:5)}" x2="${X(v)}" y2="${y+(z?9:5)}"/>`; if(v%pas===0) s+=`<text class="nr${z?" z":""}" x="${X(v)}" y="${y+24}">${vxNum(v)}</text>`; }
     const andou=at>=Q.indexOf("anda")&&Q.includes("anda");
     if(andou){ const sg=Math.sign(m), h=Math.min(18,Math.max(10,dx*.9)); for(let j=0;j<Math.abs(m);j++){ const a1=X(st.a+j*sg), a2=X(st.a+(j+1)*sg); s+=`<path class="hop" d="M${a1},${y-5} Q${((a1+a2)/2).toFixed(1)},${(y-5-h*1.6).toFixed(1)} ${a2},${y-5}"/>`; }
       const xe=X(r); s+=`<polygon class="hop-p" points="${xe-4},${y-13} ${xe+4},${y-13} ${xe},${y-5}"/><text class="hl" x="${((X(st.a)+xe)/2).toFixed(1)}" y="${y-h*1.6-12}">${m>0?"+":"−"}${Math.abs(m)}</text>`; }
-    s+=`<circle class="pa" cx="${X(st.a)}" cy="${y}" r="7"/><text class="la" x="${X(st.a)}" y="${y+42}">início ${vxNum(st.a)}</text>`;
-    if(fase==="fim"){ if(r) s+=`<circle class="po" cx="${X(-r)}" cy="${y}" r="7"/><text class="lo" x="${X(-r)}" y="${y+74}">oposto ${vxNum(-r)}</text>`; s+=`<circle class="pr" cx="${X(r)}" cy="${y}" r="7"/><text class="lr" x="${X(r)}" y="${y+58}">fim ${vxNum(r)}</text>`; }
+    s+=`<circle class="pa" cx="${X(st.a)}" cy="${y}" r="7"/>${LB("la",X(st.a),y+42,"início "+vxNum(st.a))}`;
+    if(fase==="fim"){ if(r) s+=`<circle class="po" cx="${X(-r)}" cy="${y}" r="7"/>${LB("lo",X(-r),y+74,"oposto "+vxNum(-r))}`; s+=`<circle class="pr" cx="${X(r)}" cy="${y}" r="7"/>${LB("lr",X(r),y+58,"fim "+vxNum(r))}`; }
     return s; },
   passo(r,st){ const Q=this.q(st); st.n=Q.length; const f=Q[st.i], m=this.mov(st), re=this.res(st), U=st.u?" "+st.u:"";
     const sv=r.querySelector(".vx-reta"); sv.innerHTML=this.svg(st,f); sv.setAttribute("aria-label",`Reta numérica de ${vxNum(Math.min(-10,st.a,re))} a ${vxNum(Math.max(10,st.a,re))}. Início em ${vxNum(st.a)}${f==="fim"?`, fim em ${vxNum(re)}`:""}.`);
@@ -4481,23 +4485,23 @@ VXL.regra3={
   linhas(st){ const F=vfFmt, {a1,b1,a2}=st, x=this.x(st), c=VX_R3[st.k];
     if(st.esc==="d") return [`Mesmo sentido: monte na ordem ${vxFr(F(a1),F(a2))} = ${vxFr(F(b1),"x")}`,`Multiplique cruzado: <span class="nw">${F(a1)} · x = ${F(a2)} · ${F(b1)}</span> → <span class="nw">${F(a1)} · x = ${F(vfM(a2,b1))}</span>`,`Divida: <span class="nw">x = ${F(vfM(a2,b1))} ÷ ${F(a1)} = <b>${F(x)}</b></span>`,`Confira: <span class="nw">${F(b1)} ÷ ${F(a1)} = ${F(vfD(b1,a1))}</span> por unidade; <span class="nw">${F(a2)} × ${F(vfD(b1,a1))} = ${F(x)}</span> ✓`];
     return [`Sentidos opostos: inverta uma das razões, ${vxFr(F(a1),F(a2))} = ${vxFr("x",F(b1))}`,`Multiplique cruzado: <span class="nw">${F(a2)} · x = ${F(a1)} · ${F(b1)}</span> → <span class="nw">${F(a2)} · x = ${F(vfM(a1,b1))}</span>`,`Divida: <span class="nw">x = ${F(vfM(a1,b1))} ÷ ${F(a2)} = <b>${F(x)}</b></span>`,`Confira: o produto não muda, <span class="nw">${F(a1)} × ${F(b1)} = ${F(vfM(a1,b1))}</span> e <span class="nw">${F(a2)} × ${F(x)} = ${F(vfM(a2,x))}</span> ✓`]; },
-  pergunta(r,st){ const c=VX_R3[st.k]; st.n=1; st.i=0; vxPn(r,st); this.quadro(r,st); r.querySelector(".vx-hops").innerHTML="";
+  pergunta(r,st){ const c=VX_R3[st.k]; st.n=1; st.i=0; vxPn(r,st); this.quadro(r,st); r.querySelector(".vx-hops").innerHTML=""; r.querySelector(".vx-r3q").textContent=st.seus?"Seus valores no quadro: decida se é direta ou inversa, como no problema.":c.q; r.querySelector(".vx-play").hidden=true;
     r.querySelector(".vx-r3p").innerHTML=`<p style="margin:0">Se <b>${c.g1.replace(/ \(.*\)/,"").toLowerCase()}</b> aumenta, <b>${c.g2.replace(/ \(.*\)/,"").toLowerCase()}</b>…</p><div class="vx-seg duo" role="group" aria-label="Tipo de proporção"><button type="button" class="vx-b" data-vxa="t:d">…aumenta também (direta)</button><button type="button" class="vx-b" data-vxa="t:i">…diminui (inversa)</button></div>`;
-    vxSaida(r,`<p>${esc(c.q)}</p><p class="vx-dica">Antes da conta, decida o tipo. Grandezas em colunas, cada coluna na mesma unidade.</p>`); },
+    vxSaida(r,`<p class="vx-dica">Antes da conta, decida o tipo. Grandezas em colunas, cada coluna na mesma unidade.</p>`); },
   passo(r,st){ if(!st.esc){ this.pergunta(r,st); return; } this.quadro(r,st); const L=this.linhas(st); r.querySelector(".vx-hops").innerHTML=vxLinhas(L,st.i); const u=(VX_R3[st.k].g2.match(/\((.*)\)/)||[])[1]||"";
     if(st.i<st.n-1) vxSaida(r,`Passo ${st.i+1} de ${st.n}. ${L[st.i]}.`,"so-leitor"); else vxSaida(r,`<span class="sr-only">Passo ${st.n} de ${st.n}. </span><p class="vx-res">x = <b>${u==="R$"?vxRS(this.x(st)):vfFmt(this.x(st))+(u?" "+u:"")}</b></p>`,"ok"); },
   montar(r,st){ this.pergunta(r,st); },
   html(){ return `<figure class="vx" data-vx="regra3" aria-label="Laboratório: regra de três">${vxCab("Regra de três","Quadro, setas e conta","Decida se é direta ou inversa pelas setas; depois, multiplique cruzado. Mude os valores e veja a conta mudar.")}
     <div class="vx-seg qua" role="group" aria-label="Problemas">${VX_R3.map((c,k)=>`<button type="button" class="vx-b" data-vxa="ex" data-k="${k}" aria-pressed="${k===0}">${c.n}</button>`).join("")}</div>
-    <div class="vx-palco"><div class="vx-q3"><div class="vx-q3c"><b class="vx-g1"></b><input class="vx-in" type="text" inputmode="decimal" data-vxi="a1" value="3" aria-label="Primeira grandeza, 1ª linha"><input class="vx-in" type="text" inputmode="decimal" data-vxi="a2" value="5" aria-label="Primeira grandeza, 2ª linha"></div><span class="vx-seta3 vx-s1"></span><div class="vx-q3c"><b class="vx-g2"></b><input class="vx-in" type="text" inputmode="decimal" data-vxi="b1" value="54" aria-label="Segunda grandeza, 1ª linha"><span class="vx-x3" aria-live="polite">x</span></div><span class="vx-seta3 vx-s2"></span></div><p class="vx-dica vx-q3n" style="text-align:center;margin:0"></p></div><div class="vx-r3p vx-ops"></div>${vxPlayHTML()}<ol class="vx-hops vx-lin" aria-label="Contas"></ol><div class="vx-saida" aria-live="polite"></div>
+    <p class="vx-ctx vx-r3q"></p><div class="vx-palco"><div class="vx-q3"><div class="vx-q3c"><b class="vx-g1"></b><input class="vx-in" type="text" inputmode="decimal" data-vxi="a1" value="3" aria-label="Primeira grandeza, 1ª linha"><input class="vx-in" type="text" inputmode="decimal" data-vxi="a2" value="5" aria-label="Primeira grandeza, 2ª linha"></div><span class="vx-seta3 vx-s1"></span><div class="vx-q3c"><b class="vx-g2"></b><input class="vx-in" type="text" inputmode="decimal" data-vxi="b1" value="54" aria-label="Segunda grandeza, 1ª linha"><span class="vx-x3" aria-live="polite">x</span></div><span class="vx-seta3 vx-s2"></span></div><p class="vx-dica vx-q3n" style="text-align:center;margin:0"></p></div><div class="vx-r3p vx-ops"></div>${vxPlayHTML()}<ol class="vx-hops vx-lin" aria-label="Contas"></ol><div class="vx-saida" aria-live="polite"></div>
     <p class="vx-dica">Unidades primeiro: se uma coluna tiver horas e minutos, converta antes de montar.</p></figure>`; },
   acao(r,st,a,b){ const c=VX_R3[st.k];
-    if(a==="ex"){ vxPara(r,st); const k=+b.dataset.k; Object.assign(st,{k,esc:null,i:0},this.val(k)); r.querySelectorAll('[data-vxa="ex"]').forEach(x=>x.setAttribute("aria-pressed",String(x===b))); ["a1","b1","a2"].forEach(f=>r.querySelector(`[data-vxi="${f}"]`).value=VX_R3[k][f].replace(".",",")); this.pergunta(r,st); return; }
+    if(a==="ex"){ vxPara(r,st); const k=+b.dataset.k; Object.assign(st,{k,esc:null,i:0,seus:false},this.val(k)); r.querySelectorAll('[data-vxa="ex"]').forEach(x=>x.setAttribute("aria-pressed",String(x===b))); ["a1","b1","a2"].forEach(f=>r.querySelector(`[data-vxi="${f}"]`).value=VX_R3[k][f].replace(".",",")); this.pergunta(r,st); return; }
     if(a.startsWith("t:")){ const t=a.slice(2), ok=t===c.t; st.esc=c.t; st.n=4;
       r.querySelector(".vx-r3p").innerHTML=`<p class="${ok?"vx-ok":"vx-err"}" role="status">${ok?"✓ Isso:":"✗ Não:"} ${c.t==="d"?"diretamente":"inversamente"} proporcionais. ${esc(c.por)}</p>`;
-      vxIr(r,st,0); vxTocar(r,st); vxFoco(r,".vx-tocar"); } },
+      r.querySelector(".vx-play").hidden=false; vxIr(r,st,0); vxTocar(r,st); vxFoco(r,".vx-tocar"); } },
   campo(r,st){ const v=["a1","b1","a2"].map(f=>vfDeTxt(r.querySelector(`[data-vxi="${f}"]`).value)); if(v.some(x=>!x||!x[0])){ vxSaida(r,`<p class="vx-err">✗ Use números maiores que zero (vírgula para decimais).</p>`,"erro"); return; } r.querySelectorAll('[data-vxa="ex"]').forEach(x=>x.setAttribute("aria-pressed","false"));
-    vxPara(r,st); [st.a1,st.b1,st.a2]=v; if(st.esc){ vxIr(r,st,st.n-1); } else this.pergunta(r,st); }
+    vxPara(r,st); [st.a1,st.b1,st.a2]=v; st.seus=true; if(st.esc){ vxIr(r,st,st.n-1); } else this.pergunta(r,st); }
 };
 VIS.regra3=()=>VXL.regra3.html();
 
@@ -4524,13 +4528,16 @@ VXL.porcento={ lim:{p:[0,100]},
     const q=st.m==="qto"; r.querySelector(".vx-pc1").hidden=q; r.querySelector(".vx-pc2").hidden=!q; r.querySelector(".vx-inc").hidden=st.m!=="fat";
     r.querySelectorAll('[data-vxa^="pc:"],[data-vxa^="i:"]').forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.vxa==="pc:"+st.p||x.dataset.vxa==="i:"+st.inc)));
     r.querySelector(".vx-stps").innerHTML=q?"":vxStp("p","Porcentagem",st.p,...this.lim.p,st.p+"%");
-    const C=this.corpo(st), sv=r.querySelector(".vx-cem"); sv.setAttribute("viewBox",C.vb||"0 0 150 150"); sv.innerHTML=C.g; sv.setAttribute("aria-label",C.lab||""); vxSaida(r,C.t); vxFoco(r,foco); },
+    const C=this.corpo(st), sv=r.querySelector(".vx-cem"); sv.setAttribute("viewBox",C.vb||"0 0 150 150"); sv.innerHTML=C.g; sv.setAttribute("aria-label",C.lab||"");
+    const it=(c,t)=>`<li><i style="${c}"></i><span>${t}</span></li>`, az="background:var(--vx-con)", vz="border:1.5px solid var(--faint)";
+    r.querySelector(".vx-pcl").innerHTML=!C.g?"":q?it(az,"a parte (A), em quadradinhos de 1%"):st.m==="de"?it(az,`${st.p}%: a parte pedida`)+it(vz,"o resto dos 100%"):st.inc==="des"?it(az,`${100-st.p}%: o que fica`)+it("background:color-mix(in srgb,var(--muted) 22%,transparent);border:1.5px dashed var(--muted)",`${st.p}%: o que sai (desconto)`):it(az,"100%: o valor de antes")+it("background:var(--vx-at)",`${st.p}%: o que entra (aumento)`);
+    vxSaida(r,C.t); vxFoco(r,foco); },
   html(m){ const st=this.init(m); return `<figure class="vx" data-vx="porcento" data-p="${st.m}" aria-label="Laboratório: porcentagem">${vxCab("Porcentagem","Cada quadradinho é 1%","O quadriculado tem 100 partes. Escolha a porcentagem e o valor e veja a conta.")}
     ${vxSeg("Pergunta",[["de","p% de um valor"],["fat","Aumento e desconto"],["qto","Quanto por cento é?"]],st.m)}
     <div class="vx-pc1 vx-ops"><div class="vx-seg" role="group" aria-label="Porcentagens comuns">${[10,25,50,75,100].map(p=>`<button type="button" class="vx-b" data-vxa="pc:${p}" aria-pressed="${p===st.p}">${p}%</button>`).join("")}</div><div class="vx-linha"><div class="vx-stps"></div><label class="vx-lab">Valor<input class="vx-in" style="width:120px" type="text" inputmode="decimal" data-vxi="v" value="240"></label></div>
       <div class="vx-inc vx-seg duo" role="group" aria-label="Aumento ou desconto"><button type="button" class="vx-b" data-vxa="i:des" aria-pressed="true">Desconto</button><button type="button" class="vx-b" data-vxa="i:aum" aria-pressed="false">Aumento</button></div></div>
     <div class="vx-pc2 vx-form" hidden><label>Parte (A)<input type="text" inputmode="decimal" data-vxi="A" value="36"></label><label>Todo (B)<input type="text" inputmode="decimal" data-vxi="B" value="240"></label></div>
-    <div class="vx-palco"><svg class="vx-cem" role="img"></svg></div><div class="vx-saida" aria-live="polite"></div></figure>`; },
+    <div class="vx-palco"><svg class="vx-cem" role="img"></svg><ul class="vx-leg2 vx-pcl" aria-hidden="true"></ul></div><div class="vx-saida" aria-live="polite"></div></figure>`; },
   acao(r,st,a){ if(a.startsWith("m:")){ st.m=a.slice(2); this.montar(r,st,`[data-vxa="${a}"]`); return; }
     if(a.startsWith("pc:")){ st.p=+a.slice(3); this.montar(r,st,`[data-vxa="${a}"]`); return; } if(a.startsWith("i:")){ st.inc=a.slice(2); this.montar(r,st,`[data-vxa="${a}"]`); return; }
     if(a.startsWith("d:")) this.montar(r,st,vxDelta(st,a,this.lim)); },
@@ -4786,21 +4793,25 @@ const VX_LT={
     ["Pedir","at","Intenção da fala: pedir, e cobrar, o retorno dos resultados."]],
     fim:"Intenção do texto inteiro: mostrar que a pesquisa depende de confiança, e que a confiança se ganha explicando e voltando para prestar contas."}};
 const VX_TXQ=[
-  {q:"Pela fala ‘Mais um que vem perguntar e some’, conclui-se que Dona Lurdes ___.", r:"Inferência é o que o texto autoriza concluir. Alternativa que contradiz o texto, ou vai além dele, está errada.", o:[
-    ["vende todo o leite das vacas",false,"Contradiz o texto: ela separa uma parte para os netos e leva só o restante (frase destacada).",1],
-    ["já recebeu visitas que não deram retorno",true,"‘Mais um’ mostra que houve outros antes; ‘some’ mostra que não voltaram. É inferência autorizada pela fala (frase destacada).",3],
-    ["não sabia o que era o Censo",false,"Extrapolação: o texto não diz isso. Ela desconfia de quem pergunta e some, não do Censo em si (frase destacada).",3],
-    ["soube que o recenseador abriria um posto",false,"Extrapolação: ele disse que os números ajudariam a decidir onde abrir postos, não que ele abriria um (frase destacada).",4],
-    ["recusou-se a responder às perguntas",false,"Contradiz o texto: ela respondeu a todas as perguntas (frase destacada).",5]]},
+  {q:"Pela fala ‘Mais um que vem perguntar e some’, conclui-se que Dona Lurdes ___.", r:"Inferência é o que o texto autoriza concluir. Elimine a que contradiz, a que extrapola (vai além), a que reduz (pega só um pedaço) e a que generaliza sem apoio: sobra a que o texto sustenta.", o:[
+    ["vende todo o leite das vacas",false,"Contradiz o texto: ela separa uma parte para os netos e leva só o restante.",1],
+    ["já recebeu visitas que não deram retorno",true,"‘Mais um’ mostra que houve outros antes; ‘some’ mostra que não voltaram. É inferência autorizada pela fala.",3],
+    ["não sabia o que era o Censo",false,"Extrapola: o texto não diz isso. Ela desconfia de quem pergunta e some, não do Censo em si.",3],
+    ["soube que o recenseador abriria um posto",false,"Extrapola: ele disse que os números ajudariam a decidir onde abrir postos, não que ele abriria um.",4],
+    ["recusou-se a responder às perguntas",false,"Contradiz o texto: ela respondeu a todas as perguntas.",5]]},
   {q:"A ideia central do texto é que ___.", r:"A ideia central junta o problema (desconfiança) e a solução (explicação, depois colaboração). Detalhe e opinião de personagem não são a ideia central.", o:[
-    ["a desconfiança vira colaboração quando a produtora entende o sigilo e a utilidade do Censo",true,"Junta o conflito e a virada, que movem o texto (frase destacada).",4],
-    ["a vida no campo começa muito cedo",false,"É detalhe do cenário, não a ideia central (frase destacada).",0],
-    ["a cooperativa fica longe da casa de Dona Lurdes",false,"É um detalhe (três quilômetros), não o assunto do texto (frase destacada).",1],
-    ["os recenseadores costumam sumir depois da entrevista",false,"É a opinião da personagem, não a ideia do texto; o próprio recenseador mostra outra atitude (frase destacada).",3]]},
+    ["a desconfiança vira colaboração quando a produtora entende o sigilo e a utilidade do Censo",true,"Junta o conflito e a virada, que movem o texto.",4],
+    ["a vida no campo começa muito cedo",false,"Reduz: pega um detalhe do cenário como se fosse o texto todo.",0],
+    ["a cooperativa fica longe da casa de Dona Lurdes",false,"Reduz: é um detalhe (três quilômetros), não o assunto do texto.",1],
+    ["os recenseadores costumam sumir depois da entrevista",false,"Generaliza sem apoio (“costumam”): é a opinião da personagem, não a ideia do texto; o próprio recenseador mostra outra atitude.",3]]},
   {q:"No trecho ‘Mais um que vem perguntar e some’, a fala expressa ___.", r:"Fato se comprova; opinião é julgamento. A fala de uma personagem traz a opinião dela, não necessariamente a do autor.", o:[
-    ["uma opinião da personagem",true,"É um julgamento dela sobre quem faz pesquisa, baseado na experiência; não é fato comprovado (frase destacada).",3],
-    ["um fato comprovado pelo narrador",false,"O narrador só conta que ela disse isso; não confirma que os recenseadores somem (frase destacada).",3],
-    ["uma ordem dada ao recenseador",false,"Não há ordem dirigida a ele: ela comenta, não manda (frase destacada).",3]]}];
+    ["uma opinião da personagem",true,"É um julgamento dela sobre quem faz pesquisa, baseado na experiência; não é fato comprovado.",3],
+    ["um fato comprovado pelo narrador",false,"Extrapola: o narrador só conta que ela disse isso; não confirma que os recenseadores somem.",3],
+    ["uma ordem dada ao recenseador",false,"Contradiz: não há ordem dirigida a ele; ela comenta, não manda.",3]]},
+  {q:"Na frase ‘Ele explicou que as respostas eram sigilosas’, o pronome ‘Ele’ retoma ___.", r:"Para achar a quem o pronome se refere, volte às frases anteriores e procure o termo que combina em gênero e número e faz sentido com a ação.", o:[
+    ["o recenseador",true,"‘Ele’ retoma ‘o recenseador’, que chegou na frase anterior e é quem pode explicar o sigilo.",3],
+    ["Dona Lurdes",false,"Contradiz: ‘Ele’ é masculino. Para Dona Lurdes, o texto usa ‘ela’ (‘ela desconfiou’).",3],
+    ["os netos",false,"Contradiz: ‘Ele’ está no singular; ‘os netos’ pediria ‘eles’. E os netos só recebem parte do leite.",1]]}];
 VXL.compreensao={
   init:()=>({l:"cen", s:-1, q:vqNovo(), ev:null}),
   html(){ return `<figure class="vx" data-vx="compreensao" aria-label="Laboratório: leitura com lentes">${vxCab("Interpretação de texto","Leia com lentes","Escolha uma lente e toque numa frase. Cada lente é uma pergunta que a banca faz sobre o texto.")}
@@ -4810,11 +4821,13 @@ VXL.compreensao={
   montar(r,st){ this.pinta(r,st); vxSaida(r,`<p>${VX_LT[st.l].fim}</p>`); vqPinta(r,st.q,VX_TXQ); },
   pinta(r,st,foco){ const L=VX_LT[st.l]; vxMarca(r,"l",st.l); r.querySelector(".vx-ld").textContent=L.d;
     r.querySelector(".vx-txt").innerHTML=VX_TXF.map((f,i)=>{ const [tg,c]=L.t[i], ev=st.ev&&st.ev.i===i?st.ev.t:"";
-      return `<button type="button" class="vx-sn${ev?" ev-"+ev:""}" data-t="${c}" data-vxa="s" data-i="${i}" aria-pressed="${st.s===i}"><span class="vx-st">${tg}</span><span class="tx">${ev?`<b class="vx-evt">${ev==="ok"?"✓ Prova":"✗ Desmente"}</b> `:""}${f}</span></button>`; }).join(""); vxFoco(r,foco); },
+      return `<button type="button" class="vx-sn${ev?" ev-"+ev:""}" data-t="${c}" data-vxa="s" data-i="${i}" aria-pressed="${st.s===i}"><span class="vx-st">${tg}</span><span class="tx">${ev?`<b class="vx-evt">${ev==="ok"?"✓ Prova":"✗ Não apoia"}</b> `:""}${f}</span></button>`; }).join(""); vxFoco(r,foco); },
   acao(r,st,a,b){
     if(a.startsWith("l:")){ st.l=a.slice(2); st.s=-1; this.pinta(r,st,`[data-vxa="${a}"]`); vxSaida(r,`<p><b>${VX_LT[st.l].n}.</b> ${VX_LT[st.l].fim}</p>`); return; }
     if(a==="s"){ st.s=+b.dataset.i; this.pinta(r,st,`[data-vxa="s"][data-i="${st.s}"]`); const [tg,c,why]=VX_LT[st.l].t[st.s]; vxSaida(r,`<p>${vxTg(tg,c)} <span class="vx-dica">frase ${st.s+1} de ${VX_TXF.length}</span></p><p>${why}</p>`, c==="at"?"at":""); return; }
-    if(vqEh(a)){ vqAcao(r,st.q,VX_TXQ,a,b); if(a==="qo"&&!st.q.fim){ const o=VX_TXQ[st.q.i].o[+b.dataset.k]; if(o) st.ev={i:o[3], t:o[1]?"ok":"err"}; } else st.ev=null; this.pinta(r,st); } }
+    if(vqEh(a)){ vqAcao(r,st.q,VX_TXQ,a,b); if(a==="qo"&&!st.q.fim){ const o=VX_TXQ[st.q.i].o[+b.dataset.k]; if(o){ st.ev={i:o[3], t:o[1]?"ok":"err"};
+        /* a frase-prova vai citada no próprio retorno: no celular, o texto fica muito acima */
+        const fb=r.querySelector(".vq-fb"), ps=fb.querySelectorAll("p"); (ps[1]||ps[0]).insertAdjacentHTML("afterend",`<p class="vx-cit ${o[1]?"ok":"err"}"><b>${o[1]?"✓ Prova no texto":"✗ O texto não apoia"} · frase ${o[3]+1}:</b> “${VX_TXF[o[3]]}” <span class="vx-dica">(também marcada no texto)</span></p>`); } } else st.ev=null; this.pinta(r,st); } }
 };
 VIS.compreensao=()=>VXL.compreensao.html();
 
@@ -4913,12 +4926,12 @@ VXL.pontuacao={
   montar(r,st){ this.pinta(r,st); vqPinta(r,st.q,VQ_PN); },
   frase(st){ const F=VX_PN[st.k].f; let t=""; F.forEach((x,i)=>{ if(typeof x==="number") t+=st.on?",":""; else t+=(i?" ":"")+x; }); return t; },
   pinta(r,st,foco){ r.querySelectorAll('[data-vxa="ex"]').forEach(x=>x.setAttribute("aria-pressed",String(+x.dataset.k===st.k))); const C=VX_PN[st.k], F=C.f;
-    const Pz=[]; F.forEach((x,i)=>{ if(typeof x==="number"){ const ult=Pz.pop(); Pz.push(`<span class="vx-pg">${ult}<button type="button" class="vx-vg${st.on?" on":""}" data-vxa="v" aria-pressed="${st.on}" aria-label="Vírgula depois de “${esc(F[i-1].split(" ").pop())}”: ${st.on?"colocada":"sem vírgula"}"><span aria-hidden="true">,</span></button></span>`); } else x.split(" ").forEach(w=>Pz.push(`<span class="vx-pw">${esc(w)}</span>`)); });
+    const Pz=[]; F.forEach((x,i)=>{ if(typeof x==="number"){ const ult=Pz.pop(); Pz.push(`<span class="vx-pg">${ult}<button type="button" class="vx-vg${st.on?" on":""}" data-vxa="v" data-i="${i}" aria-pressed="${st.on}" aria-label="Vírgula depois de “${esc(F[i-1].split(" ").pop())}”: ${st.on?"colocada":"sem vírgula"}"><span aria-hidden="true">,</span></button></span>`); } else x.split(" ").forEach(w=>Pz.push(`<span class="vx-pw">${esc(w)}</span>`)); });
     r.querySelector(".vx-pfr").innerHTML=Pz.join("");
     const [tg,c,t]=st.on?C.on:C.off; vxSaida(r,`<p>${vxTg(tg,c==="err"?"err":c==="ok"?"ok":c)}</p><p class="vx-lei">“${esc(this.frase(st))}”</p><p>${t}</p><p class="vx-dica"><b>Regra:</b> ${C.r}</p>`, c==="err"?"erro":c==="ok"?"ok":c==="at"?"at":""); vxFoco(r,foco); },
   acao(r,st,a,b){
     if(a==="ex"){ st.k=+b.dataset.k; st.on=VX_PN[st.k].i0; this.pinta(r,st,`[data-vxa="ex"][data-k="${st.k}"]`); return; }
-    if(a==="v"){ st.on=!st.on; this.pinta(r,st,'[data-vxa="v"]'); return; }
+    if(a==="v"){ st.on=!st.on; this.pinta(r,st,`[data-vxa="v"][data-i="${b.dataset.i}"]`); return; }
     if(vqEh(a)) vqAcao(r,st.q,VQ_PN,a,b); }
 };
 VIS.pontuacao=p=>VXL.pontuacao.html(p);
@@ -4935,10 +4948,11 @@ const VQ_CON=[
   {q:"A estrada estava ruim, ___ o recenseador chegou no horário.", r:"Oposição: mas, porém, contudo, todavia, entretanto.", o:[["mas",true,"Esperava-se atraso, e isso não aconteceu: ideia de oposição."],["portanto",false,"Portanto indica conclusão; chegar no horário não é consequência da estrada ruim."],["porque",false,"Porque indica causa; a estrada ruim não explica chegar no horário."]]},
   {q:"O questionário foi refeito ___ havia erros de preenchimento.", r:"Causa: porque, pois, já que, visto que.", o:[["porque",true,"Os erros são a causa de refazer o questionário."],["embora",false,"Embora indica concessão e pediria subjuntivo (houvesse)."],["assim que",false,"Assim que indica tempo, não causa."]]},
   {q:"___ chovesse muito, a coleta continuou.", r:"Concessão: embora, ainda que, mesmo que (com verbo no subjuntivo).", o:[["Embora",true,"A chuva poderia impedir a coleta, mas não impediu: concessão. Note o subjuntivo: chovesse."],["Porque",false,"Porque indica causa; a chuva não é causa de a coleta continuar."],["Portanto",false,"Portanto indica conclusão e não abre frase com subjuntivo."]]},
+  {q:"O recenseador conferiu o endereço; ___, anotou o telefone do morador.", r:"Adição: além disso, também, e, ainda. Soma uma informação nova, sem oposição nem conclusão.", o:[["além disso",true,"A segunda parte soma uma ação à primeira: adição."],["no entanto",false,"No entanto indica oposição, e anotar o telefone não contraria conferir o endereço."],["por isso",false,"Por isso indica conclusão; anotar o telefone não é consequência de conferir o endereço."]]},
   {q:"Primeiro, confira o endereço; ___, apresente-se ao morador.", r:"Sequência no tempo: em seguida, depois, então.", o:[["em seguida",true,"Indica o passo seguinte: sequência."],["entretanto",false,"Entretanto indica oposição."],["ou seja",false,"Ou seja introduz uma explicação, não o próximo passo."]]}];
 VXL.sequencia={
   init:p=>({so:p==="con", ord:VX_SQ0.slice(), conf:false, pis:false, q:vqNovo()}),
-  html(p){ const st=this.init(p); return `<figure class="vx" data-vx="sequencia" data-p="${p||""}" aria-label="Laboratório: sequência lógica">${st.so?vxCab("Conectivos","Escolha o conectivo pela ideia","Antes de olhar as opções, diga a ideia que liga as duas partes: causa, oposição, conclusão, concessão ou sequência.")
+  html(p){ const st=this.init(p); return `<figure class="vx" data-vx="sequencia" data-p="${p||""}" aria-label="Laboratório: sequência lógica">${st.so?vxCab("Conectivos","Escolha o conectivo pela ideia","Antes de olhar as opções, diga a ideia que liga as duas partes: adição, causa, oposição, conclusão, concessão ou sequência.")
       :vxCab("Sequência lógica","Monte o parágrafo","As frases estão fora de ordem. Use as setas para mover; depois confira. Pronomes e conectivos são as pistas.")+`<div class="vx-palco"><ol class="vx-ord" aria-label="Frases, na ordem atual"></ol></div>
       <div class="vx-linha"><button type="button" class="vx-b pri" data-vxa="conf">Conferir a ordem</button><button type="button" class="vx-b" data-vxa="pis" aria-pressed="false">Mostrar as pistas</button><button type="button" class="vx-b" data-vxa="emb">↺ Embaralhar de novo</button></div><div class="vx-saida" aria-live="polite"></div><h5 class="vx-sub">Escolha o conectivo</h5>`}${vqHTML("Prática de conectivos")}</figure>`; },
   montar(r,st){ if(!st.so){ this.pinta(r,st); vxSaida(r,`<p>Comece pela frase que não depende de nenhuma outra: ela apresenta o assunto.</p>`); } vqPinta(r,st.q,VQ_CON); },
@@ -4961,7 +4975,8 @@ VIS.sequencia=p=>VXL.sequencia.html(p);
 /* ---------- Português: ortografia (letras que confundem, com a regra de cada uma) ---------- */
 const VX_OR={s:["S, SS, Ç, SC, SÇ, XC",["exceto → exceção","exceder → excesso","pretender → pretensão","agredir → agressão","admitir → admissão","descer → desça"]],
   g:["G ou J",["-agem: viagem, garagem","verbo viajar: que eles viajem","-ágio, -égio, -ógio: relógio","loja → lojista"]],
-  x:["X ou CH",["en- + X: enxada","depois de ditongo: caixa","me- + X: mexer","exceções: encher, encharcar"]]};
+  x:["X ou CH",["en- + X: enxada","depois de ditongo: caixa","me- + X: mexer","exceções: encher, encharcar"]],
+  z:["S ou Z",["-ês, -esa (origem e títulos): português, francesa, princesa","-ez, -eza (nome abstrato vindo de adjetivo): rápido → rapidez; belo → beleza","a família manda: casa → casinha; certo → certeza"]]};
 const VQ_OR={
   s:[{q:"Toda regra tem uma ___.", r:"Exceção vem de exceto: XC, e Ç antes de -ão.", o:[["exceção",true,"Da família de exceto e excepcional: XC."],["excessão",false,"Não existe: com SS seria da família de exceder (excesso), que é outra palavra."],["esceção",false,"Falta o X da família de exceto."]]},
     {q:"Evite o ___ de velocidade.", r:"Verbos em -ceder formam -cesso ou -cessão: exceder → excesso; conceder → concessão.", o:[["excesso",true,"Vem de exceder: -ceder vira -cesso."],["exceço",false,"Ç não aparece em -cesso: a família é exceder, excessivo."],["escesso",false,"Falta o X da família de exceder."]]},
@@ -4980,11 +4995,16 @@ const VQ_OR={
     {q:"Guarde os papéis na ___.", r:"Depois de ditongo, usa-se X: caixa, peixe, ameixa, frouxo. Exceção: guache.", o:[["caixa",true,"Depois do ditongo ai: X."],["caicha",false,"Depois de ditongo, a regra pede X."]]},
     {q:"Não ___ no material do colega.", r:"Depois de me- no começo da palavra, usa-se X: mexer, mexerica, mexilhão. Exceção: mecha.", o:[["mexa",true,"Verbo mexer: depois de me- inicial, X."],["mecha",false,"Mecha (com CH) é substantivo: mecha de cabelo, de vela."]]},
     {q:"A chuva vai ___ o pasto.", r:"Exceção da regra do en-: encharcar vem de charco.", o:[["encharcar",true,"Vem de charco: mantém o CH."],["enxarcar",false,"É exceção: a família é charco, com CH."]]},
-    {q:"O ___ de abelhas fica no galho.", r:"en- inicial + X: enxame.", o:[["enxame",true,"Começa com en-: X."],["enchame",false,"Depois de en- inicial, a regra pede X."]]}]};
+    {q:"O ___ de abelhas fica no galho.", r:"en- inicial + X: enxame.", o:[["enxame",true,"Começa com en-: X."],["enchame",false,"Depois de en- inicial, a regra pede X."]]}],
+  z:[{q:"A família ___ visitou o sítio.", r:"Adjetivo de origem termina em -ês, -esa: português, portuguesa, inglês, inglesa.", o:[["portuguesa",true,"Origem (de Portugal): -esa, com S."],["portugueza",false,"Adjetivo de origem não usa -eza: o Z fica para nomes abstratos, como beleza."]]},
+    {q:"O recenseador respondeu com ___.", r:"Nome abstrato que vem de adjetivo termina em -ez ou -eza: rápido → rapidez; belo → beleza; pobre → pobreza.", o:[["rapidez",true,"Vem do adjetivo rápido: nome abstrato em -ez, com Z."],["rapidês",false,"-ês é de origem ou título (português, marquês), não de qualidade."]]},
+    {q:"A ___ da paisagem chamou atenção.", r:"Belo → beleza: nome abstrato em -eza, com Z.", o:[["beleza",true,"Vem do adjetivo belo: -eza, com Z."],["belesa",false,"Nome abstrato vindo de adjetivo usa -eza, com Z."]]},
+    {q:"A ___ acenou para a multidão.", r:"Títulos de nobreza no feminino terminam em -esa: princesa, duquesa, baronesa.", o:[["princesa",true,"Título de nobreza: -esa, com S."],["princeza",false,"Título não é nome abstrato: termina em -esa, com S."]]},
+    {q:"Ele tem ___ de que o número está correto.", r:"Certo → certeza: nome abstrato em -eza, com Z.", o:[["certeza",true,"Vem do adjetivo certo: -eza, com Z."],["certesa",false,"Nome abstrato vindo de adjetivo usa -eza, com Z."]]}]};
 VXL.ortografia={
-  init:p=>({aba:["s","g","x"].includes(p)?p:"s", q:vqNovo()}),
+  init:p=>({aba:["s","g","x","z"].includes(p)?p:"s", q:vqNovo()}),
   html(p){ const st=this.init(p); return `<figure class="vx" data-vx="ortografia" data-p="${st.aba}" aria-label="Laboratório: ortografia">${vxCab("Ortografia","A família da palavra decide a letra","Escolha a grafia certa. Depois de cada acerto aparece a regra; depois de cada erro, por que aquela letra não serve.")}
-    ${vxAba("Letras","aba",Object.keys(VX_OR).map(k=>[k,VX_OR[k][0]]),st.aba,"tri")}<div class="vx-palco vx-orr"></div>${vqHTML("Prática de ortografia")}</figure>`; },
+    ${vxAba("Letras","aba",Object.keys(VX_OR).map(k=>[k,VX_OR[k][0]]),st.aba,"qua")}<div class="vx-palco vx-orr"></div>${vqHTML("Prática de ortografia")}</figure>`; },
   montar(r,st){ this.pinta(r,st); vqPinta(r,st.q,VQ_OR[st.aba]); },
   pinta(r,st,foco){ vxMarca(r,"aba",st.aba); r.querySelector(".vx-orr").innerHTML=`<p class="vx-dica" style="margin:0">Regras deste grupo:</p><ul class="vx-orl">${VX_OR[st.aba][1].map(x=>`<li>${x}</li>`).join("")}</ul>`; vxFoco(r,foco); },
   acao(r,st,a,b){
@@ -5021,7 +5041,7 @@ VXL.acento={
   pinta(r,st,foco){ const [S,t,h,ac]=VX_AC[st.k], n=S.length, fim=st.fase==="fim";
     r.querySelector(".vx-acp").innerHTML=`<p class="vx-dica" style="margin:0">Palavra ${st.k+1} de ${VX_AC.length} · ${h} · acertos de primeira: ${st.prim}</p>
       <div class="vx-sil" role="group" aria-label="Sílabas: toque na sílaba tônica" style="grid-template-columns:repeat(${n},minmax(0,1fr))">${S.map((s,i)=>{ const pos=n-1-i, achou=st.fase!=="ton"&&i===t, err=st.tent.includes(i);
-        return `<div class="vx-sc"><button type="button" class="vx-sb${achou?" ton":""}${err?" err":""}" data-vxa="sb" data-i="${i}" aria-pressed="${achou}"${st.fase!=="ton"||err?' aria-disabled="true"':""}>${fim?s.replace(/[áéíóúâêôãõ]/g,m=>`<b class="vx-acm">${m}</b>`):vxSemAc(s).toUpperCase()}</button><small>${VX_ACP[pos]||""}</small></div>`; }).join("")}</div>`;
+        return `<div class="vx-sc"><button type="button" class="vx-sb${achou?" ton":""}${err?" err":""}" data-vxa="sb" data-i="${i}" aria-pressed="${achou}"${st.fase!=="ton"||err?' aria-disabled="true"':""}>${fim?s.replace(/[áéíóúâêôãõ]/g,m=>`<b class="vx-acm">${m}</b>`):vxSemAc(s).toUpperCase()}</button><small${err?' class="x"':""}>${VX_ACP[pos]||""}${err?" ✗":""}</small></div>`; }).join("")}</div>`;
     const q=r.querySelector(".vx-acq");
     q.innerHTML=st.fase==="ac"?`<span>Leva acento gráfico?</span><button type="button" class="vx-b" data-vxa="ac:1">Sim</button><button type="button" class="vx-b" data-vxa="ac:0">Não</button>`
       :fim?`<button type="button" class="vx-b pri" data-vxa="prox">${st.k<VX_AC.length-1?"Próxima palavra →":"Recomeçar"}</button>`:"";
@@ -5054,7 +5074,9 @@ const VX_CE=[
   {w:["Vende-se","casas","no","bairro."], e:0, c:"Vendem-se", why:"Voz passiva sintética: casas são vendidas. “Casas” é o sujeito, então o verbo vai ao plural: Vendem-se casas."},
   {w:["Precisa-se","de","recenseadores."], e:-1, why:"Não há erro. Com verbo + se + preposição (precisar de), o se indetermina o sujeito e o verbo fica no singular: Precisa-se de recenseadores."},
   {w:["Seguem","anexo","as","fotos","do","imóvel."], e:1, c:"anexas", why:"Anexo é adjetivo: concorda com “as fotos”. Seguem anexas as fotos. (A expressão “em anexo” não varia.)"},
-  {w:["É","proibido","a","entrada","de","estranhos."], e:1, c:"proibida", why:"Com artigo antes do substantivo (a entrada), o adjetivo concorda: É proibida a entrada. Sem artigo, fica invariável: É proibido entrada."}];
+  {w:["É","proibido","a","entrada","de","estranhos."], e:1, c:"proibida", why:"Com artigo antes do substantivo (a entrada), o adjetivo concorda: É proibida a entrada. Sem artigo, fica invariável: É proibido entrada."},
+  {w:["A","produtora","ficou","meia","preocupada","com","a","seca."], e:3, c:"meio", why:"Aqui “meio” quer dizer “um pouco”: é advérbio e não varia. Meio preocupada. Só varia quando é numeral, metade: meia hora, meio-dia e meia."},
+  {w:["As","alunas","disseram:","muito","obrigado."], e:4, c:"obrigadas.", why:"“Obrigado” concorda com quem agradece: as alunas dizem “muito obrigadas”; um homem diz “obrigado”; uma mulher, “obrigada”."}];
 VXL.concordancia={
   init:p=>({m:p==="erro"?"er":p==="longe"?"lg":"mf", f:0, g:0, n:0, ant:null, q:vqNovo(), e:0, tent:[], ach:false, prim:0, desp:false}),
   html(p){ const st=this.init(p); return `<figure class="vx" data-vx="concordancia" data-p="${p||""}" aria-label="Laboratório: concordância">${vxCab("Concordância","Quem manda na frase é o núcleo","Mude gênero e número e veja quem acompanha; ache o núcleo quando o sujeito está longe; cace o erro.")}
@@ -5149,12 +5171,12 @@ VXL.verbos={
     ${vxAba("Modo","m",[["conj","Conjugação"],["voz","Ativa → passiva"]],st.m,"duo")}<div class="vx-vbb"></div></figure>`; },
   montar(r,st){ this.corpo(r,st); },
   corpo(r,st,foco){ vxMarca(r,"m",st.m); const c=r.querySelector(".vx-vbb"); vxPara(r,st);
-    if(st.m==="conj"){ c.innerHTML=`${vxAba("Verbo","vb",VX_VB.map((V,k)=>[String(k),V.v.toUpperCase()]),String(st.v),"tri")}${vxAba("Tempo (indicativo)","t",Object.entries(VX_TP),st.t,"duo")}<div class="vx-palco"><div class="vx-tab vx-cj" role="region" aria-label="Tabela de conjugação" tabindex="0"></div></div><div class="vx-saida" aria-live="polite"></div>`; this.tabela(r,st); }
+    if(st.m==="conj"){ c.innerHTML=`${vxAba("Verbo","vb",VX_VB.map((V,k)=>[String(k),V.v]),String(st.v),"tri")}${vxAba("Tempo (indicativo)","t",Object.entries(VX_TP),st.t,"duo")}<div class="vx-palco"><div class="vx-tab vx-cj" role="region" aria-label="Tabela de conjugação" tabindex="0"></div></div><div class="vx-saida" aria-live="polite"></div>`; this.tabela(r,st); }
     else { c.innerHTML=`<div class="vx-grp"><span class="vx-sub">Tempo do verbo</span>${vxAba("Tempo","vt",Object.entries(VX_TP),st.vt,"duo")}</div><div class="vx-cc2"><div class="vx-grp"><span class="vx-sub">Sujeito da ativa</span>${vxAba("Sujeito","ag",[["0","o recenseador"],["1","os recenseadores"]],String(st.ag),"duo")}</div><div class="vx-grp"><span class="vx-sub">Objeto direto</span>${vxAba("Objeto","o",[["0","a entrevista"],["1","as entrevistas"]],String(st.o),"duo")}</div></div>
       <div class="vx-palco vx-vz"></div>${vxPlayHTML()}<ol class="vx-hops vx-lin" aria-label="Passos"></ol><div class="vx-saida" aria-live="polite"></div>`; st.i=0; vxIr(r,st,0); }
     vxFoco(r,foco); },
   tabela(r,st){ const V=VX_VB[st.v], L=vxConj(V,st.t), mod=V.f?vxConj(VX_VB[V.c-1],st.t):null, ni=L.filter(x=>x.irr).length;
-    r.querySelector(".vx-cj").innerHTML=`<table><caption>${V.v.toUpperCase()} · ${VX_TP[st.t]}</caption><thead><tr><th scope="col">Pessoa</th><th scope="col">Forma</th>${mod?`<th scope="col">Modelo ${VX_VB[V.c-1].v}</th>`:""}</tr></thead><tbody>${L.map((x,k)=>`<tr><th scope="row">${VX_PS[k]}</th><td>${x.irr?`<span class="irr">${x.real}</span>`:`<span class="rad">${x.b}</span><span class="ter">${x.e}</span>`}</td>${mod?`<td class="mod"><span class="rad">${mod[k].b}</span><span class="ter">${mod[k].e}</span></td>`:""}</tr>`).join("")}</tbody></table>`;
+    r.querySelector(".vx-cj").innerHTML=`<table><caption><span class="vx-vup">${V.v}</span> · ${VX_TP[st.t]}</caption><thead><tr><th scope="col">Pessoa</th><th scope="col">Forma</th>${mod?`<th scope="col">Modelo ${VX_VB[V.c-1].v}</th>`:""}</tr></thead><tbody>${L.map((x,k)=>`<tr><th scope="row">${VX_PS[k]}</th><td>${x.irr?`<span class="irr">${x.real}</span>`:`<span class="rad">${x.b}</span><span class="ter">${x.e}</span>`}</td>${mod?`<td class="mod"><span class="rad">${mod[k].b}</span><span class="ter">${mod[k].e}</span></td>`:""}</tr>`).join("")}</tbody></table>`;
     const conjN=["","1ª conjugação (-ar)","2ª conjugação (-er)","3ª conjugação (-ir)"][V.c], rad=vxSemAc(V.v).slice(0,-2);
     vxSaida(r,`${V.f?`<p>${vxTg("Irregular","at")} ${conjN}${V.v==="pôr"?" (pôr vem da forma antiga poer)":""}.</p><p>${ni?`${ni} de 6 formas deste tempo fogem do modelo regular (em laranja). Compare com <b>${VX_VB[V.c-1].v}</b>, regular da mesma conjugação.`:`Neste tempo, ${V.v} segue o modelo regular.`}</p>`
       :`<p>${vxTg("Regular","con")} ${conjN}.</p><p>O radical <b class="rad">${st.t==="fut"?vxSemAc(V.v):rad}-</b> não muda; só a terminação muda com a pessoa e o tempo.</p>`}${st.t==="fut"?`<p class="vx-dica">No futuro do presente, a terminação se junta ao infinitivo inteiro: ${vxSemAc(V.v)} + ei.${V.v==="fazer"?" Fazer encurta: far + ei = farei.":""}</p>`:""}`); },
