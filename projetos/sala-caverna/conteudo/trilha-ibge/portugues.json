@@ -22,7 +22,8 @@
 },
 {
 "t": "Crase",
-"txt": "Crase é a junção da preposição 'a' com o artigo 'a': a + a = à. Acontece quando a palavra de antes pede 'a' e a palavra seguinte é feminina e aceita artigo. Truque: troque por uma palavra masculina. Se aparecer 'ao', há crase: 'Fui à feira' → 'Fui ao mercado'. Não há crase antes de palavra masculina (a pé), de verbo (começou a chover), de pronome pessoal (entreguei a ele) e de palavra no plural depois de 'a' sozinho (refiro-me a pessoas). Há crase nas horas (às 8 horas) e em locuções femininas (à noite, às vezes, à medida que)."
+"txt": "Crase é a junção da preposição 'a' com o artigo 'a': a + a = à. Acontece quando a palavra de antes pede 'a' e a palavra seguinte é feminina e aceita artigo. Truque: troque por uma palavra masculina. Se aparecer 'ao', há crase: 'Fui à feira' → 'Fui ao mercado'. Não há crase antes de palavra masculina (a pé), de verbo (começou a chover), de pronome pessoal (entreguei a ele) e de palavra no plural depois de 'a' sozinho (refiro-me a pessoas). Há crase nas horas (às 8 horas) e em locuções femininas (à noite, às vezes, à medida que).",
+"visual": "crase"
 },
 {
 "t": "Regência nominal: lista que mais cai",
@@ -30,7 +31,8 @@
 },
 {
 "t": "Crase: obrigatória, proibida e facultativa",
-"txt": "Obrigatória: horas ('às 8 horas'); locuções femininas ('às pressas', 'à noite', 'à vista', 'à medida que'); 'à moda de' ('arroz à grega').\nProibida: antes de palavra masculina ('a pé', 'a cavalo'), de verbo ('começou a trabalhar'), de pronomes pessoais e de tratamento ('a ela', 'a Vossa Excelência'), de 'uma' ('fomos a uma reunião') e entre palavras repetidas ('cara a cara').\nFacultativa: antes de possessivo feminino no singular ('à sua casa' ou 'a sua casa'), antes de nome próprio feminino ('à Maria' ou 'a Maria') e depois de 'até' ('até à porta' ou 'até a porta')."
+"txt": "Obrigatória: horas ('às 8 horas'); locuções femininas ('às pressas', 'à noite', 'à vista', 'à medida que'); 'à moda de' ('arroz à grega').\nProibida: antes de palavra masculina ('a pé', 'a cavalo'), de verbo ('começou a trabalhar'), de pronomes pessoais e de tratamento ('a ela', 'a Vossa Excelência'), de 'uma' ('fomos a uma reunião') e entre palavras repetidas ('cara a cara').\nFacultativa: antes de possessivo feminino no singular ('à sua casa' ou 'a sua casa'), antes de nome próprio feminino ('à Maria' ou 'a Maria') e depois de 'até' ('até à porta' ou 'até a porta').",
+"visual": "crase:casos"
 }
 ],
 "exemplos": [
@@ -1379,7 +1381,8 @@
 },
 {
 "t": "Ler manuais, instruções e avisos",
-"txt": "O Recenseador trabalha com manual, orientações técnicas e telas do DMC; a prova pode trazer um texto desse tipo.\nComo ler: (1) identifique o objetivo (o que a instrução quer que se faça); (2) siga a ordem dos passos e as palavras de sequência (primeiro, em seguida, depois, por fim); (3) marque as condições (se, caso, somente quando, exceto) e as proibições (não, nunca, é vedado); (4) note o que é obrigatório (deve) e o que é opcional (pode).\nAs alternativas erradas costumam inverter a ordem dos passos, trocar 'deve' por 'pode' ou ignorar uma condição.\nEm texto com imagem (aviso, cartaz, ilustração), a resposta precisa combinar o que a imagem mostra com o que a frase diz."
+"txt": "O Recenseador trabalha com manual, orientações técnicas e telas do DMC; a prova pode trazer um texto desse tipo.\nComo ler: (1) identifique o objetivo (o que a instrução quer que se faça); (2) siga a ordem dos passos e as palavras de sequência (primeiro, em seguida, depois, por fim); (3) marque as condições (se, caso, somente quando, exceto) e as proibições (não, nunca, é vedado); (4) note o que é obrigatório (deve) e o que é opcional (pode).\nAs alternativas erradas costumam inverter a ordem dos passos, trocar 'deve' por 'pode' ou ignorar uma condição.\nEm texto com imagem (aviso, cartaz, ilustração), a resposta precisa combinar o que a imagem mostra com o que a frase diz.",
+"visual": "instrucao"
 },
 {
 "t": "Tipos e gêneros de texto",

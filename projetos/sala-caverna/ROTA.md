@@ -1254,3 +1254,22 @@ Ficaram de fora, de propósito:
   - interpretação: a frase que prova ou não apoia vem citada no próprio retorno (antes dizia "frase destacada", que ficava fora da tela).
 - **Possíveis melhorias que dependem do Renner:** texto de instrução para interpretar (deve × pode, condição); laboratório de crase; erros da prática no Reforço; "prever antes de ver" na vírgula e na concordância; índice nas aulas com 3 a 5 laboratórios.
 - **Validação:** bateria completa 544/544 em 375 e 390 px (com as novas questões conferidas); revisor de interface em 375 e 1280 px.
+
+## 70. Laboratórios: as 5 sugestões da análise (07/12/2026)
+- **Pedido do Renner:** fazer as 5 sugestões que ficaram da análise.
+- **Crase (p01):** dois laboratórios novos.
+  - Teste do masculino: a pessoa escolhe "a" ou "à" antes; depois o app troca a palavra feminina por uma masculina e desmonta a + o = ao → a + a = à. São 8 frases, com casos sem crase (visitar, verbo, pronome, "uma").
+  - Casos: abas Obrigatória, Proibida e Facultativa, com os exemplos da aula, e prática de 8 questões (nas facultativas, as duas formas valem).
+- **Texto de instrução (p11):** laboratório novo com uma orientação de campo fictícia (marcada como fictícia, não é norma do IBGE), lentes Objetivo, Ordem dos passos, Condições e Deve × pode, e 6 questões que citam a frase-prova. O laboratório de leitura virou um modelo reaproveitável (`vxLeitura`), e a narrativa de Dona Lurdes continua igual.
+- **Prever antes de ver:**
+  - vírgula (p06): antes de mexer, a pessoa responde o que muda; a resposta vira a vírgula e mostra se a previsão acertou; só então a vírgula fica livre;
+  - concordância (p02): a pessoa toca nas palavras que vão mudar antes de trocar gênero ou número, e o app confere ("acertou 2 de 4; mudou e você não marcou: Os, dedicados").
+- **Prática no Reforço:** o erro de primeira na prática dos laboratórios entra no Reforço marcado como treino. Não entra no termômetro nem nas sugestões do plano, e sai quando a pessoa acerta a mesma questão de primeira.
+- **Índice:** aulas com 3 ou mais laboratórios ganham no topo a lista deles (8 aulas). Cada laboratório tem um botão para voltar à lista.
+- **De quebra:** a régua da aula de Medidas e o relógio do tempo tinham texto de 11 px no celular; agora ficam com 12 px ou mais.
+- **Ajustes do revisor de interface:**
+  - no leitor de tela, "a" e "à" soam iguais: os botões agora dizem "a, sem acento" e "à, com crase" (no laboratório e em todas as práticas);
+  - na vírgula, a explicação só aparece depois da previsão, e o veredito é anunciado; tocar na vírgula travada avisa "responda a previsão primeiro";
+  - na concordância, a palavra marcada fica azul com ✓ escrito, separada do laranja de "mudou";
+  - na crase, depois de errar, a opção certa aparece marcada.
+- **Validação:** cenário novo na bateria (crase, instrução, as duas previsões, treino no Reforço e índice), em 375 e 390 px; revisor de interface em 375 e 1280 px.
