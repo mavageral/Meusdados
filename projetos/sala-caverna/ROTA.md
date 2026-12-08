@@ -1329,7 +1329,22 @@ Ficaram de fora, de propósito:
   - Sem IA, o app explica que não consegue montar a aula-ponte e oferece "Já estudei isso por fora".
   - A lacuna só fecha depois do treino (2 de 3) ou dessa declaração. Se um erro novo mostrar a mesma lacuna, ela volta para o Reforço.
   - Errar o treino da lacuna não cria erro novo de prova nem mexe nas estatísticas da preparação. Na próxima vez, a IA explica de outro jeito e traz outras questões.
-- **No topo do Reforço:** "Lacunas que seus erros revelaram", com onde cada uma está ("está no curso", "no curso: …" ou "fora do curso e da apostila") e em quantos erros.
+- **No Reforço, uma ação principal por vez:**
+  - Quando o app percebe um padrão, ele substitui a dica e o alvo, e o "Reforçar agora" já aplica o padrão.
+  - As lacunas aparecem como frentes da lista ("Lacuna: Potências de 10", "Base: Conversão de medidas").
+  - A busca da IA fica embaixo, em "Lacunas escondidas". O resumo da última busca some quando todas as lacunas que ela achou forem treinadas.
+- **A pessoa manda na lacuna:**
+  - Cada lacuna sugerida pela IA tem o botão "Não é isso". Ele tira a lacuna daquele erro, e a IA não volta a sugerir a mesma para ele.
+  - "Estudada por fora (sem teste)" aparece separado de "já treinada".
+- **Revisão de interface das lacunas** (2ª rodada):
+  - Quando a aula-ponte chega, só o estudo é trocado: a rolagem, o foco e o que a pessoa estava digitando continuam. O texto de "O que você pensou na hora?" agora é salvo enquanto ela digita.
+  - A frente da lacuna abre direto na aula-ponte, sem repetir os formulários de "Por que você errou?".
+  - Enquanto a aula-ponte é montada, o botão diz "Montando a aula-ponte…".
+  - Ao passar para o treino e para o resultado, o foco vai para o título.
+  - O alvo do Reforço só aparece com 2 ou mais erros da causa (ou quando todos os erros têm causa marcada).
+  - A IA cita as questões pelo assunto, e não por número.
+  - Se a base marcada já cobre o fundamento, a IA liga a lacuna a ela, em vez de criar outra frente.
+  - Etiquetas com 12 px.
 - **Correções do revisor de interface** (sobre a seção 71):
   - O botão "Treinar: …" quebra linha e não cria mais rolagem lateral.
   - O treino do Reforço nunca repete questão que a pessoa já errou, nem as do último teste de cada aula.
