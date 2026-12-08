@@ -1303,6 +1303,45 @@ Ficaram de fora, de propósito:
   - Auditoria das 220 questões técnicas contra o texto das aulas.
     - A da pastagem estava ensinada (aula 7, bloco "Imagem de satélite", p. 26 e 27), mas escondida num parêntese. O bloco virou lista com as 4 pistas (forma, tamanho, localização, cores).
     - Achado de verdade: a aula t14 não ensinava a p. 6 e 7 da apostila (o que conta como estabelecimento, e os nomes agropecuário, florestal e aquícola), e 3 questões cobravam isso. Entrou o bloco "O nome do censo: agropecuário, florestal e aquícola".
-  - No resultado do teste, cada questão errada mostra "Está na aula: bloco N, título", com um toque que leva direto ao bloco.
+  - No resultado do teste e no Reforço, cada questão errada mostra "Está na aula: bloco N, título". O toque abre o bloco ali mesmo, sem sair do resultado (ajuste do revisor, seção 72).
 - **Conhecimentos Técnicos:** só correções de coerência pedidas pelo Renner (o bloco que virou lista e o bloco que faltava em t14). Nenhuma aula nova nem laboratório novo.
 - **Validação:** cenário novo na bateria (caso dos 5 km, as duas frentes, as duas técnicas, a IA simulada, as pistas, o salto para a aula e os blocos de conteúdo), em 375 e 390 px.
+
+## 72. Lacunas: o que os erros revelam, mesmo fora do curso (08/12/2026)
+- **Pergunta do Renner:** o erro dos 5 km não veio do assunto. Ele revelou duas fraquezas que talvez nem estejam na apostila nem no Yaad1. Como o app fica sabendo disso pelos erros? Como a IA interpreta, descobre e assimila essas necessidades implícitas, e dá reforço nelas?
+- **Resposta no produto: uma "lacuna"** liga um ou mais erros a um fundamento que faltou. Quatro jeitos de descobrir, do mais simples ao mais esperto:
+  1. **A pessoa marca** a causa no erro (seção 71).
+  2. **O app percebe sozinho, sem IA:** a mesma pista em 2 ou mais erros abertos (3 para a leitura do comando). Por exemplo, "em 2 erros, a resposta que você marcou era 10, 100 ou 1.000 vezes a certa". Aparece no Reforço como "O app percebeu um padrão", com o botão para treinar a base.
+  3. **A IA, num erro:** "Entender meu erro com a IA" agora também procura lacunas (até 2), inclusive fora do curso, como potências de 10, leitura de números grandes, o sentido de uma palavra ou ler uma tabela.
+     - Recebe a lista das aulas do curso e das bases, para ligar ao que já existe.
+     - Só aponta lacuna com evidência naquele erro.
+     - Reusa o nome de uma lacuna que a pessoa já tem.
+  4. **A IA, com todos os erros juntos:** "Procurar lacunas escondidas nos meus erros" lê até 15 erros abertos, com as causas marcadas, o que a pessoa contou e as pistas do app.
+     - Devolve um resumo e até 4 lacunas, cada uma com os números dos erros que a provam.
+     - Índice inválido é descartado; lacuna sem evidência não entra.
+- **Para onde a lacuna vai:**
+  - Se o curso ensina, ela vira a frente da base ("Base: Conversão de medidas") ou da aula.
+  - Se não ensina, vira uma frente nova, "Lacuna: Potências de 10", com:
+    - por que ela apareceu e a lista dos erros que a provam;
+    - uma **aula-ponte** feita pela IA (explicação do zero, passo a passo, exemplos), com aviso de que fica fora do curso e da apostila e de que a IA pode errar;
+    - **3 questões novas** só sobre esse fundamento.
+    - A IA devolve as questões; o app só aceita as que têm 5 alternativas diferentes e uma certa, e exige no mínimo 2.
+  - Sem IA, o app explica que não consegue montar a aula-ponte e oferece "Já estudei isso por fora".
+  - A lacuna só fecha depois do treino (2 de 3) ou dessa declaração. Se um erro novo mostrar a mesma lacuna, ela volta para o Reforço.
+  - Errar o treino da lacuna não cria erro novo de prova nem mexe nas estatísticas da preparação. Na próxima vez, a IA explica de outro jeito e traz outras questões.
+- **No topo do Reforço:** "Lacunas que seus erros revelaram", com onde cada uma está ("está no curso", "no curso: …" ou "fora do curso e da apostila") e em quantos erros.
+- **Correções do revisor de interface** (sobre a seção 71):
+  - O botão "Treinar: …" quebra linha e não cria mais rolagem lateral.
+  - O treino do Reforço nunca repete questão que a pessoa já errou, nem as do último teste de cada aula.
+  - O portão "o que esta questão pede?" avisa o leitor de tela.
+  - "Está na aula" abre o bloco no lugar.
+  - No resultado com 3 ou mais erros, as caixas "Por que você errou?" a partir da 3ª ficam recolhidas.
+  - Também: seta no "Entender meu erro com a IA", contagens sem borda (não parecem botão), textarea menor, e a página da apostila no início da lista nas aulas t07 e t14.
+- **Conhecimentos Técnicos:** só a mudança de lugar da página citada em t07 e t14. Nenhum conteúdo novo.
+- **Validação:** cenário novo na bateria, em 375 e 390 px. Cobre:
+  - o padrão entre 2 erros;
+  - a lacuna fora do curso vinda da IA num erro, com a junção na lacuna de base;
+  - a aula-ponte e o treino de 3 questões;
+  - a busca da IA em todos os erros (com índice inválido e lacuna sem evidência descartados);
+  - fechar sem IA e reabrir com erro novo;
+  - os ajustes do revisor.
