@@ -849,7 +849,7 @@
 },
 {
 "t": "Imagem de satélite",
-"txt": "É a imagem real do terreno vista de cima. Para interpretar, observe: forma (rotatórias aparecem como círculos), tamanho (galpões são maiores que casas ou árvores), localização (estradas acompanham rios ou ligam propriedades) e cores (pastagem em tons de verde; telhados vermelhos, laranja, cinza ou brancos). Se um endereço não está na lista mas aparece na imagem ou em campo, ele deve ser visitado e registrado no DMC. (p. 26 e 27)"
+"txt": "É a imagem real do terreno vista de cima. Ajuda a reconhecer rios, estradas, plantações, galpões e áreas de vegetação. Para interpretar, observe quatro pistas (p. 26 e 27): 1) Forma: rotatórias aparecem como círculos; 2) Tamanho: galpões são maiores que casas ou árvores; 3) Localização: estradas acompanham rios ou ligam propriedades; 4) Cores: pastagem em tons de verde, e telhados em vermelho, laranja, cinza ou branco.\nSe um endereço não está na lista, mas aparece na imagem ou em campo, ele deve ser visitado e registrado no DMC. (p. 27)"
 },
 {
 "t": "GPS ajuda, mas não decide",
