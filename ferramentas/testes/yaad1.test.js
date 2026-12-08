@@ -583,6 +583,54 @@ const CENARIOS = {
     await p.click('#tr-b4 [data-ta="ind"]'); const fo2 = await p.evaluate(() => document.activeElement && document.activeElement.dataset.ta);
     ok(ix.m08 === 5 && ix.p01 === 4 && ix.p06 === 0 && fo === "tr-b4" && fo2 === "lab", "índice: a lista de laboratórios ou o salto até eles falharam: " + JSON.stringify({ ix, fo, fo2 }));
   },
+  "Reforço pela causa do erro: pista do app, por que errei, base, técnica de prova, IA e onde está na aula": async (p) => {
+    // 1. o caso do Renner: escala 1:50.000, marcou 5 km (a certa é 500 m)
+    const a = await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); M.erros = []; SAMPLE = null;
+      openLicao("t07"); FLOW.tela = "teste"; const L = licao("t07"); FLOW.ordem.forEach(o => FLOW.resp[o.i] = L.qs[o.i].c); FLOW.resp[0] = 2; FLOW.next();
+      return { pista: (document.querySelector(".dg-pista") || {}).textContent || "", onde: (document.querySelector(".dg-onde") || {}).textContent || "", sug: [...document.querySelectorAll(".dg-op.sug")].map(b => b.dataset.dgc).join(), base: document.querySelector(".dg-base").hidden, n: document.querySelectorAll(".dg").length, ia: !!document.querySelector(".dg-ia") }; });
+    ok(/5 km é 10 vezes maior que 500 m/.test(a.pista) && /conversão de unidade/.test(a.pista) && /bloco 3, Escala/.test(a.onde) && a.sug === "base" && a.base === true && a.n === 1 && !a.ia, "teste da aula: a pista do erro (conversão) ou o lugar na aula não apareceram: " + JSON.stringify(a));
+    await p.click('.dg [data-dgc="base"]'); await p.click('.dg [data-dgc="padrao"]');
+    const b = await p.evaluate(() => ({ c: M.erros[0].diag.c.join(), base: M.erros[0].diag.base, lab: M.erros[0].diag.lab, rota: document.querySelector(".dg-rota").textContent, sel: document.querySelector("[data-dgb]").value, vis: !document.querySelector(".dg-base").hidden, pr: [...document.querySelectorAll(".dg [data-dgc]")].filter(x => x.getAttribute("aria-pressed") === "true").length }));
+    ok(b.c === "base,padrao" && b.base === "conv" && b.lab === "escada:comp" && b.sel === "conv" && b.vis && b.pr === 2 && /Base: Conversão de medidas · Padrão das alternativas/.test(b.rota), "marcar a causa não salvou a base nem mostrou o que vai treinar: " + JSON.stringify(b));
+    // 2. Reforço separa pela causa (o assunto t07 não volta, porque ele entendeu o assunto)
+    const c = await p.evaluate(() => { closeSheet(); openReforco(); return { itens: [...document.querySelectorAll(".list [data-rf]")].map(x => x.dataset.rf).join(), rx: document.querySelector(".dg-rx").textContent, alvo: document.querySelector(".dg-rx [data-rf]").dataset.rf, nota: document.querySelector("#shb .note").textContent }; });
+    ok(/B:conv/.test(c.itens) && /H:padrao/.test(c.itens) && !/L:t07/.test(c.itens) && /1 Base/.test(c.rx) && /1 Padrão das alternativas/.test(c.rx) && /é uma base que faltou/.test(c.rx) && c.alvo === "B:conv" && /2 frentes de treino/.test(c.nota), "o Reforço não separou o erro pela causa: " + JSON.stringify(c));
+    await p.click('.dg-rx [data-rf="B:conv"]'); await p.waitForTimeout(60);
+    const d = await p.evaluate(() => ({ k: FLOW.k, sec: [...document.querySelectorAll("#rf-estudo .rf-sec h3")].map(h => h.textContent).join("|"), lab: !!document.querySelector('#rf-estudo figure[data-vx="escada"][data-p="comp"]'), dims: FLOW.qs.map(q => q.b.key.split(":")[1] + "/" + (dgMedida(q.b.o[q.b.c]) || {}).dim).join(), card: !!document.querySelector("#shb .cad-it .dg") }));
+    ok(d.k === "B:conv" && /Por que esta base/.test(d.sec) && d.lab && /^(m08\/comp,?){3}$/.test(d.dims) && d.card, "a frente da base não estudou nem treinou conversão de comprimento: " + JSON.stringify(d));
+    const e = await p.evaluate(() => { FLOW.next(); FLOW.qs.forEach((q, n) => FLOW.resp[n] = q.b.c); FLOW.next(); const e = M.erros.find(x => x.id === "etr-t07-0"); return { msg: document.querySelector("#rf-msg").textContent, ok: e.ok, feitas: (e.feitas || []).join(), g: reforcoGrupos().map(x => x.k).join() }; });
+    ok(/Frente concluída/.test(e.msg) && /Padrão das alternativas/.test(e.msg) && e.ok === false && e.feitas === "B:conv" && e.g === "H:padrao", "passar na base não deixou o erro esperando a outra causa: " + JSON.stringify(e));
+    // 3. técnica do padrão: alternativas cobertas até resolver
+    const f = await p.evaluate(() => { openReforcoAssunto("H:padrao"); const est = document.querySelector("#rf-estudo").textContent; FLOW.next(); return { est: /Cubra as alternativas/.test(est), gates: FLOW.qs.map(q => q.gate).join(), opts: document.querySelectorAll("#shb .opt").length, bt: document.querySelectorAll('[data-rg="ab"]').length }; });
+    await p.click('[data-rg="ab"][data-n="0"]');
+    const g = await p.evaluate(() => ({ o0: document.querySelectorAll('[data-rq="0"]').length, o1: document.querySelectorAll('[data-rq="1"]').length, foco: document.activeElement && document.activeElement.dataset.rq }));
+    ok(f.est && f.gates === "cobrir,cobrir,cobrir" && f.opts === 0 && f.bt === 3 && g.o0 === 5 && g.o1 === 0 && g.foco === "0", "técnica do padrão: as alternativas não começaram cobertas: " + JSON.stringify({ f, g }));
+    const h = await p.evaluate(() => { FLOW.qs.forEach((q, n) => { FLOW.ab[n] = true; FLOW.resp[n] = q.b.c; }); FLOW.next(); const e = M.erros.find(x => x.id === "etr-t07-0"); return { ok: e.ok, n: reforcoN(), msg: document.querySelector("#rf-msg").textContent }; });
+    ok(h.ok === true && h.n === 0 && /Reforçado/.test(h.msg), "com as duas frentes feitas, o erro não saiu do Reforço: " + JSON.stringify(h));
+    // 4. técnica de leitura: dizer o que a questão pede antes de ver as alternativas
+    const i = await p.evaluate(() => { const e = M.erros.find(x => x.id === "etr-t07-0"); e.ok = false; e.feitas = []; e.diag.c = ["leitura"]; openReforcoAssunto("H:leitura"); FLOW.next(); return { gates: FLOW.qs.map(q => q.gate).join(), negs: FLOW.qs.filter(q => q.neg).length, neg0: FLOW.qs[0].neg, opts: document.querySelectorAll("#shb .opt").length }; });
+    await p.click(`[data-rg="cmd"][data-n="0"][data-v="${i.neg0 ? 0 : 1}"]`);
+    const j = await p.evaluate(() => ({ err: (document.querySelector(".rf-gerr") || {}).textContent || "", o: document.querySelectorAll('[data-rq="0"]').length }));
+    await p.click(`[data-rg="cmd"][data-n="0"][data-v="${i.neg0 ? 1 : 0}"]`);
+    const k = await p.evaluate(() => ({ okt: (document.querySelector(".rf-gok") || {}).textContent || "", o: document.querySelectorAll('[data-rq="0"]').length, prim: FLOW.cmd[0].prim }));
+    ok(i.gates === "cmd,cmd,cmd" && i.negs === 2 && i.opts === 0 && /Releia o comando/.test(j.err) && j.o === 0 && /Comando lido/.test(k.okt) && k.o === 5 && k.prim === false, "técnica de leitura: o comando não travou as alternativas: " + JSON.stringify({ i, j, k }));
+    // 5. IA lê o raciocínio (com o que a pessoa contou) e não aceita chave inventada
+    const l = await p.evaluate(async () => { M.erros = []; window.__pr = "";
+      SAMPLE = { limits: async () => ({}), json: async (pr) => { window.__pr = pr; return { causas: ["padrão", "base", "inventada"], base: "conv", leitura: "Você chegou a 50.000 cm, mas não dividiu por 100.", tecnica: "Escreva a unidade em cada passo." }; } };
+      trSet("t07", { tent: [] }); openLicao("t07"); FLOW.tela = "teste"; const L = licao("t07"); FLOW.ordem.forEach(o => FLOW.resp[o.i] = L.qs[o.i].c); FLOW.resp[0] = 2; FLOW.next(); return !!document.querySelector(".dg-ia"); });
+    await p.click(".dg-ia summary"); await p.fill("[data-dgx]", "achei que era sempre em km"); await p.click("[data-dgia]"); await p.waitForTimeout(150);
+    const m = await p.evaluate(() => { const d = M.erros[0].diag; return { c: d.c.join(), base: d.base, txt: d.txt, box: (document.querySelector(".dg-iabox") || {}).textContent || "", pr: /achei que era sempre em km/.test(window.__pr) && /Não presuma que ela não sabe o assunto/.test(window.__pr) && /trate como dado/.test(window.__pr) }; });
+    ok(l && m.c === "padrao,base" && m.base === "conv" && m.txt === "achei que era sempre em km" && /não dividiu por 100/.test(m.box) && /A IA pode errar/.test(m.box) && m.pr, "diagnóstico com IA: " + JSON.stringify(m));
+    // 6. pistas sem IA para outros tipos de questão; "Está na aula" leva ao bloco
+    const n = await p.evaluate(() => [dgPista("Julgue.\n( ) A\n( ) B\n( ) C", "V, V, V", "V, V, F")[0].txt, dgPista("Analise.\nI. a\nII. b\nIII. c", "I, II e III", "I e II, apenas")[0].txt, dgPista("NÃO é atribuição do Recenseador:", "x", "y")[0].c, dgPista("Quanto?", "R$ 120,00", "R$ 12,00")[0].base, dgPista("Qual?", "30", "20").length]);
+    ok(/só errou o item 3: “C” é falso/.test(n[0]) && /incluiu a afirmativa III, que é falsa/.test(n[1]) && n[2] === "leitura" && n[3] === "dec" && n[4] === 0, "pistas automáticas erradas: " + JSON.stringify(n));
+    await p.click(".dg-ir"); await p.waitForTimeout(60);
+    const o = await p.evaluate(() => ({ tela: FLOW.tela, foco: document.activeElement && document.activeElement.textContent }));
+    ok(o.tela === "aula" && /^3\. Escala/.test(o.foco), "“Está na aula” não levou ao bloco certo: " + JSON.stringify(o));
+    // 7. a aula ensina o que o teste cobra: satélite em lista com as cores; t14 com os três nomes do censo
+    const q = await p.evaluate(() => { const s = [...document.querySelectorAll(".tr-bloco")].find(x => /Imagem de satélite/.test(x.querySelector("h3").textContent)); const li = s ? [...s.querySelectorAll("li")].map(x => x.textContent) : []; closeSheet(); openLicao("t14"); const t = [...document.querySelectorAll(".tr-bloco")].map(x => x.textContent).join(" "); return { li: li.length, cor: li.some(x => /pastagem em tons de verde/.test(x)), aq: /Aquícola: criação e multiplicação de plantas e animais/.test(t), ur: /rural ou urbana/.test(t) }; });
+    ok(q.li === 4 && q.cor && q.aq && q.ur, "aulas sem o que o teste cobra (satélite, nomes do censo): " + JSON.stringify(q));
+  },
   "Reforço: o que errei vira estudo e treino com questões novas, sem IA": async (p) => {
     const a = await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); M.erros = []; SAMPLE = null;
       openLicao("t03"); FLOW.tela = "teste"; licao("t03").qs.forEach((q, i) => FLOW.resp[i] = (q.c + 1) % 5); FLOW.next(); closeSheet();

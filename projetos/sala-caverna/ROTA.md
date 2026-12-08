@@ -1273,3 +1273,36 @@ Ficaram de fora, de propósito:
   - na concordância, a palavra marcada fica azul com ✓ escrito, separada do laranja de "mudou";
   - na crase, depois de errar, a opção certa aparece marcada.
 - **Validação:** cenário novo na bateria (crase, instrução, as duas previsões, treino no Reforço e índice), em 375 e 390 px; revisor de interface em 375 e 1280 px.
+
+## 71. Reforço pela causa do erro e questões que só cobram o que a aula ensinou (08/12/2026)
+- **Pedido do Renner (dois pontos):**
+  1. Errou "1:50.000, 1 cm corresponde a…" marcando 5 km (a certa é 500 m). Ele sabe escala. O erro veio de outro lugar: foi pelo padrão ("tudo em km") e faltou converter 50.000 cm em 500 m. Reforçar só o assunto não serve; o app precisa entender por que ele errou e treinar a causa.
+  2. "Na imagem de satélite, a pastagem aparece em…": ele não lembrava de ter estudado isso no Yaad1.
+- **Diagnóstico do erro ("Por que você errou?"):** aparece em cada questão errada do teste da aula e em cada cartão do Reforço (vale para erros de simulado, prova, revisão e jogo).
+  - Cinco causas, com mais de uma permitida: não entendi o assunto; esqueci um detalhe da aula; faltou uma base (conta, conversão ou regra); li rápido e entendi outra coisa; fui pelo padrão das alternativas ou chutei.
+  - Pista do app, sem IA, tirada da alternativa marcada:
+    - 10, 100 ou 1.000 vezes maior ou menor, na mesma grandeza, indica conversão de unidade (por exemplo, "5 km é 10 vezes maior que 500 m");
+    - números sem unidade nessa situação indicam vírgula ou zeros;
+    - no V ou F, diz qual item foi julgado errado;
+    - em "I, II e III", diz qual afirmativa entrou ou faltou;
+    - com NÃO, EXCETO ou INCORRETA no comando, lembra da leitura.
+  - Com a causa "base", o app sugere qual base (14 opções, cada uma ligada a uma aula: conversão de medidas, decimais, porcentagem, regra de três…).
+  - Com IA ligada: "Entender meu erro com a IA". A pessoa conta o que pensou, e a IA devolve as causas, onde o raciocínio desviou e uma técnica para não cair de novo.
+    - O pedido manda não presumir que a pessoa não sabe o assunto e usar a evidência.
+    - Só são aceitas as chaves conhecidas.
+    - A tela avisa que a IA pode errar.
+- **Reforço por frente:** cada erro vai para a frente da sua causa.
+  - Assunto e detalhe: a aula (como antes).
+  - Base: "Base: Conversão de medidas", estudada na aula da base, com o laboratório certo (escada de comprimento) e um treino de 3 questões de conversão da mesma grandeza.
+  - Leitura: "Técnica: ler o comando". Antes das alternativas, a pessoa diz se a questão pede a certa ou a exceção; o treino tem 2 questões com NÃO ou EXCETO.
+  - Padrão: "Técnica: resolver antes de olhar as alternativas". As alternativas ficam cobertas até a pessoa tocar "Já resolvi".
+  - O erro só sai do Reforço quando todas as frentes dele forem treinadas. Ao passar numa frente, o app avisa qual falta.
+  - No topo do Reforço, "De onde vêm seus erros" conta as causas. Quando o que mais derruba não é o assunto, aparece o botão para começar por essa frente.
+  - O estudo com IA do Reforço deixou de dizer "se errou, é porque não aprendeu o ponto" e agora respeita a causa marcada.
+- **Questão só cobra o que a aula ensinou:**
+  - Auditoria das 220 questões técnicas contra o texto das aulas.
+    - A da pastagem estava ensinada (aula 7, bloco "Imagem de satélite", p. 26 e 27), mas escondida num parêntese. O bloco virou lista com as 4 pistas (forma, tamanho, localização, cores).
+    - Achado de verdade: a aula t14 não ensinava a p. 6 e 7 da apostila (o que conta como estabelecimento, e os nomes agropecuário, florestal e aquícola), e 3 questões cobravam isso. Entrou o bloco "O nome do censo: agropecuário, florestal e aquícola".
+  - No resultado do teste, cada questão errada mostra "Está na aula: bloco N, título", com um toque que leva direto ao bloco.
+- **Conhecimentos Técnicos:** só correções de coerência pedidas pelo Renner (o bloco que virou lista e o bloco que faltava em t14). Nenhuma aula nova nem laboratório novo.
+- **Validação:** cenário novo na bateria (caso dos 5 km, as duas frentes, as duas técnicas, a IA simulada, as pistas, o salto para a aula e os blocos de conteúdo), em 375 e 390 px.
