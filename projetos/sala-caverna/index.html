@@ -827,18 +827,20 @@ a.item{text-decoration:none;color:inherit}
 .vx-cem{display:block;width:100%;max-width:300px;height:auto;margin:0 auto}
 .vx-cem .cel{fill:transparent;stroke:var(--faint)}.vx-pcl{margin-top:10px}.vx-cem .on{fill:var(--vx-con)}.vx-cem .rm{fill:color-mix(in srgb,var(--muted) 22%,transparent);stroke:var(--muted);stroke-dasharray:2 2}.vx-cem .ad{fill:var(--vx-at)}
 /* decimais, operações com frações, expressões e fatoração (ROTA, seção 73) */
-.vx-tab table.vx-ord{width:auto;min-width:min(100%,260px);margin:0 auto;border-collapse:collapse;font:600 clamp(18px,5vw,22px) var(--mono);font-variant-numeric:tabular-nums;text-align:center}
-.vx-tab .vx-ord th,.vx-tab .vx-ord td{padding:6px 4px;border-bottom:1px solid var(--edge);min-width:34px}
-.vx-tab .vx-ord thead th{font-size:15px;font-weight:600;line-height:1.2;color:var(--text)}
-.vx-ord thead th small{display:block;font:500 12px var(--mono);color:var(--muted)}
-.vx-ord abbr{text-decoration:none;cursor:help}
-.vx-tab .vx-ord .vg{min-width:12px;width:12px;padding:6px 0;color:var(--vx-at);font-weight:700}
-.vx-ord tbody th{font-size:14px;color:var(--muted);font-weight:500}
-.vx-ord td.z{color:var(--vx-at);box-shadow:inset 0 0 0 1.5px var(--vx-at);border-radius:6px}
-.vx-ord .at{background:color-mix(in srgb,var(--vx-at) 18%,transparent)}
+.vx-tab table.vx-qord{display:table;width:auto;min-width:min(100%,260px);margin:0 auto;border-collapse:collapse;font:600 clamp(18px,5vw,22px) var(--mono);font-variant-numeric:tabular-nums;text-align:center}
+.vx-tab .vx-qord th,.vx-tab .vx-qord td{padding:6px 4px;border-bottom:1px solid var(--edge);min-width:34px}
+.vx-tab .vx-qord thead th{font-size:15px;font-weight:600;line-height:1.2;color:var(--text)}
+.vx-qord thead th small{display:block;font:500 12px var(--mono);color:var(--muted)}
+.vx-tab .vx-qord .vg{min-width:12px;width:12px;padding:6px 0;color:var(--vx-at);font-weight:700}
+.vx-qord tbody th{font-size:14px;color:var(--muted);font-weight:500}
+.vx-qord td.z{color:var(--vx-at);box-shadow:inset 0 0 0 1.5px var(--vx-at);border-radius:6px}
+.vx-qord .at{background:color-mix(in srgb,var(--vx-at) 18%,transparent)}
 .vx-dg .on2{fill:color-mix(in srgb,var(--vx-con) 55%,var(--bg-2))}.vx-dg .on3{fill:color-mix(in srgb,var(--vx-con) 30%,var(--bg-2));stroke:var(--vx-con);stroke-width:.6}
-.vx-dg .lt{fill:var(--on-light);font:600 14px var(--mono);text-anchor:middle}
-.vx-dg{max-width:470px}
+.vx-dgw{display:grid;justify-items:center;gap:8px}
+.vx-ints{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px}
+.vx-int{min-width:60px;height:60px;padding:0 8px;border-radius:6px;background:var(--vx-con);color:var(--on-light);display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 20px/1 var(--mono)}
+.vx-int small{font:600 12px/1.2 var(--mono)}
+.vx-ints .mais{font:700 22px var(--mono);color:var(--muted)}
 .vx-mv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 .vx-vir{display:grid;grid-template-columns:auto auto;gap:8px 10px;align-items:center;width:max-content;margin:0 auto;padding:2px 0}
 .vx-vir .vr{font:500 12px var(--mono);color:var(--muted)}
@@ -849,6 +851,15 @@ a.item{text-decoration:none;color:inherit}
 .vx-vir .vd.some{opacity:.4;text-decoration:line-through}
 .vx-vir .vc{width:10px;font:700 26px/1 var(--mono);color:var(--vx-at);text-align:center}
 .vx-vir .vc.fim{opacity:.45}
+@media (max-width:420px){.vx-vir{grid-template-columns:auto;gap:4px}.vx-vir .vd{width:clamp(24px,7vw,30px)}.vx-vir .vc{width:8px}}
+.vx-leg2 i.l1{background:var(--vx-con)}.vx-leg2 i.l2{background:color-mix(in srgb,var(--vx-con) 55%,var(--bg-2))}.vx-leg2 i.l3{background:color-mix(in srgb,var(--vx-con) 30%,var(--bg-2));border:1px solid var(--vx-con)}
+.vx-seg.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.vx-seg.tri .vx-b{white-space:normal;padding:6px 8px;font-size:13px}
+.vx-lab.cresce .vx-in{width:100%}
+.vx-inerr{margin:6px 0 0;font-size:14px}
+.vx-dica.vx-ctx{color:var(--text);font-size:15px}
+.vx-alts .vx-b.certa[aria-disabled="true"]{opacity:1}
+.vx[data-vx="fracop"] .vx-stps{grid-template-columns:minmax(0,1fr)}.vx[data-vx="fracop"] .vx-stp>span{overflow-wrap:normal}
+@media (min-width:600px){.vx[data-vx="fracop"] .vx-stps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .vx-frs .ok{fill:var(--ok);stroke:var(--bg-2)}
 .vx-frs .rm{fill:color-mix(in srgb,var(--muted) 22%,transparent);stroke:var(--muted);stroke-dasharray:3 2}
 .vx-frs .b2{fill:color-mix(in srgb,var(--text) 20%,transparent);stroke:var(--bg-2)}
@@ -4731,9 +4742,9 @@ VXL.divis={ lim:{n:[1,48],x:[2,60],y:[2,60]},
       return {c:`${vxStp("n","Quantidade de pontos",n,...this.lim.n)}<div class="vx-palco"><div class="vx-arrs">${fig}</div></div>`, t:`<p>Cada arrumação retangular de ${n} pontos é um par de divisores: fileiras × pontos por fileira = ${n}.</p><p class="vx-res">D(${n}) = {${D.join(", ")}}</p><p>${tipo}</p>
         <p><b>Múltiplos de ${n}</b> (${n} × 0, ${n} × 1, ${n} × 2…): <span class="vx-chips">${[0,1,2,3,4,5,6,7].map(k=>`<span>${vxNum(n*k)}</span>`).join("")}<span>…</span></span></p><p class="vx-dica">Divisores são poucos (terminam no próprio número); múltiplos são infinitos. Exemplo: ${n} entrevistas divididas igualmente dá certo entre ${D.slice(0,-1).join(", ")||"1"}${D.length>1?" ou "+n:""} recenseador${n>1?"es":""}.</p>`}; }
     if(st.m==="tst"){ const T=String(st.t).replace(/\D/g,""), N=T?BigInt(T):0n, dg=T.split("").map(Number), so=dg.reduce((a,b)=>a+b,0), u=dg[dg.length-1]||0, d2=Number(T.slice(-2)||0), d3=Number(T.slice(-3)||0), alt=dg.slice().reverse().reduce((a,d,k)=>a+(k%2?-d:d),0), R=k=>N%BigInt(k)===0n;
-      const rg=[[2,`termina em ${u}, que é ${u%2?"ímpar":"par"}`],[3,`soma dos algarismos: ${dg.join(" + ")} = ${so}${so%3?", que não é múltiplo de 3":", múltiplo de 3"}`],[4,`os dois últimos algarismos formam ${d2}${d2%4?", que não é múltiplo de 4":", múltiplo de 4"}`],[5,`termina em ${u}${u===0||u===5?"":"; precisaria terminar em 0 ou 5"}`],[6,`${R(2)?"é":"não é"} divisível por 2 e ${R(3)?"é":"não é"} por 3; precisa das duas coisas`],[8,`os três últimos algarismos formam ${d3}${d3%8?", que não é múltiplo de 8":", múltiplo de 8"}`],[9,`soma dos algarismos = ${so}${so%9?", que não é múltiplo de 9":", múltiplo de 9"}`],[10,`termina em ${u}${u?"; precisaria terminar em 0":", em zero"}`],[11,`soma alternada dos algarismos, da direita para a esquerda (+ − + −): ${dg.slice().reverse().map((d,k)=>(k?(k%2?" − ":" + "):"")+d).join("")} = ${alt}${alt%11?", que não é múltiplo de 11":", múltiplo de 11 (o zero também é)"}`]];
+      const rg=[[2,`termina em ${u}, que é ${u%2?"ímpar":"par"}`],[3,`soma dos algarismos: ${dg.join(" + ")} = ${so}${so%3?", que não é múltiplo de 3":", múltiplo de 3"}`],[4,`os dois últimos algarismos formam ${d2}${d2%4?", que não é múltiplo de 4":", múltiplo de 4"}`],[5,`termina em ${u}${u===0||u===5?"":"; precisaria terminar em 0 ou 5"}`],[6,`${R(2)?"é":"não é"} divisível por 2 e ${R(3)?"é":"não é"} por 3; precisa das duas coisas`],[8,`os três últimos algarismos formam ${d3}${d3%8?", que não é múltiplo de 8":", múltiplo de 8"}`],[9,`soma dos algarismos = ${so}${so%9?", que não é múltiplo de 9":", múltiplo de 9"}`],[10,`termina em ${u}${u?"; precisaria terminar em 0":", em zero"}`],[11,`soma alternada dos algarismos, da direita para a esquerda (+ − + −): ${dg.slice().reverse().map((d,k)=>(k?(k%2?" − ":" + "):"")+d).join("")} = ${vxNum(alt)}${alt%11?", que não é múltiplo de 11":alt===0?", e o zero conta como múltiplo de 11":", múltiplo de 11"}`]];
       const sim=T?rg.filter(([k])=>R(k)).map(([k])=>k):[];
-      return {t:T?`<p class="vx-res">${vdFmt(T)}: ${sim.length?`divisível por <b>${sim.join(", ")}</b>`:"não é divisível por nenhum destes"}</p><p class="vx-dica">Cada linha abaixo mostra o critério e a conta que confirma.</p>`:"", c:`<div class="vx-linha"><label class="vx-lab" style="flex:1 1 160px">Número<input class="vx-in" type="text" inputmode="numeric" data-vxi="t" value="${vdFmt(T||"0")}" aria-label="Número para testar"></label><button type="button" class="vx-b pri" data-vxa="testar">Testar</button></div>
+      return {t:T?`<p class="vx-res">${vdFmt(T)}: ${sim.length?`divisível por <b>${sim.join(", ")}</b>`:"não é divisível por nenhum destes"}</p><p class="vx-dica">Cada linha acima mostra o critério e a conta que confirma.</p>`:"", c:`<div class="vx-linha"><label class="vx-lab" style="flex:1 1 160px">Número<input class="vx-in" type="text" inputmode="numeric" data-vxi="t" value="${vdFmt(T||"0")}" aria-label="Número para testar"></label><button type="button" class="vx-b pri" data-vxa="testar">Testar</button></div>
         <ul class="vx-regras" aria-label="Divisibilidade de ${vdFmt(T||"0")}">${T?rg.map(([k,why])=>{ const ok=R(k), q=N/BigInt(k), re=N%BigInt(k); return `<li class="${ok?"sim":"nao"}"><b>÷ ${k}</b><span class="vx-${ok?"ok":"err"}">${ok?"✓ divisível":"✗ não"}</span><small>${why}. Conferência: ${vdFmt(T)} ÷ ${k} = ${vdFmt(q.toString())}${re?`, resto ${re}`:", resto 0"}.</small></li>`; }).join(""):""}</ul>`}; }
     const {x,y}=st, M=x*y/vfG(x,y), G=vfG(x,y), mx=[], my=[]; for(let k=1;k*x<=M;k++) mx.push(k*x); for(let k=1;k*y<=M;k++) my.push(k*y);
     const cort=L=>L.length>14?[...L.slice(0,6),"…",...L.slice(-3)]:L, chip=(v,alvo)=>v==="…"?`<span>…</span>`:`<span class="${v===alvo?"key":""}">${vxNum(v)}</span>`, dx=vxDivs(x), dy=vxDivs(y);
@@ -4807,21 +4818,21 @@ VXL.decimal={
   init:(m)=>({m:["ler","mov","cmp"].includes(m)?m:"ler", v:"2.375", w:"3.25", k:2, a:"0.5", b:"0.45"}),
   /* quadro de ordens: linhas = [rótulo, "i.f"], com zeros que completam marcados (z) e uma coluna destacada (alvo) */
   quadro(rows,cap,alvo,pad){ const sp=rows.map(([,s])=>s.split(".")), ni=Math.max(1,...sp.map(([i])=>i.length)), nf=Math.max(0,...sp.map(([,f=""])=>f.length));
-    const ci=VX_ORD.i.slice(0,ni).reverse(), cf=VX_ORD.f.slice(0,nf), th=([a,n,v],k)=>`<th scope="col"${k===alvo?' class="at"':""}><abbr title="${n}">${a}</abbr><small>${v}</small></th>`;
-    let h=`<table class="vx-ord"><caption>${cap}</caption><thead><tr>${rows.length>1?"<td></td>":""}${ci.map((c,k)=>th(c,k)).join("")}<th class="vg" aria-label="vírgula"></th>${cf.map((c,k)=>th(c,ni+k)).join("")}</tr></thead><tbody>`;
+    const ci=VX_ORD.i.slice(0,ni).reverse(), cf=VX_ORD.f.slice(0,nf), th=([a,n,v],k)=>`<th scope="col"${k===alvo?' class="at"':""}><span aria-hidden="true">${a}<small>${v}</small></span><span class="sr-only">${n}</span></th>`;
+    let h=`<table class="vx-qord"><caption>${cap}</caption><thead><tr>${rows.length>1?"<td></td>":""}${ci.map((c,k)=>th(c,k)).join("")}<th class="vg" aria-label="vírgula"></th>${cf.map((c,k)=>th(c,ni+k)).join("")}</tr></thead><tbody>`;
     rows.forEach(([rot],r)=>{ const [i,f=""]=sp[r], I=i.padStart(ni," "), F=f.padEnd(nf,"·");
       h+=`<tr>${rows.length>1?`<th scope="row">${rot}</th>`:""}${[...I].map((d,k)=>`<td${k===alvo?' class="at"':""}>${d===" "?"":d}</td>`).join("")}<td class="vg">,</td>${[...F].map((d,k)=>`<td class="${k+ni===alvo?"at ":""}${d==="·"?"z":""}">${d==="·"?(pad?"0":""):d}</td>`).join("")}</tr>`; });
     return `<div class="vx-tab" tabindex="0" role="region" aria-label="${cap}">${h}</tbody></table></div>`; },
-  grade(s){ const [i,f=""]=s.split("."), F=(f+"000").slice(0,3), d=+F[0], c=+F[1], m=+F[2], I=parseInt(i,10), nI=I>=1&&I<=2?I:0; let g="";
-    for(let u=0;u<nI;u++){ g+=`<rect class="on" x="${u*165}" y="0" width="148" height="148" rx="3"/><text class="lt" x="${u*165+74}" y="80">1 inteiro</text>`; }
-    const x0=nI*165; for(let k=0;k<100;k++){ const r=Math.floor(k/10), j=k%10, on=r<d||(r===d&&j<c); g+=`<rect class="${r<d?"on":on?"on2":"cel"}" x="${x0+j*15}" y="${r*15}" width="13" height="13" rx="2"/>`; }
+  grade(s){ const [i,f=""]=s.split("."), F=(f+"000").slice(0,3), d=+F[0], c=+F[1], m=+F[2], I=parseInt(i,10); let g="";
+    const x0=0; for(let k=0;k<100;k++){ const r=Math.floor(k/10), j=k%10, on=r<d||(r===d&&j<c); g+=`<rect class="${r<d?"on":on?"on2":"cel"}" x="${x0+j*15}" y="${r*15}" width="13" height="13" rx="2"/>`; }
     if(m&&d<10) g+=`<rect class="on3" x="${x0+c*15}" y="${d*15}" width="${(13*m/10).toFixed(1)}" height="13"/>`;
-    return {g, vb:`0 0 ${x0+150} 150`, lab:`${nI?nI+" inteiro"+(nI>1?"s":"")+" e ":""}quadriculado de um inteiro com ${d} linha${d===1?"":"s"} cheia${d===1?"":"s"}, ${c} quadradinho${c===1?"":"s"} e ${m} tira${m===1?"":"s"}`, I}; },
+    const ints=I?`<div class="vx-ints" aria-hidden="true">${I<=3?Array.from({length:I},()=>`<span class="vx-int">1<small>inteiro</small></span>`).join(""):`<span class="vx-int">${vxNum(I)}<small>inteiros</small></span>`}<span class="mais">+</span></div>`:"";
+    return {g, ints, vb:"0 0 150 150", lab:`${I?vxNum(I)+" inteiro"+(I>1?"s":"")+" e ":""}quadriculado de um inteiro com ${d} linha${d===1?"":"s"} cheia${d===1?"":"s"}, ${c} quadradinho${c===1?"":"s"} e ${m} tira${m===1?"":"s"}`, I}; },
   ler(st){ const s=st.v, [i,f=""]=s.split("."), D=f?vf(parseInt(i+f,10),10**f.length):[parseInt(i,10),1], G=this.grade(s);
     const fr=f?`<p>Fração decimal: ${vxFr(vxNum(parseInt(i+f,10)),vxNum(10**f.length))}${D[1]!==10**f.length?` = ${vxFr(D[0],D[1])} (simplificada)`:""}</p>`:"";
-    const t=`<p class="vx-res">${vdFmt(s)}</p><p>Lê-se: <b>${vxLeDec(s)}</b>.</p>${fr}<p class="vx-dica">Cada casa depois da vírgula vale 10 vezes menos que a anterior: 1 décimo = 10 centésimos = 100 milésimos. Por isso 0,5 = 0,50 = 0,500.</p>${G.I>2?`<p class="vx-dica">O quadriculado mostra só a parte decimal; a parte inteira (${G.I}) são ${G.I} quadriculados cheios.</p>`:""}`;
-    return {c:`${this.quadro([["",s]],`${vdFmt(s)} no quadro de ordens`)}<svg class="vx-cem vx-dg" viewBox="${G.vb}" role="img" aria-label="${G.lab}">${G.g}</svg>
-      <ul class="vx-leg2" aria-hidden="true"><li><i style="background:var(--vx-con)"></i><span>linha cheia = 1 décimo (0,1)</span></li><li><i style="background:color-mix(in srgb,var(--vx-con) 55%,var(--bg-2))"></i><span>quadradinho = 1 centésimo (0,01)</span></li><li><i style="background:color-mix(in srgb,var(--vx-con) 30%,var(--bg-2));border:1px solid var(--vx-con)"></i><span>tira = 1 milésimo (0,001)</span></li></ul>`, t}; },
+    const t=`<p class="vx-res">${vdFmt(s)}</p><p>Lê-se: <b>${vxLeDec(s)}</b>.</p>${fr}<p class="vx-dica">Cada casa depois da vírgula vale 10 vezes menos que a anterior: 1 décimo = 10 centésimos = 100 milésimos. Por isso 0,5 = 0,50 = 0,500.</p>${G.I?`<p class="vx-dica">O quadriculado é 1 inteiro dividido em 100: ele mostra só a parte depois da vírgula. A parte inteira fica nos quadrados ao lado.</p>`:""}`;
+    return {c:`${this.quadro([["",s]],`${vdFmt(s)} no quadro de ordens`)}<div class="vx-dgw">${G.ints}<svg class="vx-cem vx-dg" viewBox="${G.vb}" role="img" aria-label="${G.lab}">${G.g}</svg></div>
+      <ul class="vx-leg2" aria-hidden="true"><li><i class="l1"></i><span>linha cheia = 1 décimo (0,1)</span></li><li><i class="l2"></i><span>quadradinho = 1 centésimo (0,01)</span></li><li><i class="l3"></i><span>tira = 1 milésimo (0,001)</span></li></ul>`, t}; },
   mov(st){ const s=st.w, k=st.k, [i,f=""]=s.split("."), D=i+f, p0=i.length, p1=p0+k, L=Math.max(0,1-p1), R=Math.max(0,p1-D.length), sl=["0".repeat(L),D,"0".repeat(R)].join(""), res=vdDesl(s,k), n=Math.abs(k), pot=vdFmt("1"+"0".repeat(n));
     const lead=(()=>{ let j=0; while(j<L+p1-1&&sl[j]==="0") j++; return j; })();
     const linha=(dep)=>{ const cP=L+(dep?p1:p0); let h=""; for(let j=0;j<=sl.length;j++){ h+=`<span class="vc${j===cP&&j===sl.length?" fim":""}">${j===cP?",":""}</span>`; if(j<sl.length){ const pad=j<L||j>=L+D.length, cls=dep?(pad?"pad":j<lead?"some":""):(pad?"vaz":""); h+=`<span class="vd ${cls}">${!dep&&pad?"":sl[j]}</span>`; } } return h; };
@@ -4836,20 +4847,22 @@ VXL.decimal={
     return {c:this.quadro([["A",A],["B",B]],"A e B alinhados pela vírgula",s==="="?-1:j,true),
       t:`<ol class="vx-hops vx-lin">${iguala}<li>Compare da esquerda para a direita, casa por casa.</li><li>${s==="="?"Todas as casas iguais: são o mesmo número.":`A primeira casa diferente é a dos <b>${nm}</b>: ${ca[j]} ${s} ${cb[j]}.`}</li></ol><p class="vx-res"><span class="nw">${vdFmt(A)} <b>${s}</b> ${vdFmt(B)}</span></p><p class="vx-dica">Mais algarismos depois da vírgula não quer dizer número maior: 0,45 tem mais algarismos que 0,5 e é menor.</p>`}; },
   montar(r,st,foco){ r.querySelectorAll('[data-vxa^="m:"]').forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.vxa==="m:"+st.m)));
-    r.querySelectorAll(".vx-dc").forEach(x=>{ x.hidden=x.dataset.m!==st.m; }); const C=this[st.m](st); r.querySelector(".vx-c-in").innerHTML=C.c; vxSaida(r,C.t); vxFoco(r,foco); },
-  html(p){ const st=this.init(p), pv=(m,k,vs)=>`<div class="vx-seg vx-dc" data-m="${m}" role="group" aria-label="Exemplos"${m===st.m?"":" hidden"}>${vs.map(v=>`<button type="button" class="vx-b" data-vxa="pv" data-k="${k}" data-v="${v}">${v.replace("|"," e ")}</button>`).join("")}</div>`;
+    r.querySelectorAll(".vx-dc").forEach(x=>{ x.hidden=x.dataset.m!==st.m; }); vxOkIn(r); const atual={ler:vdFmt(st.v),mov:vdFmt(st.w),cmp:vdFmt(st.a)+"|"+vdFmt(st.b)}[st.m];
+    r.querySelectorAll('[data-vxa="pv"]').forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.v===atual))); const C=this[st.m](st); r.querySelector(".vx-c-in").innerHTML=C.c; vxSaida(r,C.t); vxFoco(r,foco); },
+  html(p){ const st=this.init(p), pv=(m,k,vs)=>`<div class="vx-seg vx-dc" data-m="${m}" role="group" aria-label="Exemplos"${m===st.m?"":" hidden"}>${vs.map(v=>`<button type="button" class="vx-b" data-vxa="pv" data-k="${k}" data-v="${v}" aria-pressed="false">${v.replace("|"," e ")}</button>`).join("")}</div>`;
     return `<figure class="vx" data-vx="decimal" data-p="${st.m}" aria-label="Laboratório: números decimais">${vxCab("Decimais","O quadro de ordens","Cada casa depois da vírgula é 10 vezes menor que a anterior. Escreva um número ou use os exemplos.")}
-    ${vxSeg("Parte do laboratório",[["ler","Ler e escrever"],["mov","× e ÷ por 10"],["cmp","Comparar"]],st.m)}
-    <div class="vx-linha vx-dc" data-m="ler"${st.m==="ler"?"":" hidden"}><label class="vx-lab" style="flex:1 1 160px">Número decimal<input class="vx-in" type="text" inputmode="decimal" data-vxi="v" value="${vdFmt(st.v)}" autocomplete="off"></label><button type="button" class="vx-b" data-vxa="ok" data-k="v">Mostrar</button></div>
-    ${pv("ler","v",["0,5","0,07","2,375","12,04"])}${pv("mov","w",["3,25","0,8","45","0,036"])}
-    <div class="vx-linha vx-dc" data-m="mov"${st.m==="mov"?"":" hidden"}><label class="vx-lab" style="flex:1 1 160px">Número<input class="vx-in" type="text" inputmode="decimal" data-vxi="w" value="${vdFmt(st.w)}" autocomplete="off"></label><button type="button" class="vx-b" data-vxa="ok" data-k="w">Usar</button></div>
+    ${vxSeg("Parte do laboratório",[["ler","Ler e escrever"],["mov","× e ÷ por 10"],["cmp","Comparar"]],st.m,"tri")}
+    <div class="vx-linha vx-dc" data-m="ler"${st.m==="ler"?"":" hidden"}><label class="vx-lab cresce" style="flex:1 1 160px">Número decimal<input class="vx-in" type="text" inputmode="decimal" data-vxi="v" value="${vdFmt(st.v)}" autocomplete="off"></label><button type="button" class="vx-b" data-vxa="ok" data-k="v">Mostrar</button></div>
+    ${pv("ler","v",["0,5","0,07","2,375","12,04"])}
+    <div class="vx-linha vx-dc" data-m="mov"${st.m==="mov"?"":" hidden"}><label class="vx-lab cresce" style="flex:1 1 160px">Número<input class="vx-in" type="text" inputmode="decimal" data-vxi="w" value="${vdFmt(st.w)}" autocomplete="off"></label><button type="button" class="vx-b" data-vxa="ok" data-k="w">Usar</button></div>
+    ${pv("mov","w",["3,25","0,8","45","0,036"])}
     <div class="vx-form vx-dc" data-m="cmp"${st.m==="cmp"?"":" hidden"}><label>A<input type="text" inputmode="decimal" data-vxi="a" value="${vdFmt(st.a)}" autocomplete="off"></label><label>B<input type="text" inputmode="decimal" data-vxi="b" value="${vdFmt(st.b)}" autocomplete="off"></label><button type="button" class="vx-b" data-vxa="ok" data-k="ab" style="align-self:end">Comparar</button></div>
     ${pv("cmp","ab",["0,5|0,45","2,1|2,09","45,956|45,965","1,5|1,05"])}
     <div class="vx-palco"><div class="vx-c-in vx-ops"></div></div><div class="vx-saida" aria-live="polite"></div></figure>`; },
-  valida(r,v,max){ const s=vdLer(v); if(s===null){ vxSaida(r,`<p class="vx-err">✗ Escreva um número com vírgula, como 2,375.</p>`,"erro"); return null; } const [i,f=""]=s.split(".");
-    if(i.length>max[0]||f.length>max[1]){ vxSaida(r,`<p class="vx-err">✗ Aqui cabem até ${max[0]} algarismo${max[0]>1?"s":""} antes da vírgula e ${max[1]} depois.</p>`,"erro"); return null; } return s; },
-  ler1(r,st,k){ if(k==="ab"){ const a=this.valida(r,r.querySelector('[data-vxi="a"]').value,[4,3]); if(a===null) return false; const b=this.valida(r,r.querySelector('[data-vxi="b"]').value,[4,3]); if(b===null) return false; st.a=a; st.b=b; return true; }
-    const s=this.valida(r,r.querySelector(`[data-vxi="${k}"]`).value,[3,3]); if(s===null) return false; st[k]=s; return true; },
+  valida(r,inp,max){ const s=vdLer(inp.value); if(s===null) return vxErrIn(inp,"✗ Escreva um número com vírgula, como 2,375."); const [i,f=""]=s.split(".");
+    if(i.length>max[0]||f.length>max[1]) return vxErrIn(inp,`✗ Aqui cabem até ${max[0]} algarismo${max[0]>1?"s":""} antes da vírgula e ${max[1]} depois.`); return s; },
+  ler1(r,st,k){ vxOkIn(r); if(k==="ab"){ const a=this.valida(r,r.querySelector('[data-vxi="a"]'),[4,3]); if(a===null) return false; const b=this.valida(r,r.querySelector('[data-vxi="b"]'),[4,3]); if(b===null) return false; st.a=a; st.b=b; return true; }
+    const s=this.valida(r,r.querySelector(`[data-vxi="${k}"]`),[3,3]); if(s===null) return false; st[k]=s; return true; },
   acao(r,st,a,b){ if(a.startsWith("m:")){ st.m=a.slice(2); this.montar(r,st,`[data-vxa="${a}"]`); return; }
     if(a.startsWith("k:")){ st.k=+a.slice(2); this.montar(r,st,`[data-vxa="${a}"]`); return; }
     if(a==="pv"){ const k=b.dataset.k, v=b.dataset.v.split("|"); if(k==="ab"){ r.querySelector('[data-vxi="a"]').value=v[0]; r.querySelector('[data-vxi="b"]').value=v[1]; } else r.querySelector(`[data-vxi="${k}"]`).value=v[0]; if(this.ler1(r,st,k)) this.montar(r,st,`[data-vxa="pv"][data-v="${b.dataset.v}"]`); return; }
@@ -4857,11 +4870,15 @@ VXL.decimal={
   campo(r,st,i,enter){ if(!enter) return; const k=i.dataset.vxi, kk=k==="a"||k==="b"?"ab":k; if(this.ler1(r,st,kk)) this.montar(r,st,`[data-vxi="${k}"]`); }
 };
 VIS.decimal=(p)=>VXL.decimal.html(p);
+/* erro de digitação logo abaixo do campo (e não lá embaixo, na saída) */
+function vxErrIn(inp,msg){ const box=inp.closest(".vx-linha,.vx-form")||inp; let e=box.nextElementSibling; if(!e||!e.classList.contains("vx-inerr")){ e=document.createElement("p"); e.className="vx-err vx-inerr"; e.setAttribute("role","alert"); e.id="vxe"+Math.random().toString(36).slice(2,8); box.after(e); } e.textContent=msg; inp.setAttribute("aria-invalid","true"); inp.setAttribute("aria-describedby",e.id); return null; }
+function vxOkIn(r){ r.querySelectorAll(".vx-in[aria-invalid],input[aria-invalid]").forEach(x=>{ x.removeAttribute("aria-invalid"); x.removeAttribute("aria-describedby"); }); r.querySelectorAll(".vx-inerr").forEach(x=>x.remove()); }
 
 /* ---------- operações com frações: juntar, área e "quantas vezes cabe" ---------- */
 function vxBar(p,q,x,y,w,h,cls,ext){ let s=""; const c=w/q; for(let j=0;j<q;j++) s+=`<rect class="${j<p?cls:"cel"}" x="${(x+j*c).toFixed(2)}" y="${y}" width="${c.toFixed(2)}" height="${h}"/>`; return s+`<rect class="cont" x="${x}" y="${y}" width="${w}" height="${h}" fill="none"/>`+(ext||""); }
 function vxBars(p,q,y,h,cls,rot){ /* p/q em barras de 1 inteiro cada (mesma escala) */ const n=Math.max(1,Math.ceil(p/q)); let s=`<text class="rt" x="0" y="${y-6}">${rot}</text>`;
   for(let k=0;k<n;k++) s+=vxBar(Math.max(0,Math.min(q,p-k*q)),q,0,y+k*(h+8),300,h,cls); return {s, h:n*(h+8)}; }
+const vxNomeP=(q,M)=>{ const n=["","inteiros","metades","terços","quartos","quintos","sextos","sétimos","oitavos","nonos","décimos"][q]||q+" avos"; return M?n[0].toUpperCase()+n.slice(1):n; };
 VXL.fracop={ lim:{p1:[0,10],q1:[1,10],p2:[0,10],q2:[1,10]},
   init:(m)=>({m:["som","mul","div"].includes(m)?m:"som", op:"+", p1:1, q1:2, p2:1, q2:3, i:0, n:4, ms:1800}),
   fix(st){ ["1","2"].forEach(k=>{ st["p"+k]=Math.min(st["p"+k],st["q"+k]); }); if(st.m==="div"){ st.p1=Math.max(1,st.p1); st.p2=Math.max(1,st.p2); } if(st.m==="som"&&st.op==="−"&&st.p2*st.q1>st.p1*st.q2){ st.op="+"; return true; } return false; },
@@ -4870,7 +4887,7 @@ VXL.fracop={ lim:{p1:[0,10],q1:[1,10],p2:[0,10],q2:[1,10]},
       const ra=vxBars(i>=1?a:p1,i>=1?M:q1,18,26,"on",`A = ${i>=1?a+"/"+M:p1+"/"+q1}`), rb=vxBars(i>=1?b:p2,i>=1?M:q2,18+ra.h+22,26,sub&&i>=2?"rm":"on2",`B = ${i>=1?b+"/"+M:p2+"/"+q2}`); let y=18+ra.h+22+rb.h+22;
       sv=ra.s+rb.s; if(i>=2){ const rr=vxBars(R,M,y,26,"ok",`${sub?"A − B":"A + B"} = ${R}/${M}`); sv+=rr.s; y+=rr.h+22; } vb=`0 0 300 ${y-14}`;
       eq=`<span class="nw">${F(p1,q1)} ${st.op} ${F(p2,q2)}</span>${i>=1?` = <span class="nw">${F(a,M)} ${st.op} ${F(b,M)}</span>`:""}${i>=2?` = <span class="nw">${F(R,M)}</span>`:""}${i>=3&&(Rs[1]!==M)?` = <span class="nw"><b>${Ft(Rs)}</b></span>`:""}`;
-      t=[`<p>${q1===q2?`Os denominadores já são iguais (${q1}): as partes têm o mesmo tamanho.`:`Terços com metades não se somam direto: as partes têm <b>tamanhos diferentes</b> (${q1} partes numa barra, ${q2} na outra).`}</p>`,
+      t=[`<p>${q1===q2?`Os denominadores já são iguais (${q1}): as partes têm o mesmo tamanho.`:`${vxNomeP(q1,true)} com ${vxNomeP(q2)} não se somam direto: as partes têm <b>tamanhos diferentes</b> (${q1} partes numa barra, ${q2} na outra).`}</p>`,
         `<p>Corte as duas barras no mesmo número de partes: <b>MMC(${q1}, ${q2}) = ${M}</b>. ${F(p1,q1)} = ${F(a,M)} (× ${M/q1} em cima e embaixo) e ${F(p2,q2)} = ${F(b,M)} (× ${M/q2}).</p>`,
         `<p>Agora as partes são do mesmo tamanho: ${sub?`tire ${b} de ${a}`:`junte ${a} com ${b}`}. <b>${sub?"Subtraia":"Some"} só os numeradores</b> e mantenha o ${M}: ${a} ${st.op} ${b} = ${R}.</p>`,
         `<p class="vx-res">${F(p1,q1)} ${st.op} ${F(p2,q2)} = <b>${Ft(Rs)}</b>${Rs[1]===M?"":` (simplificada)`} = ${vfFmt(Rs)}</p>${q1===q2?"":sub?`<p class="vx-att">Erro clássico: subtrair também os denominadores. O denominador só diz o tamanho das partes.</p>`:`<p class="vx-att">Erro clássico: somar os denominadores. ${F(p1,q1)} + ${F(p2,q2)} não é ${F(p1+p2,q1+q2)}.</p>`}`][i]; }
@@ -4881,7 +4898,7 @@ VXL.fracop={ lim:{p1:[0,10],q1:[1,10],p2:[0,10],q2:[1,10]},
       sv=g; vb="0 0 300 236";
       eq=`<span class="nw">${F(p1,q1)} × ${F(p2,q2)}</span>${i>=3?` = <span class="nw">${F(p1+" × "+p2,q1+" × "+q2)}</span> = <span class="nw">${F(p1*p2,q1*q2)}</span>${Rs[1]!==q1*q2?` = <b>${Ft(Rs)}</b>`:""}`:""}`;
       t=[`<p>O quadrado é <b>1 inteiro</b>. Vamos achar ${F(p1,q1)} <b>de</b> ${F(p2,q2)}: em fração, “de” quer dizer multiplicar.</p>`,
-        `<p>Corte a largura em ${q1} colunas e pinte ${p1}: é ${F(p1,q1)} (azul-claro).</p>`,
+        `<p>Corte a largura em ${q1} colunas e pinte ${p1}: é ${F(p1,q1)} (azul fraco).</p>`,
         `<p>Corte a altura em ${q2} faixas e marque ${p2}: é ${F(p2,q2)} (cinza). O cruzamento das duas (azul forte) é ${F(p1,q1)} de ${F(p2,q2)}.</p>`,
         `<p class="vx-res">${p1*p2} de ${q1*q2} quadradinhos → <b>${Ft(Rs)}</b></p><p>Por isso a regra: <b>numerador × numerador e denominador × denominador</b>. Não precisa de MMC.</p><p class="vx-dica">Multiplicar por uma fração menor que 1 diminui: o resultado (${vfFmt(Rs)}) é menor que as duas frações.</p>`][i]; }
     else { const M=q1*q2/vfG(q1,q2), a=p1*M/q1, b=p2*M/q2, Rs=vf(a,b), cab=Math.floor(a/b), so=a%b; let g="";
@@ -4891,14 +4908,14 @@ VXL.fracop={ lim:{p1:[0,10],q1:[1,10],p2:[0,10],q2:[1,10]},
       eq=`<span class="nw">${F(p1,q1)} ÷ ${F(p2,q2)}</span>${i>=1?` = <span class="nw">${F(a,M)} ÷ ${F(b,M)}</span> = <span class="nw">${a} ÷ ${b}</span>`:""}${i>=3?` = <span class="nw"><b>${Ft(Rs)}</b></span>`:""}`;
       t=[`<p>Dividir A por B é perguntar: <b>quantas vezes B cabe em A?</b></p>`,
         `<p>Com as duas barras cortadas em ${M} partes iguais (MMC de ${q1} e ${q2}), A tem ${a} partes e B tem ${b}. A pergunta vira ${a} ÷ ${b}.</p>`,
-        `<p>${a<b?`B é maior que A: cabe só <b>${F(Rs[0],Rs[1])}</b> de vez.`:`B cabe <b>${cab} ${cab===1?"vez":"vezes"}</b> inteira${cab===1?"":"s"} em A${so?` e ainda sobra ${so} parte${so>1?"s":""} de ${b}: mais ${F(so,b)} de vez`:""}.`} As chaves em cima da barra A mostram cada B que coube${so&&a>b?" (a tracejada é o pedaço)":""}.</p>`,
+        `<p>${a<b?`B é maior que A: cabe só <b>${F(Rs[0],Rs[1])}</b> de vez.`:`B cabe <b>${cab} ${cab===1?"vez":"vezes"}</b> inteira${cab===1?"":"s"} em A${so?` e ainda sobra ${so} parte${so>1?"s":""} de ${b}: mais ${F(so,b)} de vez`:""}.`} As chaves logo abaixo da barra A mostram cada B que coube${so&&a>b?" (a tracejada é o pedaço)":""}.</p>`,
         `<p class="vx-res">${F(p1,q1)} ÷ ${F(p2,q2)} = <b>${Ft(Rs)}</b> = ${vfFmt(Rs)}</p><p>A regra dá o mesmo: <b>conserve a primeira e multiplique pelo inverso da segunda</b>: <span class="nw">${F(p1,q1)} × ${F(q2,p2)} = ${F(p1*q2,q1*p2)}</span>${vf(p1*q2,q1*p2)[1]!==q1*p2?` = ${Ft(vf(p1*q2,q1*p2))}`:""}.</p><p class="vx-dica">Só a segunda fração inverte. Dividir por uma fração menor que 1 aumenta o número.</p>`][i]; }
-    r.querySelector(".vx-eq").innerHTML=eq; const s=r.querySelector(".vx-fop"); s.setAttribute("viewBox",vb); s.innerHTML=sv; s.setAttribute("aria-label",`Passo ${i+1}: ${st.m==="mul"?"quadrado de área":"barras de frações"}`);
+    r.querySelector(".vx-eq").innerHTML=eq; const s=r.querySelector(".vx-fop"); s.setAttribute("viewBox",vb); s.innerHTML=sv; s.setAttribute("aria-label",`Passo ${i+1}: ${st.m==="mul"?"quadrado de área":"barras de frações"} com A = ${p1}/${q1} e B = ${p2}/${q2}`);
     vxSaida(r,`<span class="sr-only">Passo ${i+1} de ${st.n}. </span>${t}`, i===st.n-1?"ok":""); },
   ctl(st){ return `${st.m==="som"?vxSeg("Operação",[["+","+ somar"],["−","− subtrair"]],st.op,"duo").replace(/data-vxa="m:/g,'data-vxa="o:'):""}<div class="vx-stps">${vxStp("p1","Numerador de A",st.p1,st.m==="div"?1:0,st.q1)}${vxStp("q1","Denominador de A",st.q1,...this.lim.q1)}${vxStp("p2","Numerador de B",st.p2,st.m==="div"?1:0,st.q2)}${vxStp("q2","Denominador de B",st.q2,...this.lim.q2)}</div>`; },
   montar(r,st,foco){ r.querySelectorAll('[data-vxa^="m:"]').forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.vxa==="m:"+st.m))); this.fix(st); r.querySelector(".vx-ctl").innerHTML=this.ctl(st); vxPara(r,st); vxIr(r,st,0); if(foco){ vxFoco(r,foco); vxTocar(r,st); } },
   html(p){ const st=this.init(p); return `<figure class="vx" data-vx="fracop" data-p="${st.m}" aria-label="Laboratório: operações com frações">${vxCab("Frações","Por que a regra funciona","Escolha a operação e as frações. O desenho mostra a conta antes da regra.")}
-    ${vxSeg("Operação com frações",[["som","Somar e subtrair"],["mul","Multiplicar"],["div","Dividir"]],st.m)}<div class="vx-ctl"></div>
+    ${vxSeg("Operação com frações",[["som","Somar e subtrair"],["mul","Multiplicar"],["div","Dividir"]],st.m,"tri")}<div class="vx-ctl"></div>
     <div class="vx-palco"><p class="vx-eq"></p><svg class="vx-frs vx-fop" role="img"></svg></div>${vxPlayHTML()}<div class="vx-saida" aria-live="polite"></div></figure>`; },
   acao(r,st,a){ if(a.startsWith("m:")){ st.m=a.slice(2); this.montar(r,st,`[data-vxa="${a}"]`); return; }
     const aviso=()=>vxSaida(r,`<p class="vx-att">Para subtrair, A precisa ser maior ou igual a B (aqui não usamos frações negativas). Voltei para a soma; aumente A ou diminua B.</p>`+r.querySelector(".vx-saida").innerHTML,"at");
@@ -4930,7 +4947,7 @@ const VX_EX=[
    ["2 ÷ 2 − «3²»",["2 − 3","3²"],1,"Fora dos colchetes, a potência vem antes da subtração. Fazer 2 − 3 primeiro mudaria a conta."],
    ["«2 ÷ 2» − 9",["2 ÷ 2","2 − 9"],0,"Divisão antes da subtração."],
    ["«1 − 9»",["1 − 9"],0,"Última conta: 1 − 9 = −8 (passou do zero)."]], fim:"−8", erro:"Fazer 2 − 3 antes da potência daria 2 ÷ (−1)² = 2: resultado errado. A potência vem primeiro."},
- {n:"Na prova: saldo", f:"120 − 3 × 50 + 80", ctx:"Uma conta tinha R$ 120. Houve 3 saques de R$ 50 e depois um depósito de R$ 80. Qual é o saldo?", ps:[
+ {n:"Na prova: saldo", f:"120 − 3 × 50 + 80", ctx:"Uma conta tinha R$ 120. Houve 3 saques de R$ 50 e depois um depósito de R$ 80. Qual é o saldo?", ps:[
    ["120 − «3 × 50» + 80",["120 − 3","3 × 50","50 + 80"],1,"Os 3 saques de 50 são uma multiplicação: ela vem antes."],
    ["«120 − 150» + 80",["120 − 150","150 + 80"],0,"Da esquerda para a direita: 120 − 150 = −30. A conta ficou negativa (devendo 30)."],
    ["«−30 + 80»",["−30 + 80"],0,"Sinais diferentes: subtraia (80 − 30 = 50) e fique com o sinal do maior (+). Saldo: R$ 50."]], fim:"50", erro:"Quem faz 150 + 80 antes chega a 120 − 230 = −110. Subtração e soma seguidas vão da esquerda para a direita."}];
@@ -4943,7 +4960,7 @@ VXL.expr={
     if(fim) return `<ol class="vx-hops">${hist}<li class="cur"><b class="nw">= ${E.fim}</b></li></ol>`;
     const ok=st.esc===P[2], uma=P[1].length===1;
     return `<ol class="vx-hops">${hist}<li class="cur"><span class="nw">${eq(st.i)}${ok?this.marca(P[0]):this.feito(P[0])}</span></li></ol>${uma?"":`
-      <p class="vx-pq">${esc(P[4]||"Qual conta você faz agora?")}</p><div class="vx-alts" role="group" aria-label="${esc(P[4]||"Qual conta vem agora")}">${P[1].map((o,j)=>`<button type="button" class="vx-b${ok&&j===P[2]?" certa":st.err&(1<<j)?" errada":""}" data-vxa="esc" data-j="${j}"${ok?' aria-disabled="true"':""}>${esc(o)}</button>`).join("")}</div>`}`; },
+      <p class="vx-pq">${esc(P[4]||"Qual conta você faz agora?")}</p><div class="vx-alts" role="group" aria-label="${esc(P[4]||"Qual conta vem agora")}">${P[1].map((o,j)=>`<button type="button" class="vx-b${ok&&j===P[2]?" certa":st.err&(1<<j)?" errada":""}" data-vxa="esc" data-j="${j}"${ok?' aria-disabled="true"':""}>${ok&&j===P[2]?'<span aria-hidden="true">✓ </span>':st.err&(1<<j)?'<span aria-hidden="true">✗ </span>':""}${esc(o)}${ok&&j===P[2]?'<span class="sr-only"> (certa)</span>':st.err&(1<<j)?'<span class="sr-only"> (errada)</span>':""}</button>`).join("")}</div>`}`; },
   montar(r,st,foco){ const E=VX_EX[st.k], P=E.ps[st.i], fim=!P; if(P&&P[1].length===1) st.esc=0;
     r.querySelectorAll('[data-vxa="ex"]').forEach(x=>x.setAttribute("aria-pressed",String(+x.dataset.k===st.k)));
     r.querySelector(".vx-ctx").innerHTML=E.ctx?esc(E.ctx):`Calcule: <b class="nw">${esc(E.f)}</b>`; r.querySelector(".vx-exc").innerHTML=this.corpo(st);
@@ -4983,34 +5000,34 @@ VXL.fatora={
   linhas(st){ /* linhas do pauzinho: [números antes, primo, dividiu todos?] */ const L=[]; if(st.m==="um"){ let m=st.x; while(m>1){ const p=vxPrim(m); L.push([[m],p,true]); m/=p; } L.push([[1],null]); return L; }
     let v=[st.a,st.b]; while(v.some(x=>x>1)){ const p=Math.min(...v.filter(x=>x>1).map(vxPrim)); L.push([v.slice(),p,v.every(x=>x%p===0)]); v=v.map(x=>x%p===0?x/p:x); } L.push([v,null]); return L; },
   passo(r,st){ const L=this.linhas(st); st.n=L.length; const i=st.i, dois=st.m==="dois";
-    const tb=`<table class="vx-pau"><caption>${dois?`Divisão simultânea de ${st.a} e ${st.b}`:`Fatoração de ${vxNum(st.x)}`}</caption><tbody>${L.slice(0,i+1).map(([v,p,todos],j)=>`<tr${j===i?' class="cur"':""}>${v.map(x=>`<td>${vxNum(x)}</td>`).join("")}<td class="pr">${p??""}</td>${dois?`<td class="st">${p&&todos?`<span aria-label="dividiu os dois">★</span>`:""}</td>`:""}</tr>`).join("")}</tbody></table>`;
+    const tb=`<table class="vx-pau"><caption>${dois?`Divisão simultânea de ${st.a} e ${st.b}`:`Fatoração de ${vxNum(st.x)}`}</caption><tbody>${L.slice(0,i+1).map(([v,p,todos],j)=>`<tr${j===i?' class="cur"':""}>${v.map(x=>`<td>${vxNum(x)}</td>`).join("")}<td class="pr">${p?vxNum(p):""}</td>${dois?`<td class="st">${p&&todos?`<span aria-hidden="true">★</span><span class="sr-only">dividiu os dois</span>`:""}</td>`:""}</tr>`).join("")}</tbody></table>`;
     r.querySelector(".vx-pauw").innerHTML=tb; let t="";
     if(!dois){ const [v,p]=L[i];
-      if(p){ t=`<p>${vxPorque(v[0],p)} → <b>${vxNum(v[0])} ÷ ${p} = ${vxNum(v[0]/p)}</b>.</p>${i===0?`<p class="vx-dica">Sempre o menor primo que divide: 2, 3, 5, 7, 11… Repita o mesmo primo enquanto der.</p>`:""}`; }
+      if(p){ t=`<p>${vxPorque(v[0],p)} → <b>${vxNum(v[0])} ÷ ${vxNum(p)} = ${vxNum(v[0]/p)}</b>.</p>${i===0?`<p class="vx-dica">Sempre o menor primo que divide: 2, 3, 5, 7, 11… Repita o mesmo primo enquanto der.</p>`:""}`; }
       else { const X=st.x, F=vxFatorar(X), ex=Object.values(F), nd=ex.reduce((a,e)=>a*(e+1),1), primo=ex.length===1&&ex[0]===1, rq=Math.floor(Math.sqrt(X));
         t=primo?`<p class="vx-res">${vxNum(X)} é <b>primo</b></p><p>Só tem dois divisores: 1 e ${vxNum(X)}. Para ter certeza, basta testar os primos até ${rq} (porque ${rq+1} × ${rq+1} = ${vxNum((rq+1)**2)} já passa de ${vxNum(X)}).</p>`
-          :`<p>Chegou a 1: acabou.</p><p class="vx-res">${vxNum(X)} = <b>${vxFatT(F)}</b></p><p>Número de divisores: some 1 a cada expoente e multiplique: ${ex.map(e=>`(${e} + 1)`).join(" × ")} = <b>${nd}</b>.</p><p class="vx-dica">Cada divisor de ${vxNum(X)} é um produto desses primos, com expoentes iguais ou menores.</p>`; } }
+          :`<p>Chegou a 1: acabou.</p><p class="vx-res">${vxNum(X)} = <b>${vxFatT(F)}</b></p><p>Número de divisores: some 1 a cada expoente e multiplique: ${ex.map(e=>`<span class="nw">(${e} + 1)</span>`).join(" × ")} = <b>${nd}</b>.</p><p class="vx-dica">Cada divisor de ${vxNum(X)} é um produto desses primos, com expoentes iguais ou menores.</p>`; } }
     else { const [v,p,todos]=L[i];
       if(p){ const dv=v.filter(x=>x%p===0); t=`<p>${p} divide ${todos?`<b>os dois</b> (${v.join(" e ")}) → ★: entra no MDC.`:`só ${dv.join(" e ")}; ${v.filter(x=>x%p).map(vxNum).join(" e ")} desce igual.`}</p>${i===0?`<p class="vx-dica">Divida pelo menor primo que divide pelo menos um dos números. Quem não divide desce igual.</p>`:""}`; }
       else { const ps=L.slice(0,-1), M=ps.reduce((a,[,q])=>a*q,1), es=ps.filter(x=>x[2]), G=es.reduce((a,[,q])=>a*q,1), FA=vxFatorar(st.a), FB=vxFatorar(st.b), FG={}, FM={};
         new Set([...Object.keys(FA),...Object.keys(FB)]).forEach(q=>{ const x=FA[q]||0, y=FB[q]||0; if(x&&y) FG[q]=Math.min(x,y); FM[q]=Math.max(x,y); });
         t=`<p class="vx-res"><span class="nw">MMC(${st.a}, ${st.b}) = <b>${vxNum(M)}</b></span> · <span class="nw">MDC = <b>${G}</b></span></p><p><b>MMC:</b> multiplique todos os primos da coluna: ${ps.map(x=>x[1]).join(" × ")} = ${vxNum(M)}.</p><p><b>MDC:</b> multiplique só os que dividiram os dois (★): ${es.length?es.map(x=>x[1]).join(" × ")+" = "+G:"nenhum, então MDC = 1"}.</p>
-          <p>Pelos expoentes: ${st.a} = ${vxFatT(FA)} e ${st.b} = ${vxFatT(FB)}. MDC = primos comuns com o <b>menor</b> expoente (${vxFatT(FG)}); MMC = todos os primos com o <b>maior</b> expoente (${vxFatT(FM)}).</p>
+          <p>Pelos expoentes: <span class="nw">${st.a} = ${vxFatT(FA)}</span> e <span class="nw">${st.b} = ${vxFatT(FB)}</span>. MDC = primos comuns com o <b>menor</b> expoente (${vxFatT(FG)}); MMC = todos os primos com o <b>maior</b> expoente (${vxFatT(FM)}).</p>
           ${G===1?`<p class="vx-att">MDC = 1: ${st.a} e ${st.b} são <b>primos entre si</b>. Nesse caso o MMC é o produto: ${st.a} × ${st.b} = ${vxNum(M)}.</p>`:""}<p class="vx-dica">Confira: MMC × MDC = ${vxNum(M)} × ${G} = ${vxNum(M*G)} = ${st.a} × ${st.b}. Vale sempre para dois números.</p>`; } }
     vxSaida(r,`<span class="sr-only">Passo ${i+1} de ${st.n}. </span>${t}`, i===st.n-1?"ok":""); },
-  montar(r,st,foco){ r.querySelectorAll('[data-vxa^="m:"]').forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.vxa==="m:"+st.m))); r.querySelectorAll(".vx-fc").forEach(x=>{ x.hidden=x.dataset.m!==st.m; });
+  montar(r,st,foco){ r.querySelectorAll('[data-vxa^="m:"]').forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.vxa==="m:"+st.m))); r.querySelectorAll(".vx-fc").forEach(x=>{ x.hidden=x.dataset.m!==st.m; }); vxOkIn(r);
     r.querySelectorAll('[data-vxa="pv"]').forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.v===(st.m==="um"?String(st.x):st.a+"|"+st.b))));
     vxPara(r,st); st.n=this.linhas(st).length; vxIr(r,st,0); if(foco){ vxFoco(r,foco); vxTocar(r,st); } },
-  html(p){ const st=this.init(p), bt=(m,vs)=>`<div class="vx-seg vx-fc" data-m="${m}" role="group" aria-label="Exemplos"${m===st.m?"":" hidden"}>${vs.map(v=>`<button type="button" class="vx-b" data-vxa="pv" data-v="${v}" aria-pressed="false">${v.replace("|"," e ")}</button>`).join("")}</div>`;
+  html(p){ const st=this.init(p), bt=(m,vs)=>`<div class="vx-seg vx-fc" data-m="${m}" role="group" aria-label="Exemplos"${m===st.m?"":" hidden"}>${vs.map(v=>`<button type="button" class="vx-b" data-vxa="pv" data-v="${v}" aria-pressed="false">${m==="um"?vxNum(+v):v.replace("|"," e ")}</button>`).join("")}</div>`;
     return `<figure class="vx" data-vx="fatora" data-p="${st.m}" aria-label="Laboratório: fatoração em primos, MMC e MDC">${vxCab("Fatoração","O pauzinho dos primos","Divida sempre pelo menor primo possível até chegar a 1. Com dois números, a mesma tabela dá o MMC e o MDC.")}
     ${vxSeg("Parte do laboratório",[["um","Fatorar um número"],["dois","MMC e MDC juntos"]],st.m,"duo")}
     ${bt("um",["60","84","360","97","1001"])}${bt("dois",["12|18","60|72","15|21","8|15","24|36"])}
-    <div class="vx-linha vx-fc" data-m="um"${st.m==="um"?"":" hidden"}><label class="vx-lab" style="flex:1 1 140px">Número (2 a 9.999)<input class="vx-in" type="text" inputmode="numeric" data-vxi="n" value="${st.x}" autocomplete="off"></label><button type="button" class="vx-b" data-vxa="ok">Fatorar</button></div>
+    <div class="vx-linha vx-fc" data-m="um"${st.m==="um"?"":" hidden"}><label class="vx-lab cresce" style="flex:1 1 140px">Número (2 a 9.999)<input class="vx-in" type="text" inputmode="numeric" data-vxi="n" value="${st.x}" autocomplete="off"></label><button type="button" class="vx-b" data-vxa="ok">Fatorar</button></div>
     <div class="vx-form vx-fc" data-m="dois"${st.m==="dois"?"":" hidden"}><label>1º número<input type="text" inputmode="numeric" data-vxi="a" value="${st.a}" autocomplete="off"></label><label>2º número<input type="text" inputmode="numeric" data-vxi="b" value="${st.b}" autocomplete="off"></label><button type="button" class="vx-b" data-vxa="ok" style="align-self:end">Calcular</button></div>
     <div class="vx-palco"><div class="vx-pauw"></div></div>${vxPlayHTML()}<div class="vx-saida" aria-live="polite"></div></figure>`; },
-  ler(r,st){ const g=k=>{ const v=r.querySelector(`[data-vxi="${k}"]`).value.replace(/[.\s]/g,""); return /^\d{1,4}$/.test(v)?+v:NaN; };
-    if(st.m==="um"){ const n=g("n"); if(!(n>=2&&n<=9999)){ vxSaida(r,`<p class="vx-err">✗ Escreva um número natural de 2 a 9.999.</p>`,"erro"); return false; } st.x=n; return true; }
-    const a=g("a"), b=g("b"); if(!(a>=2&&a<=999&&b>=2&&b<=999)){ vxSaida(r,`<p class="vx-err">✗ Use dois números naturais de 2 a 999.</p>`,"erro"); return false; } st.a=a; st.b=b; return true; },
+  ler(r,st){ vxOkIn(r); const I=k=>r.querySelector(`[data-vxi="${k}"]`), g=k=>{ const v=I(k).value.replace(/[.\s]/g,""); return /^\d{1,4}$/.test(v)?+v:NaN; };
+    if(st.m==="um"){ const n=g("n"); if(!(n>=2&&n<=9999)){ vxErrIn(I("n"),"✗ Escreva um número natural de 2 a 9.999."); return false; } st.x=n; return true; }
+    const a=g("a"), b=g("b"), okA=a>=2&&a<=999, okB=b>=2&&b<=999; if(!okA||!okB){ if(!okA) vxErrIn(I("a"),"✗ Use dois números naturais de 2 a 999."); if(!okB) vxErrIn(I("b"),"✗ Use dois números naturais de 2 a 999."); return false; } st.a=a; st.b=b; return true; },
   acao(r,st,a,b){ if(a.startsWith("m:")){ st.m=a.slice(2); this.montar(r,st,`[data-vxa="${a}"]`); return; }
     if(a==="pv"){ const v=b.dataset.v.split("|"); if(st.m==="um"){ r.querySelector('[data-vxi="n"]').value=v[0]; } else { r.querySelector('[data-vxi="a"]').value=v[0]; r.querySelector('[data-vxi="b"]').value=v[1]; } if(this.ler(r,st)) this.montar(r,st,`[data-vxa="pv"][data-v="${b.dataset.v}"]`); return; }
     if(a==="ok"&&this.ler(r,st)) this.montar(r,st,'[data-vxa="ok"]:not([hidden])'); },

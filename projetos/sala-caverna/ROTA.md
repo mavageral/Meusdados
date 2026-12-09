@@ -1380,4 +1380,14 @@ O Renner mandou 14 apostilas em PDF (frações, decimais, inteiros, operações,
 - **Coerência:** o texto de m03 ensinava só os critérios de 2, 3, 5, 9 e 10, mas o testador já cobrava 4, 6 e 8. Agora a aula ensina todos.
 - **Erro achado numa apostila:** uma delas lista os divisores comuns de 10 e 20 como {1, 2, 10}, esquecendo o 5. A aula m03 avisa desse descuido.
 - **Ajuste de interface:** o botão "↑ Voltar à lista de laboratórios" passou a ter 44 px de altura.
+- **Correções do revisor de interface:**
+  - O quadro de ordens tinha o mesmo nome de classe da "sequência lógica" e virava grade, desalinhando o cabeçalho das colunas. Ganhou classe própria e voltou a ser tabela: a casa destacada no cabeçalho cai em cima da do número.
+  - "A vírgula anda" não vaza mais em 375 px (0,036 ÷ 1.000 cabe inteiro): "antes" e "depois" ficam em cima de cada linha e as casas encolhem um pouco.
+  - O passo 1 de "somar frações" dizia sempre "terços com metades". Agora usa o nome das partes escolhidas (por exemplo, "Quartos com quintos").
+  - Os inteiros saíram do quadriculado: viram quadrados "1 inteiro" ao lado, e a grade de centésimos fica sempre com o mesmo tamanho.
+  - Nas expressões, a alternativa certa tem ✓ e a errada ✗ (com texto para o leitor de tela), e a certa não fica apagada.
+  - O texto das frações descreve o desenho como ele é (A em azul fraco; chaves embaixo da barra A).
+  - Os rótulos "Numerador de A" etc. não quebram no meio da palavra; em telas largas, A fica numa linha e B na outra.
+  - Os campos de número ocupam a largura toda, e o erro de digitação aparece logo abaixo do campo, com aviso para o leitor de tela.
+  - Ajustes menores: seletores de 3 opções em 3 colunas, exemplo escolhido marcado, milhar no primo (9.973), ★ lida como "dividiu os dois", fórmulas sem quebra no meio, regra do 11 com sinal de menos certo, e o enunciado do saldo em letra maior.
 - **Validação:** cenário novo na bateria, em 375 e 390 px. Cobre a leitura de 2,375 (19/8), 3,25 ÷ 1.000 = 0,00325, 0,5 > 0,45 decidido nos décimos, 1/2 + 1/3 = 5/6, 1/2 × 1/3 = 1/6, 1/2 ÷ 1/3 = 3/2, a expressão com erro e acerto até dar 9, 60 = 2² × 3 × 5 com 12 divisores, MMC(60, 72) = 360 e MDC = 12, 2.728 divisível por 11, e 20 questões em cada aula.

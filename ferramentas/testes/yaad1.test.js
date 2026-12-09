@@ -507,8 +507,8 @@ const CENARIOS = {
       const o = {};
       let r = pega("m01", "decimal", "ler"); o.ler = T(r && r.querySelector(".vx-saida"));
       r = pega("m01", "decimal", "mov"); clica(r, '[data-vxa="k:-3"]'); o.mov = T(r.querySelector(".vx-saida")); o.pad = r.querySelectorAll(".vx-vir .vd.pad").length;
-      r = pega("m01", "decimal", "cmp"); o.cmp = T(r.querySelector(".vx-saida")); o.at = T(r.querySelector(".vx-ord .at"));
-      r = pega("m01", "fracop", "som"); o.som = fim(r);
+      r = pega("m01", "decimal", "cmp"); o.cmp = T(r.querySelector(".vx-saida")); o.at = T(r.querySelector(".vx-qord .at")); o.grid = getComputedStyle(r.querySelector("table.vx-qord")).display; const iw = r.querySelector('[data-vxi="a"]'); iw.value = "abc"; r.querySelector('[data-vxa="ok"][data-k="ab"]').click(); o.inerr = T(r.querySelector(".vx-inerr")); o.inv = iw.getAttribute("aria-invalid"); clica(r, '[data-vxa="pv"][data-v="2,1|2,09"]'); o.inerr2 = !!r.querySelector(".vx-inerr") || iw.hasAttribute("aria-invalid"); o.pres = (r.querySelector('[data-vxa="pv"][aria-pressed="true"]') || {}).dataset?.v;
+      r = pega("m01", "fracop", "som"); o.som = fim(r); clica(r, '[data-vxa="d:q1:1"]'); clica(r, '[data-vxa="d:q1:1"]'); clica(r, '[data-vxa="d:q2:1"]'); clica(r, '[data-vxa="d:q2:1"]'); vxPara(r, r._vx); vxIr(r, r._vx, 0); o.nome = T(r.querySelector(".vx-saida"));
       r = pega("m01", "fracop", "mul"); o.mul = fim(r);
       r = pega("m01", "fracop", "div"); o.div = fim(r);
       r = pega("m02", "expr"); const passos = [];
@@ -521,14 +521,16 @@ const CENARIOS = {
       }
       o.expr = T(r.querySelector(".vx-saida")); o.err = passos[0]; o.errCls = errou;
       r = pega("m03", "fatora", "um"); o.fat = fim(r);
-      r = pega("m03", "fatora", "dois"); clica(r, '[data-vxa="pv"][data-v="60|72"]'); o.dois = fim(r); o.estrelas = r.querySelectorAll(".vx-pau td.st span").length;
+      r = pega("m03", "fatora", "dois"); clica(r, '[data-vxa="pv"][data-v="60|72"]'); o.dois = fim(r); o.estrelas = r.querySelectorAll('.vx-pau td.st span[aria-hidden="true"]').length;
       r = pega("m03", "divis", "tst"); const i = r.querySelector('[data-vxi="t"]'); i.value = "2728"; i.dispatchEvent(new Event("change", { bubbles: true })); o.d11 = T(r);
       o.qs = ["m01", "m02", "m03"].map(id => licao(id).qs.length);
       return o;
     });
     ok(/dois inteiros e trezentos e setenta e cinco milésimos/.test(R.ler) && /19\s*8/.test(R.ler), "decimal: 2,375 não foi lido por extenso ou a fração 19/8 sumiu: " + R.ler.slice(0, 160));
     ok(/0,00325/.test(R.mov) && R.pad >= 2, "vírgula que anda: 3,25 ÷ 1.000 não deu 0,00325 com os zeros completados: " + JSON.stringify({ mov: R.mov.slice(0, 120), pad: R.pad }));
-    ok(/0,5 > 0,45/.test(R.cmp) && /décimos/.test(R.cmp) && R.at !== "SEM", "comparar decimais: 0,5 > 0,45 não foi decidido nos décimos: " + R.cmp.slice(0, 160));
+    ok(/0,5 > 0,45/.test(R.cmp) && /décimos/.test(R.cmp) && R.at !== "SEM" && R.grid === "table", "comparar decimais: 0,5 > 0,45 não foi decidido nos décimos ou o quadro deixou de ser tabela: " + JSON.stringify({ cmp: R.cmp.slice(0, 160), grid: R.grid }));
+    ok(/Escreva um número com vírgula/.test(R.inerr) && R.inv === "true" && !R.inerr2 && R.pres === "2,1|2,09", "decimais: o erro de digitação não apareceu junto do campo, não sumiu depois ou o exemplo escolhido não ficou marcado: " + JSON.stringify({ e: R.inerr, inv: R.inv, ficou: R.inerr2, pres: R.pres }));
+    ok(/Quartos com quintos não se somam direto/.test(R.nome) && !/Terços com metades/.test(R.nome), "soma de frações: o passo 1 não usa o nome das partes escolhidas: " + R.nome.slice(0, 120));
     ok(/5\s*6/.test(R.som) && /1\s*6/.test(R.mul) && /3\s*2/.test(R.div), "operações com frações: 1/2 + 1/3, 1/2 × 1/3 ou 1/2 ÷ 1/3 com resultado errado: " + [R.som, R.mul, R.div].map(x => x.slice(-90)).join(" | "));
     ok(/Não é 18 − 3/.test(R.err) && /errada/.test(R.errCls) && /= 9(?!\d)/.test(R.expr), "expressões: o erro não foi explicado ou o fim não deu 9: " + JSON.stringify({ err: R.err.slice(0, 120), cls: R.errCls, fim: R.expr.slice(0, 120) }));
     ok(/2² × 3 × 5/.test(R.fat) && /Número de divisores[^.]*= 12\./.test(R.fat), "fatoração: 60 não virou 2² × 3 × 5 com 12 divisores: " + R.fat.slice(0, 200));
