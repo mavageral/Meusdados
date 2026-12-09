@@ -1360,3 +1360,24 @@ Ficaram de fora, de propósito:
   - a busca da IA em todos os erros (com índice inválido e lacuna sem evidência descartados);
   - fechar sem IA e reabrir com erro novo;
   - os ajustes do revisor.
+
+## 73. Matemática: apostilas → decimais, operações com frações, expressões e fatoração (09/12/2026)
+
+O Renner mandou 14 apostilas em PDF (frações, decimais, inteiros, operações, múltiplos e divisores) para melhorar as aulas m01, m02 e m03. As apostilas foram usadas **só como referência**: nenhum trecho foi copiado e nenhum PDF ou imagem delas entrou no repositório. Todo o texto e todos os desenhos são originais.
+
+- **4 laboratórios novos** (seguem o padrão VXL, com player de passos onde faz sentido):
+  - **Decimais** (`decimal`): quadro de ordens com leitura por extenso e fração decimal simplificada; grade de centésimos (linha = décimo, quadradinho = centésimo, tira = milésimo); "a vírgula anda" (× e ÷ por 10, 100 e 1.000, com os zeros completados em laranja); comparar dois decimais igualando as casas e marcando a primeira casa diferente.
+  - **Operações com frações** (`fracop`): somar e subtrair com barras na mesma escala e o recorte pelo MMC (e o "erro clássico" de somar denominadores); multiplicar como área (a parte de uma parte); dividir como "quantas vezes B cabe em A", com chaves desenhadas sob a barra.
+  - **Expressões** (`expr`): prever antes de ver. A pessoa escolhe a conta da vez; se erra, vê a regra e tenta de novo. 5 expressões, incluindo potência com sinal (−2² e (−3)²), colchetes e um saldo no formato da banca. As alternativas erradas sempre mudam o resultado (nada de opção que também seria certa).
+  - **Fatoração** (`fatora`): o pauzinho dos primos explicando cada divisão, o número de divisores pelos expoentes e a prova de que um número é primo (testar até a raiz). Com dois números, a divisão simultânea dá MMC e MDC juntos (★ nos primos que dividiram os dois), com o caso "primos entre si" e a conferência MMC × MDC = a × b.
+  - O testador de divisibilidade ganhou o **critério do 11** (soma alternada).
+- **Conteúdo:**
+  - m01: 11 blocos (tipos de fração, número misto, equivalência, comparar, as 4 operações, quadro de ordens, contas com decimais, dízimas e geratriz, regra do "só 2 e 5 dão decimal finito", "do restante" e "volta ao total").
+  - m02: 8 blocos (módulo e oposto, ordem das operações, dois sinais seguidos, fechamento e divisão por zero, potência de 10, raiz cúbica de negativo, saldo, variação e média com negativos).
+  - m03: 8 blocos (critérios de 2, 3, 4, 5, 6, 8, 9, 10 e 11, fatoração, MMC com três números, MDC, MMC e MDC pela fatoração, propriedades, como decidir qual usar).
+  - Exemplos, pegadinhas e resumo ampliados nas três aulas.
+- **Questões:** m01, m02 e m03 passaram a ter 20 questões cada (+5, +5, +10), todas originais, no formato da banca e cobrando só o que a aula ensina.
+- **Coerência:** o texto de m03 ensinava só os critérios de 2, 3, 5, 9 e 10, mas o testador já cobrava 4, 6 e 8. Agora a aula ensina todos.
+- **Erro achado numa apostila:** uma delas lista os divisores comuns de 10 e 20 como {1, 2, 10}, esquecendo o 5. A aula m03 avisa desse descuido.
+- **Ajuste de interface:** o botão "↑ Voltar à lista de laboratórios" passou a ter 44 px de altura.
+- **Validação:** cenário novo na bateria, em 375 e 390 px. Cobre a leitura de 2,375 (19/8), 3,25 ÷ 1.000 = 0,00325, 0,5 > 0,45 decidido nos décimos, 1/2 + 1/3 = 5/6, 1/2 × 1/3 = 1/6, 1/2 ÷ 1/3 = 3/2, a expressão com erro e acerto até dar 9, 60 = 2² × 3 × 5 com 12 divisores, MMC(60, 72) = 360 e MDC = 12, 2.728 divisível por 11, e 20 questões em cada aula.

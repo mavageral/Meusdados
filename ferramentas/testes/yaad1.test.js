@@ -497,6 +497,45 @@ const CENARIOS = {
     const rf = await p.evaluate(() => { closeSheet(); const L = licao("m05"); M.erros = [{ proj: PID(), id: "etr-m05-0", d: "2026-12-07", mat: "Matemática", topic: "x", p: L.qs[0].p, minha: "", certa: "", e: "", ok: false }]; openReforcoAssunto("L:m05"); return [...document.querySelectorAll("#rf-estudo .vx[data-vx]")].map(x => x.dataset.vx); });
     ok(rf.includes("regra3"), "o Reforço de regra de três não trouxe o quadro: " + JSON.stringify(rf));
   },
+  "Matemática das apostilas: quadro de ordens, vírgula que anda, operações com frações, expressões passo a passo, fatoração e critério do 11": async (p) => {
+    await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); });
+    const R = await p.evaluate(() => {
+      const T = e => e ? e.textContent.replace(/\s+/g, " ") : "SEM";
+      const pega = (id, n, pr) => { closeSheet(); openLicao(id); vxMontar(document.querySelector("#shb")); return [...document.querySelectorAll("#shb .vx[data-vx]")].find(x => x.dataset.vx === n && (x.dataset.p || "") === (pr || "")); };
+      const clica = (r, s) => { const b = r.querySelector(s); if (b) b.click(); return !!b; };
+      const fim = r => { vxPara(r, r._vx); vxIr(r, r._vx, r._vx.n - 1); return T(r.querySelector(".vx-saida")); };
+      const o = {};
+      let r = pega("m01", "decimal", "ler"); o.ler = T(r && r.querySelector(".vx-saida"));
+      r = pega("m01", "decimal", "mov"); clica(r, '[data-vxa="k:-3"]'); o.mov = T(r.querySelector(".vx-saida")); o.pad = r.querySelectorAll(".vx-vir .vd.pad").length;
+      r = pega("m01", "decimal", "cmp"); o.cmp = T(r.querySelector(".vx-saida")); o.at = T(r.querySelector(".vx-ord .at"));
+      r = pega("m01", "fracop", "som"); o.som = fim(r);
+      r = pega("m01", "fracop", "mul"); o.mul = fim(r);
+      r = pega("m01", "fracop", "div"); o.div = fim(r);
+      r = pega("m02", "expr"); const passos = [];
+      clica(r, '[data-vxa="esc"][data-j="0"]'); passos.push(T(r.querySelector(".vx-saida")));
+      const errou = r.querySelector('[data-vxa="esc"][data-j="0"]').className;
+      for (let k = 0; k < 8 && r.querySelector('[data-vxa="rec"]').hidden; k++) {
+        const certa = r.querySelector('[data-vxa="esc"]:not([aria-disabled="true"])'), st = r._vx, P = VX_EX[st.k].ps[st.i];
+        if (P && P[1].length > 1 && st.esc < 0) r.querySelector(`[data-vxa="esc"][data-j="${P[2]}"]`).click();
+        clica(r, '[data-vxa="prox"]:not([hidden])');
+      }
+      o.expr = T(r.querySelector(".vx-saida")); o.err = passos[0]; o.errCls = errou;
+      r = pega("m03", "fatora", "um"); o.fat = fim(r);
+      r = pega("m03", "fatora", "dois"); clica(r, '[data-vxa="pv"][data-v="60|72"]'); o.dois = fim(r); o.estrelas = r.querySelectorAll(".vx-pau td.st span").length;
+      r = pega("m03", "divis", "tst"); const i = r.querySelector('[data-vxi="t"]'); i.value = "2728"; i.dispatchEvent(new Event("change", { bubbles: true })); o.d11 = T(r);
+      o.qs = ["m01", "m02", "m03"].map(id => licao(id).qs.length);
+      return o;
+    });
+    ok(/dois inteiros e trezentos e setenta e cinco milésimos/.test(R.ler) && /19\s*8/.test(R.ler), "decimal: 2,375 não foi lido por extenso ou a fração 19/8 sumiu: " + R.ler.slice(0, 160));
+    ok(/0,00325/.test(R.mov) && R.pad >= 2, "vírgula que anda: 3,25 ÷ 1.000 não deu 0,00325 com os zeros completados: " + JSON.stringify({ mov: R.mov.slice(0, 120), pad: R.pad }));
+    ok(/0,5 > 0,45/.test(R.cmp) && /décimos/.test(R.cmp) && R.at !== "SEM", "comparar decimais: 0,5 > 0,45 não foi decidido nos décimos: " + R.cmp.slice(0, 160));
+    ok(/5\s*6/.test(R.som) && /1\s*6/.test(R.mul) && /3\s*2/.test(R.div), "operações com frações: 1/2 + 1/3, 1/2 × 1/3 ou 1/2 ÷ 1/3 com resultado errado: " + [R.som, R.mul, R.div].map(x => x.slice(-90)).join(" | "));
+    ok(/Não é 18 − 3/.test(R.err) && /errada/.test(R.errCls) && /= 9(?!\d)/.test(R.expr), "expressões: o erro não foi explicado ou o fim não deu 9: " + JSON.stringify({ err: R.err.slice(0, 120), cls: R.errCls, fim: R.expr.slice(0, 120) }));
+    ok(/2² × 3 × 5/.test(R.fat) && /Número de divisores[^.]*= 12\./.test(R.fat), "fatoração: 60 não virou 2² × 3 × 5 com 12 divisores: " + R.fat.slice(0, 200));
+    ok(/MMC.*360/.test(R.dois) && /MDC.*12/.test(R.dois) && R.estrelas >= 2, "MMC e MDC pela fatoração: 60 e 72 não deram 360 e 12: " + JSON.stringify({ d: R.dois.slice(0, 220), est: R.estrelas }));
+    ok(/÷ 11/.test(R.d11) && /soma alternada/.test(R.d11) && /2\.728: divisível por [^.]*11/.test(R.d11), "critério do 11: 2.728 não apareceu como divisível por 11: " + R.d11.slice(0, 200));
+    ok(R.qs.every(n => n === 20), "m01, m02 e m03 deveriam ter 20 questões cada: " + JSON.stringify(R.qs));
+  },
   "Laboratórios da etapa 5 (Português): leitura com lentes, vírgula, acento, concordância, verbos, pronomes e prática com explicação": async (p) => {
     const ab = (id, vx) => p.evaluate(([id, vx]) => { closeSheet(); openLicao(id); }, [id, vx]);
     const S = (vx, pr) => `#shb .vx[data-vx="${vx}"]${pr !== undefined ? `[data-p="${pr}"]` : ""}`;

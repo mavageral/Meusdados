@@ -4,33 +4,59 @@
 "disc": "mat",
 "nivel": "alta",
 "titulo": "Frações, decimais e números racionais: operações",
-"porque": "Frações e decimais aparecem em quase toda questão de Matemática: preço por litro, parte da produção, porcentagem. Sem elas, o resto não anda.",
+"porque": "Frações e decimais aparecem em quase toda questão de Matemática: preço por litro, parte da produção, porcentagem. Aqui cada regra vem com o desenho que mostra por que ela funciona, para você não depender de decorar.",
 "blocos": [
 {
 "t": "O que é uma fração",
-"txt": "Números racionais são os que podem ser escritos como fração (inteiro sobre inteiro, com denominador diferente de zero): frações, decimais finitos e dízimas periódicas. Fração é uma parte de um inteiro dividido em partes iguais. Em 3/4, o 4 (denominador) diz em quantas partes o inteiro foi dividido e o 3 (numerador) diz quantas partes foram tomadas. 3/4 de 120 sacas: divida por 4 e multiplique por 3: 120 ÷ 4 = 30; 30 × 3 = 90 sacas.",
-"visual": "fracao"
+"visual": "fracao",
+"txt": "Números racionais são os que podem ser escritos como fração de inteiros, com denominador diferente de zero: frações, decimais finitos e dízimas periódicas. Fração é uma parte de um inteiro dividido em partes iguais. Em 3/4, o 4 (denominador) diz em quantas partes o inteiro foi dividido e o 3 (numerador) diz quantas partes foram tomadas.\nFração também é divisão: 3/4 = 3 ÷ 4 = 0,75. Por isso o denominador nunca pode ser zero.\nFração de uma quantidade: divida pelo de baixo e multiplique pelo de cima. 3/4 de 120 sacas: 120 ÷ 4 = 30; 30 × 3 = 90 sacas."
 },
 {
-"t": "Somar e subtrair",
-"txt": "Com denominadores iguais, some os numeradores: 2/7 + 3/7 = 5/7. Com denominadores diferentes, iguale primeiro pelo MMC: 3/4 + 1/2 = 3/4 + 2/4 = 5/4. Sempre simplifique no final, dividindo numerador e denominador pelo mesmo número: 6/8 = 3/4."
+"t": "Tipos de fração e número misto",
+"txt": "Própria: numerador menor que o denominador (2/5). Vale menos que 1 inteiro.\nImprópria: numerador maior que o denominador (7/4). Vale mais que 1 inteiro.\nAparente: o numerador é múltiplo do denominador (8/4 = 2). É um número inteiro escrito como fração.\nNúmero misto: um inteiro mais uma fração própria. 7/4 = 1 inteiro e 3/4, porque 7 ÷ 4 dá 1 e sobra 3.\nDo misto para a fração: multiplique o inteiro pelo denominador e some o numerador. 2 inteiros e 1/3 = (2 × 3 + 1)/3 = 7/3.\nNa prova, leia o misto como soma: 2 e 1/3 é 2 + 1/3, nunca 2 × 1/3 nem 21/3."
 },
 {
-"t": "Multiplicar e dividir",
-"txt": "Multiplicar: numerador vezes numerador, denominador vezes denominador: 2/3 × 3/5 = 6/15 = 2/5. Dividir: mantenha a primeira e multiplique pelo inverso da segunda: 3/4 ÷ 1/2 = 3/4 × 2/1 = 6/4 = 3/2."
-},
-{
-"t": "Decimais",
-"txt": "Decimal é outra forma de escrever fração com denominador 10, 100, 1.000: 0,5 = 5/10 = 1/2; 0,25 = 1/4; 0,75 = 3/4; 0,2 = 1/5. Somar e subtrair: alinhe as vírgulas. Multiplicar: multiplique sem vírgula e depois conte as casas decimais dos dois números: 2,5 × 1,2 → 25 × 12 = 300 → duas casas → 3,00. Dividir por 10, 100, 1.000: ande com a vírgula para a esquerda."
-},
-{
-"t": "Como a banca cobra",
-"txt": "Problema típico: uma parte vendida, outra guardada, quanto sobrou? Calcule cada parte do total e subtraia. Ou: um preço é uma fração de outro (o litro numa região custa 1/4 do preço de outra). Leia devagar, anote cada valor e confira a unidade (reais, litros, sacas)."
+"t": "Frações equivalentes e simplificação",
+"txt": "Frações equivalentes representam a mesma parte do inteiro: 1/2 = 2/4 = 3/6 = 50/100. Para achar uma, multiplique (ou divida) numerador e denominador pelo mesmo número.\nSimplificar é dividir os dois pelo mesmo número até não dar mais: 18/24 → ÷ 2 → 9/12 → ÷ 3 → 3/4. Atalho: divida de uma vez pelo MDC (aqui, MDC(18, 24) = 6).\nA fração que não simplifica mais (3/4) se chama irredutível: numerador e denominador não têm divisor comum além do 1.\nSomar o mesmo número em cima e embaixo NÃO dá fração equivalente: (1 + 1)/(2 + 1) = 2/3, e 2/3 é diferente de 1/2."
 },
 {
 "t": "Comparar e ordenar frações",
-"txt": "Mesmo denominador: maior numerador, maior fração (5/8 > 3/8).\nMesmo numerador: maior denominador, MENOR fração (1/3 > 1/5), porque dividir em mais partes deixa cada parte menor.\nDenominadores diferentes: iguale pelo MMC ou passe para decimal. 2/3 ≈ 0,67 e 3/5 = 0,6, então 2/3 > 3/5. Pelo produto cruzado: 2 × 5 = 10 e 3 × 3 = 9; como 10 > 9, 2/3 > 3/5.\nFração, decimal e porcentagem: 1/2 = 0,5 = 50%; 1/4 = 0,25 = 25%; 3/4 = 0,75 = 75%; 1/5 = 0,2 = 20%; 1/10 = 0,1 = 10%.",
-"visual": "fracao:cmp"
+"visual": "fracao:cmp",
+"txt": "Mesmo denominador: maior numerador, maior fração (5/8 > 3/8).\nMesmo numerador: maior denominador, MENOR fração (1/3 > 1/5), porque dividir em mais partes deixa cada parte menor.\nDenominadores diferentes: iguale pelo MMC ou passe para decimal. 2/3 ≈ 0,67 e 3/5 = 0,6, então 2/3 > 3/5. Pelo produto cruzado: 2 × 5 = 10 e 3 × 3 = 9; como 10 > 9, 2/3 > 3/5.\nFração, decimal e porcentagem: 1/2 = 0,5 = 50%; 1/4 = 0,25 = 25%; 3/4 = 0,75 = 75%; 1/5 = 0,2 = 20%; 1/10 = 0,1 = 10%."
+},
+{
+"t": "Somar e subtrair",
+"visual": "fracop",
+"txt": "Só dá para juntar partes do mesmo tamanho. Com denominadores iguais, some (ou subtraia) os numeradores e mantenha o denominador: 2/7 + 3/7 = 5/7.\nCom denominadores diferentes, transforme primeiro em frações equivalentes com o mesmo denominador, usando o MMC: 1/3 + 1/4 → MMC(3, 4) = 12 → 4/12 + 3/12 = 7/12. E 3/4 + 1/2 = 3/4 + 2/4 = 5/4 (1 inteiro e 1/4).\nSimplifique no final: 6/8 = 3/4. E nunca some os denominadores: o denominador só diz o tamanho das partes."
+},
+{
+"t": "Multiplicar: a fração de uma fração",
+"visual": "fracop:mul",
+"txt": "Numerador vezes numerador e denominador vezes denominador: 2/3 × 3/5 = 6/15 = 2/5. Não precisa de MMC.\nEm problemas, a palavra 'de' entre frações é multiplicação: metade de 2/3 = 1/2 × 2/3 = 2/6 = 1/3.\nAtalho: simplifique antes, cruzando. Em 2/3 × 3/5, o 3 de cima corta com o 3 de baixo e sobra 2/5.\nMultiplicar por uma fração menor que 1 diminui o número: 1/2 de 10 é 5."
+},
+{
+"t": "Dividir: quantas vezes cabe",
+"visual": "fracop:div",
+"txt": "Dividir A por B é perguntar quantas vezes B cabe em A. 3/4 ÷ 1/2: meio cabe uma vez e meia em três quartos, então o resultado é 3/2.\nA regra: conserve a primeira e multiplique pelo inverso da segunda. 3/4 ÷ 1/2 = 3/4 × 2/1 = 6/4 = 3/2.\nInteiro também vira fração: 6 ÷ 2/3 = 6/1 × 3/2 = 18/2 = 9 (2/3 cabe 9 vezes em 6).\nSó a segunda fração inverte. Dividir por uma fração menor que 1 aumenta o número."
+},
+{
+"t": "Decimais: o quadro de ordens",
+"visual": "decimal",
+"txt": "Decimal é a fração com denominador 10, 100, 1.000…, escrita com vírgula. Depois da vírgula vêm os décimos, os centésimos e os milésimos: em 2,375 há 2 inteiros, 3 décimos, 7 centésimos e 5 milésimos. Lê-se: dois inteiros e trezentos e setenta e cinco milésimos.\nDecimal para fração: o número sem vírgula em cima e, embaixo, 1 seguido de um zero para cada casa decimal: 0,35 = 35/100 = 7/20; 1,2 = 12/10 = 6/5.\nFração para decimal: divida o numerador pelo denominador: 3/8 = 3 ÷ 8 = 0,375.\nPara saber de cor: 1/2 = 0,5; 1/4 = 0,25; 3/4 = 0,75; 1/5 = 0,2; 1/8 = 0,125; 1/10 = 0,1."
+},
+{
+"t": "Contas com decimais",
+"visual": "decimal:mov",
+"txt": "Somar e subtrair: arme a conta com vírgula embaixo de vírgula e complete com zeros: 1,25 + 0,8 = 1,25 + 0,80 = 2,05.\nMultiplicar: multiplique sem as vírgulas e, no resultado, separe tantas casas quantas houver nos dois fatores juntos: 2,5 × 1,2 → 25 × 12 = 300 → duas casas → 3,00 = 3. E 0,3 × 0,2 = 0,06.\nDividir: multiplique os dois números por 10, 100 ou 1.000 até o divisor ficar inteiro e divida: 7,5 ÷ 0,25 = 750 ÷ 25 = 30.\nPor 10, 100 ou 1.000: a vírgula anda uma casa para cada zero. Multiplicando, para a direita (3,25 × 100 = 325); dividindo, para a esquerda (3,25 ÷ 100 = 0,0325)."
+},
+{
+"t": "Comparar decimais e dízimas periódicas",
+"visual": "decimal:cmp",
+"txt": "Para comparar, iguale as casas com zeros no fim e compare da esquerda para a direita: 0,5 = 0,50 > 0,45. Mais algarismos depois da vírgula não quer dizer número maior.\nDízima periódica é o decimal que não termina, com um bloco que se repete (o período): 1/3 = 0,333…; 2/11 = 0,1818… Acontece quando o denominador da fração irredutível tem algum fator primo diferente de 2 e de 5. Com só 2 e 5 (8 = 2³; 20 = 2² × 5), o decimal termina.\nFração geratriz da dízima simples: o período em cima e, embaixo, um 9 para cada algarismo do período: 0,333… = 3/9 = 1/3; 0,1818… = 18/99 = 2/11. Com parte inteira, some: 1,555… = 1 + 5/9 = 14/9."
+},
+{
+"t": "Como a banca cobra",
+"txt": "Parte vendida, parte guardada, quanto sobrou? Calcule cada parte do total e subtraia.\nFração 'do restante': se gastou 1/3 e depois 1/2 do que sobrou, a segunda fração é do resto, não do total. De 90: gasta 30, sobram 60; gasta metade de 60 = 30; sobram 30.\nVolta ao total: gastou 1/3 e 1/4 e sobraram R$ 500. Gastou 1/3 + 1/4 = 7/12, então sobraram 5/12 = 500; 1/12 = 100 e o total é 12 × 100 = R$ 1.200.\nLeia devagar, anote cada valor e confira a unidade (reais, litros, sacas)."
 }
 ],
 "exemplos": [
@@ -41,19 +67,43 @@
 {
 "p": "Quanto é 1,5 × 0,4?",
 "r": "15 × 4 = 60; são 2 casas decimais no total: 0,60 = 0,6."
+},
+{
+"p": "Escreva 2 inteiros e 1/3 como fração e 17/5 como número misto.",
+"r": "2 × 3 + 1 = 7, então 7/3. 17 ÷ 5 dá 3 e sobra 2: 3 inteiros e 2/5."
+},
+{
+"p": "Quanto é 7,5 ÷ 0,25?",
+"r": "Multiplique os dois por 100 para o divisor ficar inteiro: 750 ÷ 25 = 30. Faz sentido: 0,25 cabe 4 vezes em cada inteiro, e 7,5 × 4 = 30."
+},
+{
+"p": "Gastou 1/3 do salário no aluguel e 1/4 do que sobrou no mercado. Que fração do salário sobrou?",
+"r": "Depois do aluguel sobrou 2/3. O mercado levou 1/4 de 2/3 = 2/12 = 1/6. Sobrou 2/3 − 1/6 = 4/6 − 1/6 = 3/6 = 1/2."
+},
+{
+"p": "Qual é a fração geratriz de 0,444…?",
+"r": "O período é 4 (um algarismo): 4/9. Confira: 4 ÷ 9 = 0,444…"
 }
 ],
 "pegadinhas": [
 "Não some denominadores: 1/2 + 1/3 não é 2/5 (é 5/6).",
 "Na divisão de frações, inverta só a segunda.",
-"Na multiplicação de decimais, conte as casas dos dois fatores."
+"Na multiplicação de decimais, conte as casas dos dois fatores: 0,3 × 0,2 = 0,06, e não 0,6.",
+"Fração 'do restante' é sobre o que sobrou, não sobre o total.",
+"0,45 não é maior que 0,5: iguale as casas (0,45 < 0,50).",
+"3,25 × 10 = 32,5 (a vírgula anda). Pôr um zero no fim (3,250) não muda o valor.",
+"2 inteiros e 1/3 é 2 + 1/3 = 7/3, e não 2 × 1/3.",
+"Somar o mesmo número em cima e embaixo muda a fração: 1/2 não é igual a 2/3."
 ],
 "resumo": [
 "Fração de um número: divide pelo de baixo, multiplica pelo de cima.",
-"Soma e subtração: mesmo denominador antes.",
-"Divisão: multiplica pelo inverso.",
-"0,5 = 1/2; 0,25 = 1/4; 0,75 = 3/4; 0,2 = 1/5.",
-"Mesmo numerador: denominador maior, fração menor. Na dúvida, passe para decimal."
+"Misto para fração: inteiro × denominador + numerador.",
+"Simplificar: divida em cima e embaixo pelo MDC.",
+"Soma e subtração: mesmo denominador antes (MMC).",
+"Multiplicação: em cima × em cima, embaixo × embaixo. Divisão: multiplica pelo inverso da segunda.",
+"Decimal para fração: número sem vírgula sobre 10, 100, 1.000. Por 10, 100, 1.000: a vírgula anda uma casa por zero.",
+"0,5 = 1/2; 0,25 = 1/4; 0,75 = 3/4; 0,2 = 1/5; 0,125 = 1/8.",
+"Dízima simples: período sobre 9, 99, 999. Mesmo numerador: denominador maior, fração menor."
 ],
 "qs": [
 {
@@ -128,34 +178,43 @@
 "disc": "mat",
 "nivel": "alta",
 "titulo": "Números naturais e inteiros: operações, sinais e propriedades",
-"porque": "A ordem das operações e a regra de sinais derrubam muita gente em questões fáceis. São pontos que não podem ser perdidos.",
+"porque": "A ordem das operações e a regra de sinais derrubam muita gente em questões fáceis. São pontos que não podem ser perdidos: saldo, temperatura, fuso e expressões caem quase sempre.",
 "blocos": [
 {
 "t": "Naturais e inteiros",
-"txt": "Naturais: 0, 1, 2, 3... (contagem). Inteiros: incluem os negativos: ..., −3, −2, −1, 0, 1, 2... Negativos aparecem em temperatura, saldo bancário, prejuízo e altitude abaixo do nível do mar.",
-"visual": "reta"
+"visual": "reta",
+"txt": "Naturais (ℕ): 0, 1, 2, 3… (os de contagem). Inteiros (ℤ): os naturais e os negativos: …, −3, −2, −1, 0, 1, 2… Todo natural é inteiro, mas nem todo inteiro é natural (−5 não é).\nNegativos aparecem em temperatura abaixo de zero, saldo bancário devedor, prejuízo, saldo de gols e altitude abaixo do nível do mar."
+},
+{
+"t": "Comparar inteiros, módulo e oposto",
+"txt": "Na reta, quem está mais à direita é maior. Todo positivo é maior que qualquer negativo, e o zero fica entre eles: −7 < 0 < 2.\nEntre negativos, o maior é o que está mais perto do zero: −5 > −30 (dever 5 reais é melhor que dever 30).\nMódulo (ou valor absoluto) é a distância até o zero, e nunca é negativo: |−9| = 9; |13| = 13; |2 − 10| = |−8| = 8.\nOposto (ou simétrico) é o número do outro lado do zero, à mesma distância: o oposto de 4 é −4, e 4 + (−4) = 0."
 },
 {
 "t": "Ordem das operações",
-"txt": "1º parênteses, colchetes e chaves (de dentro para fora); 2º potências e raízes; 3º multiplicações e divisões, na ordem em que aparecem; 4º somas e subtrações, na ordem em que aparecem. Exemplo: 18 − 3 × 4 + 6 ÷ 2 = 18 − 12 + 3 = 9."
+"visual": "expr",
+"txt": "1º parênteses, colchetes e chaves (de dentro para fora); 2º potências e raízes; 3º multiplicações e divisões, na ordem em que aparecem; 4º somas e subtrações, na ordem em que aparecem. Exemplo: 18 − 3 × 4 + 6 ÷ 2 = 18 − 12 + 3 = 9.\n'Na ordem em que aparecem' faz diferença: 20 ÷ 4 × 5 = 5 × 5 = 25 (e não 20 ÷ 20 = 1). E 10 − 4 + 3 = 6 + 3 = 9 (e não 10 − 7 = 3)."
 },
 {
 "t": "Regra de sinais",
-"txt": "Soma com sinais iguais: some e mantenha o sinal (−3 − 5 = −8). Sinais diferentes: subtraia e fique com o sinal do maior em valor absoluto (−8 + 5 = −3). Menos com menos vira mais: −(−3) = +3. Multiplicação e divisão: sinais iguais dão positivo, diferentes dão negativo: (−4) × (−2) = 8; (−12) ÷ 3 = −4.",
-"visual": "sinais"
+"visual": "sinais",
+"txt": "Soma com sinais iguais: some e mantenha o sinal (−3 − 5 = −8). Sinais diferentes: subtraia e fique com o sinal do maior em valor absoluto (−8 + 5 = −3).\nDois sinais seguidos: + (+) = +; − (−) = +; + (−) = −; − (+) = −. Ex.: 8 − (−3) + (−5) = 8 + 3 − 5 = 6.\nMultiplicação e divisão: sinais iguais dão positivo, diferentes dão negativo: (−4) × (−2) = 8; (−12) ÷ 3 = −4.\nSaldo: com R$ 80 na conta e uma compra de R$ 110, o saldo fica 80 − 110 = −30 (devendo 30)."
 },
 {
 "t": "Propriedades úteis",
-"txt": "Comutativa: a ordem não altera a soma nem o produto (3 + 5 = 5 + 3). Associativa: posso agrupar como quiser. Distributiva: 7 × 98 = 7 × (100 − 2) = 700 − 14 = 686. Elemento neutro: 0 na soma, 1 na multiplicação. Qualquer número vezes 0 é 0; não existe divisão por 0.",
-"visual": "props"
+"visual": "props",
+"txt": "Comutativa: a ordem não altera a soma nem o produto (3 + 5 = 5 + 3). Associativa: posso agrupar como quiser. Distributiva: 7 × 98 = 7 × (100 − 2) = 700 − 14 = 686.\nElemento neutro: 0 na soma, 1 na multiplicação. Elemento oposto: a + (−a) = 0.\nFechamento: somar, subtrair ou multiplicar inteiros sempre dá inteiro. Nos naturais, a subtração nem sempre fecha (3 − 5 não é natural); foi por isso que os negativos foram criados.\nQualquer número vezes 0 é 0. Não existe divisão por 0 (12 ÷ 0 não tem resultado), mas 0 ÷ 12 = 0."
 },
 {
 "t": "Fuso horário: contas com horas e sinais",
 "txt": "Fuso é a diferença de horas em relação a uma referência (no Brasil, Brasília). +4 = 4 horas à frente; −2 = 2 horas atrás. Para ir de uma cidade a outra, passe por Brasília: 16h em Dubai (+7) são 16 − 7 = 9h em Brasília; Nova York (−2) fica 9 − 2 = 7h. A prova traz os fusos da época (o horário de verão de outros países muda a diferença); use sempre os números do enunciado.\nAtalho: a diferença entre as cidades é 7 − (−2) = 9 horas. Se passar de 24h, subtraia 24 (dia seguinte); se ficar negativo, some 24 (dia anterior)."
 },
 {
-"t": "Potência e raiz quadrada",
-"txt": "Potência é multiplicação repetida: 2³ = 2 × 2 × 2 = 8. Número elevado a 1 é ele mesmo; elevado a 0 (menos o zero) é 1.\nBase negativa com expoente par dá positivo: (−2)² = 4. Com expoente ímpar, dá negativo: (−2)³ = −8. Atenção: −2² = −4, porque o expoente só pega o 2.\nRaiz quadrada é o número que, multiplicado por ele mesmo, dá o valor: √49 = 7, porque 7 × 7 = 49. Quadrados para decorar: 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144.\nNo campo: um terreno quadrado de 400 m² tem lado √400 = 20 m."
+"t": "Potência e raiz",
+"txt": "Potência é multiplicação repetida: 2³ = 2 × 2 × 2 = 8 (e não 2 × 3 = 6). Número elevado a 1 é ele mesmo; elevado a 0 (menos o zero) é 1. Potência de 10: o expoente conta os zeros (10³ = 1.000).\nBase negativa com expoente par dá positivo: (−2)² = 4. Com expoente ímpar, dá negativo: (−2)³ = −8. Atenção: −2² = −4, porque sem parênteses o expoente só pega o 2.\nRaiz quadrada é o número que, multiplicado por ele mesmo, dá o valor: √49 = 7, porque 7 × 7 = 49. Quadrados para saber de cor: 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144.\nRaiz quadrada de número negativo não existe entre os reais (√−9 não existe), mas a raiz cúbica existe: ∛−8 = −2, porque (−2)³ = −8.\nNo campo: um terreno quadrado de 400 m² tem lado √400 = 20 m."
+},
+{
+"t": "Como a banca cobra",
+"txt": "Saldo e extrato: siga a ordem dos lançamentos, com sinal. 250 − 3 × 120 = 250 − 360 = −110.\nVariação: final menos inicial. De −6 °C para 2 °C: 2 − (−6) = 8 graus (subiu 8).\nMédia com negativos: some com sinal e divida pela quantidade: (−8 + 3 + 1 − 12) ÷ 4 = −16 ÷ 4 = −4 °C.\nSaldo de gols: feitos menos sofridos. 40 − 48 = −8.\nDivisão que não fecha, com viagens ou caixas: arredonde para cima. 8.000 kg em viagens de 1.250 kg dá 6,4: são 7 viagens."
 }
 ],
 "exemplos": [
@@ -170,20 +229,38 @@
 {
 "p": "Brasília 14 h. Uma cidade com fuso +4 e outra com fuso −3: que horas são em cada uma?",
 "r": "+4 = à frente: 14 + 4 = 18 h. −3 = atrás: 14 − 3 = 11 h. Diferença entre as duas: 4 − (−3) = 7 horas."
+},
+{
+"p": "Qual é maior: −15 ou −8? Qual é o módulo de −15?",
+"r": "−8 é maior, porque está mais perto do zero. |−15| = 15 (a distância até o zero)."
+},
+{
+"p": "Calcule −3² + (−2)³.",
+"r": "−3² = −9 (o expoente só pega o 3) e (−2)³ = −8. Então −9 + (−8) = −17."
+},
+{
+"p": "Um termômetro marcou −6 °C num dia e 2 °C no dia seguinte. Qual foi a variação?",
+"r": "Final menos inicial: 2 − (−6) = 2 + 6 = 8 graus. A temperatura subiu 8 graus."
 }
 ],
 "pegadinhas": [
 "Multiplicação vem antes da soma, mesmo aparecendo depois.",
 "−(−3) = +3.",
 "Em números grandes, alinhe as casas: unidade com unidade, milhar com milhar.",
-"Fuso: 'à frente' soma horas, 'atrás' subtrai. Passou de 24 h, é o dia seguinte."
+"Fuso: 'à frente' soma horas, 'atrás' subtrai. Passou de 24 h, é o dia seguinte.",
+"Entre negativos, o maior é o mais perto do zero: −2 > −10.",
+"−3² = −9, mas (−3)² = 9.",
+"× e ÷ seguidos vão da esquerda para a direita: 20 ÷ 4 × 5 = 25.",
+"Não existe divisão por zero; zero dividido por um número é zero."
 ],
 "resumo": [
 "Ordem: parênteses, potência, × e ÷, + e −.",
 "Sinais iguais no produto: +; diferentes: −.",
 "Distributiva ajuda nas contas de cabeça.",
 "Fuso: converta para Brasília e depois para a outra cidade; passou de 24, tire 24.",
-"(−2)² = 4; (−2)³ = −8; −2² = −4. √ = número que, vezes ele mesmo, dá o valor."
+"(−2)² = 4; (−2)³ = −8; −2² = −4. √ = número que, vezes ele mesmo, dá o valor.",
+"Módulo = distância até o zero; oposto = mesmo módulo, sinal trocado.",
+"Variação = final − inicial. Média: some com sinal e divida."
 ],
 "qs": [
 {
@@ -258,30 +335,44 @@
 "disc": "mat",
 "nivel": "média",
 "titulo": "Múltiplos, divisores, MMC e MDC",
-"porque": "Questões de 'encontro de novo' (MMC) e de 'dividir em grupos iguais do maior tamanho' (MDC) são clássicas da Cesgranrio. Caiu MDC na prova de recenseador de 2010.",
+"porque": "Questões de 'encontro de novo' (MMC) e de 'dividir em grupos iguais do maior tamanho' (MDC) são clássicas da Cesgranrio. Caiu MDC na prova de recenseador de 2010. A fatoração em primos resolve as duas de uma vez.",
 "blocos": [
 {
 "t": "Múltiplos e divisores",
-"txt": "Múltiplos de 6: 0, 6, 12, 18, 24... (a tabuada). Divisores de 12: 1, 2, 3, 4, 6, 12 (os números que dividem 12 sem resto). Número primo tem exatamente dois divisores: 1 e ele mesmo (2, 3, 5, 7, 11, 13...). O 1 não é primo.",
-"visual": "divis"
+"visual": "divis",
+"txt": "Um número é múltiplo de outro quando é o resultado de multiplicá-lo por um natural: 35 é múltiplo de 7 porque 35 = 7 × 5. Divisor é o caminho de volta: 7 é divisor de 35 porque 35 ÷ 7 dá resto 0.\nOs múltiplos são infinitos (0, 6, 12, 18, 24… para o 6), e o zero é múltiplo de todos. Os divisores são poucos e acabam no próprio número: D(12) = {1, 2, 3, 4, 6, 12}. O 1 divide todos.\nNúmero primo tem exatamente dois divisores, 1 e ele mesmo (2, 3, 5, 7, 11, 13, 17, 19, 23, 29…). O 1 não é primo (tem um divisor só) e o 2 é o único primo par. Número com mais de dois divisores é composto."
 },
 {
 "t": "Critérios de divisibilidade",
-"txt": "Por 2: termina em número par. Por 3: a soma dos algarismos é divisível por 3 (2.451 → 2+4+5+1 = 12 → sim). Por 5: termina em 0 ou 5. Por 9: soma dos algarismos divisível por 9. Por 10: termina em 0.",
-"visual": "divis:tst"
+"visual": "divis:tst",
+"txt": "Por 2: termina em 0, 2, 4, 6 ou 8.\nPor 3: a soma dos algarismos é múltiplo de 3 (2.451 → 2 + 4 + 5 + 1 = 12 → sim).\nPor 4: os dois últimos algarismos formam múltiplo de 4, ou são 00 (1.316 → 16 → sim).\nPor 5: termina em 0 ou 5.\nPor 6: é divisível por 2 e por 3 ao mesmo tempo (234: é par e 2 + 3 + 4 = 9 → sim).\nPor 8: os três últimos algarismos formam múltiplo de 8 (5.120 → 120 = 8 × 15 → sim).\nPor 9: a soma dos algarismos é múltiplo de 9.\nPor 10: termina em 0.\nPor 11: some os algarismos alternando + e −, da direita para a esquerda; se der 0 ou múltiplo de 11, divide (2.728 → 8 − 2 + 7 − 2 = 11 → sim)."
+},
+{
+"t": "Decomposição em fatores primos",
+"visual": "fatora",
+"txt": "Todo número composto é um produto de primos, de um jeito só: 60 = 2 × 2 × 3 × 5 = 2² × 3 × 5. Para achar, use o 'pauzinho': divida pelo menor primo possível (2, 3, 5, 7…) e repita até chegar a 1.\nPara saber se um número é primo, teste os primos até a raiz dele: 97 não divide por 2, 3, 5 nem 7, e 11 × 11 = 121 já passa de 97. Logo, 97 é primo.\nQuantos divisores: some 1 a cada expoente e multiplique. 60 = 2² × 3¹ × 5¹ → (2 + 1) × (1 + 1) × (1 + 1) = 12 divisores."
 },
 {
 "t": "MMC: quando vão coincidir de novo",
-"txt": "Mínimo Múltiplo Comum é o menor múltiplo comum a dois ou mais números. Use quando algo se repete em ciclos e você quer saber quando coincide de novo. Ex.: um supervisor vem a cada 6 dias e outro a cada 8 dias. Múltiplos de 6: 6, 12, 18, 24...; de 8: 8, 16, 24... MMC = 24: voltam a se encontrar em 24 dias.",
-"visual": "divis:mm"
+"visual": "divis:mm",
+"txt": "Mínimo Múltiplo Comum é o menor múltiplo comum a dois ou mais números (sem contar o zero). Use quando algo se repete em ciclos e você quer saber quando coincide de novo. Ex.: um supervisor vem a cada 6 dias e outro a cada 8 dias. Múltiplos de 6: 6, 12, 18, 24…; de 8: 8, 16, 24… MMC = 24: voltam a se encontrar em 24 dias.\nCom três números vale o mesmo: máquinas revisadas a cada 3, 4 e 6 dias voltam a coincidir em MMC(3, 4, 6) = 12 dias."
 },
 {
 "t": "MDC: dividir em partes iguais e máximas",
-"txt": "Máximo Divisor Comum é o maior número que divide todos ao mesmo tempo. Use para separar em grupos iguais do maior tamanho possível, sem sobra. Ex.: 48 e 60 recenseadores em equipes iguais, sem misturar os grupos. Divisores comuns: 1, 2, 3, 4, 6, 12. MDC = 12 por equipe; equipes: 48 ÷ 12 = 4 e 60 ÷ 12 = 5, total 9."
+"txt": "Máximo Divisor Comum é o maior número que divide todos ao mesmo tempo. Use para separar em grupos iguais do maior tamanho possível, sem sobra. Ex.: 48 e 60 recenseadores em equipes iguais, sem misturar os grupos. Divisores comuns: 1, 2, 3, 4, 6, 12. MDC = 12 por equipe; equipes: 48 ÷ 12 = 4 e 60 ÷ 12 = 5, total 9.\nAo listar divisores comuns, confira cada divisor do menor número: os comuns de 10 e 20 são 1, 2, 5 e 10 (é fácil esquecer o 5)."
+},
+{
+"t": "MMC e MDC pela fatoração",
+"visual": "fatora:dois",
+"txt": "Com números grandes, listar múltiplos cansa. Use a divisão simultânea: escreva os números lado a lado e divida pelo menor primo que divide pelo menos um deles; quem não divide desce igual. Marque os primos que dividiram todos de uma vez.\nMMC = produto de todos os primos da coluna. MDC = produto só dos marcados.\nPelos expoentes: 60 = 2² × 3 × 5 e 72 = 2³ × 3². MDC = primos comuns, com o menor expoente: 2² × 3 = 12. MMC = todos os primos, com o maior expoente: 2³ × 3² × 5 = 360.\nPara dois números, MMC × MDC = produto dos números: 360 × 12 = 60 × 72 = 4.320."
+},
+{
+"t": "Propriedades que poupam conta",
+"txt": "Primos entre si são números cujo MDC é 1 (8 e 15). Aí o MMC é o produto: MMC(8, 15) = 120. Dois números consecutivos são sempre primos entre si.\nSe um número divide o outro, o menor é o MDC e o maior é o MMC: MDC(6, 18) = 6 e MMC(6, 18) = 18.\nMultiplicando os números por um mesmo valor, o MDC e o MMC também ficam multiplicados por ele: MDC(4, 6) = 2, então MDC(40, 60) = 20."
 },
 {
 "t": "Como decidir qual usar",
-"txt": "Pergunta fala em 'próxima vez juntos', 'coincidir', 'ao mesmo tempo de novo': MMC (resposta maior ou igual aos números). Pergunta fala em 'maior tamanho possível', 'sem sobrar', 'partes iguais': MDC (resposta menor ou igual aos números)."
+"txt": "A pergunta fala em 'próxima vez juntos', 'coincidir', 'ao mesmo tempo de novo': MMC (resposta maior ou igual aos números).\nA pergunta fala em 'maior tamanho possível', 'sem sobrar', 'partes iguais': MDC (resposta menor ou igual aos números).\nDepois do MDC, veja o que se pede: o tamanho de cada grupo (o próprio MDC) ou quantos grupos (cada número dividido pelo MDC, e somados)."
 }
 ],
 "exemplos": [
@@ -292,17 +383,37 @@
 {
 "p": "Cortar cordas de 24 m e 36 m em pedaços iguais, do maior tamanho, sem sobra.",
 "r": "MDC(24, 36) = 12 m por pedaço."
+},
+{
+"p": "Decomponha 360 em fatores primos e diga quantos divisores ele tem.",
+"r": "360 ÷ 2 = 180; ÷ 2 = 90; ÷ 2 = 45; ÷ 3 = 15; ÷ 3 = 5; ÷ 5 = 1. Então 360 = 2³ × 3² × 5, com (3 + 1) × (2 + 1) × (1 + 1) = 24 divisores."
+},
+{
+"p": "Calcule o MMC e o MDC de 60 e 72 pela fatoração.",
+"r": "60 = 2² × 3 × 5 e 72 = 2³ × 3². MDC = 2² × 3 = 12 (comuns, menor expoente). MMC = 2³ × 3² × 5 = 360 (todos, maior expoente). Confira: 12 × 360 = 4.320 = 60 × 72."
+},
+{
+"p": "Três máquinas são revisadas a cada 3, 4 e 6 dias. Revisadas juntas no dia 2, quando voltam a coincidir?",
+"r": "MMC(3, 4, 6) = 12. Doze dias depois do dia 2: dia 14."
 }
 ],
 "pegadinhas": [
 "MMC dá resposta maior; MDC dá resposta menor. Use isso para conferir.",
 "Leia se a pergunta quer o tamanho do grupo ou o número de grupos.",
-"1 não é primo; 2 é o único primo par."
+"1 não é primo; 2 é o único primo par.",
+"Divisores comuns de 10 e 20: 1, 2, 5 e 10. Confira cada divisor do menor número, para não esquecer nenhum.",
+"Divisível por 6 precisa ser por 2 E por 3; um dos dois só não basta.",
+"MDC = 1 não quer dizer que os números são primos: 8 e 15 não são primos, mas são primos entre si.",
+"Na fatoração, o MDC usa o menor expoente e o MMC usa o maior. Trocar dá a resposta do outro."
 ],
 "resumo": [
 "Coincidir de novo: MMC.",
 "Partes iguais e máximas: MDC.",
-"Divisível por 3: soma dos algarismos divisível por 3."
+"Divisível por 3: soma dos algarismos divisível por 3.",
+"Fatoração: divida pelo menor primo até chegar a 1.",
+"MMC: todos os primos, maior expoente. MDC: só os comuns, menor expoente.",
+"MMC × MDC = a × b (para dois números). Primos entre si: MDC = 1 e MMC = produto.",
+"Número de divisores: some 1 a cada expoente e multiplique."
 ],
 "qs": [
 {
