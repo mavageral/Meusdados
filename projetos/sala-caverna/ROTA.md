@@ -1414,4 +1414,14 @@ Mais explicação não resolve isso. O que resolve é praticar pouco por dia, co
   - R$ 7,50 em moedas de 25 centavos dá 30 moedas.
   - O retorno dos erros compara em dinheiro quando os dois valores cabem em centavos (7/5: "R$ 1,40 contra R$ 0,75"). A ordenação mostra os números em centavos.
 - **"Está na aula" apontava o bloco errado:** a questão do 0,75 mandava para "Tipos de fração", porque o app comparava palavras soltas e "decimais" não batia com "decimal". As 60 questões de m01, m02 e m03 agora têm o bloco marcado à mão (campo `b`, conferido no embutir). As outras aulas continuam com a comparação de palavras.
+- **Revisor de interface (graves e médios corrigidos):**
+  - Explicação circular ("0,14 = 0,14, não 1/4"): agora diz o valor certo ("0,14 não é 1/4: 1/4 = 0,25").
+  - O 18,75 ganhou a checagem de sentido ("Não existem 18,75 pacotes: pacotes saem inteiros"), a descrição da conta feita (75 ÷ 4) e uma dica em dinheiro que não entrega a resposta. Alternativas iguais ao número do enunciado saem.
+  - Concordância: "quantas garrafas", "inteiras", "7,5 litros".
+  - A pergunta de tamanho mostra as opções na ordem da reta (menor que 0,5, entre 0,5 e 1, maior que 1), em uma coluna e com o valor em centavos.
+  - 0,5 e 1 exatos têm nome próprio ("exatamente na metade").
+  - 0,4 = 1/4 tem explicação própria ("0,4 são 4 décimos, não 1/4"). Moeda de 20 centavos não existe: vira "partes de 20 centavos".
+  - Na aula, as 3 perguntas ficam fechadas (o texto logo acima já traz). No Reforço, abertas.
+  - Depois de responder, o retorno e o "Próxima questão" rolam para a vista, acima do rodapé fixo. Isso vale para a prática de todos os laboratórios.
+  - Leves: tabela "1/3 ≈ 0,33", espaço que não quebra em "R$ 1,40" e "0,25 = 1/4", conclusão no 0,35 ("35 < 50"), a mesma fração não se repete na rodada, sem "?:" no bloco 12. O erro no Reforço guarda o porquê da resposta marcada e o "Está na aula" aponta para o bloco do treino.
 - **Validação:** cenário novo na bateria (200 rodadas sem questão com duas certas ou com alternativas repetidas, os três erros do Renner explicados, o erro no Reforço e o "Está na aula" das três questões). Fora da bateria, 500 rodadas conferidas, com o valor de cada resposta certa recalculado.
