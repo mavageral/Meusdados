@@ -1113,7 +1113,7 @@ details[open].glass>summary::after,details[open].cad-it>summary::after,.dg-ia[op
 .tr-q{display:grid;gap:8px;padding-bottom:14px;border-bottom:1px solid var(--edge)}
 .tc-chk{display:flex;gap:10px;align-items:flex-start;min-height:44px;cursor:pointer;line-height:1.45}.tc-chk input{width:22px;height:22px;margin-top:2px;flex:none}
 .tc-esc{display:grid;gap:6px}.tc-esc label{font-size:14px}.tc-lin{display:flex;gap:8px;flex-wrap:wrap}.tc-lin .inp{flex:1 1 150px;min-width:0;min-height:48px;padding:10px 14px;border-radius:14px}.tc-lin .btn{min-height:48px;flex:0 0 auto}
-.tc-nota,.tc-ver{margin:0;line-height:1.5;padding:8px 12px;border-radius:12px;border-left:3px solid var(--a-grad-1);background:color-mix(in srgb,var(--a-grad-1) 10%,transparent)}.tc-ver.ok{border-left-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,transparent)}
+.tc-nota,.tc-ver{margin:0;line-height:1.5;padding:8px 12px;border-radius:12px;border-left:3px solid var(--a-grad-1);background:color-mix(in srgb,var(--a-grad-1) 10%,transparent)}.tc-ver.no{border-left-color:var(--warn);background:color-mix(in srgb,var(--warn) 10%,transparent)}.tc-ver.ok{border-left-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,transparent)}
 .pr-row{display:grid;grid-template-columns:36px 1fr;align-items:center;gap:8px;padding:2px 0;border-bottom:1px solid var(--edge)}
 .pr-row b{font:500 14px var(--mono);color:var(--muted)}
 .pr-alts{display:flex;gap:6px}
@@ -5161,7 +5161,7 @@ VXL.fracnum={ QS:[2,3,4,5,8,10],
       <p><b>Como número</b>, ${p}/${q} fica ${this.onde(p,q)} na reta. Esse lugar não muda: ${p}/${q} vale ${dec} em qualquer questão.${din}</p>${passa}
       <p><b>Com a palavra “de”</b>, a fração age sobre um todo: ${p}/${q} de 120 sacas = 120 ÷ ${q} × ${p} = <b>${vdFmt(String(de))} sacas</b>.${p>q?" Mais que as 120: como em “gastou 7/5 do que tinha”, que é gastar mais do que tinha.":""}</p>`); vxFoco(r,foco); },
   html(){ const st=this.init(); return `<figure class="vx" data-vx="fracnum" aria-label="Laboratório: a fração como número na reta">${vxCab("Frações","Fração é um número","Escolha em quantas partes cada inteiro é dividido e quantas partes você pega. O ponto mostra onde a fração fica na reta, e o texto mostra o que muda com a palavra “de”.")}
-    ${vxAba("Denominador (partes de cada inteiro)","q",this.QS.map(n=>[n,String(n)]),st.q,"vx-fnq")}<div class="vx-stps"></div>
+    <small class="muted">Denominador: em quantas partes cada inteiro se divide</small>${vxAba("Denominador (partes de cada inteiro)","q",this.QS.map(n=>[n,String(n)]),st.q,"vx-fnq")}<div class="vx-stps"></div>
     <div class="vx-palco"><div class="vx-fig"></div></div><div class="vx-saida" aria-live="polite"></div></figure>`; },
   acao(r,st,a){ if(a.startsWith("q:")){ const q=+a.slice(2); st.p=Math.round(st.p*q/st.q); st.q=q; st.p=Math.min(st.p,2*q); this.montar(r,st,`[data-vxa="${a}"]`); return; }
     if(a.startsWith("d:")){ const f=vxDelta(st,a,{p:[0,2*st.q]}); this.montar(r,st,f); } }
@@ -6179,10 +6179,10 @@ function tcNum(t){ const x=String(t==null?"":t).replace(/R\$\s*/gi,"").trim(), m
 function tcIgual(w,o){ const a=tcNum(w), b=tcNum(o); if(a!=null&&b!=null) return Math.abs(a-b)<1e-9*Math.max(1,Math.abs(b));
   const z=t=>String(t||"").toLowerCase().replace(/\s+/g,"").replace(/[.;]$/,""); return !!z(w)&&z(w)===z(o); }
 function tcVeredito(Q,q){ if(!q.w) return ""; const w=esc(q.w), certa=tcIgual(q.w,Q.o[Q.c]), marcou=tcIgual(q.w,Q.o[q.j]);
-  if(q.ok) return `<p class="tc-ver">Você escreveu: <b>${w}</b>.${certa?" A conta e a escolha bateram.":""}</p>`;
+  if(q.ok) return certa?`<p class="tc-ver ok">Você escreveu: <b>${w}</b>. A conta e a escolha bateram.</p>`:`<p class="tc-ver no">Você escreveu <b>${w}</b>: <b>acertou na escolha, mas a conta não bateu</b>. Confira a explicação.</p>`;
   if(certa) return `<p class="tc-ver ok"><b>Sua conta estava certa</b> (você escreveu ${w}). O erro foi na hora de escolher a alternativa: procure a sua resposta entre as opções antes de marcar.</p>`;
-  if(marcou) return `<p class="tc-ver">Você escreveu <b>${w}</b> e marcou o mesmo valor: <b>a conta saiu errada</b>. Veja a explicação abaixo.</p>`;
-  return `<p class="tc-ver">Você escreveu: <b>${w}</b>. Não bateu com a alternativa que você marcou nem com a certa.</p>`; }
+  if(marcou) return `<p class="tc-ver no">Você escreveu <b>${w}</b> e marcou o mesmo valor: <b>a conta saiu errada</b>. Veja a explicação abaixo.</p>`;
+  return `<p class="tc-ver no">Você escreveu: <b>${w}</b>. Não bateu com a alternativa que você marcou nem com a certa.</p>`; }
 function trRegistrar(L, ac, tot, ctx){ const f=frenteIBGE(), hj=iso(today()), mat=DISC[L.disc].n;
   const st=prepSt({id:f?f.id:"ibge2027"}); (ctx.qs||[]).forEach(q=>{ const id="tr-"+L.id+"-"+q.i; st.resp=st.resp.filter(r=>r.id!==id); st.resp.push({id, mat, ok:q.ok, d:hj}); });
   (ctx.qs||[]).forEach(q=>{ const eid="etr-"+L.id+"-"+q.i; if(q.ok) (M.erros||[]).forEach(e=>{ if(e.id===eid && !e.ok){ e.ok=true; e.porque="Acertou a mesma questão depois"; e.dok=hj; } }); else M.erros=(M.erros||[]).filter(e=>!(e.id===eid && !e.ok)); });
@@ -6333,7 +6333,7 @@ function openLicao(id, ctx){ const L=licao(id); if(!L) return openTrilha(); ctx=
   const t0=trSt(id); if(!ctx.rev && (!t0.st || t0.st==="nao")){ trSet(id,{st:"aprendendo", ini:iso(today())}); saveMain(); }
   const tent=(t0.tent||[]).length, rev=!!ctx.rev;
   const nq=L.qs.length, idx = rev ? perm(nq, (t0.step||0)+7+tent).slice(0,3) : [0,1,2,3,4].map(x=>(tent%Math.max(1,Math.floor(nq/5)))*5+x);
-  const F = FLOW = {kind:"licao", id, tela: rev?"teste":"aula", resp:{}, minha:{}, vis:{}, ordem: idx.map((i,n)=>({i, p:perm(5, tent*5+n+1+(rev?11:0))})), t0:Date.now(), dstr:ctx.dstr, b:ctx.b, rev, back:()=>{}, next:()=>{
+  const F = FLOW = {kind:"licao", id, tela: rev?"teste":"aula", resp:{}, minha:{}, vis:{}, rasc:{}, ordem: idx.map((i,n)=>({i, p:perm(5, tent*5+n+1+(rev?11:0))})), t0:Date.now(), dstr:ctx.dstr, b:ctx.b, rev, back:()=>{}, next:()=>{
     if(F.tela==="aula"){ F.tela="teste"; draw(true); }
     else if(F.tela==="teste"){ if(Object.keys(F.resp).length<F.ordem.length){ const pend=SH.querySelector(".tr-q:not(.feita)"); if(pend){ pend.scrollIntoView({block:"center"}); const b=pend.querySelector("input,button"); if(b) b.focus({preventScroll:true}); } toast("Responda todas para corrigir."); return; } corrigir(); }
     else if(F.res && trEstado(id)==="reforco") openLicao(id, {dstr:F.dstr, b:F.b});
@@ -6350,14 +6350,14 @@ function openLicao(id, ctx){ const L=licao(id); if(!L) return openTrilha(); ctx=
     F.res={qs, ac, tot, msg}; F.tela="res"; draw(true); }
   const draw=(foco)=>{ drawL(foco); if(FLOW===F && F.tela==="aula") tutorLigar(F, L); };
   const tcPode=L.disc==="mat", tcCobre=()=>tcPode&&M.cobrir!==false&&!F.rev;
-  const qTeste=(o,n)=>{ const LT="ABCDE", Q=L.qs[o.i], esconde=tcCobre()&&!F.vis[o.i], w=F.minha[o.i];
-    const ops=`${w?`<p class="tc-nota">Você escreveu <b>${esc(w)}</b>. Procure essa resposta. Se não estiver aqui, refaça a conta antes de marcar.</p>`:""}<div class="pp-os" role="group" aria-labelledby="trq${n}">${o.p.map((j,k)=>`<button class="opt" data-tq="${o.i}" data-j="${j}" aria-pressed="${F.resp[o.i]===j}"><span class="k">${LT[k]}</span><span>${esc(Q.o[j])}</span></button>`).join("")}</div>`;
-    const esc1=`<form class="tc-esc" data-tf="${o.i}"><label for="tc-w${o.i}">Sua resposta, antes de ver as opções</label><div class="tc-lin"><input class="inp" id="tc-w${o.i}" data-tm="${o.i}" autocomplete="off" spellcheck="false" enterkeyhint="done" placeholder="Ex.: 30, 3/4 ou 0,4" value="${esc(w||"")}"><button type="submit" class="btn" data-tv="${o.i}">Ver as alternativas</button></div><small class="muted">Faça a conta no papel. Se a questão pede uma frase, resuma em poucas palavras.</small></form>`;
+  const qTeste=(o,n)=>{ const LT="ABCDE", Q=L.qs[o.i], esconde=tcCobre()&&!F.vis[o.i]&&F.resp[o.i]==null, w=F.minha[o.i];
+    const ops=`${w?`<p class="tc-nota" tabindex="-1">Você escreveu <b>${esc(w)}</b>. Procure essa resposta. Se não estiver aqui, refaça a conta antes de marcar.</p>`:""}<div class="pp-os" role="group" aria-labelledby="trq${n}">${o.p.map((j,k)=>`<button class="opt" data-tq="${o.i}" data-j="${j}" aria-pressed="${F.resp[o.i]===j}"><span class="k">${LT[k]}</span><span>${esc(Q.o[j])}</span></button>`).join("")}</div>`;
+    const esc1=`<form class="tc-esc" data-tf="${o.i}"><label for="tc-w${o.i}">Sua resposta, antes de ver as opções</label><div class="tc-lin"><input class="inp" id="tc-w${o.i}" data-tm="${o.i}" autocomplete="off" spellcheck="false" enterkeyhint="done" placeholder="Ex.: 30 ou 3/4" value="${esc(w||F.rasc[o.i]||"")}" aria-describedby="tc-d${o.i}"><button type="submit" class="btn" data-tv="${o.i}">Ver as alternativas</button></div><small class="muted" id="tc-d${o.i}">Faça a conta no papel. Se a questão pede uma frase, resuma em poucas palavras.</small></form>`;
     return `<div class="tr-q${F.resp[o.i]!=null?" feita":""}" data-tqn="${o.i}"><p class="pp-p" id="trq${n}"><b class="mono" style="font-weight:500">${n+1}.</b> ${qLinhas(Q.p)}</p>${esconde?esc1:ops}</div>`; };
   const ligarTq=root=>{ root.querySelectorAll("[data-tq]").forEach(b=>b.onclick=()=>{ const i=+b.dataset.tq, j=+b.dataset.j; F.resp[i]=j; SH.querySelectorAll(`[data-tq="${i}"]`).forEach(x=>x.setAttribute("aria-pressed", String(+x.dataset.j===j))); const q=b.closest(".tr-q"); if(q) q.classList.add("feita"); });
     root.querySelectorAll("[data-tf]").forEach(f=>f.onsubmit=ev=>{ ev.preventDefault(); const i=+f.dataset.tf, inp=f.querySelector("input"), w=inp.value.trim().slice(0,60);
       if(!w){ toast("Escreva sua resposta primeiro, mesmo que seja um palpite."); inp.focus(); return; }
-      F.minha[i]=w; F.vis[i]=true; const box=f.closest(".tr-q"), n=F.ordem.findIndex(o=>o.i===i), novo=document.createElement("div"); novo.innerHTML=qTeste(F.ordem[n],n); const el=novo.firstElementChild; box.replaceWith(el); ligarTq(el); const b1=el.querySelector(".opt"); if(b1) b1.focus({preventScroll:true}); }); };
+      F.minha[i]=w; F.vis[i]=true; const box=f.closest(".tr-q"), n=F.ordem.findIndex(o=>o.i===i), novo=document.createElement("div"); novo.innerHTML=qTeste(F.ordem[n],n); const el=novo.firstElementChild; box.replaceWith(el); ligarTq(el); const b1=el.querySelector(".tc-nota")||el.querySelector(".opt"); if(b1) b1.focus({preventScroll:true}); }); };
   const drawL=(foco)=>{ if(FLOW!==F) return; const LT="ABCDE", e=trEstado(id), cobre=tcCobre(), IXs=L.blocos.map((b,i)=>b.visual?i:-1).filter(i=>i>=0), IX=IXs.length>=3?IXs:null;
     const cab=`${trSt(id).motivo==="simulado"&&e==="reforco"?`<p class="ponte" style="margin:0;animation:none">O simulado mostrou que este assunto precisa de reforço. Releia com calma e refaça o teste.</p>`:""}<span class="tag">${esc(DISC[L.disc].n)} · ${esc(nivTxt(L.nivel))}${L.pag?` · apostila, p. ${esc(L.pag)}`:""}</span>`;
     if(F.tela==="aula"){
@@ -6375,7 +6375,7 @@ function openLicao(id, ctx){ const L=licao(id); if(!L) return openTrilha(); ctx=
     } else if(F.tela==="teste"){
       sheetHTML({title:F.rev?"Revisão":"Teste", next:"Corrigir", body:`${cab}<h2 class="q">${F.rev?"Revisão":"Teste"}: ${esc(L.titulo)}<small>${F.rev?"3 questões. Acertando 2, a aula segue para a próxima revisão.":"5 questões, uma letra certa em cada. A meta é 4 acertos (80%)."}</small></h2>
         ${L.texto?`<details class="glass pad tr-texto"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:500">Reler o texto: ${esc(L.texto.split("\n")[0])}</summary>${L.texto.split(/\n\n+/).slice(1).map(x=>`<p style="margin:10px 0 0;line-height:1.6">${esc(x)}</p>`).join("")}</details>`:""}
-        ${tcPode?`<div class="glass pad tc-modo"><label class="tc-chk"><input type="checkbox" data-tc="modo" ${cobre?"checked":""}><span><b style="font-weight:500">Resolver antes de ver as alternativas</b><br><span class="muted">Escreva sua resposta, depois procure-a entre as opções. É o mesmo jeito de fazer na prova.</span></span></label></div>`:""}
+        ${tcPode&&!F.rev?`<div class="glass pad tc-modo"><label class="tc-chk"><input type="checkbox" data-tc="modo" ${cobre?"checked":""}><span><b style="font-weight:500">Resolver antes de ver as alternativas</b><br><span class="muted">Escreva sua resposta, depois procure-a entre as opções. É o mesmo jeito de fazer na prova.</span></span></label></div>`:""}
         ${F.ordem.map((o,n)=>qTeste(o,n)).join("")}`});
     } else {
       const R=F.res;
@@ -6385,7 +6385,7 @@ function openLicao(id, ctx){ const L=licao(id); if(!L) return openTrilha(); ctx=
         <div class="row wrap" style="gap:8px"><button class="btn" style="min-height:48px" data-ta="rever">Rever a aula</button>${trEstado(id)==="reforco"?`<button class="btn" style="min-height:48px" data-ta="refazer">Refazer o teste</button>`:proximaLicao(L.disc)?`<button class="btn" style="min-height:48px" data-ta="proxima">Próxima aula de ${esc(DISC[L.disc].n)}</button>`:""}${R.ac<R.tot?`<button class="btn" style="min-height:48px" data-ta="reforco">Ir para o Reforço</button>`:""}<button class="btn" style="min-height:48px" data-ta="curso">Ver o curso</button></div>`});
     }
     dgLigar(SH); ligarTq(SH);
-    const tcm=SH.querySelector('[data-tc="modo"]'); if(tcm) tcm.onchange=()=>{ M.cobrir=tcm.checked; saveMain(); drawL(); const n=SH.querySelector('[data-tc="modo"]'); if(n) n.focus({preventScroll:true}); };
+    const tcm=SH.querySelector('[data-tc="modo"]'); if(tcm) tcm.onchange=()=>{ SH.querySelectorAll("[data-tm]").forEach(x=>{ F.rasc[+x.dataset.tm]=x.value; }); M.cobrir=tcm.checked; saveMain(); drawL(); const n=SH.querySelector('[data-tc="modo"]'); if(n) n.focus({preventScroll:true}); };
     SH.querySelectorAll("[data-ta]").forEach(b=>b.onclick=async()=>{ const k=b.dataset.ta;
       if(k==="lab"||k==="ind"){ const alvo=SH.querySelector(k==="lab"?"#tr-b"+b.dataset.i:"#tr-ind"); if(!alvo) return; alvo.scrollIntoView({block:"start", behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}); const f=k==="lab"?alvo.querySelector("h3"):alvo.querySelector(`[data-ta="lab"]`); if(f) f.focus({preventScroll:true}); return; }
       if(k==="ouvir"){ salaFalar(L.titulo+". "+L.blocos.map(x=>x.t+". "+x.txt).join(" "), null, "professor"); }
