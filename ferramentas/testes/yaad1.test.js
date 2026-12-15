@@ -538,18 +538,49 @@ const CENARIOS = {
     ok(/÷ 11/.test(R.d11) && /soma alternada/.test(R.d11) && /2\.728: divisível por [^.]*11/.test(R.d11), "critério do 11: 2.728 não apareceu como divisível por 11: " + R.d11.slice(0, 200));
     ok(R.qs.every(n => n === 20), "m01, m02 e m03 deveriam ter 20 questões cada: " + JSON.stringify(R.qs));
   },
+  "Resolva antes de ver: no teste de Matemática as alternativas só aparecem depois da resposta escrita, e o resultado compara a conta com a escolha": async (p) => {
+    await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); M.erros = []; delete M.cobrir; trSet("m01", { tent: [] }); closeSheet(); openLicao("m01"); FLOW.next(); });
+    await p.waitForTimeout(60);
+    const a = await p.evaluate(() => ({ forms: document.querySelectorAll("#shb [data-tf]").length, opts: document.querySelectorAll("#shb .opt").length, chk: !!document.querySelector('[data-tc="modo"]:checked'), lbl: !!document.querySelector('#shb label[for^="tc-w"]') }));
+    ok(a.forms === 5 && a.opts === 0 && a.chk && a.lbl, "teste de Matemática não começou com as alternativas cobertas: " + JSON.stringify(a));
+    const i0 = await p.evaluate(() => FLOW.ordem[0].i);
+    await p.click(`[data-tf="${i0}"] button[type=submit]`);
+    const vazio = await p.evaluate(() => document.querySelectorAll("#shb .opt").length);
+    ok(vazio === 0, "abriu as alternativas sem resposta escrita");
+    const plano = await p.evaluate(() => { const L = licao("m01"); return FLOW.ordem.map((o, n) => { const Q = L.qs[o.i], errada = (Q.c + 1) % 5; return { i: o.i, w: n === 0 ? Q.o[Q.c] : n === 1 ? Q.o[errada] : n === 2 ? "não sei" : Q.o[Q.c], j: n <= 2 ? errada : Q.c, c: Q.c }; }); });
+    for (const q of plano) { await p.fill(`#tc-w${q.i}`, q.w); await p.press(`#tc-w${q.i}`, "Enter"); await p.click(`[data-tq="${q.i}"][data-j="${q.j}"]`); }
+    const b = await p.evaluate(() => ({ opts: document.querySelectorAll("#shb .opt").length, nota: (document.querySelector("#shb .tc-nota") || {}).textContent || "", scrollX: document.documentElement.scrollWidth - innerWidth }));
+    ok(b.opts === 25 && /Procure essa resposta/.test(b.nota) && b.scrollX <= 0, "depois de escrever, as alternativas não apareceram com a resposta escrita ao lado: " + JSON.stringify(b));
+    await p.evaluate(() => FLOW.next()); await p.waitForTimeout(60);
+    const c = await p.evaluate(ids => { const v = [...document.querySelectorAll("#shb .cad-it")].map(x => (x.querySelector(".tc-ver") || {}).textContent || ""); const e = M.erros.find(x => x.id === "etr-m01-" + ids[0]); return { v, esc: e && e.escrita }; }, plano.map(q => q.i));
+    ok(/Sua conta estava certa/.test(c.v[0]) && /a conta saiu errada/.test(c.v[1]) && /Não bateu/.test(c.v[2]) && /bateram/.test(c.v[3]) && c.esc === plano[0].w, "o resultado não separou erro de escolha e erro de conta, ou a resposta escrita não foi guardada: " + JSON.stringify(c));
+    const d = await p.evaluate(() => { closeSheet(); trSet("m01", { tent: [] }); openLicao("m01"); FLOW.next(); document.querySelector('[data-tc="modo"]').click(); const r = { opts: document.querySelectorAll("#shb .opt").length, cob: M.cobrir }; M.cobrir = true; closeSheet(); openLicao("t01"); FLOW.next(); r.tec = document.querySelectorAll("#shb [data-tf]").length; r.tecChk = !!document.querySelector('[data-tc="modo"]'); closeSheet(); return r; });
+    ok(d.opts === 25 && d.cob === false && d.tec === 0 && !d.tecChk, "desligar o modo não mostrou as alternativas, ou ele apareceu fora de Matemática: " + JSON.stringify(d));
+    const n = await p.evaluate(() => [["30", "30 embalagens"], ["3/4", "0,75"], ["0,4", "2/5"], ["R$ 0,40", "R$ 0,40"], ["7/5", "3/4"], ["1,4", "7/5"]].map(([w, o]) => tcIgual(w, o)).join(","));
+    ok(n === "true,true,true,true,false,true", "leitura da resposta escrita (fração, vírgula, R$, unidade) errada: " + n);
+  },
+  "Fração é um número: bloco novo na aula m01 com reta de 0 a 2 e a diferença entre o número e o “de”": async (p) => {
+    const R = await p.evaluate(() => { closeSheet(); openLicao("m01"); vxMontar(document.querySelector("#shb")); const r = document.querySelector('#shb .vx[data-vx="fracnum"]'), L = licao("m01");
+      const o = { tem: !!r, bloco: L.blocos[2].t, out: r.querySelector(".vx-saida").textContent, aria: r.querySelector("svg").getAttribute("aria-label") };
+      r.querySelector('[data-vxa="q:4"]').click(); for (let k = 0; k < 3; k++) r.querySelector('[data-vxa="d:p:-1"]').click(); o.out2 = r.querySelector(".vx-saida").textContent; o.aria2 = r.querySelector("svg").getAttribute("aria-label");
+      for (let k = 0; k < 12; k++) r.querySelector('[data-vxa="d:p:1"]').click(); o.max = r._vx.p; o.bs = L.qs.map(q => q.b).every(b => b >= 1 && b <= L.blocos.length); closeSheet(); return o; });
+    ok(R.tem && /Fração é um número/.test(R.bloco), "o bloco 3 da aula m01 não tem a reta da fração: " + JSON.stringify(R.bloco));
+    ok(/= 7 ÷ 5 = 1,4/.test(R.out) && /depois do 1/.test(R.out) && /Passa de 1/.test(R.out) && /7\/5 de 120 sacas = 120 ÷ 5 × 7 = 168 sacas/.test(R.out) && /1,4/.test(R.aria), "7/5 na reta: valor, lugar ou o “de” errados: " + R.out);
+    ok(/= 3 ÷ 4 = 0,75/.test(R.out2) && /entre a metade e 1/.test(R.out2) && /R\$ 0,75/.test(R.out2) && /90 sacas/.test(R.out2) && R.max === 8 && R.bs, "3/4 na reta, o limite de 2 inteiros ou as questões apontando blocos: " + JSON.stringify([R.out2, R.max]));
+  },
   "Treino relâmpago de frações e decimais: pergunta de tamanho antes da conta, alternativas que vêm dos erros comuns, erro de primeira no Reforço e Está na aula marcado à mão": async (p) => {
     await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); });
     const R = await p.evaluate(() => {
       const o = {}, ruins = [];
       for (let n = 0; n < 200; n++) vxSdRodada().forEach(it => { const c = it.o.filter(x => x[1]).length, ts = it.o.map(x => x[0]); if (c !== 1 || new Set(ts).size !== ts.length) ruins.push(it.q); });
       o.ruins = ruins.length;
-      const a = vxSdA(["0.75", 3, 4])[1], d = vxSdD(0.25, 4, 7.5, VX_SD_CTX[0])[1], b = vxSdB(["0.4", 2, 5]);
+      const a = vxSdA(["0.75", 3, 4])[1], DD = vxSdD(0.25, 4, 7.5), d = DD[1], d0 = DD[0], E = vxSdE(0.75, 7, VX_SD_CTX[1]), b = vxSdB(["0.4", 2, 5]);
       const fb = (it, t) => (it.o.find(x => x[0] === t) || [, , "SEM"])[2];
       o.a = [a.o.find(x => x[1])[0], fb(a, "7/5")]; o.d = [d.o.find(x => x[1])[0], fb(d, "18,75"), fb(d, "1,875")]; o.b = [b[0].o.find(x => x[1])[0], b[1].o.find(x => x[1])[0], fb(b[1], "2,5")];
-      o.din = b[0].o.find(x => x[1])[2]; o.d30 = d.o.find(x => x[1])[2];
+      o.din = b[0].o.find(x => x[1])[2]; o.d30 = [d0.o.find(x => x[1])[0], d0.o.find(x => x[1])[2], d0.q]; o.e = [E[0].o.find(x => x[1])[0], E[1].o.find(x => x[1])[0], E[1].q]; o.d1 = d.q;
+      o.assert = []; for (let n = 0; n < 100; n++) vxSdRodada().forEach(it => it.o.forEach(x => { if (/você (fez|dividiu|multiplicou|somou|esqueceu|juntou)|essa conta foi/i.test(x[2])) o.assert.push(x[2]); })); o.tam = vxSdRodada().length;
       const b4 = vxSdB(["0.25", 1, 4])[1]; o.circ = b4.o.filter(x => !x[1]).map(x => x[2]).filter(t => /(\d,\d+) = \1\b|≈ [\d,]+ ≈/.test(t));
-      o.nao = fb(vxSdD(0.25, 4, 7.5, VX_SD_CTX[1])[1], "18,75"); o.meio = vxSdTam("1/2", 0.5, 0.75, "0,75");
+      o.nao = fb(E[1], "0,7"); o.meio = vxSdTam("1/2", 0.5, 0.75, "0,75");
       closeSheet(); openLicao("m01"); vxMontar(document.querySelector("#shb")); const r = document.querySelector('#shb .vx[data-vx="sentido"]'); o.tem = !!r;
       const sp = t => t.replace(/\u00a0/g, " ").trim(); o.fixa = r._vx.B.filter(x => x.fixa).every(x => x.o.map(y => sp(y[0])).join("|") === VX_SD_FX.join("|")); o.ordTela = !r._vx.B[0].fixa || [...r.querySelectorAll(".vq-o")].map(b => sp(b.textContent)).join("|") === VX_SD_FX.join("|"); const it = r._vx.B[0], k = it.o.findIndex(x => !x[1]); o.ordTela = it.fixa ? [...r.querySelectorAll(".vq-o")].map(b => b.textContent.trim()).join("|") === VX_SD_FX.join("|").replace(/ /g, "\u00a0").replace(/R\$\u00a0/g, "R$\u00a0") || [...r.querySelectorAll(".vq-o")].map(b => b.textContent.trim().replace(/\u00a0/g, " ")).join("|") === VX_SD_FX.join("|") : true; r.querySelector(`.vq-o[data-k="${k}"]`).click();
       o.fb = (r.querySelector(".vq-fb") || {}).textContent || ""; o.erro = (M.erros || []).filter(e => e.id === "elab-m01-" + it.id && !e.ok && e.treino && e.lab === "sentido").length;
@@ -560,11 +591,12 @@ const CENARIOS = {
     });
     ok(R.ruins === 0, "treino relâmpago: alguma rodada saiu com mais de uma certa ou alternativas repetidas: " + R.ruins);
     ok(R.a[0] === "3/4" && /acima de 1/.test(R.a[1]) && /Não pode ser/.test(R.a[1]), "0,75 em fração: a certa não é 3/4 ou o 7/5 não mostrou que passa de 1: " + JSON.stringify(R.a));
-    ok(R.d[0] === "30" && /1\/4/.test(R.d[1]) && /multiplicar por 4/.test(R.d[1]) && /MAIS de 7,5/.test(R.d[2]), "7,5 kg em pacotes de 0,25 kg: não deu 30 ou os erros comuns não foram explicados: " + JSON.stringify(R.d));
-    ok(/R\$ 1,40 contra R\$ 0,75/.test(R.a[1]) && /30 moedas/.test(R.d30) && /40 centavos/.test(R.din), "Ponte do dinheiro: faltou traduzir 7/5, 7,5 ÷ 0,25 ou 2/5 para reais e centavos: " + JSON.stringify([R.a[1], R.d30, R.din]));
+    ok(R.d[0] === "30" && /não existe 18,75 moeda/.test(R.d[1]) && /Confira multiplicando: 18,75 × 0,25/.test(R.d[1]) && /MAIS que 7,5/.test(R.d[2]), "7,5 kg em pacotes de 0,25 kg: não deu 30 ou os erros comuns não foram explicados: " + JSON.stringify(R.d));
+    ok(/R\$ 1,40 contra R\$ 0,75/.test(R.a[1]) && R.d30[0] === "30" && /4 moedas de 25 centavos/.test(R.d30[1]) && /Quantas moedas de 25 centavos há em R\$ 7,50/.test(R.d30[2]) && /mesma conta, escrita como divisão: 7,5 ÷ 0,25/.test(R.d1) && /40 centavos/.test(R.din), "Ponte do dinheiro: faltou traduzir 7/5, 7,5 ÷ 0,25 ou 2/5 para reais e centavos: " + JSON.stringify([R.a[1], R.d30, R.din]));
     ok(/Menor que 0,5/.test(R.b[0]) && R.b[1] === "0,4" && /ao contrário/.test(R.b[2]), "2/5: a pergunta de tamanho ou a conversão (0,4) falharam: " + JSON.stringify(R.b));
-    ok(R.tem && /Não é/.test(R.fb) && R.erro === 1 && /Questão 2 de 8/.test(R.n2), "o treino não está na aula m01, o erro de primeira não foi para o Reforço ou não avançou: " + JSON.stringify({ tem: R.tem, fb: R.fb.slice(0, 80), erro: R.erro, n2: R.n2 }));
-    ok(R.circ.length === 0 && /Não existem 18,75 garrafas: garrafas saem inteiras/.test(R.nao) && /exatamente na metade/.test(R.meio), "explicações do treino: texto circular (0,14 = 0,14), garrafas sem concordância ou 0,5 fora da metade: " + JSON.stringify([R.circ, R.nao, R.meio]));
+    ok(R.tem && /Não é/.test(R.fb) && R.erro === 1 && /Questão 2 de 10/.test(R.n2), "o treino não está na aula m01, o erro de primeira não foi para o Reforço ou não avançou: " + JSON.stringify({ tem: R.tem, fb: R.fb.slice(0, 80), erro: R.erro, n2: R.n2 }));
+    ok(R.circ.length === 0 && /Não existem 0,7 garrafas: garrafas saem inteiras/.test(R.nao) && /exatamente na metade/.test(R.meio), "explicações do treino: texto circular (0,14 = 0,14), garrafas sem concordância ou 0,5 fora da metade: " + JSON.stringify([R.circ, R.nao, R.meio]));
+    ok(R.tam === 10 && R.assert.length === 0 && R.e[0] === "525 ÷ 75" && R.e[1] === "7" && /5,25 litros de leite divididos em garrafas de 0,75 litro\. Quantas garrafas\?/.test(R.e[2]), "divisão por decimal no treino: rodada sem 10 questões, explicação afirmando o que a pessoa fez, ou passo dos centavos errado: " + JSON.stringify([R.tam, R.assert.slice(0, 2), R.e]));
     ok(R.fixa && R.ordTela, "pergunta de tamanho: as opções devem vir na ordem da reta (menor que 0,5, entre 0,5 e 1, maior que 1)");
     ok(/Decimais: o quadro de ordens/.test(R.onde[0]) && /Comparar e ordenar/.test(R.onde[1]) && /Contas com decimais/.test(R.onde[2]) && R.base === "sentido", "Está na aula: 0,75, a ordem 0,5; 2/5; 3/4 ou os pacotes apontam para o bloco errado, ou a base de decimais não usa o treino: " + JSON.stringify(R.onde) + " " + R.base);
   },

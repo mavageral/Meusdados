@@ -16,6 +16,11 @@
 "txt": "Própria: numerador menor que o denominador (2/5). Vale menos que 1 inteiro.\nImprópria: numerador maior que o denominador (7/4). Vale mais que 1 inteiro.\nAparente: o numerador é múltiplo do denominador (8/4 = 2). É um número inteiro escrito como fração.\nNúmero misto: um inteiro mais uma fração própria. 7/4 = 1 inteiro e 3/4, porque 7 ÷ 4 dá 1 e sobra 3.\nDo misto para a fração: multiplique o inteiro pelo denominador e some o numerador. 2 inteiros e 1/3 = (2 × 3 + 1)/3 = 7/3.\nNa prova, leia o misto como soma: 2 e 1/3 é 2 + 1/3, nunca 2 × 1/3 nem 21/3."
 },
 {
+"t": "Fração é um número (e o “de” traz o todo)",
+"txt": "Uma fração escrita sozinha é um número, como 3 ou 0,5. 7/5 vale sempre 1,4, em qualquer questão. Ela tem lugar certo na reta: 5/5 é exatamente 1, e 7/5 fica depois do 1, a duas partes de 1/5 dele.\nNúmero ou parte de alguma coisa: quando a questão diz “de” (2/5 de 120 sacas), a fração age sobre um todo: 2/5 de 120 = 120 ÷ 5 × 2 = 48 sacas. Sem o “de”, ela é só um número e pode ser comparada com qualquer outro.\nMaior que 1 existe: numerador maior que o denominador dá mais que 1 inteiro. “Gastou 7/5 do que tinha” quer dizer que gastou 1,4 vez o que tinha, ou seja, mais do que tinha.\nPara comparar com decimal: ache o valor de 1 parte. 1/5 de 1 é 0,2 (20 centavos), então 2/5 é 0,4 e 7/5 é 1,4. Esse jeito funciona com qualquer fração.",
+"visual": "fracnum"
+},
+{
 "t": "Frações equivalentes e simplificação",
 "txt": "Frações equivalentes representam a mesma parte do inteiro: 1/2 = 2/4 = 3/6 = 50/100. Para achar uma, multiplique (ou divida) numerador e denominador pelo mesmo número.\nSimplificar é dividir os dois pelo mesmo número até não dar mais: 18/24 → ÷ 2 → 9/12 → ÷ 3 → 3/4. Atalho: divida de uma vez pelo MDC (aqui, MDC(18, 24) = 6).\nA fração que não simplifica mais (3/4) se chama irredutível: numerador e denominador não têm divisor comum além do 1.\nSomar o mesmo número em cima e embaixo NÃO dá fração equivalente: (1 + 1)/(2 + 1) = 2/3, e 2/3 é diferente de 1/2."
 },
@@ -47,7 +52,7 @@
 {
 "t": "Contas com decimais",
 "visual": "decimal:mov",
-"txt": "Somar e subtrair: arme a conta com vírgula embaixo de vírgula e complete com zeros: 1,25 + 0,8 = 1,25 + 0,80 = 2,05.\nMultiplicar: multiplique sem as vírgulas e, no resultado, separe tantas casas quantas houver nos dois fatores juntos: 2,5 × 1,2 → 25 × 12 = 300 → duas casas → 3,00 = 3. E 0,3 × 0,2 = 0,06.\nDividir: multiplique os dois números por 10, 100 ou 1.000 até o divisor ficar inteiro e divida: 7,5 ÷ 0,25 = 750 ÷ 25 = 30.\nPor 10, 100 ou 1.000: a vírgula anda uma casa para cada zero. Multiplicando, para a direita (3,25 × 100 = 325); dividindo, para a esquerda (3,25 ÷ 100 = 0,0325)."
+"txt": "Somar e subtrair: arme a conta com vírgula embaixo de vírgula e complete com zeros: 1,25 + 0,8 = 1,25 + 0,80 = 2,05.\nMultiplicar: multiplique sem as vírgulas e, no resultado, separe tantas casas quantas houver nos dois fatores juntos: 2,5 × 1,2 → 25 × 12 = 300 → duas casas → 3,00 = 3. E 0,3 × 0,2 = 0,06.\nDividir: multiplique os dois números por 10, 100 ou 1.000 até o divisor ficar inteiro e divida: 7,5 ÷ 0,25 = 750 ÷ 25 = 30.\nDividir pelo dinheiro: 7,5 ÷ 0,25 é a pergunta “quantas moedas de 25 centavos há em R$ 7,50?”. Passar os dois para centavos (750 ÷ 25) é o mesmo que multiplicar os dois por 100, por isso o resultado não muda. Com números que não são moedas vale igual: 1,2 ÷ 0,3 = 120 ÷ 30 = 4.\nPor 10, 100 ou 1.000: a vírgula anda uma casa para cada zero. Multiplicando, para a direita (3,25 × 100 = 325); dividindo, para a esquerda (3,25 ÷ 100 = 0,0325)."
 },
 {
 "t": "Comparar decimais e dízimas periódicas",
@@ -60,7 +65,7 @@
 },
 {
 "t": "Treino relâmpago: confira o tamanho antes de calcular",
-"txt": "Entender a regra e acertar a questão são coisas diferentes. A maioria dos erros com frações e decimais acontece quando a conta é feita sem conferir o tamanho do número. Três perguntas de 5 segundos pegam esses erros.\nPonte do dinheiro: você já sabe frações e decimais com dinheiro. 0,75 é R$ 0,75, ou 75 centavos; um real tem 100 centavos, então 0,75 = 75/100 = 3/4 (3 moedas de 25 centavos, e 4 fazem R$ 1). 2/5 de um real são 40 centavos, menos que meio real (50). Traduza o número da questão para dinheiro antes de calcular.\nMais ou menos que 1: 0,75 é menor que 1, então a fração também tem que ser (numerador menor que o denominador). 7/5 passa de 1, então não pode ser 0,75.\nMais ou menos que a metade: compare o numerador com a metade do denominador. Em 2/5, a metade de 5 é 2,5 e 2 é menor, então 2/5 é menor que 0,5. Em dinheiro: 40 centavos contra 50.\nConfira se faz sentido: 7,5 kg em pacotes de 0,25 kg. Cada pacote é 1/4 de kg, então em 1 kg cabem 4 e em 7,5 kg cabem 7,5 × 4 = 30. Número de pacotes com vírgula (18,75) é sinal de conta errada.\nLeia o decimal pelo nome: 0,75 é 'setenta e cinco centésimos', ou seja, 75/100. Ler 'zero vírgula sete cinco' esconde a fração.\nFaça uma rodada por dia: os números mudam a cada vez, e cada erro de primeira vai para o Reforço como treino.",
+"txt": "Entender a regra e acertar a questão são coisas diferentes. A maioria dos erros com frações e decimais acontece quando a conta é feita sem conferir o tamanho do número. Três perguntas de 5 segundos pegam esses erros.\nPonte do dinheiro: você já sabe frações e decimais com dinheiro. 0,75 é R$ 0,75, ou 75 centavos; um real tem 100 centavos, então 0,75 = 75/100 = 3/4 (3 moedas de 25 centavos, e 4 fazem R$ 1). 2/5 de um real são 40 centavos, menos que meio real (50). Traduza o número da questão para dinheiro antes de calcular.\nMais ou menos que 1: 0,75 é menor que 1, então a fração também tem que ser (numerador menor que o denominador). 7/5 passa de 1, então não pode ser 0,75.\nMais ou menos que a metade: compare o numerador com a metade do denominador. Em 2/5, a metade de 5 é 2,5 e 2 é menor, então 2/5 é menor que 0,5. Em dinheiro: 40 centavos contra 50.\nConfira se faz sentido: 7,5 kg em pacotes de 0,25 kg. Cada pacote é 1/4 de kg, então em 1 kg cabem 4 e em 7,5 kg cabem 7,5 × 4 = 30. Número de pacotes com vírgula (18,75) é sinal de conta errada.\nLeia o decimal pelo nome: 0,75 é 'setenta e cinco centésimos', ou seja, 75/100. Ler 'zero vírgula sete cinco' esconde a fração.\nDividindo por número com vírgula: pergunte quantas vezes ele cabe e passe os dois para centavos. 7,5 ÷ 0,25 = 750 ÷ 25 = 30; 1,2 ÷ 0,3 = 120 ÷ 30 = 4.\nFaça uma rodada por dia: os números mudam a cada vez, e cada erro de primeira vai para o Reforço como treino.",
 "visual": "sentido"
 }
 ],
@@ -109,7 +114,8 @@
 "Decimal para fração: número sem vírgula sobre 10, 100, 1.000. Por 10, 100, 1.000: a vírgula anda uma casa por zero.",
 "0,5 = 1/2; 0,25 = 1/4; 0,75 = 3/4; 0,2 = 1/5; 0,125 = 1/8.",
 "Dízima simples: período sobre 9, 99, 999. Mesmo numerador: denominador maior, fração menor.",
-"Antes de calcular: maior ou menor que 1? Que a metade? Depois confira se o resultado faz sentido (pacote inteiro, dividir por menos de 1 aumenta)."
+"Antes de calcular: maior ou menor que 1? Que a metade? Depois confira se o resultado faz sentido (pacote inteiro, dividir por menos de 1 aumenta).",
+"Fração sozinha é um número (7/5 = 1,4); com “de”, age sobre um todo (2/5 de 120 = 48). Dividir por decimal: quantas vezes cabe; passe os dois para centavos."
 ],
 "qs": [
 {
@@ -124,7 +130,7 @@
 ],
 "c": 1,
 "e": "1/2 = 2/4. Então 3/4 + 2/4 = 5/4.",
-"b": 5
+"b": 6
 },
 {
 "nv": 1,
@@ -138,7 +144,7 @@
 ],
 "c": 2,
 "e": "0,25 = 25/100, que simplificado por 25 dá 1/4.",
-"b": 8
+"b": 9
 },
 {
 "nv": 2,
@@ -152,7 +158,7 @@
 ],
 "c": 0,
 "e": "Vendeu 48 (2/5 de 120) e guardou 30 (1/4 de 120). Doou 120 − 78 = 42.",
-"b": 11
+"b": 12
 },
 {
 "nv": 2,
@@ -166,7 +172,7 @@
 ],
 "c": 4,
 "e": "25 × 12 = 300, com duas casas decimais: 3,00 = 3.",
-"b": 9
+"b": 10
 },
 {
 "nv": 3,
