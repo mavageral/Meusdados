@@ -1391,3 +1391,22 @@ O Renner mandou 14 apostilas em PDF (frações, decimais, inteiros, operações,
   - Os campos de número ocupam a largura toda, e o erro de digitação aparece logo abaixo do campo, com aviso para o leitor de tela.
   - Ajustes menores: seletores de 3 opções em 3 colunas, exemplo escolhido marcado, milhar no primo (9.973), ★ lida como "dividiu os dois", fórmulas sem quebra no meio, regra do 11 com sinal de menos certo, e o enunciado do saldo em letra maior.
 - **Validação:** cenário novo na bateria, em 375 e 390 px. Cobre a leitura de 2,375 (19/8), 3,25 ÷ 1.000 = 0,00325, 0,5 > 0,45 decidido nos décimos, 1/2 + 1/3 = 5/6, 1/2 × 1/3 = 1/6, 1/2 ÷ 1/3 = 3/2, a expressão com erro e acerto até dar 9, 60 = 2² × 3 × 5 com 12 divisores, MMC(60, 72) = 360 e MDC = 12, 2.728 divisível por 11, e 20 questões em cada aula.
+
+## 74. Frações e decimais: quando entender não vira acertar (15/12/2026)
+
+O Renner estudou a aula, a apostila, o YouTube e o Khan Academy, entende o que é fração e decimal, mas continua errando na prática. Os três erros do último teste mostram a mesma causa: **a conta foi feita sem conferir o tamanho do número.**
+- 0,75 virou 7/5. Os algarismos depois da vírgula viraram numerador e denominador, mas 7/5 passa de 1 e 0,75 não.
+- 2/5 ficou maior que 0,5. Faltou pôr tudo do mesmo jeito (2/5 = 0,4), ou comparar com a metade (a metade de 5 é 2,5, e 2 é menor).
+- 7,5 kg em pacotes de 0,25 kg deu 18,75. Pacote com vírgula e "dividir por menos de 1 aumenta" teriam pegado o erro.
+
+Mais explicação não resolve isso. O que resolve é praticar pouco por dia, com retorno na hora e com a checagem virando hábito.
+
+- **Treino relâmpago** (`sentido`, bloco 12 da aula m01):
+  - Cada rodada tem 8 questões, com números novos a cada vez. São 4 tipos: decimal para fração, fração para decimal, ordenar números misturados, e dividir por decimal num caso real.
+  - Antes de cada conta vem uma pergunta de tamanho: menor que a metade, entre a metade e 1, ou maior que 1? Quantos cabem em 1?
+  - As alternativas erradas vêm dos erros comuns: algarismos como fração, vírgula fora do lugar, fração de cabeça para baixo, multiplicar em vez de dividir. Cada uma explica por que o tamanho não fecha.
+  - Acima das questões ficam as 3 perguntas antes de calcular e a tabela que vale decorar (1/2, 1/4, 3/4, quintos, 1/8, 1/10, terços).
+  - O erro de primeira vai para o Reforço como treino, um por habilidade (e não por enunciado, que muda a cada rodada). Acertar aquela habilidade de primeira depois resolve o erro.
+  - A base "Frações e decimais: vírgula e zeros" do Reforço passou a usar esse treino.
+- **"Está na aula" apontava o bloco errado:** a questão do 0,75 mandava para "Tipos de fração", porque o app comparava palavras soltas e "decimais" não batia com "decimal". As 60 questões de m01, m02 e m03 agora têm o bloco marcado à mão (campo `b`, conferido no embutir). As outras aulas continuam com a comparação de palavras.
+- **Validação:** cenário novo na bateria (200 rodadas sem questão com duas certas ou com alternativas repetidas, os três erros do Renner explicados, o erro no Reforço e o "Está na aula" das três questões). Fora da bateria, 500 rodadas conferidas, com o valor de cada resposta certa recalculado.
