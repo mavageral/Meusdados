@@ -1408,5 +1408,10 @@ Mais explicação não resolve isso. O que resolve é praticar pouco por dia, co
   - Acima das questões ficam as 3 perguntas antes de calcular e a tabela que vale decorar (1/2, 1/4, 3/4, quintos, 1/8, 1/10, terços).
   - O erro de primeira vai para o Reforço como treino, um por habilidade (e não por enunciado, que muda a cada rodada). Acertar aquela habilidade de primeira depois resolve o erro.
   - A base "Frações e decimais: vírgula e zeros" do Reforço passou a usar esse treino.
+- **Ponte do dinheiro:** o Renner já tem o sentido de tamanho quando o número é dinheiro. O treino e o bloco 12 traduzem o número para reais e centavos.
+  - 0,75 é R$ 0,75, ou 75 centavos: 3 moedas de 25, e 4 delas fazem R$ 1. Por isso 0,75 = 3/4.
+  - 2/5 de R$ 1 são 40 centavos, menos que meio real (50).
+  - R$ 7,50 em moedas de 25 centavos dá 30 moedas.
+  - O retorno dos erros compara em dinheiro quando os dois valores cabem em centavos (7/5: "R$ 1,40 contra R$ 0,75"). A ordenação mostra os números em centavos.
 - **"Está na aula" apontava o bloco errado:** a questão do 0,75 mandava para "Tipos de fração", porque o app comparava palavras soltas e "decimais" não batia com "decimal". As 60 questões de m01, m02 e m03 agora têm o bloco marcado à mão (campo `b`, conferido no embutir). As outras aulas continuam com a comparação de palavras.
 - **Validação:** cenário novo na bateria (200 rodadas sem questão com duas certas ou com alternativas repetidas, os três erros do Renner explicados, o erro no Reforço e o "Está na aula" das três questões). Fora da bateria, 500 rodadas conferidas, com o valor de cada resposta certa recalculado.

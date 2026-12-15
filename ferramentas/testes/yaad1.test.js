@@ -547,6 +547,7 @@ const CENARIOS = {
       const a = vxSdA(["0.75", 3, 4])[1], d = vxSdD(0.25, 4, 7.5, VX_SD_CTX[0])[1], b = vxSdB(["0.4", 2, 5]);
       const fb = (it, t) => (it.o.find(x => x[0] === t) || [, , "SEM"])[2];
       o.a = [a.o.find(x => x[1])[0], fb(a, "7/5")]; o.d = [d.o.find(x => x[1])[0], fb(d, "18,75"), fb(d, "1,875")]; o.b = [b[0].o.find(x => x[1])[0], b[1].o.find(x => x[1])[0], fb(b[1], "2,5")];
+      o.din = b[0].o.find(x => x[1])[2]; o.d30 = d.o.find(x => x[1])[2];
       closeSheet(); openLicao("m01"); vxMontar(document.querySelector("#shb")); const r = document.querySelector('#shb .vx[data-vx="sentido"]'); o.tem = !!r;
       const it = r._vx.B[0], k = it.o.findIndex(x => !x[1]); r.querySelector(`.vq-o[data-k="${k}"]`).click();
       o.fb = (r.querySelector(".vq-fb") || {}).textContent || ""; o.erro = (M.erros || []).filter(e => e.id === "elab-m01-" + it.id && !e.ok && e.treino).length;
@@ -558,6 +559,7 @@ const CENARIOS = {
     ok(R.ruins === 0, "treino relâmpago: alguma rodada saiu com mais de uma certa ou alternativas repetidas: " + R.ruins);
     ok(R.a[0] === "3/4" && /acima de 1/.test(R.a[1]) && /Não pode ser/.test(R.a[1]), "0,75 em fração: a certa não é 3/4 ou o 7/5 não mostrou que passa de 1: " + JSON.stringify(R.a));
     ok(R.d[0] === "30" && /1\/4/.test(R.d[1]) && /multiplicar por 4/.test(R.d[1]) && /MAIS de 7,5/.test(R.d[2]), "7,5 kg em pacotes de 0,25 kg: não deu 30 ou os erros comuns não foram explicados: " + JSON.stringify(R.d));
+    ok(/R\$ 1,40 contra R\$ 0,75/.test(R.a[1]) && /30 moedas/.test(R.d30) && /40 centavos/.test(R.din), "Ponte do dinheiro: faltou traduzir 7/5, 7,5 ÷ 0,25 ou 2/5 para reais e centavos: " + JSON.stringify([R.a[1], R.d30, R.din]));
     ok(/Menor que a metade/.test(R.b[0]) && R.b[1] === "0,4" && /ao contrário/.test(R.b[2]), "2/5: a pergunta de tamanho ou a conversão (0,4) falharam: " + JSON.stringify(R.b));
     ok(R.tem && /Não é/.test(R.fb) && R.erro === 1 && /Questão 2 de 8/.test(R.n2), "o treino não está na aula m01, o erro de primeira não foi para o Reforço ou não avançou: " + JSON.stringify({ tem: R.tem, fb: R.fb.slice(0, 80), erro: R.erro, n2: R.n2 }));
     ok(/Decimais: o quadro de ordens/.test(R.onde[0]) && /Comparar e ordenar/.test(R.onde[1]) && /Contas com decimais/.test(R.onde[2]) && R.base === "sentido", "Está na aula: 0,75, a ordem 0,5; 2/5; 3/4 ou os pacotes apontam para o bloco errado, ou a base de decimais não usa o treino: " + JSON.stringify(R.onde) + " " + R.base);
