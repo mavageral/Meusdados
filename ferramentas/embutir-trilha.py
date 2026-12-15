@@ -44,6 +44,7 @@ def validar():
                 else: letras["ABCDE"[q["c"]]] += 1
                 if not q.get("e"): erros.append(f"{i} q{n}: sem comentário")
                 if q.get("nv") not in (1, 2, 3): erros.append(f"{i} q{n}: nível inválido")
+                if "b" in q and not (isinstance(q["b"], int) and 1 <= q["b"] <= len(L.get("blocos", []))): erros.append(f"{i} q{n}: bloco da aula (b) inválido")
     return dados, erros, letras
 
 def main():

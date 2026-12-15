@@ -57,6 +57,11 @@
 {
 "t": "Como a banca cobra",
 "txt": "Parte vendida, parte guardada, quanto sobrou? Calcule cada parte do total e subtraia.\nFração 'do restante': se gastou 1/3 e depois 1/2 do que sobrou, a segunda fração é do resto, não do total. De 90: gasta 30, sobram 60; gasta metade de 60 = 30; sobram 30.\nVolta ao total: gastou 1/3 e 1/4 e sobraram R$ 500. Gastou 1/3 + 1/4 = 7/12, então sobraram 5/12 = 500; 1/12 = 100 e o total é 12 × 100 = R$ 1.200.\nLeia devagar, anote cada valor e confira a unidade (reais, litros, sacas)."
+},
+{
+"t": "Treino relâmpago: confira o tamanho antes de calcular",
+"txt": "Entender a regra e acertar a questão são coisas diferentes. A maioria dos erros com frações e decimais acontece quando a conta é feita sem conferir o tamanho do número. Três perguntas de 5 segundos pegam esses erros.\nPonte do dinheiro: você já sabe frações e decimais com dinheiro. 0,75 é R$ 0,75, ou 75 centavos; um real tem 100 centavos, então 0,75 = 75/100 = 3/4 (3 moedas de 25 centavos, e 4 fazem R$ 1). 2/5 de um real são 40 centavos, menos que meio real (50). Traduza o número da questão para dinheiro antes de calcular.\nMais ou menos que 1: 0,75 é menor que 1, então a fração também tem que ser (numerador menor que o denominador). 7/5 passa de 1, então não pode ser 0,75.\nMais ou menos que a metade: compare o numerador com a metade do denominador. Em 2/5, a metade de 5 é 2,5 e 2 é menor, então 2/5 é menor que 0,5. Em dinheiro: 40 centavos contra 50.\nConfira se faz sentido: 7,5 kg em pacotes de 0,25 kg. Cada pacote é 1/4 de kg, então em 1 kg cabem 4 e em 7,5 kg cabem 7,5 × 4 = 30. Número de pacotes com vírgula (18,75) é sinal de conta errada.\nLeia o decimal pelo nome: 0,75 é 'setenta e cinco centésimos', ou seja, 75/100. Ler 'zero vírgula sete cinco' esconde a fração.\nFaça uma rodada por dia: os números mudam a cada vez, e cada erro de primeira vai para o Reforço como treino.",
+"visual": "sentido"
 }
 ],
 "exemplos": [
@@ -103,7 +108,8 @@
 "Multiplicação: em cima × em cima, embaixo × embaixo. Divisão: multiplica pelo inverso da segunda.",
 "Decimal para fração: número sem vírgula sobre 10, 100, 1.000. Por 10, 100, 1.000: a vírgula anda uma casa por zero.",
 "0,5 = 1/2; 0,25 = 1/4; 0,75 = 3/4; 0,2 = 1/5; 0,125 = 1/8.",
-"Dízima simples: período sobre 9, 99, 999. Mesmo numerador: denominador maior, fração menor."
+"Dízima simples: período sobre 9, 99, 999. Mesmo numerador: denominador maior, fração menor.",
+"Antes de calcular: maior ou menor que 1? Que a metade? Depois confira se o resultado faz sentido (pacote inteiro, dividir por menos de 1 aumenta)."
 ],
 "qs": [
 {
@@ -117,7 +123,8 @@
 "1/4"
 ],
 "c": 1,
-"e": "1/2 = 2/4. Então 3/4 + 2/4 = 5/4."
+"e": "1/2 = 2/4. Então 3/4 + 2/4 = 5/4.",
+"b": 5
 },
 {
 "nv": 1,
@@ -130,7 +137,8 @@
 "1/2"
 ],
 "c": 2,
-"e": "0,25 = 25/100, que simplificado por 25 dá 1/4."
+"e": "0,25 = 25/100, que simplificado por 25 dá 1/4.",
+"b": 8
 },
 {
 "nv": 2,
@@ -143,7 +151,8 @@
 "50"
 ],
 "c": 0,
-"e": "Vendeu 48 (2/5 de 120) e guardou 30 (1/4 de 120). Doou 120 − 78 = 42."
+"e": "Vendeu 48 (2/5 de 120) e guardou 30 (1/4 de 120). Doou 120 − 78 = 42.",
+"b": 11
 },
 {
 "nv": 2,
@@ -156,7 +165,8 @@
 "3"
 ],
 "c": 4,
-"e": "25 × 12 = 300, com duas casas decimais: 3,00 = 3."
+"e": "25 × 12 = 300, com duas casas decimais: 3,00 = 3.",
+"b": 9
 },
 {
 "nv": 3,
@@ -169,7 +179,8 @@
 "R$ 1,50"
 ],
 "c": 1,
-"e": "2/3 de R$ 6,00 = R$ 4,00 por 200 L. Então 100 L custam R$ 2,00."
+"e": "2/3 de R$ 6,00 = R$ 4,00 por 200 L. Então 100 L custam R$ 2,00.",
+"b": 1
 }
 ]
 },
@@ -274,7 +285,8 @@
 "21"
 ],
 "c": 1,
-"e": "Primeiro × e ÷: 3 × 4 = 12 e 6 ÷ 2 = 3. Depois: 18 − 12 + 3 = 9."
+"e": "Primeiro × e ÷: 3 × 4 = 12 e 6 ÷ 2 = 3. Depois: 18 − 12 + 3 = 9.",
+"b": 3
 },
 {
 "nv": 1,
@@ -287,7 +299,8 @@
 "16"
 ],
 "c": 2,
-"e": "−8 + 5 = −3; −3 − (−3) = −3 + 3 = 0."
+"e": "−8 + 5 = −3; −3 − (−3) = −3 + 3 = 0.",
+"b": 4
 },
 {
 "nv": 2,
@@ -300,7 +313,8 @@
 "−2 °C"
 ],
 "c": 4,
-"e": "−4 + 11 = 7; 7 − 9 = −2 °C."
+"e": "−4 + 11 = 7; 7 − 9 = −2 °C.",
+"b": 4
 },
 {
 "nv": 2,
@@ -313,7 +327,8 @@
 "8.585"
 ],
 "c": 0,
-"e": "12.450 − 3.875 = 8.575."
+"e": "12.450 − 3.875 = 8.575.",
+"b": 1
 },
 {
 "nv": 3,
@@ -326,7 +341,8 @@
 "600"
 ],
 "c": 2,
-"e": "7 × 98 = 7 × (100 − 2) = 700 − 14 = 686."
+"e": "7 × 98 = 7 × (100 − 2) = 700 − 14 = 686.",
+"b": 5
 }
 ]
 },
@@ -427,7 +443,8 @@
 "7.111"
 ],
 "c": 1,
-"e": "2 + 4 + 5 + 1 = 12, que é divisível por 3."
+"e": "2 + 4 + 5 + 1 = 12, que é divisível por 3.",
+"b": 2
 },
 {
 "nv": 1,
@@ -440,7 +457,8 @@
 "12"
 ],
 "c": 4,
-"e": "Divisores comuns de 24 e 36: 1, 2, 3, 4, 6, 12. O maior é 12."
+"e": "Divisores comuns de 24 e 36: 1, 2, 3, 4, 6, 12. O maior é 12.",
+"b": 5
 },
 {
 "nv": 2,
@@ -453,7 +471,8 @@
 "108"
 ],
 "c": 0,
-"e": "MDC(48, 60) = 12 pessoas por equipe. Equipes: 48 ÷ 12 = 4 e 60 ÷ 12 = 5, total 9."
+"e": "MDC(48, 60) = 12 pessoas por equipe. Equipes: 48 ÷ 12 = 4 e 60 ÷ 12 = 5, total 9.",
+"b": 5
 },
 {
 "nv": 2,
@@ -466,7 +485,8 @@
 "12 dias"
 ],
 "c": 3,
-"e": "MMC(6, 8) = 24 dias."
+"e": "MMC(6, 8) = 24 dias.",
+"b": 4
 },
 {
 "nv": 3,
@@ -479,7 +499,8 @@
 "3"
 ],
 "c": 2,
-"e": "1, 2, 3, 4, 6 e 12: seis divisores."
+"e": "1, 2, 3, 4, 6 e 12: seis divisores.",
+"b": 1
 }
 ]
 },
