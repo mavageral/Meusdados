@@ -1,192 +1,1246 @@
 [
 {
-"id": "m01",
+"id": "m01a",
 "disc": "mat",
 "nivel": "alta",
-"titulo": "Frações, decimais e números racionais: operações",
-"porque": "Frações e decimais aparecem em quase toda questão de Matemática: preço por litro, parte da produção, porcentagem. Aqui cada regra vem com o desenho que mostra por que ela funciona, para você não depender de decorar.",
+"titulo": "Frações e decimais 1 · Fração é um número",
+"porque": "Tudo o que vem depois (comparar, somar, dividir, porcentagem, regra de três) se apoia em uma ideia: fração é um número com lugar certo na reta, e não só um pedaço de pizza. Esta aula constrói essa base devagar, com exemplo resolvido e treino no papel em cada parte.",
 "blocos": [
 {
-"t": "O que é uma fração",
-"visual": "fracao",
-"txt": "Números racionais são os que podem ser escritos como fração de inteiros, com denominador diferente de zero: frações, decimais finitos e dízimas periódicas. Fração é uma parte de um inteiro dividido em partes iguais. Em 3/4, o 4 (denominador) diz em quantas partes o inteiro foi dividido e o 3 (numerador) diz quantas partes foram tomadas.\nFração também é divisão: 3/4 = 3 ÷ 4 = 0,75. Por isso o denominador nunca pode ser zero.\nFração de uma quantidade: divida pelo de baixo e multiplique pelo de cima. 3/4 de 120 sacas: 120 ÷ 4 = 30; 30 × 3 = 90 sacas."
+"t": "Fração é uma divisão que ainda não foi feita",
+"txt": "Toda fração é uma conta de dividir escrita de outro jeito. O traço da fração quer dizer dividido por. 3/4 é o mesmo que 3 ÷ 4.\nDenominador: o número de baixo. Diz em quantas partes IGUAIS o inteiro foi cortado. Numerador: o número de cima. Diz quantas dessas partes você pegou.\nPor isso 3/4 tem duas leituras que dão o mesmo resultado: 1) pegue 1 inteiro, corte em 4 partes iguais e fique com 3 delas; 2) pegue 3 inteiros e divida entre 4 pessoas. Nos dois casos cada um fica com 0,75.\nAtenção: as partes precisam ser iguais. Uma pizza cortada em 4 pedaços de tamanhos diferentes não está dividida em quartos.",
+"ex": {
+"p": "3 pizzas iguais serão divididas entre 4 pessoas. Quanto cada uma recebe?",
+"passos": [
+"Escreva a divisão como fração: 3 pizzas ÷ 4 pessoas = 3/4 de pizza para cada uma.",
+"Confira pelo desenho: corte cada pizza em 4 partes. São 12 pedaços de 1/4. Dividindo 12 pedaços entre 4 pessoas, cada uma fica com 3 pedaços, ou seja, 3/4.",
+"Em decimal: 3 ÷ 4 = 0,75. Cada pessoa recebe 0,75 de uma pizza, um pouco menos que uma pizza inteira."
+],
+"r": "3/4 de pizza (0,75) para cada pessoa."
+},
+"tente": [
+{
+"p": "Escreva 2/5 como uma divisão e faça a conta.",
+"r": "2/5 = 2 ÷ 5 = 0,4."
 },
 {
-"t": "Tipos de fração e número misto",
-"txt": "Própria: numerador menor que o denominador (2/5). Vale menos que 1 inteiro.\nImprópria: numerador maior que o denominador (7/4). Vale mais que 1 inteiro.\nAparente: o numerador é múltiplo do denominador (8/4 = 2). É um número inteiro escrito como fração.\nNúmero misto: um inteiro mais uma fração própria. 7/4 = 1 inteiro e 3/4, porque 7 ÷ 4 dá 1 e sobra 3.\nDo misto para a fração: multiplique o inteiro pelo denominador e some o numerador. 2 inteiros e 1/3 = (2 × 3 + 1)/3 = 7/3.\nNa prova, leia o misto como soma: 2 e 1/3 é 2 + 1/3, nunca 2 × 1/3 nem 21/3."
+"p": "Um bolo foi cortado em 8 fatias iguais e você comeu 3. Que fração do bolo você comeu?",
+"r": "3/8: o bolo foi cortado em 8 (denominador) e você pegou 3 (numerador)."
+}
+],
+"prever": {
+"p": "No laboratório, deixe o denominador em 4 e aumente o numerador até 4. Antes de mexer: o que acontece quando o numerador fica igual ao denominador?",
+"r": "Você pinta todas as partes: 4/4 = 1 inteiro. Sempre que o número de cima é igual ao de baixo, a fração vale 1."
+},
+"visual": "fracao"
 },
 {
-"t": "Fração é um número (e o “de” traz o todo)",
-"txt": "Uma fração escrita sozinha é um número, como 3 ou 0,5. 7/5 vale sempre 1,4, em qualquer questão. Ela tem lugar certo na reta: 5/5 é exatamente 1, e 7/5 fica depois do 1, a duas partes de 1/5 dele.\nNúmero ou parte de alguma coisa: quando a questão diz “de” (2/5 de 120 sacas), a fração age sobre um todo: 2/5 de 120 = 120 ÷ 5 × 2 = 48 sacas. Sem o “de”, ela é só um número e pode ser comparada com qualquer outro.\nMaior que 1 existe: numerador maior que o denominador dá mais que 1 inteiro. “Gastou 7/5 do que tinha” quer dizer que gastou 1,4 vez o que tinha, ou seja, mais do que tinha.\nPara comparar com decimal: ache o valor de 1 parte. 1/5 de 1 é 0,2 (20 centavos), então 2/5 é 0,4 e 7/5 é 1,4. Esse jeito funciona com qualquer fração.",
+"t": "Quando não diz de quê, o todo é 1",
+"txt": "Esta é a dúvida mais comum: 0,35 é fração de quê? Quando o número aparece sozinho, sem a palavra de, ele é um número como 3 ou 7, e o inteiro de referência é 1. 1/2 é metade de 1, 0,35 é um pouco mais de um terço de 1, e assim por diante.\nQuando aparece a palavra de, a fração passa a agir sobre outro número: 2/5 de 80, 3/4 de 60 litros, 1/3 do salário. Aí o todo é o número que vem depois do de.\nRegra de ouro: de quer dizer vezes. 2/5 de 80 = 2/5 × 80. O jeito mais fácil de fazer de cabeça: divida pelo número de baixo (acha uma parte) e multiplique pelo de cima (junta as partes que você quer).",
+"ex": {
+"p": "Quanto é 2/5 de 80?",
+"passos": [
+"O todo é 80, porque vem depois do de.",
+"O 5 de baixo manda cortar o 80 em 5 partes iguais: 80 ÷ 5 = 16. Cada parte vale 16.",
+"O 2 de cima diz quantas partes você quer: 2 × 16 = 32.",
+"Confira o tamanho: 2/5 é menos da metade, e 32 é menos da metade de 80. Faz sentido."
+],
+"r": "32."
+},
+"tente": [
+{
+"p": "Quanto é 3/4 de 60?",
+"r": "60 ÷ 4 = 15 (uma parte); 3 × 15 = 45."
+},
+{
+"p": "Quanto é 1/3 de 60 litros?",
+"r": "60 ÷ 3 = 20 litros."
+},
+{
+"p": "Um terreno tem 80 m². Quanto são 2/5 dele?",
+"r": "80 ÷ 5 = 16; 2 × 16 = 32 m²."
+}
+]
+},
+{
+"t": "Fração maior que 1: mais partes do que um inteiro tem",
+"txt": "Em 7/4, o 4 de baixo diz o tamanho de cada pedaço (um quarto). O 7 de cima diz quantos pedaços desse tamanho você tem. Com 7 quartos você completa um inteiro (4/4) e ainda sobram 3/4 do segundo inteiro. Não é dívida nem número negativo: é simplesmente mais de um inteiro.\n7/4 = 7 ÷ 4 = 1 e sobra 3, ou seja, 1 inteiro e 3/4. Em decimal, 1,75. Na reta, fica entre 1 e 2, mais perto do 2.\nFração própria: o de cima é menor que o de baixo, vale menos que 1 (3/4). Fração imprópria: o de cima é maior, vale mais que 1 (7/4). Fração aparente: o de cima é múltiplo do de baixo, vale um número inteiro (8/4 = 2).\nNúmero misto é o mesmo valor escrito com o inteiro separado: 1 3/4 lê-se um inteiro e três quartos. Para voltar à fração: multiplique o inteiro pelo de baixo e some o de cima. 1 3/4 = (1 × 4 + 3)/4 = 7/4.",
+"tabela": {
+"titulo": "Os três tipos de fração",
+"cab": [
+"Tipo",
+"Exemplo",
+"Quanto vale"
+],
+"linhas": [
+[
+"Própria",
+"3/4",
+"menos que 1 (0,75)"
+],
+[
+"Imprópria",
+"7/4",
+"mais que 1 (1,75)"
+],
+[
+"Aparente",
+"8/4",
+"um número inteiro (2)"
+]
+]
+},
+"ex": {
+"p": "Onde fica 7/4 na reta numérica?",
+"passos": [
+"Divida: 7 ÷ 4 = 1, com resto 3. Então 7/4 = 1 inteiro e 3/4.",
+"Desenhe a reta de 0 a 2 e corte cada inteiro em 4 partes. Conte 7 tracinhos a partir do 0: 1/4, 2/4, 3/4, 4/4 (é o 1), 5/4, 6/4, 7/4.",
+"O sétimo tracinho fica 3 partes depois do 1, ou seja, falta só 1 parte para chegar ao 2."
+],
+"r": "Entre 1 e 2, mais perto do 2 (1,75)."
+},
+"tente": [
+{
+"p": "Escreva 9/4 como número misto e como decimal.",
+"r": "9 ÷ 4 = 2 e sobra 1: 2 1/4 = 2,25."
+},
+{
+"p": "Escreva 3 2/5 como fração.",
+"r": "3 × 5 + 2 = 17: 17/5."
+},
+{
+"p": "5/2 fica entre quais inteiros?",
+"r": "5 ÷ 2 = 2,5: entre 2 e 3, bem no meio."
+}
+],
+"prever": {
+"p": "No laboratório, deixe cada inteiro em 4 partes e pegue 7 partes. Antes de mexer: o ponto vai cair antes ou depois do 1?",
+"r": "Depois do 1: 4 partes completam o primeiro inteiro e as outras 3 entram no segundo. O ponto cai em 1,75."
+},
 "visual": "fracnum"
 },
 {
-"t": "Frações equivalentes e simplificação",
-"txt": "Frações equivalentes representam a mesma parte do inteiro: 1/2 = 2/4 = 3/6 = 50/100. Para achar uma, multiplique (ou divida) numerador e denominador pelo mesmo número.\nSimplificar é dividir os dois pelo mesmo número até não dar mais: 18/24 → ÷ 2 → 9/12 → ÷ 3 → 3/4. Atalho: divida de uma vez pelo MDC (aqui, MDC(18, 24) = 6).\nA fração que não simplifica mais (3/4) se chama irredutível: numerador e denominador não têm divisor comum além do 1.\nSomar o mesmo número em cima e embaixo NÃO dá fração equivalente: (1 + 1)/(2 + 1) = 2/3, e 2/3 é diferente de 1/2."
+"t": "A ponte do dinheiro: frações que vale a pena saber de cor",
+"txt": "R$ 1,00 é o inteiro. Pensar em centavos transforma a fração em um valor que você já conhece. 1/2 de R$ 1,00 é R$ 0,50. 1/4 é uma moeda de 25 centavos. 3/4 são três moedas de 25 centavos, R$ 0,75.\nCom a tabela abaixo na cabeça, comparar e ordenar fica muito mais rápido, porque você troca cada fração pelo valor em centavos e compara dinheiro com dinheiro.\nDica: para uma fração que não está na tabela, divida R$ 1,00 pelo número de baixo e multiplique pelo de cima. 3/5: R$ 1,00 ÷ 5 = R$ 0,20; vezes 3 = R$ 0,60.",
+"tabela": {
+"titulo": "Frações que mais caem, em decimal e em dinheiro",
+"cab": [
+"Fração",
+"Decimal",
+"Em R$ 1,00"
+],
+"linhas": [
+[
+"1/2",
+"0,5",
+"R$ 0,50"
+],
+[
+"1/4",
+"0,25",
+"R$ 0,25"
+],
+[
+"3/4",
+"0,75",
+"R$ 0,75"
+],
+[
+"1/5",
+"0,2",
+"R$ 0,20"
+],
+[
+"2/5",
+"0,4",
+"R$ 0,40"
+],
+[
+"1/10",
+"0,1",
+"R$ 0,10"
+],
+[
+"1/8",
+"0,125",
+"12,5 centavos"
+],
+[
+"1/3",
+"0,333…",
+"cerca de 33 centavos"
+]
+]
+},
+"ex": {
+"p": "Coloque em ordem crescente: 0,5; 2/5; 3/4.",
+"passos": [
+"Troque cada número por dinheiro: 0,5 = R$ 0,50.",
+"2/5: R$ 1,00 ÷ 5 = R$ 0,20; duas partes = R$ 0,40.",
+"3/4: três moedas de 25 centavos = R$ 0,75.",
+"Crescente é do menor para o maior: R$ 0,40, R$ 0,50, R$ 0,75."
+],
+"r": "2/5 < 0,5 < 3/4."
+},
+"tente": [
+{
+"p": "Quanto é 3/5 de R$ 1,00?",
+"r": "R$ 0,20 × 3 = R$ 0,60."
 },
 {
-"t": "Comparar e ordenar frações",
-"visual": "fracao:cmp",
-"txt": "Mesmo denominador: maior numerador, maior fração (5/8 > 3/8).\nMesmo numerador: maior denominador, MENOR fração (1/3 > 1/5), porque dividir em mais partes deixa cada parte menor.\nDenominadores diferentes: iguale pelo MMC ou passe para decimal. 2/3 ≈ 0,67 e 3/5 = 0,6, então 2/3 > 3/5. Pelo produto cruzado: 2 × 5 = 10 e 3 × 3 = 9; como 10 > 9, 2/3 > 3/5.\nFração, decimal e porcentagem: 1/2 = 0,5 = 50%; 1/4 = 0,25 = 25%; 3/4 = 0,75 = 75%; 1/5 = 0,2 = 20%; 1/10 = 0,1 = 10%."
-},
-{
-"t": "Somar e subtrair",
-"visual": "fracop",
-"txt": "Só dá para juntar partes do mesmo tamanho. Com denominadores iguais, some (ou subtraia) os numeradores e mantenha o denominador: 2/7 + 3/7 = 5/7.\nCom denominadores diferentes, transforme primeiro em frações equivalentes com o mesmo denominador, usando o MMC: 1/3 + 1/4 → MMC(3, 4) = 12 → 4/12 + 3/12 = 7/12. E 3/4 + 1/2 = 3/4 + 2/4 = 5/4 (1 inteiro e 1/4).\nSimplifique no final: 6/8 = 3/4. E nunca some os denominadores: o denominador só diz o tamanho das partes."
-},
-{
-"t": "Multiplicar: a fração de uma fração",
-"visual": "fracop:mul",
-"txt": "Numerador vezes numerador e denominador vezes denominador: 2/3 × 3/5 = 6/15 = 2/5. Não precisa de MMC.\nEm problemas, a palavra 'de' entre frações é multiplicação: metade de 2/3 = 1/2 × 2/3 = 2/6 = 1/3.\nAtalho: simplifique antes, cruzando. Em 2/3 × 3/5, o 3 de cima corta com o 3 de baixo e sobra 2/5.\nMultiplicar por uma fração menor que 1 diminui o número: 1/2 de 10 é 5."
-},
-{
-"t": "Dividir: quantas vezes cabe",
-"visual": "fracop:div",
-"txt": "Dividir A por B é perguntar quantas vezes B cabe em A. 3/4 ÷ 1/2: meio cabe uma vez e meia em três quartos, então o resultado é 3/2.\nA regra: conserve a primeira e multiplique pelo inverso da segunda. 3/4 ÷ 1/2 = 3/4 × 2/1 = 6/4 = 3/2.\nInteiro também vira fração: 6 ÷ 2/3 = 6/1 × 3/2 = 18/2 = 9 (2/3 cabe 9 vezes em 6).\nSó a segunda fração inverte. Dividir por uma fração menor que 1 aumenta o número."
-},
-{
-"t": "Decimais: o quadro de ordens",
-"visual": "decimal",
-"txt": "Decimal é a fração com denominador 10, 100, 1.000…, escrita com vírgula. Depois da vírgula vêm os décimos, os centésimos e os milésimos: em 2,375 há 2 inteiros, 3 décimos, 7 centésimos e 5 milésimos. Lê-se: dois inteiros e trezentos e setenta e cinco milésimos.\nDecimal para fração: o número sem vírgula em cima e, embaixo, 1 seguido de um zero para cada casa decimal: 0,35 = 35/100 = 7/20; 1,2 = 12/10 = 6/5.\nFração para decimal: divida o numerador pelo denominador: 3/8 = 3 ÷ 8 = 0,375.\nPara saber de cor: 1/2 = 0,5; 1/4 = 0,25; 3/4 = 0,75; 1/5 = 0,2; 1/8 = 0,125; 1/10 = 0,1."
-},
-{
-"t": "Contas com decimais",
-"visual": "decimal:mov",
-"txt": "Somar e subtrair: arme a conta com vírgula embaixo de vírgula e complete com zeros: 1,25 + 0,8 = 1,25 + 0,80 = 2,05.\nMultiplicar: multiplique sem as vírgulas e, no resultado, separe tantas casas quantas houver nos dois fatores juntos: 2,5 × 1,2 → 25 × 12 = 300 → duas casas → 3,00 = 3. E 0,3 × 0,2 = 0,06.\nDividir: multiplique os dois números por 10, 100 ou 1.000 até o divisor ficar inteiro e divida: 7,5 ÷ 0,25 = 750 ÷ 25 = 30.\nDividir pelo dinheiro: 7,5 ÷ 0,25 é a pergunta “quantas moedas de 25 centavos há em R$ 7,50?”. Passar os dois para centavos (750 ÷ 25) é o mesmo que multiplicar os dois por 100, por isso o resultado não muda. Com números que não são moedas vale igual: 1,2 ÷ 0,3 = 120 ÷ 30 = 4.\nPor 10, 100 ou 1.000: a vírgula anda uma casa para cada zero. Multiplicando, para a direita (3,25 × 100 = 325); dividindo, para a esquerda (3,25 ÷ 100 = 0,0325)."
-},
-{
-"t": "Comparar decimais e dízimas periódicas",
-"visual": "decimal:cmp",
-"txt": "Para comparar, iguale as casas com zeros no fim e compare da esquerda para a direita: 0,5 = 0,50 > 0,45. Mais algarismos depois da vírgula não quer dizer número maior.\nDízima periódica é o decimal que não termina, com um bloco que se repete (o período): 1/3 = 0,333…; 2/11 = 0,1818… Acontece quando o denominador da fração irredutível tem algum fator primo diferente de 2 e de 5. Com só 2 e 5 (8 = 2³; 20 = 2² × 5), o decimal termina.\nFração geratriz da dízima simples: o período em cima e, embaixo, um 9 para cada algarismo do período: 0,333… = 3/9 = 1/3; 0,1818… = 18/99 = 2/11. Com parte inteira, some: 1,555… = 1 + 5/9 = 14/9."
-},
-{
-"t": "Como a banca cobra",
-"txt": "Parte vendida, parte guardada, quanto sobrou? Calcule cada parte do total e subtraia.\nFração 'do restante': se gastou 1/3 e depois 1/2 do que sobrou, a segunda fração é do resto, não do total. De 90: gasta 30, sobram 60; gasta metade de 60 = 30; sobram 30.\nVolta ao total: gastou 1/3 e 1/4 e sobraram R$ 500. Gastou 1/3 + 1/4 = 7/12, então sobraram 5/12 = 500; 1/12 = 100 e o total é 12 × 100 = R$ 1.200.\nLeia devagar, anote cada valor e confira a unidade (reais, litros, sacas)."
-},
-{
-"t": "Treino relâmpago: confira o tamanho antes de calcular",
-"txt": "Entender a regra e acertar a questão são coisas diferentes. A maioria dos erros com frações e decimais acontece quando a conta é feita sem conferir o tamanho do número. Três perguntas de 5 segundos pegam esses erros.\nPonte do dinheiro: você já sabe frações e decimais com dinheiro. 0,75 é R$ 0,75, ou 75 centavos; um real tem 100 centavos, então 0,75 = 75/100 = 3/4 (3 moedas de 25 centavos, e 4 fazem R$ 1). 2/5 de um real são 40 centavos, menos que meio real (50). Traduza o número da questão para dinheiro antes de calcular.\nMais ou menos que 1: 0,75 é menor que 1, então a fração também tem que ser (numerador menor que o denominador). 7/5 passa de 1, então não pode ser 0,75.\nMais ou menos que a metade: compare o numerador com a metade do denominador. Em 2/5, a metade de 5 é 2,5 e 2 é menor, então 2/5 é menor que 0,5. Em dinheiro: 40 centavos contra 50.\nConfira se faz sentido: 7,5 kg em pacotes de 0,25 kg. Cada pacote é 1/4 de kg, então em 1 kg cabem 4 e em 7,5 kg cabem 7,5 × 4 = 30. Número de pacotes com vírgula (18,75) é sinal de conta errada.\nLeia o decimal pelo nome: 0,75 é 'setenta e cinco centésimos', ou seja, 75/100. Ler 'zero vírgula sete cinco' esconde a fração.\nDividindo por número com vírgula: pergunte quantas vezes ele cabe e passe os dois para centavos. 7,5 ÷ 0,25 = 750 ÷ 25 = 30; 1,2 ÷ 0,3 = 120 ÷ 30 = 4.\nFaça uma rodada por dia: os números mudam a cada vez, e cada erro de primeira vai para o Reforço como treino.",
-"visual": "sentido"
+"p": "O que é maior: 0,3 ou 1/4?",
+"r": "0,3 = R$ 0,30 e 1/4 = R$ 0,25. O 0,3 é maior."
+}
+]
 }
 ],
 "exemplos": [
 {
-"p": "Um produtor colheu 120 sacas. Vendeu 2/5 e guardou 1/4. Quantas sobraram?",
-"r": "2/5 de 120 = 48; 1/4 de 120 = 30. Sobram 120 − 48 − 30 = 42 sacas."
+"p": "Quanto é 3/8 de 40?",
+"r": "40 ÷ 8 = 5 (uma parte); 3 × 5 = 15."
 },
 {
-"p": "Quanto é 1,5 × 0,4?",
-"r": "15 × 4 = 60; são 2 casas decimais no total: 0,60 = 0,6."
+"p": "Escreva 11/4 como número misto.",
+"r": "11 ÷ 4 = 2 e sobra 3: 2 3/4 (2,75)."
 },
 {
-"p": "Escreva 2 inteiros e 1/3 como fração e 17/5 como número misto.",
-"r": "2 × 3 + 1 = 7, então 7/3. 17 ÷ 5 dá 3 e sobra 2: 3 inteiros e 2/5."
-},
-{
-"p": "Quanto é 7,5 ÷ 0,25?",
-"r": "Multiplique os dois por 100 para o divisor ficar inteiro: 750 ÷ 25 = 30. Faz sentido: 0,25 cabe 4 vezes em cada inteiro, e 7,5 × 4 = 30."
-},
-{
-"p": "Gastou 1/3 do salário no aluguel e 1/4 do que sobrou no mercado. Que fração do salário sobrou?",
-"r": "Depois do aluguel sobrou 2/3. O mercado levou 1/4 de 2/3 = 2/12 = 1/6. Sobrou 2/3 − 1/6 = 4/6 − 1/6 = 3/6 = 1/2."
-},
-{
-"p": "Qual é a fração geratriz de 0,444…?",
-"r": "O período é 4 (um algarismo): 4/9. Confira: 4 ÷ 9 = 0,444…"
+"p": "Um homem tinha R$ 100,00 e gastou 7/5 disso. É possível?",
+"r": "Não: 7/5 = 1,4, mais que o inteiro. Ele gastaria R$ 140,00, mais do que tinha. Como número, 7/5 existe; como parte do dinheiro dele, não cabe."
 }
 ],
 "pegadinhas": [
-"Não some denominadores: 1/2 + 1/3 não é 2/5 (é 5/6).",
-"Na divisão de frações, inverta só a segunda.",
-"Na multiplicação de decimais, conte as casas dos dois fatores: 0,3 × 0,2 = 0,06, e não 0,6.",
-"Fração 'do restante' é sobre o que sobrou, não sobre o total.",
-"0,45 não é maior que 0,5: iguale as casas (0,45 < 0,50).",
-"3,25 × 10 = 32,5 (a vírgula anda). Pôr um zero no fim (3,250) não muda o valor.",
-"2 inteiros e 1/3 é 2 + 1/3 = 7/3, e não 2 × 1/3.",
-"Somar o mesmo número em cima e embaixo muda a fração: 1/2 não é igual a 2/3."
+"As partes precisam ser iguais. Pedaços de tamanhos diferentes não formam quartos nem terços.",
+"Fração maior que 1 não é número negativo: 7/4 é 1 inteiro e mais 3/4.",
+"Sem a palavra de, o todo é 1. Com de, o todo é o número que vem depois.",
+"Número misto 3 2/5 não é 32/5: é 3 × 5 + 2 = 17, ou seja, 17/5."
 ],
 "resumo": [
-"Fração de um número: divide pelo de baixo, multiplica pelo de cima.",
-"Misto para fração: inteiro × denominador + numerador.",
-"Simplificar: divida em cima e embaixo pelo MDC.",
-"Soma e subtração: mesmo denominador antes (MMC).",
-"Multiplicação: em cima × em cima, embaixo × embaixo. Divisão: multiplica pelo inverso da segunda.",
-"Decimal para fração: número sem vírgula sobre 10, 100, 1.000. Por 10, 100, 1.000: a vírgula anda uma casa por zero.",
-"0,5 = 1/2; 0,25 = 1/4; 0,75 = 3/4; 0,2 = 1/5; 0,125 = 1/8.",
-"Dízima simples: período sobre 9, 99, 999. Mesmo numerador: denominador maior, fração menor.",
-"Antes de calcular: maior ou menor que 1? Que a metade? Depois confira se o resultado faz sentido (pacote inteiro, dividir por menos de 1 aumenta).",
-"Fração sozinha é um número (7/5 = 1,4); com “de”, age sobre um todo (2/5 de 120 = 48). Dividir por decimal: quantas vezes cabe; passe os dois para centavos."
+"Fração é divisão: a/b = a ÷ b.",
+"Denominador: em quantas partes iguais o inteiro foi cortado. Numerador: quantas partes você pegou.",
+"Sem de, o todo é 1. Com de, multiplique: divida pelo de baixo e multiplique pelo de cima.",
+"Própria vale menos que 1; imprópria, mais que 1; aparente, um inteiro.",
+"Número misto para fração: inteiro × denominador + numerador.",
+"Ponte do dinheiro: 1/2 = 0,50; 1/4 = 0,25; 3/4 = 0,75; 1/5 = 0,20; 2/5 = 0,40."
 ],
 "qs": [
 {
 "nv": 1,
-"p": "O resultado de 3/4 + 1/2 é",
+"p": "A fração 3/4 é o mesmo que",
 "o": [
-"4/6",
-"5/4",
-"4/4",
-"3/8",
-"1/4"
+"3 ÷ 4",
+"4 ÷ 3",
+"3 × 4",
+"3 − 4",
+"34"
+],
+"c": 0,
+"e": "Toda fração é uma divisão: numerador ÷ denominador. 3/4 = 3 ÷ 4 = 0,75.",
+"b": 1
+},
+{
+"nv": 1,
+"p": "Quanto é 2/5 de 80?",
+"o": [
+"16",
+"32",
+"40",
+"160",
+"200"
 ],
 "c": 1,
-"e": "1/2 = 2/4. Então 3/4 + 2/4 = 5/4.",
-"b": 6
+"e": "80 ÷ 5 = 16 (uma parte). Duas partes: 2 × 16 = 32. Quem marcou 16 parou na primeira etapa; 160 multiplicou o 80 só pelo 2.",
+"b": 2
 },
+{
+"nv": 1,
+"p": "Na reta numérica, a fração 7/4 fica",
+"o": [
+"entre 0 e 1",
+"entre 1 e 2, mais perto do 1",
+"entre 1 e 2, mais perto do 2",
+"entre 2 e 3",
+"antes do 0, porque é negativa"
+],
+"c": 2,
+"e": "7/4 = 7 ÷ 4 = 1,75. Fica entre 1 e 2; como passou de 1,5, fica mais perto do 2. Não é negativa: são 7 pedaços de um quarto.",
+"b": 3
+},
+{
+"nv": 1,
+"p": "Em reais, 3/4 de R$ 1,00 é",
+"o": [
+"R$ 0,34",
+"R$ 0,43",
+"R$ 1,33",
+"R$ 0,75",
+"R$ 0,25"
+],
+"c": 3,
+"e": "R$ 1,00 ÷ 4 = R$ 0,25 (uma parte); três partes: R$ 0,75.",
+"b": 4
+},
+{
+"nv": 2,
+"p": "Uma lata de 20 litros está com 3/5 da capacidade ocupada por leite. Quantos litros de leite há na lata?",
+"o": [
+"15",
+"8",
+"4",
+"3",
+"12"
+],
+"c": 4,
+"e": "O todo é 20 litros. 20 ÷ 5 = 4 litros por parte; 3 partes: 12 litros.",
+"b": 2
+}
+]
+},
+{
+"id": "m01b",
+"disc": "mat",
+"nivel": "alta",
+"titulo": "Frações e decimais 2 · Equivalentes, simplificar e comparar",
+"porque": "A banca adora perguntar qual é maior ou pedir a ordem crescente misturando frações e decimais. Para não chutar, você precisa de duas ferramentas: trocar a fração por outra de mesmo valor e comparar pelo jeito certo.",
+"blocos": [
+{
+"t": "Mesma quantidade, nomes diferentes",
+"txt": "1/2, 2/4, 3/6 e 50/100 são o mesmo número: 0,5. Elas se chamam frações equivalentes.\nPor que funciona: se você corta cada pedaço de 1/2 em dois, fica com o dobro de pedaços (2 em vez de 1), mas cada pedaço tem metade do tamanho (quartos em vez de metades). A quantidade de pizza não muda. Em números: multiplicar o de cima e o de baixo pelo mesmo número não muda o valor.\nRegra de ouro: o que você faz em cima, faz embaixo, com multiplicação ou divisão. Somar o mesmo número em cima e embaixo muda a fração: 1/2 não é igual a 2/3.",
+"ex": {
+"p": "Escreva 3/4 com denominador 100.",
+"passos": [
+"Pergunte: 4 vezes quanto dá 100? 100 ÷ 4 = 25.",
+"Multiplique em cima e embaixo por 25: 3 × 25 = 75 e 4 × 25 = 100.",
+"3/4 = 75/100 = 0,75. É o mesmo que três moedas de 25 centavos."
+],
+"r": "75/100."
+},
+"tente": [
+{
+"p": "Escreva 2/5 com denominador 10.",
+"r": "5 × 2 = 10, então 2 × 2 = 4: 4/10 = 0,4."
+},
+{
+"p": "Complete: 1/3 = ?/12.",
+"r": "3 × 4 = 12, então 1 × 4 = 4: 4/12."
+}
+],
+"prever": {
+"p": "No laboratório, comece em 1/2. Antes de mexer: quando a tela mostra × 2 em cima e embaixo, a barra pintada fica maior, menor ou igual?",
+"r": "Igual. Os pedaços ficam menores e você pega mais deles; a parte pintada é a mesma."
+},
+"visual": "fracao"
+},
+{
+"t": "Simplificar: dividir em cima e embaixo pelo mesmo número",
+"txt": "Simplificar é o caminho de volta: dividir o de cima e o de baixo pelo mesmo número até não dar mais. A fração que não dá mais para simplificar se chama irredutível. As alternativas da prova quase sempre vêm irredutíveis.\nPara achar por quanto dividir, use os testes rápidos: 1) os dois são pares: divida por 2; 2) a soma dos algarismos de cada um dá 3, 6, 9, 12…: divida por 3; 3) os dois terminam em 0 ou 5: divida por 5; 4) os dois terminam em 0: corte um zero de cada (divide por 10).\nVocê pode simplificar aos poucos (por 2, depois por 3) ou de uma vez pelo maior divisor comum. O resultado é o mesmo.",
+"ex": {
+"p": "Simplifique 18/24 até a forma irredutível.",
+"passos": [
+"18 e 24 são pares: dividindo por 2, fica 9/12.",
+"9 e 12: 9 tem soma 9 e 12 tem soma 3, os dois dividem por 3. 9 ÷ 3 = 3 e 12 ÷ 3 = 4: fica 3/4.",
+"3 e 4 não têm divisor comum além do 1. Parou: 3/4 é irredutível.",
+"De uma vez: o maior número que divide 18 e 24 é 6. 18 ÷ 6 = 3 e 24 ÷ 6 = 4."
+],
+"r": "3/4."
+},
+"tente": [
+{
+"p": "Simplifique 15/20.",
+"r": "Os dois terminam em 0 ou 5: ÷ 5 dá 3/4."
+},
+{
+"p": "Simplifique 75/100.",
+"r": "÷ 25 dá 3/4 (ou ÷ 5 = 15/20 e ÷ 5 de novo = 3/4)."
+},
+{
+"p": "Simplifique 12/30.",
+"r": "÷ 6 dá 2/5 (ou ÷ 2 = 6/15 e ÷ 3 = 2/5)."
+}
+]
+},
+{
+"t": "Comparar frações: três jeitos seguros",
+"txt": "1) Mesmo denominador: os pedaços têm o mesmo tamanho, então ganha quem tem mais pedaços. 5/8 > 3/8.\n2) Mesmo numerador: você tem o mesmo número de pedaços, então ganha quem tem pedaços maiores, ou seja, o MENOR denominador. 1/5 > 1/6, porque cortar em 6 deixa cada fatia menor.\n3) Tudo diferente: transforme em decimal (divida em cima por embaixo) ou use o produto cruzado. Para comparar 3/8 e 2/5, multiplique 3 × 5 = 15 e 2 × 8 = 16. O lado do 16 (o 2/5) é maior.\nPor que o produto cruzado funciona: é o mesmo que escrever as duas com o denominador 40. 3/8 = 15/40 e 2/5 = 16/40. Com pedaços do mesmo tamanho, 16 pedaços ganham de 15.\nAtenção: denominador maior não quer dizer fração maior. 3/8 tem o 8, mas é menor que 2/5.",
+"ex": {
+"p": "Qual é maior: 3/8 ou 2/5?",
+"passos": [
+"Pelo decimal: 3 ÷ 8 = 0,375 e 2 ÷ 5 = 0,4.",
+"Com o mesmo número de casas: 0,375 e 0,400. 400 milésimos é mais que 375.",
+"Pelo produto cruzado: 3 × 5 = 15 e 2 × 8 = 16. O 16 está do lado do 2/5."
+],
+"r": "2/5 é maior."
+},
+"tente": [
+{
+"p": "Qual é maior: 2/3 ou 3/5?",
+"r": "2 × 5 = 10 e 3 × 3 = 9. 2/3 é maior (0,67 contra 0,6)."
+},
+{
+"p": "Coloque em ordem: 1/3, 1/2, 1/6.",
+"r": "Mesmo numerador: menor denominador é maior. 1/6 < 1/3 < 1/2."
+}
+],
+"prever": {
+"p": "No laboratório de comparar, coloque 3/8 e 2/5. Antes de mexer: qual barra vai ficar mais comprida?",
+"r": "A de 2/5 (0,4), um pouquinho mais que a de 3/8 (0,375)."
+},
+"visual": "fracao:cmp"
+},
+{
+"t": "Ordenar números misturados",
+"txt": "Quando a questão mistura frações e decimais, não compare de olho. Faça sempre os mesmos três passos: 1) transforme cada fração em decimal; 2) complete com zeros para todos terem o mesmo número de casas depois da vírgula; 3) compare como se fossem números inteiros.\nCrescente é do menor para o maior (sobe a escada). Decrescente é do maior para o menor (desce a escada).\nDica: o sinal < aponta para o menor. 2 < 5 se lê 2 é menor que 5.",
+"ex": {
+"p": "Coloque em ordem decrescente: 0,6; 5/8; 0,58.",
+"passos": [
+"5/8 em decimal: 5 ÷ 8 = 0,625.",
+"Três casas para todos: 0,600; 0,625; 0,580.",
+"Sem a vírgula: 600, 625, 580. Do maior para o menor: 625, 600, 580."
+],
+"r": "5/8 > 0,6 > 0,58."
+},
+"tente": [
+{
+"p": "Ordem crescente de 0,7; 3/4; 0,65.",
+"r": "3/4 = 0,75. Duas casas: 0,70; 0,75; 0,65. Crescente: 0,65 < 0,7 < 3/4."
+},
+{
+"p": "Ordem crescente de 1/2; 0,45; 2/5.",
+"r": "0,50; 0,45; 0,40. Crescente: 2/5 < 0,45 < 1/2."
+}
+]
+}
+],
+"exemplos": [
+{
+"p": "Simplifique 36/48.",
+"r": "÷ 12: 3/4 (ou ÷ 2, ÷ 2, ÷ 3)."
+},
+{
+"p": "Qual é maior: 4/7 ou 5/9?",
+"r": "4 × 9 = 36 e 5 × 7 = 35. 4/7 é maior."
+},
+{
+"p": "Ordem crescente de 0,3; 1/4; 0,28.",
+"r": "0,30; 0,25; 0,28. Crescente: 1/4 < 0,28 < 0,3."
+}
+],
+"pegadinhas": [
+"Somar o mesmo número em cima e embaixo muda a fração. Só multiplicar ou dividir mantém o valor.",
+"Denominador maior não quer dizer fração maior: 3/8 < 2/5.",
+"Com o mesmo numerador, a menor fração é a de MAIOR denominador (fatias menores).",
+"Alternativa equivalente mas não simplificada (9/12) não é a forma irredutível (3/4).",
+"Crescente é do menor para o maior; decrescente, do maior para o menor."
+],
+"resumo": [
+"Equivalentes: multiplique ou divida em cima e embaixo pelo mesmo número.",
+"Simplificar: dividir os dois até não dar mais (irredutível).",
+"Testes: pares ÷ 2; soma dos algarismos múltiplo de 3 ÷ 3; final 0 ou 5 ÷ 5.",
+"Comparar: mesmo denominador, maior numerador; mesmo numerador, menor denominador; diferentes, decimal ou produto cruzado.",
+"Ordenar: tudo em decimal, mesmo número de casas, compare sem a vírgula."
+],
+"qs": [
+{
+"nv": 1,
+"p": "Qual fração é equivalente a 2/3?",
+"o": [
+"2/6",
+"4/3",
+"4/6",
+"3/2",
+"3/4"
+],
+"c": 2,
+"e": "Multiplique em cima e embaixo por 2: 4/6. Mesma quantidade, pedaços menores. 3/4 soma 1 em cima e embaixo, e isso muda o valor.",
+"b": 1
+},
+{
+"nv": 1,
+"p": "A fração 18/24, na forma irredutível, é",
+"o": [
+"9/12",
+"6/8",
+"2/3",
+"3/4",
+"4/3"
+],
+"c": 3,
+"e": "O maior divisor comum de 18 e 24 é 6: 18 ÷ 6 = 3 e 24 ÷ 6 = 4, então 3/4. 9/12 e 6/8 são equivalentes, mas ainda dá para simplificar.",
+"b": 2
+},
+{
+"nv": 1,
+"p": "Qual das frações abaixo é a MENOR?",
+"o": [
+"1/2",
+"1/3",
+"1/5",
+"1/4",
+"1/6"
+],
+"c": 4,
+"e": "Mesmo numerador: quanto maior o denominador, menor a fração (o inteiro foi cortado em mais partes). A menor é 1/6.",
+"b": 3
+},
+{
+"nv": 2,
+"p": "A ordem crescente dos números 0,5; 2/5 e 3/4 é",
+"o": [
+"2/5 < 0,5 < 3/4",
+"0,5 < 2/5 < 3/4",
+"3/4 < 0,5 < 2/5",
+"2/5 < 3/4 < 0,5",
+"0,5 < 3/4 < 2/5"
+],
+"c": 0,
+"e": "Passe tudo para decimal: 2/5 = 0,4; 0,5; 3/4 = 0,75. Crescente: 0,4 < 0,5 < 0,75.",
+"b": 4
+},
+{
+"nv": 2,
+"p": "No sítio A, 3/8 da área é pasto; no sítio B, 2/5 da área é pasto. Qual sítio tem a maior FRAÇÃO da área com pasto?",
+"o": [
+"O sítio A, pois 8 é maior que 5",
+"O sítio B, pois 2/5 = 0,4 e 3/8 = 0,375",
+"O sítio A, pois 3/8 = 0,38 e 2/5 = 0,25",
+"Os dois têm a mesma fração",
+"Não é possível comparar frações diferentes"
+],
+"c": 1,
+"e": "3 ÷ 8 = 0,375 e 2 ÷ 5 = 0,4. Como 0,4 > 0,375, o sítio B tem a maior fração. Pelo produto cruzado: 2 × 8 = 16 > 3 × 5 = 15.",
+"b": 3
+}
+]
+},
+{
+"id": "m01c",
+"disc": "mat",
+"nivel": "alta",
+"titulo": "Frações e decimais 3 · Decimal é fração de 10, 100, 1000",
+"porque": "Número decimal não é outro assunto: é uma fração com 10, 100 ou 1000 embaixo, escrita com vírgula. Quando você lê o decimal pelo nome (trinta e cinco centésimos), a fração aparece sozinha, e as trocas entre os dois deixam de ser decoreba.",
+"blocos": [
+{
+"t": "O quadro de ordens: cada casa vale 10 vezes menos",
+"txt": "Antes da vírgula ficam os inteiros: unidades, dezenas, centenas. Depois da vírgula, cada casa é 10 vezes menor que a anterior: décimos (1/10), centésimos (1/100), milésimos (1/1000).\nPor isso o jeito mais seguro de entender um decimal é ler pelo nome da última casa. 0,35 lê-se trinta e cinco centésimos, ou seja, 35/100. 2,375 lê-se dois inteiros e trezentos e setenta e cinco milésimos: 2 + 375/1000.\nNo dinheiro: a primeira casa depois da vírgula são os décimos de real (moedas de 10 centavos) e a segunda, os centavos. R$ 0,35 são 3 moedas de 10 e 5 de 1 centavo.",
+"tabela": {
+"titulo": "O número 4,375 no quadro de ordens",
+"cab": [
+"Casa",
+"Algarismo",
+"Quanto vale"
+],
+"linhas": [
+[
+"Unidade",
+"4",
+"4"
+],
+[
+"Décimo",
+"3",
+"3/10 = 0,3"
+],
+[
+"Centésimo",
+"7",
+"7/100 = 0,07"
+],
+[
+"Milésimo",
+"5",
+"5/1000 = 0,005"
+]
+]
+},
+"ex": {
+"p": "Quanto vale o algarismo 7 em 4,375?",
+"passos": [
+"Conte as casas depois da vírgula: 3 é a primeira (décimos), 7 é a segunda (centésimos), 5 é a terceira (milésimos).",
+"O 7 está nos centésimos: vale 7/100 = 0,07.",
+"Confira somando as partes: 4 + 0,3 + 0,07 + 0,005 = 4,375."
+],
+"r": "7 centésimos (0,07)."
+},
+"tente": [
+{
+"p": "Como se lê 2,05?",
+"r": "Dois inteiros e cinco centésimos: 2 + 5/100."
+},
+{
+"p": "Em 0,305, quanto vale o 3?",
+"r": "3 décimos: 0,3."
+}
+],
+"prever": {
+"p": "No laboratório, escreva 0,305. Antes de olhar: em qual coluna vai aparecer o 5?",
+"r": "Na dos milésimos, a terceira casa depois da vírgula. O 0 do meio guarda o lugar dos centésimos."
+},
+"visual": "decimal"
+},
+{
+"t": "Zeros que não mudam nada e zeros que mudam tudo",
+"txt": "Zero no fim, depois da vírgula, não muda o valor: 0,5 = 0,50 = 0,500. É como trocar cinco décimos por cinquenta centésimos (meio real = 50 centavos).\nZero logo depois da vírgula muda tudo: 0,05 é cinco centésimos, dez vezes menos que 0,5. No dinheiro, R$ 0,05 é uma moedinha de 5 centavos e R$ 0,5 é meio real.\nPara comparar decimais, use esse fato: complete com zeros até todos terem o mesmo número de casas e compare sem a vírgula.\nAtenção: ter mais algarismos não deixa o número maior. 0,45 tem dois algarismos depois da vírgula, mas é menor que 0,5, porque 0,45 = 45 centésimos e 0,5 = 50 centésimos.",
+"ex": {
+"p": "Qual é maior: 0,5 ou 0,45?",
+"passos": [
+"Iguale as casas: 0,5 vira 0,50.",
+"Compare sem a vírgula: 50 contra 45.",
+"Pelo dinheiro: 50 centavos contra 45 centavos."
+],
+"r": "0,5 é maior."
+},
+"tente": [
+{
+"p": "Ordene do menor para o maior: 0,7; 0,07; 0,707.",
+"r": "Três casas: 0,700; 0,070; 0,707. Crescente: 0,07 < 0,7 < 0,707."
+},
+{
+"p": "0,30 e 0,3 são iguais?",
+"r": "Sim: o zero no fim não muda o valor. 30 centésimos = 3 décimos."
+}
+],
+"prever": {
+"p": "No laboratório de comparar, coloque 0,5 e 0,45. Antes de mexer: qual barra fica maior?",
+"r": "A do 0,5 (0,50). O 0,45 tem mais algarismos, mas vale menos."
+},
+"visual": "decimal:cmp"
+},
+{
+"t": "Decimal para fração: leia o nome e simplifique",
+"txt": "Três passos: 1) leia o decimal pelo nome da última casa; 2) escreva os algarismos em cima e 10, 100 ou 1000 embaixo (um zero para cada casa depois da vírgula); 3) simplifique.\n0,75 tem duas casas: 75/100. Simplificando por 25: 3/4. 0,4 tem uma casa: 4/10 = 2/5. 1,25 tem duas casas: 125/100 = 5/4.\nAtenção: os algarismos do decimal não viram numerador e denominador diretamente. 0,75 não é 7/5 (isso dá 1,4). O denominador sai da quantidade de casas, não dos algarismos.",
+"ex": {
+"p": "Escreva 0,35 como fração irredutível.",
+"passos": [
+"Leia: trinta e cinco centésimos. Duas casas depois da vírgula.",
+"Escreva: 35/100.",
+"Simplifique: 35 e 100 terminam em 5 e 0, dividem por 5. 35 ÷ 5 = 7 e 100 ÷ 5 = 20.",
+"7 e 20 não têm divisor comum. Confira: 7 ÷ 20 = 0,35."
+],
+"r": "7/20."
+},
+"tente": [
+{
+"p": "Escreva 0,6 como fração irredutível.",
+"r": "6/10 = 3/5."
+},
+{
+"p": "Escreva 0,75 como fração irredutível.",
+"r": "75/100 = 3/4."
+},
+{
+"p": "Escreva 1,5 como fração.",
+"r": "15/10 = 3/2 (um inteiro e meio)."
+}
+]
+},
+{
+"t": "Fração para decimal: divida, completando com zeros",
+"txt": "Fração é divisão, então basta dividir o de cima pelo de baixo. Quando o de cima é menor, coloque 0, vírgula, e acrescente um zero ao resto a cada passo.\nAtalho: se der para transformar o denominador em 10, 100 ou 1000, é mais rápido. 3/5 = 6/10 = 0,6. 3/4 = 75/100 = 0,75. 7/20 = 35/100 = 0,35.\nAlgumas divisões nunca acabam e um pedaço se repete para sempre: são as dízimas periódicas. 1/3 = 0,333…; 2/3 = 0,666…; 4/11 = 0,3636… O pedaço que se repete se chama período.\nPara voltar da dízima simples para fração: escreva o período em cima e, embaixo, um 9 para cada algarismo do período. 0,333… = 3/9 = 1/3. 0,3636… = 36/99 = 4/11.",
+"ex": {
+"p": "Transforme 3/8 em decimal.",
+"passos": [
+"3 ÷ 8: o 8 não cabe no 3. Escreva 0, e troque o 3 por 30 décimos.",
+"30 ÷ 8 = 3, sobra 6. O resultado começa com 0,3.",
+"Acrescente um zero ao resto: 60 ÷ 8 = 7, sobra 4. Agora 0,37.",
+"De novo: 40 ÷ 8 = 5, sobra 0. A conta acabou: 0,375.",
+"Confira: 0,375 × 8 = 3."
+],
+"r": "0,375."
+},
+"tente": [
+{
+"p": "Transforme 5/8 em decimal.",
+"r": "50 ÷ 8 = 6 (sobra 2); 20 ÷ 8 = 2 (sobra 4); 40 ÷ 8 = 5. Fica 0,625."
+},
+{
+"p": "Transforme 7/20 em decimal pelo atalho.",
+"r": "20 × 5 = 100, então 7 × 5 = 35: 35/100 = 0,35."
+},
+{
+"p": "Qual a fração de 0,555…?",
+"r": "Período 5, um algarismo: 5/9."
+}
+]
+}
+],
+"exemplos": [
+{
+"p": "Escreva 0,125 como fração irredutível.",
+"r": "125/1000; ÷ 125 dá 1/8."
+},
+{
+"p": "Qual é maior: 0,09 ou 0,1?",
+"r": "0,09 e 0,10: o 0,1 é maior (10 centavos contra 9)."
+},
+{
+"p": "Escreva 0,777… como fração.",
+"r": "7/9."
+}
+],
+"pegadinhas": [
+"0,75 não é 7/5: o denominador vem da quantidade de casas (duas casas, 100), não dos algarismos.",
+"0,5 = 0,50, mas 0,05 é dez vezes menor.",
+"Ter mais algarismos depois da vírgula não deixa o número maior: 0,45 < 0,5.",
+"Na dízima, o denominador tem um 9 para cada algarismo do período: 0,3636… = 36/99, não 36/100."
+],
+"resumo": [
+"Depois da vírgula: décimos, centésimos, milésimos; cada casa vale 10 vezes menos.",
+"Leia o decimal pelo nome da última casa: 0,35 = 35/100.",
+"Zero no fim não muda o valor; zero logo depois da vírgula muda.",
+"Decimal para fração: algarismos sobre 10, 100, 1000 e simplifique.",
+"Fração para decimal: divida, ou leve o denominador a 10, 100, 1000.",
+"Dízima simples: período sobre 9, 99, 999."
+],
+"qs": [
 {
 "nv": 1,
 "p": "O número decimal 0,25 corresponde à fração",
 "o": [
 "1/25",
 "2/5",
-"1/4",
 "25/10",
-"1/2"
+"1/2",
+"1/4"
+],
+"c": 4,
+"e": "0,25 = vinte e cinco centésimos = 25/100. Simplificando por 25: 1/4. É uma moeda de 25 centavos.",
+"b": 3
+},
+{
+"nv": 1,
+"p": "O número decimal 0,75 corresponde à fração",
+"o": [
+"3/4",
+"7/5",
+"75/10",
+"1/75",
+"4/3"
+],
+"c": 0,
+"e": "0,75 = 75/100. Dividindo os dois por 25: 3/4. 7/5 usa os algarismos como se fossem numerador e denominador, e vale 1,4.",
+"b": 3
+},
+{
+"nv": 1,
+"p": "No número 4,375, o algarismo 7 vale",
+"o": [
+"7 décimos",
+"7 centésimos",
+"7 unidades",
+"7 milésimos",
+"70 unidades"
+],
+"c": 1,
+"e": "Depois da vírgula: 3 décimos, 7 centésimos, 5 milésimos. 4,375 = 4 + 0,3 + 0,07 + 0,005.",
+"b": 1
+},
+{
+"nv": 2,
+"p": "Qual número é o MAIOR?",
+"o": [
+"0,45",
+"0,405",
+"0,5",
+"0,049",
+"0,099"
 ],
 "c": 2,
-"e": "0,25 = 25/100, que simplificado por 25 dá 1/4.",
-"b": 9
+"e": "Complete com zeros para 3 casas: 0,500; 0,450; 0,405; 0,049; 0,099. O maior é 0,5. Ter mais algarismos não deixa o número maior.",
+"b": 2
+},
+{
+"nv": 2,
+"p": "A fração geratriz da dízima periódica 0,363636… é",
+"o": [
+"36/100",
+"9/25",
+"3/11",
+"4/11",
+"36/90"
+],
+"c": 3,
+"e": "O período é 36 (dois algarismos): 36/99. Simplificando por 9: 4/11. Conferindo: 4 ÷ 11 = 0,3636…",
+"b": 4
+}
+]
+},
+{
+"id": "m01d",
+"disc": "mat",
+"nivel": "alta",
+"titulo": "Frações e decimais 4 · Somar, subtrair e o que sobrou",
+"porque": "Os problemas da banca quase sempre juntam partes (vendeu, guardou, gastou) e perguntam o que sobrou. Para isso você precisa somar frações de tamanhos diferentes e ler com cuidado se a parte é do total ou do restante.",
+"blocos": [
+{
+"t": "Só se soma pedaço do mesmo tamanho",
+"txt": "Somar frações é juntar pedaços. Mas só dá para contar pedaços juntos quando eles têm o mesmo tamanho, ou seja, o mesmo denominador. 1/4 + 2/4 = 3/4: um quarto mais dois quartos dá três quartos, como 1 maçã + 2 maçãs = 3 maçãs. O denominador não muda, porque ele é o tamanho do pedaço.\nQuando os pedaços são diferentes, como 1/2 + 1/4, primeiro corte os maiores até ficarem do tamanho dos menores. Meia pizza cortada ao meio vira 2 quartos. Agora sim: 2/4 + 1/4 = 3/4.\nAtenção: nunca some em cima com em cima e embaixo com embaixo. 1/2 + 1/4 não é 2/6. Confira pelo tamanho: 2/6 é um terço, menos que a metade, e você juntou a metade com mais um pedaço. O resultado tem que ser maior que 1/2.",
+"ex": {
+"p": "Quanto é 1/2 + 1/4?",
+"passos": [
+"Os pedaços têm tamanhos diferentes (metade e quarto). O menor é o quarto.",
+"Corte a metade em quartos: 1/2 = 2/4.",
+"Agora some os pedaços iguais: 2/4 + 1/4 = 3/4.",
+"Confira o tamanho: 3/4 é mais que 1/2. Faz sentido, porque você juntou mais um pedaço."
+],
+"r": "3/4."
+},
+"tente": [
+{
+"p": "Quanto é 2/7 + 3/7?",
+"r": "Mesmo tamanho: 5/7."
+},
+{
+"p": "Quanto é 1/2 + 1/8?",
+"r": "1/2 = 4/8. 4/8 + 1/8 = 5/8."
+}
+],
+"prever": {
+"p": "No laboratório, monte 1/2 + 1/4. Antes de tocar: o resultado vai passar da metade da barra?",
+"r": "Vai: a metade mais um quarto ocupa 3 de 4 partes da barra (3/4)."
+},
+"visual": "fracop"
+},
+{
+"t": "Denominador comum: o menor número da tabuada dos dois",
+"txt": "Quando nenhum denominador cabe no outro (1/3 + 1/4), procure um tamanho de pedaço que sirva para os dois. Esse número é o MMC, o menor múltiplo comum. Você não precisa da aula de MMC para achá-lo: escreva a tabuada de cada denominador até aparecer um número repetido.\nMúltiplos de 3: 3, 6, 9, 12. Múltiplos de 4: 4, 8, 12. O primeiro que aparece nas duas listas é 12. Então os pedaços serão de 1/12.\nDepois, transforme cada fração: 12 ÷ 3 = 4, então 1/3 = 4/12; 12 ÷ 4 = 3, então 1/4 = 3/12. Some: 4/12 + 3/12 = 7/12.\nAtalho: se não achar rápido, multiplique os dois denominadores (3 × 4 = 12). Sempre funciona; às vezes o resultado só precisa ser simplificado no fim.\nSubtrair é igual: mesmo denominador e tire os numeradores. 3/4 − 1/6: múltiplos de 4 (4, 8, 12) e de 6 (6, 12): 9/12 − 2/12 = 7/12.",
+"ex": {
+"p": "Quanto é 2/3 + 1/4?",
+"passos": [
+"Tabuada do 3: 3, 6, 9, 12. Tabuada do 4: 4, 8, 12. Denominador comum: 12.",
+"2/3: 12 ÷ 3 = 4, então multiplique em cima e embaixo por 4. 2/3 = 8/12.",
+"1/4: 12 ÷ 4 = 3, multiplique por 3. 1/4 = 3/12.",
+"Some os pedaços de mesmo tamanho: 8/12 + 3/12 = 11/12."
+],
+"r": "11/12."
+},
+"tente": [
+{
+"p": "Quanto é 1/2 + 1/3?",
+"r": "Denominador 6: 3/6 + 2/6 = 5/6."
+},
+{
+"p": "Quanto é 1/3 + 1/4?",
+"r": "Denominador 12: 4/12 + 3/12 = 7/12."
+},
+{
+"p": "Quanto é 3/4 − 1/6?",
+"r": "Denominador 12: 9/12 − 2/12 = 7/12."
+}
+]
+},
+{
+"t": "Inteiro menos fração: o que sobrou",
+"txt": "Quando a questão pergunta o que sobrou, o inteiro é 1, e 1 pode ser escrito com qualquer denominador: 1 = 2/2 = 3/3 = 5/5 = 12/12. Escolha o mesmo denominador da fração que foi gasta.\nGastou 2/5 do salário: o salário inteiro é 5/5, e sobrou 5/5 − 2/5 = 3/5.\nSe foram gastas duas partes, some as duas primeiro e depois tire do inteiro. Gastou 1/3 em sementes e 1/4 em adubo: gastou 4/12 + 3/12 = 7/12; sobrou 12/12 − 7/12 = 5/12.",
+"ex": {
+"p": "Uma pessoa gastou 1/3 do dinheiro em sementes e 1/4 em adubo. Que fração do dinheiro sobrou?",
+"passos": [
+"Some o que foi gasto: 1/3 + 1/4. Denominador comum 12: 4/12 + 3/12 = 7/12.",
+"O dinheiro todo é 12/12.",
+"Sobrou: 12/12 − 7/12 = 5/12."
+],
+"r": "5/12 do dinheiro."
+},
+"tente": [
+{
+"p": "Gastou 3/8 de uma conta. Que fração falta pagar?",
+"r": "8/8 − 3/8 = 5/8."
+},
+{
+"p": "Plantou 1/2 do terreno com milho e 1/3 com feijão. Que fração ficou livre?",
+"r": "1/2 + 1/3 = 3/6 + 2/6 = 5/6; livre: 6/6 − 5/6 = 1/6."
+}
+]
+},
+{
+"t": "Somar e subtrair decimais: vírgula embaixo de vírgula",
+"txt": "Com decimais, a regra é a mesma das frações: só se junta casa com casa do mesmo tamanho. Décimo com décimo, centésimo com centésimo. Por isso a vírgula fica embaixo da vírgula.\nComplete com zeros para as duas parcelas terem o mesmo número de casas. Número inteiro também tem vírgula, escondida no fim: 5 = 5,00.\nDepois, some ou subtraia como se não houvesse vírgula, e coloque a vírgula do resultado no mesmo lugar.\nTeste: na subtração, confira somando o resultado com o número que você tirou. Tem que voltar ao primeiro número.",
+"ex": {
+"p": "Quanto é 5 − 1,25?",
+"passos": [
+"Escreva o 5 com duas casas: 5,00.",
+"Vírgula embaixo de vírgula: 5,00 em cima e 1,25 embaixo.",
+"Subtraia como inteiros: 500 − 125 = 375. Volte a vírgula ao lugar: 3,75.",
+"Confira: 3,75 + 1,25 = 5,00."
+],
+"r": "3,75."
+},
+"tente": [
+{
+"p": "Quanto é 1,25 + 0,8?",
+"r": "1,25 + 0,80 = 2,05."
+},
+{
+"p": "Quanto é 10 − 3,7?",
+"r": "10,0 − 3,7 = 6,3."
+},
+{
+"p": "Quanto é 3,4 + 0,56?",
+"r": "3,40 + 0,56 = 3,96."
+}
+]
+},
+{
+"t": "Do total ou do restante? Ler antes de calcular",
+"txt": "Esta é a armadilha preferida da banca. A mesma fração dá resultados diferentes conforme a palavra que vem depois dela.\nDo total (da colheita, do tanque, do terreno): a fração é calculada sobre o valor inteiro do começo.\nDo restante (do que sobrou, do resto, do que ficou): primeiro tire o que já foi usado e só depois calcule a fração sobre o que sobrou.\nAntes de fazer qualquer conta, sublinhe no enunciado a palavra que vem depois da fração e escreva ao lado: total ou restante.\nO caminho de volta também cai: se a questão diz quanto sobrou e pergunta quanto havia no início, descubra que fração sobrou. Se sobraram 5/12 e isso é R$ 500,00, então 1/12 vale 500 ÷ 5 = R$ 100,00, e o todo (12/12) vale 12 × 100 = R$ 1.200,00.",
+"ex": {
+"p": "Um tanque de 60 litros estava cheio. De manhã usaram 1/3 da água. À tarde usaram 1/4 do que tinha sobrado. Quanto ficou?",
+"passos": [
+"Manhã, sobre o total: 1/3 de 60 = 60 ÷ 3 = 20 litros. Sobraram 60 − 20 = 40.",
+"Tarde, sobre o restante (do que tinha sobrado): 1/4 de 40 = 10 litros.",
+"Ficou: 40 − 10 = 30 litros.",
+"Compare: se fosse 1/4 do total, seriam 15 litros à tarde e ficariam 60 − 20 − 15 = 25 litros."
+],
+"r": "30 litros."
+},
+"tente": [
+{
+"p": "Um produtor colheu 120 sacas. Vendeu 2/5 da colheita e guardou 1/4 da colheita. Quantas sobraram?",
+"r": "Do total: vendeu 48 e guardou 30. Sobraram 120 − 78 = 42."
+},
+{
+"p": "Plantou milho em 1/4 do terreno e feijão em 2/3 do restante. Que fração ficou sem plantio?",
+"r": "Restante: 3/4. Feijão: 2/3 de 3/4 = 1/2. Sem plantio: 3/4 − 1/2 = 1/4."
+}
+]
+}
+],
+"exemplos": [
+{
+"p": "Quanto é 5/6 − 1/4?",
+"r": "Denominador 12: 10/12 − 3/12 = 7/12."
+},
+{
+"p": "Quanto é 2,5 + 0,75?",
+"r": "2,50 + 0,75 = 3,25."
+},
+{
+"p": "Gastou 1/5 do salário com aluguel e 1/2 do restante com comida. Que fração do salário sobrou?",
+"r": "Restante: 4/5. Comida: 1/2 de 4/5 = 2/5. Sobrou 4/5 − 2/5 = 2/5."
+}
+],
+"pegadinhas": [
+"1/2 + 1/4 não é 2/6: some só pedaços do mesmo tamanho (3/4).",
+"O resultado de uma soma de frações positivas é maior que cada parcela. Se ficou menor, a conta está errada.",
+"Do total e do restante dão respostas diferentes, e as duas aparecem nas alternativas.",
+"Em decimais, alinhe a vírgula, não o último algarismo: 1,25 + 0,8 = 2,05 (não 1,33).",
+"Inteiro também tem vírgula: 5 = 5,00."
+],
+"resumo": [
+"Somar ou subtrair frações: mesmo denominador e opere só os numeradores.",
+"Denominador comum: o primeiro número que aparece na tabuada dos dois (ou multiplique os denominadores).",
+"O que sobrou: o inteiro é 1 = denominador/denominador.",
+"Decimais: vírgula embaixo de vírgula, complete com zeros.",
+"Do total: sobre o valor do começo. Do restante: tire o usado e depois calcule.",
+"Volta ao total: valor que sobrou ÷ numerador da sobra × denominador."
+],
+"qs": [
+{
+"nv": 1,
+"p": "O resultado de 1/2 + 1/4 é",
+"o": [
+"2/6",
+"3/4",
+"1/3",
+"2/4",
+"1/8"
+],
+"c": 1,
+"e": "Corte a metade em dois quartos: 1/2 = 2/4. Agora os pedaços são do mesmo tamanho: 2/4 + 1/4 = 3/4. Somar em cima e embaixo (2/6) dá um número menor que 1/2, e você juntou mais um pedaço.",
+"b": 1
+},
+{
+"nv": 1,
+"p": "O resultado de 3/4 + 1/2 é",
+"o": [
+"4/6",
+"4/4",
+"5/4",
+"3/8",
+"1/4"
+],
+"c": 2,
+"e": "1/2 = 2/4. Então 3/4 + 2/4 = 5/4 (um inteiro e um quarto).",
+"b": 2
+},
+{
+"nv": 1,
+"p": "O resultado de 1,25 + 0,8 é",
+"o": [
+"1,33",
+"2,5",
+"1,105",
+"2,05",
+"20,5"
+],
+"c": 3,
+"e": "Alinhe as vírgulas: 1,25 + 0,80 = 2,05. 1,33 soma o 8 com o 5, alinhando o último algarismo em vez da vírgula.",
+"b": 4
 },
 {
 "nv": 2,
 "p": "Um produtor colheu 120 sacas de feijão. Vendeu 2/5 da colheita e guardou 1/4 para consumo. O restante foi doado. Quantas sacas foram doadas?",
 "o": [
-"42",
 "48",
 "30",
 "72",
-"50"
+"50",
+"42"
 ],
-"c": 0,
-"e": "Vendeu 48 (2/5 de 120) e guardou 30 (1/4 de 120). Doou 120 − 78 = 42.",
-"b": 12
+"c": 4,
+"e": "As duas frações são da colheita (do total). Vendeu 48 (2/5 de 120) e guardou 30 (1/4 de 120). Doou 120 − 78 = 42.",
+"b": 5
 },
 {
-"nv": 2,
+"nv": 3,
+"p": "Um tanque de 60 litros estava cheio. De manhã, usaram 1/3 da água. À tarde, usaram 1/4 do que tinha sobrado. Quantos litros ficaram no tanque?",
+"o": [
+"30",
+"25",
+"35",
+"40",
+"15"
+],
+"c": 0,
+"e": "Manhã: 1/3 de 60 = 20; sobraram 40. Tarde: 1/4 de 40 (o que sobrou) = 10. Ficaram 30. Se fosse 1/4 do total, ficariam 60 − 20 − 15 = 25.",
+"b": 5
+}
+]
+},
+{
+"id": "m01e",
+"disc": "mat",
+"nivel": "alta",
+"titulo": "Frações e decimais 5 · Multiplicar, dividir e por que os zeros mudam",
+"porque": "Dividir por decimal é onde mais se erra: 7,5 ÷ 0,25 vira 18,75 e 120 ÷ 40 vira 30. Os dois erros têm a mesma causa: não saber o que acontece quando os dois números da divisão mudam juntos. Esta aula mostra o porquê, para a regra deixar de ser decoreba.",
+"blocos": [
+{
+"t": "Multiplicar fração: o de vira vezes",
+"txt": "Na aula 1 você viu que de quer dizer vezes. Metade de três quartos é 1/2 × 3/4.\nA regra: multiplique em cima com em cima e embaixo com embaixo. 1/2 × 3/4 = 3/8. 2/3 × 3/5 = 6/15 = 2/5.\nPor que funciona: pense num quadrado. Pinte 3/4 dele na vertical (cortes em 4). Agora pegue metade dessa parte pintada na horizontal (cortes em 2). O quadrado ficou com 4 × 2 = 8 quadradinhos, e a parte pintada duas vezes tem 3 × 1 = 3. Resultado: 3/8.\nRegra de ouro: multiplicar por um número menor que 1 DIMINUI. Metade de alguma coisa é menor que a coisa. 1/2 × 3/4 = 3/8, menor que 3/4.\nAtalho: simplifique antes de multiplicar, cortando um número de cima com um de baixo. Em 2/3 × 3/5, o 3 de cima e o 3 de baixo se cancelam: fica 2/5.",
+"ex": {
+"p": "Quanto é 2/3 de 3/4?",
+"passos": [
+"Troque de por vezes: 2/3 × 3/4.",
+"Em cima: 2 × 3 = 6. Embaixo: 3 × 4 = 12. Fica 6/12.",
+"Simplifique: 6/12 = 1/2.",
+"Confira o tamanho: 2/3 de alguma coisa tem que ser menor que ela. 1/2 é menor que 3/4."
+],
+"r": "1/2."
+},
+"tente": [
+{
+"p": "Quanto é 1/2 × 1/2?",
+"r": "1/4: metade da metade."
+},
+{
+"p": "Quanto é 3/5 × 10?",
+"r": "30/5 = 6 (ou 10 ÷ 5 × 3 = 6)."
+}
+],
+"prever": {
+"p": "No laboratório de multiplicar, monte 1/2 × 3/4. Antes de tocar: a área pintada duas vezes vai ser maior ou menor que 3/4 do quadrado?",
+"r": "Menor: é só metade dos 3/4, ou seja, 3/8."
+},
+"visual": "fracop:mul"
+},
+{
+"t": "Dividir é perguntar: quantas vezes cabe?",
+"txt": "12 ÷ 3 pergunta: quantas vezes o 3 cabe no 12? Cabe 4 vezes. Essa pergunta funciona com qualquer número, inclusive frações e decimais.\n3 ÷ 1/4 pergunta: quantos quartos cabem em 3 inteiros? Em cada inteiro cabem 4 quartos; em 3 inteiros, 12. É a receita de 1/4 de xícara por porção com 3 xícaras: 12 porções.\nPor isso existe a regra do inverso: dividir por 1/4 é o mesmo que multiplicar por 4. Em geral, para dividir por uma fração, multiplique pela fração virada de cabeça para baixo. 3/4 ÷ 3/8 = 3/4 × 8/3 = 24/12 = 2.\nRegra de ouro: dividir por um número menor que 1 AUMENTA. Um pedaço pequeno cabe muitas vezes. 3 ÷ 0,5 = 6, porque meio cabe 2 vezes em cada inteiro.",
+"ex": {
+"p": "Quanto é 3/4 ÷ 3/8?",
+"passos": [
+"Pergunte: quantas vezes 3/8 cabe em 3/4?",
+"Ponha no mesmo tamanho de pedaço: 3/4 = 6/8.",
+"Quantas vezes 3 oitavos cabem em 6 oitavos? 2 vezes.",
+"Pela regra do inverso: 3/4 × 8/3 = 24/12 = 2. Mesmo resultado."
+],
+"r": "2."
+},
+"tente": [
+{
+"p": "Quanto é 2 ÷ 1/3?",
+"r": "Em cada inteiro cabem 3 terços; em 2 inteiros, 6."
+},
+{
+"p": "Uma receita usa 1/4 de xícara por porção. Com 3 xícaras, quantas porções?",
+"r": "3 ÷ 1/4 = 3 × 4 = 12 porções."
+}
+],
+"prever": {
+"p": "No laboratório de dividir, monte 1 ÷ 1/4. Antes de tocar: quantos pedaços de um quarto vão caber no inteiro?",
+"r": "4. Dividir por 1/4 é contar quantos quartos cabem."
+},
+"visual": "fracop:div"
+},
+{
+"t": "A regra de ouro da divisão: mexer nos dois juntos não muda nada",
+"txt": "12 ÷ 4 = 3. E 120 ÷ 40? Pense em caixas: 12 caixas para 4 pessoas dá 3 para cada. 120 caixas para 40 pessoas também dá 3 para cada. O número de caixas e o de pessoas ficaram 10 vezes maiores juntos, e a parte de cada um não mudou.\nRegra de ouro: multiplicar (ou dividir) os DOIS números de uma divisão pelo mesmo valor não muda o resultado. 12 ÷ 4 = 120 ÷ 40 = 1.200 ÷ 400 = 3. É a mesma ideia das frações equivalentes, porque fração é divisão: 12/4 = 120/40.\nCompare com as outras contas, que se comportam diferente: 1) na multiplicação, os zeros se somam: 12 × 4 = 48, mas 120 × 40 = 4.800; 2) se só o número de cima cresce, o resultado cresce: 120 ÷ 4 = 30; 3) se só o de baixo cresce, o resultado diminui: 12 ÷ 40 = 0,3.\nÉ essa regra que tira a vírgula da divisão: multiplique os dois por 10, 100 ou 1000 até o número de baixo ficar inteiro. 1,8 ÷ 0,3 = 18 ÷ 3 = 6. 7,5 ÷ 0,25 = 750 ÷ 25 = 30.\nTeste: confira multiplicando o resultado pelo número de baixo. 40 × 3 = 120 (certo); 40 × 30 = 1.200 (errado).",
+"ex": {
+"p": "Quantos pacotes de 0,25 kg saem de 7,5 kg de sementes?",
+"passos": [
+"A pergunta é quantas vezes 0,25 cabe em 7,5: a conta é 7,5 ÷ 0,25.",
+"Antes de calcular, o tamanho: 0,25 é menor que 1, então o resultado tem que ser maior que 7,5.",
+"O 0,25 tem duas casas. Multiplique os dois por 100: 7,5 × 100 = 750 e 0,25 × 100 = 25.",
+"750 ÷ 25 = 30. Pelo dinheiro: 4 moedas de 25 centavos fazem R$ 1,00; em R$ 7,50 cabem 7 × 4 + 2 = 30 moedas.",
+"Confira: 30 × 0,25 = 7,50."
+],
+"r": "30 pacotes."
+},
+"tente": [
+{
+"p": "Quanto é 1,8 ÷ 0,3?",
+"r": "× 10 nos dois: 18 ÷ 3 = 6. No dinheiro: 30 centavos cabem 6 vezes em R$ 1,80."
+},
+{
+"p": "Quanto é 0,9 ÷ 0,3?",
+"r": "× 10 nos dois: 9 ÷ 3 = 3."
+},
+{
+"p": "Quanto é 0,36 ÷ 0,12?",
+"r": "× 100 nos dois: 36 ÷ 12 = 3."
+},
+{
+"p": "Quanto é 360 ÷ 90?",
+"r": "Tire um zero dos dois: 36 ÷ 9 = 4."
+}
+]
+},
+{
+"t": "Multiplicar decimais e andar com a vírgula",
+"txt": "Multiplicar decimais tem duas etapas: 1) multiplique como se não houvesse vírgula; 2) conte quantas casas depois da vírgula os dois números têm juntos e coloque esse número de casas no resultado.\n2,5 × 1,2: 25 × 12 = 300. Os dois têm uma casa cada, duas no total: 3,00 = 3.\nMultiplicar por 10, 100, 1000 anda a vírgula 1, 2 ou 3 casas para a direita (o número cresce). Dividir por 10, 100, 1000 anda para a esquerda (o número diminui). Quando faltar algarismo, complete com zero: 3,2 × 100 = 320; 3,2 ÷ 100 = 0,032.\nDica: estime antes. 2,5 × 1,2 é um pouco mais que 2,5 × 1 = 2,5. Uma resposta como 30 ou 0,3 está fora de tamanho.",
+"ex": {
+"p": "Quanto é 0,3 × 0,2?",
+"passos": [
+"Sem vírgula: 3 × 2 = 6.",
+"Casas: 0,3 tem uma e 0,2 tem uma. Total: duas casas.",
+"O 6 precisa de duas casas depois da vírgula: 0,06.",
+"Confira o tamanho: multiplicar por 0,2 (menor que 1) diminui. 0,06 é menor que 0,3."
+],
+"r": "0,06."
+},
+"tente": [
+{
+"p": "Quanto é 1,5 × 4?",
+"r": "15 × 4 = 60, uma casa: 6,0 = 6."
+},
+{
+"p": "Quanto é 2,4 × 0,5?",
+"r": "24 × 5 = 120, duas casas: 1,20 = 1,2."
+},
+{
+"p": "Quanto é 0,45 × 100?",
+"r": "Vírgula duas casas para a direita: 45."
+}
+],
+"prever": {
+"p": "No laboratório, escreva 3,25 e escolha × 100. Antes de mexer: para que lado a vírgula anda, e quantas casas?",
+"r": "Duas casas para a direita: 325. Multiplicar por 100 deixa o número 100 vezes maior."
+},
+"visual": "decimal:mov"
+},
+{
+"t": "Confira o tamanho antes de marcar",
+"txt": "Quase todo erro de fração e decimal dá uma resposta com tamanho impossível. Antes de marcar a alternativa, faça três perguntas rápidas: 1) Multipliquei por um número menor que 1? Então o resultado tem que ser MENOR; 2) Dividi por um número menor que 1? Então o resultado tem que ser MAIOR; 3) Se eu trocar os números por valores redondos, o resultado fica perto do meu?\nNo problema dos pacotes, 7,5 ÷ 0,25 = 18,75 falha na pergunta 3: 18,75 pacotes de 0,25 kg pesariam só 4,7 kg. E 120 ÷ 40 = 30 falha no teste: 30 × 40 = 1.200.\nO laboratório abaixo é um treino relâmpago com números novos a cada rodada. Faça depois de estudar as partes 1 a 4.",
+"visual": "sentido"
+}
+],
+"exemplos": [
+{
+"p": "Quanto é 4,5 ÷ 0,5?",
+"r": "× 10 nos dois: 45 ÷ 5 = 9. Maior que 4,5, como deve ser."
+},
+{
+"p": "Quanto é 3/5 ÷ 3?",
+"r": "3/5 × 1/3 = 3/15 = 1/5. Dividir por 3 (maior que 1) diminui."
+},
+{
+"p": "Uma corda de 4,5 m será cortada em pedaços de 0,75 m. Quantos pedaços?",
+"r": "× 100 nos dois: 450 ÷ 75 = 6."
+}
+],
+"pegadinhas": [
+"120 ÷ 40 é 3, não 30: tirar o mesmo zero dos dois não muda a divisão.",
+"Dividir por número menor que 1 aumenta: 7,5 ÷ 0,25 = 30, e não 18,75.",
+"Na multiplicação de decimais, conte as casas dos DOIS números juntos: 0,3 × 0,2 = 0,06.",
+"Multiplicar por fração menor que 1 diminui: metade de 3/4 é 3/8, menor que 3/4.",
+"A alternativa errada da banca costuma ser a outra operação: 0,36 × 0,12 = 0,0432 aparece numa questão de divisão."
+],
+"resumo": [
+"Multiplicar frações: em cima × em cima, embaixo × embaixo; simplifique antes.",
+"Dividir é quantas vezes cabe; por fração, multiplique pelo inverso.",
+"Mexer nos dois números da divisão pelo mesmo valor não muda o resultado.",
+"Tirar a vírgula da divisão: multiplique os dois por 10, 100 ou 1000.",
+"Multiplicar decimais: conta sem vírgula e some as casas dos dois.",
+"× por menor que 1 diminui; ÷ por menor que 1 aumenta. Confira o tamanho."
+],
+"qs": [
+{
+"nv": 1,
 "p": "O produto 2,5 × 1,2 é igual a",
 "o": [
 "2,7",
 "0,3",
 "3,7",
-"30",
-"3"
+"3",
+"30"
 ],
-"c": 4,
-"e": "25 × 12 = 300, com duas casas decimais: 3,00 = 3.",
-"b": 10
+"c": 3,
+"e": "25 × 12 = 300, com duas casas decimais (uma de cada número): 3,00 = 3. Estimativa: um pouco mais que 2,5.",
+"b": 4
 },
 {
-"nv": 3,
-"p": "Em uma região, 200 litros de água custam R$ 6,00. Em outra região, a água custa 2/3 desse valor. Quanto custam 100 litros de água nessa outra região?",
+"nv": 2,
+"p": "O resultado de 3/4 ÷ 3/8 é",
 "o": [
-"R$ 1,00",
-"R$ 2,00",
-"R$ 3,00",
-"R$ 4,00",
-"R$ 1,50"
+"9/32",
+"1/2",
+"3/2",
+"6/32",
+"2"
+],
+"c": 4,
+"e": "Quantas vezes 3/8 cabe em 3/4 = 6/8? Duas. Pela regra: 3/4 × 8/3 = 24/12 = 2. 9/32 seria a multiplicação.",
+"b": 2
+},
+{
+"nv": 2,
+"p": "Dividindo 7,5 kg de sementes em pacotes de 0,25 kg, quantos pacotes se obtêm?",
+"o": [
+"30",
+"3",
+"300",
+"18,75",
+"1,875"
+],
+"c": 0,
+"e": "7,5 ÷ 0,25: multiplique os dois por 100 para tirar a vírgula: 750 ÷ 25 = 30 pacotes. Confira: 30 × 0,25 = 7,5.",
+"b": 3
+},
+{
+"nv": 2,
+"p": "O resultado de 0,36 ÷ 0,12 é",
+"o": [
+"0,3",
+"3",
+"0,03",
+"30",
+"0,0432"
 ],
 "c": 1,
-"e": "2/3 de R$ 6,00 = R$ 4,00 por 200 L. Então 100 L custam R$ 2,00.",
-"b": 1
+"e": "Multiplique os dois por 100 para o divisor ficar inteiro: 36 ÷ 12 = 3. (0,0432 seria a multiplicação.)",
+"b": 3
+},
+{
+"nv": 1,
+"p": "Uma receita usa 1/4 de xícara de açúcar por porção. Com 3 xícaras, quantas porções dá para fazer?",
+"o": [
+"3/4",
+"4",
+"12",
+"7",
+"1/12"
+],
+"c": 2,
+"e": "Quantas vezes 1/4 cabe em 3? Em cada xícara cabem 4 quartos; em 3 xícaras, 3 × 4 = 12. É 3 ÷ 1/4 = 3 × 4 = 12.",
+"b": 2
 }
 ]
 },
