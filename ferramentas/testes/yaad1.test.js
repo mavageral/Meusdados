@@ -559,6 +559,83 @@ const CENARIOS = {
     const n = await p.evaluate(() => [["30", "30 embalagens"], ["3/4", "0,75"], ["0,4", "2/5"], ["R$ 0,40", "R$ 0,40"], ["7/5", "3/4"], ["1,4", "7/5"]].map(([w, o]) => tcIgual(w, o)).join(","));
     ok(n === "true,true,true,true,false,true", "leitura da resposta escrita (fração, vírgula, R$, unidade) errada: " + n);
   },
+  "Entrevista diagnóstica no app: uma por vez, sem mostrar acerto, pergunta extra quando erra, hipóteses com evidência e ponte para a recuperação": async (p) => {
+    await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); });
+    const R = await p.evaluate(() => { closeSheet(); M.diag = {}; M.recup = {}; const o = {};
+      o.card = render ? (render(), !!document.querySelector('[data-act="diag"]')) : null;
+      openDiag(); o.abre = document.querySelector("#shb").textContent; FLOW.next(); o.n = FLOW.fila.length;
+      const resp = (w, c) => { document.querySelector("#ed-w").value = w; document.querySelector("#ed-pz").value = "pensei em moedas"; document.querySelector(`[data-pick="edc"] button[data-v="${c}"]`).click(); FLOW.next(); };
+      document.querySelector("#ed-w").value = "5"; FLOW.next(); o.semCert = (document.querySelector("#shb .ponte") || {}).textContent || "";
+      let guard = 0; o.viuCerto = false;
+      while (FLOW.fase === "q" && guard++ < 30) { const q = FLOW.fila[FLOW.i]; if (/Certo|Errado/.test(document.querySelector("#shb").textContent)) o.viuCerto = true;
+        if (q.estudo) { document.querySelector('[data-pick="eds"] button[data-v="Vejo vídeos e leio"]').click(); FLOW.next(); break; }
+        if (q.id === "zeros" && !q.extra) resp(rcN(q.r * 10), 5);
+        else if (q.id === "soma" && !q.extra) { const m = q.q.match(/(\d+)\/(\d+) \+ (\d+)\/(\d+)/).slice(1).map(Number); resp(`${m[0] + m[2]}/${m[1] + m[3]}`, 4); }
+        else if (q.id === "decfr" && !q.extra) document.querySelector('[data-ed="nsei"]').click();
+        else resp(q.rt || rcN(q.r), 3); }
+      o.extras = FLOW.it.filter(x => x.extra).map(x => x.id).join(","); o.fase = FLOW.fase; o.txt = document.querySelector("#shb").textContent;
+      const E = edSt().ents[0]; o.salvo = E && E.it.length; o.z = E.it.find(x => x.id === "zeros" && !x.extra).zeros; o.pensou = E.it[0].pensou;
+      o.rel = edRelatorio(E); o.Hs = o.rel.H.map(h => h.k + ":" + h.est).join(",");
+      FLOW.next(); o.recup = FLOW && FLOW.kind; o.recK = FLOW && FLOW.k; closeSheet();
+      openDiag(); o.abre2 = document.querySelector("#shb").textContent; closeSheet();
+      return o; });
+    ok(R.card && /como você pensa/.test(R.abre) && R.n === 13 && /certeza/.test(R.semCert), "entrevista: cartão no Hoje, abertura, 12 perguntas + estudo ou pedido de certeza: " + JSON.stringify([R.card, R.n, R.semCert]));
+    ok(!R.viuCerto && R.fase === "fim" && R.extras === "zeros,soma,decfr" && R.salvo === 16 && R.z === true && R.pensou === "pensei em moedas", "entrevista: mostrou acerto antes do fim, não fez a pergunta extra depois do erro, ou não guardou: " + JSON.stringify([R.viuCerto, R.fase, R.extras, R.salvo, R.z]));
+    ok(/9 de 12 sem ajuda/.test(R.txt) && /C:sustentada/.test(R.Hs) && /Z:sustentada/.test(R.Hs) && /H:enfraquecida/.test(R.Hs) && /E:enfraquecida/.test(R.Hs) && /só ver e ler/.test(R.txt) && /não um rótulo/.test(R.txt), "relatório da entrevista: placar, hipóteses ou aviso do jeito de estudar: " + JSON.stringify([R.Hs, R.txt.slice(0, 120)]));
+    ok(R.rel.ord[0] === "div" && R.recup === "recup" && R.recK === "div" && /9 de 12/.test(R.abre2), "a entrevista não levou para a etapa certa da recuperação ou não comparou com a anterior: " + JSON.stringify([R.rel.ord, R.recup, R.recK]));
+  },
+  "Recuperação imediata: o erro de Matemática abre a etapa certa com a questão ao lado, explica de outro jeito, dá nova tentativa e guarda o que funcionou": async (p) => {
+    await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); });
+    const R = await p.evaluate(() => { const o = {}; try { closeSheet(); M.recup = {};
+      const mk = (id, pp, mi, ce) => ({ id, mat: "Matemática", p: pp, minha: mi, certa: ce });
+      o.k = [mk("x1", "Distribuir 7,5 kg em embalagens de 0,25 kg. Quantas embalagens?", "18,75", "30"), mk("x2", "Quanto é 1/2 + 1/4?", "1/3", "3/4"), mk("x3", "Escreva 0,75 como fração.", "7/5", "3/4"), mk("x4", "Ordene 0,5; 2/5; 3/4.", "a", "b"), { id: "x5", mat: "Conhecimentos Técnicos", p: "O que é 1/2 do setor?", minha: "a", certa: "b" }].map(rcEtapaDeErro).join(",");
+      const e = mk("etr-m01-3", "Distribuir 7,5 kg em embalagens de 0,25 kg. Quantas embalagens?", "18,75", "30"); M.erros = (M.erros || []).filter(x => x.id !== e.id); M.erros.push({ ...e, ok: false });
+      const d = document.createElement("div"); d.innerHTML = dgBoxHTML(M.erros[M.erros.length - 1]); document.body.append(d); dgLigar(d); o.btn = !!d.querySelector("[data-rcx=div]"); d.querySelector("[data-rcx]").click(); d.remove();
+      o.kind = FLOW && FLOW.kind; o.fase = FLOW.fase; o.orig = (document.querySelector("#shb .rc-orig") || {}).textContent || ""; FLOW.next();
+      const q = FLOW.Q[0]; document.querySelector('[data-pick="rcc"] button[data-v="5"]').click(); document.querySelector("#rc-w").value = rcN(q.r * 10); FLOW.next();
+      o.temAlt = !!document.querySelector('#shb [data-rc="alt"]'); document.querySelector('#shb [data-rc="alt"]').click(); o.alt = (document.querySelector("#shb .rc-alt") || {}).textContent || "";
+      document.querySelector('#shb [data-rc="outra"]').click(); o.n = FLOW.Q.length; o.retry = FLOW.Q[FLOW.i].retry; o.tag = document.querySelector("#shb .tag").textContent;
+      const q2 = FLOW.Q[FLOW.i]; document.querySelector('[data-pick="rcc"] button[data-v="4"]').click(); document.querySelector("#rc-w").value = rcN(q2.r); FLOW.next();
+      o.h = rcSt().h.div.map(x => [x.ok, x.x || "", x.o || "", x.rt || 0].join("|")).join(";"); o.alt2 = rcEstado("div").alt; closeSheet();
+      openRecup(""); const sb = document.querySelector("#shb"); o.vaza = sb.scrollWidth - sb.clientWidth; closeSheet();
+      } catch (er) { o.err = er.message + " @" + o.passo; }
+      return o; });
+    ok(!R.err, "a recuperação imediata quebrou: " + R.err);
+    ok(R.vaza <= 0, "o painel da Recuperação vaza para o lado: " + R.vaza + "px");
+    ok(R.k === "div,soma,dec,num,", "a etapa escolhida para cada erro está errada (divisão, soma, decimal, fração, técnico fora): " + R.k);
+    ok(R.btn && R.kind === "recup" && R.fase === "ideia" && /7,5 kg/.test(R.orig) && /18,75/.test(R.orig) && /30/.test(R.orig), "o botão do erro não abriu a etapa com a questão de origem: " + JSON.stringify([R.btn, R.kind, R.fase, R.orig.slice(0, 80)]));
+    ok(R.temAlt && /moedas de 30 centavos/.test(R.alt) && R.n === 4 && R.retry && /Nova tentativa/.test(R.tag), "depois do erro faltou explicar de outro jeito ou a nova tentativa: " + JSON.stringify([R.temAlt, R.alt.slice(0, 40), R.n, R.tag]));
+    ok(/^false\|\|etr-m01-3\|0;true\|din\|etr-m01-3\|1$/.test(R.h) && /dinheiro/i.test(R.alt2), "o histórico não guardou a explicação que funcionou, a questão de origem ou a nova tentativa: " + JSON.stringify([R.h, R.alt2]));
+  },
+  "Recuperação da base: 4 etapas com resposta digitada, certeza, nível da evidência, revisão em 3 e 7 dias e cartão no Hoje": async (p) => {
+    await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); });
+    const R = await p.evaluate(() => { closeSheet(); M.recup = {}; const o = {}; const p2 = n => String(n).padStart(2, "0"), iso = d => `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`, hoje = () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); };
+      const ruins = []; RC_ET.forEach(e => ["guiada", "indep", "transf"].forEach(t => { for (let n = 0; n < 60; n++) { const g = e.gen(t); if (!g.q || !isFinite(g.r) || g.r <= 0 || (g.erros || []).some(([v]) => Math.abs(v - g.r) < 1e-9)) ruins.push(e.k + t + g.q); } })); o.ruins = ruins.slice(0, 3);
+      o.cartao = rcCartao(); openRecup(); o.painel = document.querySelector("#shb").textContent; o.itens = document.querySelectorAll("#shb .rc-it").length;
+      document.querySelector('#shb [data-rc="ir"][data-k="soma"]').click(); o.ideia = document.querySelector("#shb .rc-ideia").textContent; o.lab = !!document.querySelector('#shb .vx[data-vx="fracop"]'); FLOW.next();
+      const q0 = FLOW.Q[0]; document.querySelector('#shb [data-rc="dica"]').click(); o.dica = document.querySelector("#shb .tc-nota").textContent;
+      document.querySelector("#rc-w").value = "1/2"; FLOW.next(); o.semCert = (document.querySelector("#shb .ponte") || {}).textContent || "";
+      document.querySelector('[data-pick="rcc"] button[data-v="4"]').click(); document.querySelector("#rc-w").value = rcFr(q0.r * q0.den, q0.den).split("/")[0] === String(q0.r * q0.den) ? `${q0.r * q0.den}/${q0.den}` : `${q0.r * q0.den}/${q0.den}`; FLOW.next();
+      o.g = [q0.ok, rcSt().h.soma[0].dica, rcSt().h.soma[0].c];
+      FLOW.next(); const q1 = FLOW.Q[1], [a, b, c, d] = q1.q.match(/(\d+)\/(\d+) \+ (\d+)\/(\d+)/).slice(1).map(Number);
+      document.querySelector('[data-pick="rcc"] button[data-v="5"]').click(); document.querySelector("#rc-w").value = `${a + c}/${b + d}`; document.querySelector("#rc-p").checked = true; FLOW.next();
+      o.erroG = document.querySelector("#shb").textContent; o.h1 = rcSt().h.soma[1];
+      FLOW.next(); document.querySelector('[data-pick="rcc"] button[data-v="3"]').click(); document.querySelector("#rc-w").value = rcN(FLOW.Q[2].r); FLOW.next(); o.semBarra = (document.querySelector("#shb .ponte") || {}).textContent || "";
+      closeSheet();
+      const hj = iso(hoje()), di = k => { const x = hoje(); x.setDate(x.getDate() + k); return iso(x); }; M.recup = { h: { div: [{ d: di(-8), t: "indep", ok: true, dica: false, c: 4 }, { d: di(-8), t: "transf", ok: true, dica: false, c: 4 }, { d: di(-5), t: "rev", ok: true, dica: false, c: 4 }, { d: hj, t: "rev", ok: true, dica: false, c: 5 }],
+        num: [{ d: di(-3), t: "indep", ok: true, dica: false, c: 3 }, { d: di(-3), t: "transf", ok: true, dica: false, c: 3 }], dec: [{ d: hj, t: "guiada", ok: true, dica: true, c: 2 }], soma: [] } };
+      o.est = RC_ET.map(e => rcEstado(e.k).est).join(","); o.prox = rcProxima(); o.cart2 = rcCartao(); o.due = rcEstado("num").due; o.hj = hj;
+      openRecup(); o.btn = document.querySelector('#shb .btn.primary[data-rc="ir"]').textContent; document.querySelector('#shb .btn.primary[data-rc="ir"]').click(); o.revQ = FLOW.Q.map(q => q.t2).join(","); o.revFase = FLOW.fase; closeSheet();
+      return o; });
+    ok(R.ruins.length === 0, "recuperação: questão gerada sem resposta válida ou com erro comum igual à resposta: " + JSON.stringify(R.ruins));
+    ok(R.cartao && /Fração é um número|Dividir é perguntar/.test(R.cartao.s) && R.itens === 4 && /entrevista diagnóstica/.test(R.painel) && /3 e 7 dias/.test(R.painel), "painel ou cartão da recuperação: " + JSON.stringify([R.cartao, R.itens]));
+    ok(/Nunca some em cima e embaixo/.test(R.ideia) && R.lab && /Dica:/.test(R.dica) && /certeza/.test(R.semCert), "etapa soma: explicação, laboratório, dica ou pedido de certeza: " + JSON.stringify([R.ideia.slice(0, 60), R.lab, R.semCert]));
+    ok(R.g[0] === true && R.g[1] === true && R.g[2] === 4, "a guiada com dica não ficou registrada como acerto com dica e certeza 4: " + JSON.stringify(R.g));
+    ok(/somar em cima e embaixo/.test(R.erroG) && /Sua certeza estava alta/.test(R.erroG) && R.h1.ok === false && R.h1.p === true && R.h1.t === "indep", "erro de somar em cima e embaixo: não explicou, não marcou certeza alta ou não guardou papel/nível: " + JSON.stringify(R.h1));
+    ok(/fração, usando a barra/.test(R.semBarra), "na soma, resposta sem barra devia pedir fração: " + R.semBarra);
+    ok(R.est === "comprovada,sozinho,construcao,nova" && R.prox.k === "num" && R.prox.modo === "rev" && R.cart2.urg && R.due === R.hj, "estados da recuperação ou revisão de 3 dias: " + JSON.stringify([R.est, R.prox, R.due]));
+    ok(/revisão de hoje/i.test(R.btn) && R.revQ === "rev,rev" && R.revFase === "q", "a revisão não abriu direto nas questões sem dica: " + JSON.stringify([R.btn, R.revQ, R.revFase]));
+  },
   "Fração é um número: bloco novo na aula m01 com reta de 0 a 2 e a diferença entre o número e o “de”": async (p) => {
     const R = await p.evaluate(() => { closeSheet(); openLicao("m01"); vxMontar(document.querySelector("#shb")); const r = document.querySelector('#shb .vx[data-vx="fracnum"]'), L = licao("m01");
       const o = { tem: !!r, bloco: L.blocos[2].t, out: r.querySelector(".vx-saida").textContent, aria: r.querySelector("svg").getAttribute("aria-label") };
@@ -958,7 +1035,9 @@ const CENARIOS = {
 
 (async () => {
   const b = await chromium.launch();
+  const FILTRO = process.env.YAAD1_SO ? new RegExp(process.env.YAAD1_SO, "i") : null;
   for (const [nome, fn] of Object.entries(CENARIOS)) {
+    if (FILTRO && !FILTRO.test(nome)) continue;
     for (const w of LARGURAS) {
       const antes = falhas; const { p, ctx, erros } = await abrir(b, w);
       try { await fn(p); } catch (e) { falhas++; console.log("  ✗ exceção: " + e.message.split("\n")[0]); }
