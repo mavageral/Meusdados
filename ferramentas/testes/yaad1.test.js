@@ -407,7 +407,7 @@ const CENARIOS = {
       const out = { lista4: a.querySelectorAll(".tr-lista li").length, dica: !!a.querySelector("p.aviso"), resto: /Se qualquer uma falhar/.test([...a.querySelectorAll("p")].map(x => x.textContent).join(" ")),
         passos: b.querySelectorAll(".tr-lista li").length, conta: !!b.querySelector(".conta"), pg: !!c.querySelector(".pg"), naoTermo: !/O Brasil divide-se em:/.test([...c.querySelectorAll(".termo")].map(x => x.textContent).join("|")),
         fig: !!c.querySelector(".vis-esc"), tab: d.querySelectorAll(".tr-tab tbody tr").length, escala: !!e.querySelector(".tr-fig svg"), coord: !!f.querySelector(".tr-fig[aria-label]") }; closeSheet(); return out; });
-    ok(r.lista4 === 4 && r.dica && r.resto && r.passos === 4 && r.conta && r.pg && r.naoTermo && r.fig && r.tab === 4 && r.escala && r.coord, "leitor didático incompleto: " + JSON.stringify(r));
+    ok(r.lista4 === 4 && r.dica && r.resto && r.passos === 5 && r.conta && r.pg && r.naoTermo && r.fig && r.tab === 4 && r.escala && r.coord, "leitor didático incompleto: " + JSON.stringify(r));
     const g = await p.evaluate(() => { const termos = [], over = [], inv = []; let t06 = null;
       ["tec", "mat", "por"].forEach(d => (trilha()[d] || []).forEach(L => { closeSheet(); openLicao(L.id); const sb = document.querySelector("#shb");
         if (sb.scrollWidth > sb.clientWidth + 1) over.push(L.id); sb.querySelectorAll(".termo").forEach(t => termos.push(t.textContent));
@@ -629,6 +629,24 @@ const CENARIOS = {
     ok(R.seq === "tr-ex>tr-tente>tr-prever>vx" && R.passos >= 3 && R.det === 2 && R.fechado, "ordem do bloco: teoria, exemplo resolvido, tente no papel, preveja e só então o laboratório: " + JSON.stringify([R.seq, R.passos, R.det]));
     ok(R.fabNoRodape && R.semSobrepor && R.vaza <= 0 && R.nw, "o botão Dúvida? cobre o texto, encosta no Próximo, a aula vaza para o lado ou as contas curtas quebram linha: " + JSON.stringify(R));
     ok(R.velho === "m01e", "erro antigo da m01 (7,5 ÷ 0,25) não encontrou a aula nova de dividir: " + R.velho);
+  },
+  "Matemática inteira no formato novo: m02 a m11 com exemplo resolvido, tente no papel e preveja; questões antigas no mesmo lugar e prática sem os números da prova": async (p) => {
+    await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); });
+    const R = await p.evaluate(() => {
+      const o = { falta: [], fora: [], igual: [] }, num = t => [...new Set(t.match(/\d+\/\d+|\d+(?:[.,]\d+)*/g) || [])].sort().join("|");
+      trilha().mat.forEach(L => { const qs = L.qs, n = L.blocos.length;
+        if (L.blocos.filter(b => b.ex).length < 3 || L.blocos.filter(b => b.tente).length < 3 || !L.blocos.filter(b => b.visual && b.visual !== "sentido").every(b => b.prever)) o.falta.push(L.id);
+        if (!qs.every(q => q.b >= 1 && q.b <= n)) o.fora.push(L.id);
+        const prova = new Set(qs.map(q => num(q.p)).filter(k => k.includes("|")));
+        L.blocos.forEach(b => [b.ex, ...(b.tente || [])].filter(Boolean).forEach(t => { if (prova.has(num(t.p))) o.igual.push(L.id + ": " + t.p); })); });
+      o.tam = ["m04", "m05", "m06", "m07", "m08", "m09", "m10", "m11"].map(id => licao(id).qs.length).join(",");
+      o.velhas = [/7 h 45 min/.test(licao("m08").qs[12].p), /70 m²/.test(licao("m09").qs[11].p), /tablet/.test(licao("m05").qs[4].p), /6,5 cm/.test(licao("m11").qs[1].p)].join(",");
+      closeSheet(); openLicao("m09"); const sb = document.querySelector("#shb");
+      o.tab = sb.querySelectorAll(".tr-tab").length; o.ex = sb.querySelectorAll(".tr-ex").length; o.vaza = sb.scrollWidth - sb.clientWidth; closeSheet(); return o; });
+    ok(!R.falta.length && !R.fora.length, "aula de Matemática sem o ciclo exemplo, tente e preveja, ou questão sem bloco: " + JSON.stringify(R));
+    ok(!R.igual.length, "exemplo ou tente com os mesmos números de uma questão da prova (mede memória, não aprendizado): " + R.igual.join(" / "));
+    ok(R.tam === "15,15,20,15,20,20,15,20" && R.velhas === "true,true,true,true", "questões novas não entraram ou as antigas mudaram de lugar (o histórico usa o índice): " + JSON.stringify([R.tam, R.velhas]));
+    ok(R.tab === 2 && R.ex >= 5 && R.vaza <= 0, "aula de geometria sem tabelas de fórmulas, sem exemplos ou vazando para o lado: " + JSON.stringify(R));
   },
   "Rumo à meta: a meta escolhida (até 60) vira pontos por matéria, começa pela matéria mais barata e marca quanto mirar em cada simulado": async (p) => {
     await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); });
@@ -970,7 +988,7 @@ const CENARIOS = {
   "IBGE: simulado completo, chance estatística, plano e regra de não contar duas vezes": async (p) => {
     const a = await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); openSimulado(); const S = M.simulado.atual, B = Object.fromEntries(bancoIBGE().map(b => [b.key, b]));
       const mats = S.qs.map(q => B[q.key].mat); return { n: S.qs.length, tec: mats.filter(m => m === "Conhecimentos Técnicos").length, mat: mats.filter(m => m === "Matemática").length, por: mats.filter(m => m === "Língua Portuguesa").length, banco: bancoIBGE().length }; });
-    ok(a.n === 60 && a.tec === 30 && a.mat === 15 && a.por === 15 && a.banco === 604, "simulado fora do formato do edital: " + JSON.stringify(a));
+    ok(a.n === 60 && a.tec === 30 && a.mat === 15 && a.por === 15 && a.banco === 639, "simulado fora do formato do edital: " + JSON.stringify(a));
     const b = await p.evaluate(() => { const S = M.simulado.atual, B = Object.fromEntries(bancoIBGE().map(b => [b.key, b]));
       S.qs.forEach((q, i) => S.resp[q.key] = i % 3 === 0 ? (B[q.key].c + 1) % 5 : B[q.key].c); FLOW.next();
       const h = M.simulado.hist.slice(-1)[0]; return { pts: h.pts, atual: M.simulado.atual, erros: M.erros.filter(e => e.id.startsWith("esim-")).length, marco: marcosDe(frenteIBGE()).find(m => /Simulado completo 1/.test(m.r)).ok, txt: document.querySelector("#shb").textContent }; });
