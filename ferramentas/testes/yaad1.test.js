@@ -607,6 +607,27 @@ const CENARIOS = {
     ok(R.temAlt && /moedas de 30 centavos/.test(R.alt) && R.n === 4 && R.retry && /Nova tentativa/.test(R.tag), "depois do erro faltou explicar de outro jeito ou a nova tentativa: " + JSON.stringify([R.temAlt, R.alt.slice(0, 40), R.n, R.tag]));
     ok(/^false\|\|etr-m01-3\|0;true\|din\|etr-m01-3\|1$/.test(R.h) && /dinheiro/i.test(R.alt2), "o histórico não guardou a explicação que funcionou, a questão de origem ou a nova tentativa: " + JSON.stringify([R.h, R.alt2]));
   },
+  "Rumo à meta: a meta escolhida (até 60) vira pontos por matéria, começa pela matéria mais barata e marca quanto mirar em cada simulado": async (p) => {
+    await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); });
+    const R = await p.evaluate(() => { const o = {}; try { closeSheet(); M.recup = {};
+      window.aptidao = () => ({ apt: 66, pts: 40, por: { tec: { media: .92, pts: 27.6 }, mat: { media: .4, pts: 6 }, por: { media: .4, pts: 6 } }, fracas: [], naoVistas: 0 });
+      M.metaIBGE = 50; const r = rumoIBGE(); o.r50 = [r.hoje, r.ord.map(x => x.d + ":" + x.cur + ">" + x.alvo).join(","), r.marcos.length, r.marcos[r.marcos.length - 1].pts].join("|");
+      M.metaIBGE = 60; o.r60 = rumoIBGE().ord.map(x => x.d + ">" + x.alvo).sort().join(",");
+      M.metaIBGE = 45; const d = document.createElement("div"); d.innerHTML = rumoHTML(); document.body.append(d);
+      o.txt = d.textContent; o.btn = (d.querySelector("[data-rumo]") || {}).dataset; o.btn = o.btn ? o.btn.rumo + ":" + o.btn.k : "";
+      d.querySelector('[data-meta="55"]').click(); o.meta = M.metaIBGE; o.press = (document.querySelector('.rumo [data-meta="55"]') || {}).getAttribute?.("aria-pressed");
+      document.querySelector(".rumo [data-rumo]").click(); o.kind = FLOW && FLOW.kind; closeSheet(); o.missao = GOALS.find(g => g.id === "ibge-prova").n; document.querySelectorAll(".rumo").forEach(x => x.closest("div") && x.closest("div").remove());
+      openTrilha(); const sb = document.querySelector("#shb"); o.curso = !!sb.querySelector(".rumo"); o.vaza = sb.scrollWidth - sb.clientWidth; closeSheet();
+      } catch (er) { o.err = er.message; } return o; });
+    ok(!R.err, "o painel Rumo à meta quebrou: " + R.err);
+    ok(R.r50 === "40|mat:6>11,por:6>11,tec:28>28|3|50", "a meta de 50 não foi repartida pela matéria mais barata: " + R.r50);
+    ok(R.r60 === "mat>15,por>15,tec>30", "a meta de 60 (gabaritar) não chegou ao máximo de cada matéria: " + R.r60);
+    ok(/Rumo aos 45 pontos/.test(R.txt) && /Faltam 5 pontos para chegar aos 45/.test(R.txt) && /Mais 3 questões certas/.test(R.txt) && /Estudar agora/.test(R.txt) && /60 · gabaritar/.test(R.txt) && /Quanto mirar nos simulados/.test(R.txt), "o texto do painel está incompleto: " + R.txt.slice(0, 200));
+    ok(R.btn === "rc:div", "a ação principal deveria abrir a Recuperação da base de Matemática: " + R.btn);
+    ok(R.meta === 55 && R.press === "true" && R.kind === "recup", "trocar a meta ou abrir a ação falhou: " + JSON.stringify([R.meta, R.press, R.kind]));
+    ok(/meta de 55 de 60/.test(R.missao), "o título da missão não acompanha a meta: " + R.missao);
+    ok(R.curso && R.vaza <= 0, "o painel não aparece no Curso da prova ou vaza para o lado: " + JSON.stringify([R.curso, R.vaza]));
+  },
   "Recuperação da base: 4 etapas com resposta digitada, certeza, nível da evidência, revisão em 3 e 7 dias e cartão no Hoje": async (p) => {
     await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); });
     const R = await p.evaluate(() => { closeSheet(); M.recup = {}; const o = {}; const p2 = n => String(n).padStart(2, "0"), iso = d => `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`, hoje = () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); };
@@ -931,7 +952,7 @@ const CENARIOS = {
       S.qs.forEach((q, i) => S.resp[q.key] = i % 3 === 0 ? (B[q.key].c + 1) % 5 : B[q.key].c); FLOW.next();
       const h = M.simulado.hist.slice(-1)[0]; return { pts: h.pts, atual: M.simulado.atual, erros: M.erros.filter(e => e.id.startsWith("esim-")).length, marco: marcosDe(frenteIBGE()).find(m => /Simulado completo 1/.test(m.r)).ok, txt: document.querySelector("#shb").textContent }; });
     ok(b.pts === 40 && b.atual === null && b.erros === 20 && b.marco && /40 de 60/.test(b.txt) && /Passaria do corte/.test(b.txt), "simulado corrigido errado: " + JSON.stringify({ ...b, txt: b.txt.slice(0, 80) }));
-    const c = await p.evaluate(() => { closeSheet(); const ch = chanceIBGE(); return { corte: ch.corte, meta: ch.meta, vaga: ch.vaga, esp: ch.esp, html: chanceHTML() }; });
+    const c = await p.evaluate(() => { closeSheet(); M.metaIBGE = 45; const ch = chanceIBGE(); return { corte: ch.corte, meta: ch.meta, vaga: ch.vaga, esp: ch.esp, html: chanceHTML() }; });
     ok(c.corte > 0.9 && c.meta > 0.05 && c.vaga > 0.3 && c.esp >= 36 && c.esp <= 44 && /Chance de passar/.test(c.html) && /de pegar a vaga/.test(c.html), "chance estatística fora do esperado: " + JSON.stringify({ corte: c.corte, meta: c.meta, esp: c.esp }));
     const cv = await p.evaluate(() => { const f = frenteIBGE(), st = prepSt({ id: f.id }), antes = chanceIBGE().ds[0].cnt;
       for (let i = 0; i < 30; i++) st.resp.push({ id: "tr-t01-1", mat: "Conhecimentos Técnicos", ok: true });
