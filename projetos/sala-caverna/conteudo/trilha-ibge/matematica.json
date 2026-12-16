@@ -36,16 +36,16 @@
 },
 {
 "t": "Quando não diz de quê, o todo é 1",
-"txt": "Esta é a dúvida mais comum: 0,35 é fração de quê? Quando o número aparece sozinho, sem a palavra de, ele é um número como 3 ou 7, e o inteiro de referência é 1. 1/2 é metade de 1, 0,35 é um pouco mais de um terço de 1, e assim por diante.\nQuando aparece a palavra de, a fração passa a agir sobre outro número: 2/5 de 80, 3/4 de 60 litros, 1/3 do salário. Aí o todo é o número que vem depois do de.\nRegra de ouro: de quer dizer vezes. 2/5 de 80 = 2/5 × 80. O jeito mais fácil de fazer de cabeça: divida pelo número de baixo (acha uma parte) e multiplique pelo de cima (junta as partes que você quer).",
+"txt": "Esta é a dúvida mais comum: 0,35 é fração de quê? Quando o número aparece sozinho, sem a palavra de, ele é um número como 3 ou 7, e o inteiro de referência é 1. 1/2 é metade de 1, 0,35 é um pouco mais de um terço de 1, e assim por diante.\nQuando aparece a palavra de, a fração passa a agir sobre outro número: 3/5 de 40, 3/4 de 60 litros, 1/3 do salário. Aí o todo é o número que vem depois do de.\nRegra de ouro: de quer dizer vezes. 3/5 de 40 = 3/5 × 40. O jeito mais fácil de fazer de cabeça: divida pelo número de baixo (acha uma parte) e multiplique pelo de cima (junta as partes que você quer).",
 "ex": {
-"p": "Quanto é 2/5 de 80?",
+"p": "Quanto é 3/5 de 40?",
 "passos": [
-"O todo é 80, porque vem depois do de.",
-"O 5 de baixo manda cortar o 80 em 5 partes iguais: 80 ÷ 5 = 16. Cada parte vale 16.",
-"O 2 de cima diz quantas partes você quer: 2 × 16 = 32.",
-"Confira o tamanho: 2/5 é menos da metade, e 32 é menos da metade de 80. Faz sentido."
+"O todo é 40, porque vem depois do de.",
+"O 5 de baixo manda cortar o 40 em 5 partes iguais: 40 ÷ 5 = 8. Cada parte vale 8.",
+"O 3 de cima diz quantas partes você quer: 3 × 8 = 24.",
+"Confira o tamanho: 3/5 é mais que a metade, e 24 é mais que a metade de 40 (20). Faz sentido."
 ],
-"r": "32."
+"r": "24."
 },
 "tente": [
 {
@@ -57,8 +57,8 @@
 "r": "60 ÷ 3 = 20 litros."
 },
 {
-"p": "Um terreno tem 80 m². Quanto são 2/5 dele?",
-"r": "80 ÷ 5 = 16; 2 × 16 = 32 m²."
+"p": "Um terreno tem 90 m². Quanto são 2/3 dele?",
+"r": "90 ÷ 3 = 30; 2 × 30 = 60 m²."
 }
 ]
 },
@@ -91,22 +91,22 @@
 ]
 },
 "ex": {
-"p": "Onde fica 7/4 na reta numérica?",
+"p": "Onde fica 5/3 na reta numérica?",
 "passos": [
-"Divida: 7 ÷ 4 = 1, com resto 3. Então 7/4 = 1 inteiro e 3/4.",
-"Desenhe a reta de 0 a 2 e corte cada inteiro em 4 partes. Conte 7 tracinhos a partir do 0: 1/4, 2/4, 3/4, 4/4 (é o 1), 5/4, 6/4, 7/4.",
-"O sétimo tracinho fica 3 partes depois do 1, ou seja, falta só 1 parte para chegar ao 2."
+"Divida: 5 ÷ 3 = 1, com resto 2. Então 5/3 = 1 inteiro e 2/3.",
+"Desenhe a reta de 0 a 2 e corte cada inteiro em 3 partes. Conte 5 tracinhos a partir do 0: 1/3, 2/3, 3/3 (é o 1), 4/3, 5/3.",
+"O quinto tracinho fica 2 partes depois do 1, ou seja, falta só 1 parte para chegar ao 2."
 ],
-"r": "Entre 1 e 2, mais perto do 2 (1,75)."
+"r": "Entre 1 e 2, mais perto do 2 (cerca de 1,67)."
 },
 "tente": [
 {
-"p": "Escreva 9/4 como número misto e como decimal.",
-"r": "9 ÷ 4 = 2 e sobra 1: 2 1/4 = 2,25."
+"p": "Escreva 11/4 como número misto e como decimal.",
+"r": "11 ÷ 4 = 2 e sobram 3: 2 3/4 = 2,75."
 },
 {
-"p": "Escreva 3 2/5 como fração.",
-"r": "3 × 5 + 2 = 17: 17/5."
+"p": "Escreva 4 1/3 como fração.",
+"r": "4 × 3 + 1 = 13: 13/3."
 },
 {
 "p": "5/2 fica entre quais inteiros?",
@@ -114,8 +114,8 @@
 }
 ],
 "prever": {
-"p": "No laboratório, deixe cada inteiro em 4 partes e pegue 7 partes. Antes de mexer: o ponto vai cair antes ou depois do 1?",
-"r": "Depois do 1: 4 partes completam o primeiro inteiro e as outras 3 entram no segundo. O ponto cai em 1,75."
+"p": "No laboratório, deixe cada inteiro em 4 partes e pegue 5 partes. Antes de mexer: o ponto vai cair antes ou depois do 1?",
+"r": "Depois do 1: 4 partes completam o primeiro inteiro e a quinta entra no segundo. O ponto cai em 1,25."
 },
 "visual": "fracnum"
 },
@@ -334,14 +334,14 @@
 "t": "Simplificar: dividir em cima e embaixo pelo mesmo número",
 "txt": "Simplificar é o caminho de volta: dividir o de cima e o de baixo pelo mesmo número até não dar mais. A fração que não dá mais para simplificar se chama irredutível. As alternativas da prova quase sempre vêm irredutíveis.\nPara achar por quanto dividir, use os testes rápidos: 1) os dois são pares: divida por 2; 2) a soma dos algarismos de cada um dá 3, 6, 9, 12…: divida por 3; 3) os dois terminam em 0 ou 5: divida por 5; 4) os dois terminam em 0: corte um zero de cada (divide por 10).\nVocê pode simplificar aos poucos (por 2, depois por 3) ou de uma vez pelo maior divisor comum. O resultado é o mesmo.",
 "ex": {
-"p": "Simplifique 18/24 até a forma irredutível.",
+"p": "Simplifique 24/36 até a forma irredutível.",
 "passos": [
-"18 e 24 são pares: dividindo por 2, fica 9/12.",
-"9 e 12: 9 tem soma 9 e 12 tem soma 3, os dois dividem por 3. 9 ÷ 3 = 3 e 12 ÷ 3 = 4: fica 3/4.",
-"3 e 4 não têm divisor comum além do 1. Parou: 3/4 é irredutível.",
-"De uma vez: o maior número que divide 18 e 24 é 6. 18 ÷ 6 = 3 e 24 ÷ 6 = 4."
+"24 e 36 são pares: dividindo por 2, fica 12/18.",
+"12 e 18 ainda são pares: dividindo por 2, fica 6/9.",
+"6 e 9 dividem por 3: fica 2/3. 2 e 3 não têm divisor comum além do 1. Parou: 2/3 é irredutível.",
+"De uma vez: o maior número que divide 24 e 36 é 12. 24 ÷ 12 = 2 e 36 ÷ 12 = 3."
 ],
-"r": "3/4."
+"r": "2/3."
 },
 "tente": [
 {
@@ -349,8 +349,8 @@
 "r": "Os dois terminam em 0 ou 5: ÷ 5 dá 3/4."
 },
 {
-"p": "Simplifique 75/100.",
-"r": "÷ 25 dá 3/4 (ou ÷ 5 = 15/20 e ÷ 5 de novo = 3/4)."
+"p": "Simplifique 60/100.",
+"r": "÷ 20 dá 3/5 (ou ÷ 10 = 6/10 e ÷ 2 = 3/5)."
 },
 {
 "p": "Simplifique 12/30.",
@@ -360,15 +360,15 @@
 },
 {
 "t": "Comparar frações: três jeitos seguros",
-"txt": "1) Mesmo denominador: os pedaços têm o mesmo tamanho, então ganha quem tem mais pedaços. 5/8 > 3/8.\n2) Mesmo numerador: você tem o mesmo número de pedaços, então ganha quem tem pedaços maiores, ou seja, o MENOR denominador. 1/5 > 1/6, porque cortar em 6 deixa cada fatia menor.\n3) Tudo diferente: transforme em decimal (divida em cima por embaixo) ou use o produto cruzado. Para comparar 3/8 e 2/5, multiplique 3 × 5 = 15 e 2 × 8 = 16. O lado do 16 (o 2/5) é maior.\nPor que o produto cruzado funciona: é o mesmo que escrever as duas com o denominador 40. 3/8 = 15/40 e 2/5 = 16/40. Com pedaços do mesmo tamanho, 16 pedaços ganham de 15.\nAtenção: denominador maior não quer dizer fração maior. 3/8 tem o 8, mas é menor que 2/5.",
+"txt": "1) Mesmo denominador: os pedaços têm o mesmo tamanho, então ganha quem tem mais pedaços. 5/8 > 3/8.\n2) Mesmo numerador: você tem o mesmo número de pedaços, então ganha quem tem pedaços maiores, ou seja, o MENOR denominador. 1/5 > 1/6, porque cortar em 6 deixa cada fatia menor.\n3) Tudo diferente: transforme em decimal (divida em cima por embaixo) ou use o produto cruzado. Para comparar 2/7 e 1/3, multiplique 2 × 3 = 6 e 1 × 7 = 7. O lado do 7 (o 1/3) é maior.\nPor que o produto cruzado funciona: é o mesmo que escrever as duas com o denominador 21. 2/7 = 6/21 e 1/3 = 7/21. Com pedaços do mesmo tamanho, 7 pedaços ganham de 6.\nAtenção: denominador maior não quer dizer fração maior. 2/7 tem o 7, mas é menor que 1/3.",
 "ex": {
-"p": "Qual é maior: 3/8 ou 2/5?",
+"p": "Qual é maior: 4/7 ou 3/5?",
 "passos": [
-"Pelo decimal: 3 ÷ 8 = 0,375 e 2 ÷ 5 = 0,4.",
-"Com o mesmo número de casas: 0,375 e 0,400. 400 milésimos é mais que 375.",
-"Pelo produto cruzado: 3 × 5 = 15 e 2 × 8 = 16. O 16 está do lado do 2/5."
+"Pelo decimal: 4 ÷ 7 ≈ 0,571 e 3 ÷ 5 = 0,6.",
+"Com o mesmo número de casas: 0,571 e 0,600. 600 milésimos é mais que 571.",
+"Pelo produto cruzado: 4 × 5 = 20 e 3 × 7 = 21. O 21 está do lado do 3/5."
 ],
-"r": "2/5 é maior."
+"r": "3/5 é maior."
 },
 "tente": [
 {
@@ -381,8 +381,8 @@
 }
 ],
 "prever": {
-"p": "No laboratório de comparar, coloque 3/8 e 2/5. Antes de mexer: qual barra vai ficar mais comprida?",
-"r": "A de 2/5 (0,4), um pouquinho mais que a de 3/8 (0,375)."
+"p": "No laboratório de comparar, coloque 5/8 e 3/5. Antes de mexer: qual barra vai ficar mais comprida?",
+"r": "A de 5/8 (0,625), um pouquinho mais que a de 3/5 (0,6)."
 },
 "visual": "fracao:cmp"
 },
@@ -390,13 +390,13 @@
 "t": "Ordenar números misturados",
 "txt": "Quando a questão mistura frações e decimais, não compare de olho. Faça sempre os mesmos três passos: 1) transforme cada fração em decimal; 2) complete com zeros para todos terem o mesmo número de casas depois da vírgula; 3) compare como se fossem números inteiros.\nCrescente é do menor para o maior (sobe a escada). Decrescente é do maior para o menor (desce a escada).\nDica: o sinal < aponta para o menor. 2 < 5 se lê 2 é menor que 5.",
 "ex": {
-"p": "Coloque em ordem decrescente: 0,6; 5/8; 0,58.",
+"p": "Coloque em ordem decrescente: 0,8; 7/8; 0,85.",
 "passos": [
-"5/8 em decimal: 5 ÷ 8 = 0,625.",
-"Três casas para todos: 0,600; 0,625; 0,580.",
-"Sem a vírgula: 600, 625, 580. Do maior para o menor: 625, 600, 580."
+"7/8 em decimal: 7 ÷ 8 = 0,875.",
+"Três casas para todos: 0,800; 0,875; 0,850.",
+"Sem a vírgula: 800, 875, 850. Do maior para o menor: 875, 850, 800."
 ],
-"r": "5/8 > 0,6 > 0,58."
+"r": "7/8 > 0,85 > 0,8."
 },
 "tente": [
 {
@@ -552,13 +552,13 @@
 ]
 },
 "ex": {
-"p": "Quanto vale o algarismo 7 em 4,375?",
+"p": "Quanto vale o algarismo 6 em 3,264?",
 "passos": [
-"Conte as casas depois da vírgula: 3 é a primeira (décimos), 7 é a segunda (centésimos), 5 é a terceira (milésimos).",
-"O 7 está nos centésimos: vale 7/100 = 0,07.",
-"Confira somando as partes: 4 + 0,3 + 0,07 + 0,005 = 4,375."
+"Conte as casas depois da vírgula: 2 é a primeira (décimos), 6 é a segunda (centésimos), 4 é a terceira (milésimos).",
+"O 6 está nos centésimos: vale 6/100 = 0,06.",
+"Confira somando as partes: 3 + 0,2 + 0,06 + 0,004 = 3,264."
 ],
-"r": "7 centésimos (0,07)."
+"r": "6 centésimos (0,06)."
 },
 "tente": [
 {
@@ -636,15 +636,15 @@
 "t": "Fração para decimal: divida, completando com zeros",
 "txt": "Fração é divisão, então basta dividir o de cima pelo de baixo. Quando o de cima é menor, coloque 0, vírgula, e acrescente um zero ao resto a cada passo.\nAtalho: se der para transformar o denominador em 10, 100 ou 1000, é mais rápido. 3/5 = 6/10 = 0,6. 3/4 = 75/100 = 0,75. 7/20 = 35/100 = 0,35.\nAlgumas divisões nunca acabam e um pedaço se repete para sempre: são as dízimas periódicas. 1/3 = 0,333…; 2/3 = 0,666…; 4/11 = 0,3636… O pedaço que se repete se chama período.\nPara voltar da dízima simples para fração: escreva o período em cima e, embaixo, um 9 para cada algarismo do período. 0,333… = 3/9 = 1/3. 0,3636… = 36/99 = 4/11.",
 "ex": {
-"p": "Transforme 3/8 em decimal.",
+"p": "Transforme 7/8 em decimal.",
 "passos": [
-"3 ÷ 8: o 8 não cabe no 3. Escreva 0, e troque o 3 por 30 décimos.",
-"30 ÷ 8 = 3, sobra 6. O resultado começa com 0,3.",
-"Acrescente um zero ao resto: 60 ÷ 8 = 7, sobra 4. Agora 0,37.",
-"De novo: 40 ÷ 8 = 5, sobra 0. A conta acabou: 0,375.",
-"Confira: 0,375 × 8 = 3."
+"7 ÷ 8: o 8 não cabe no 7. Escreva 0, e troque o 7 por 70 décimos.",
+"70 ÷ 8 = 8, sobra 6. O resultado começa com 0,8.",
+"Acrescente um zero ao resto: 60 ÷ 8 = 7, sobra 4. Agora 0,87.",
+"De novo: 40 ÷ 8 = 5, sobra 0. A conta acabou: 0,875.",
+"Confira: 0,875 × 8 = 7."
 ],
-"r": "0,375."
+"r": "0,875."
 },
 "tente": [
 {
@@ -772,16 +772,16 @@
 "blocos": [
 {
 "t": "Só se soma pedaço do mesmo tamanho",
-"txt": "Somar frações é juntar pedaços. Mas só dá para contar pedaços juntos quando eles têm o mesmo tamanho, ou seja, o mesmo denominador. 1/4 + 2/4 = 3/4: um quarto mais dois quartos dá três quartos, como 1 maçã + 2 maçãs = 3 maçãs. O denominador não muda, porque ele é o tamanho do pedaço.\nQuando os pedaços são diferentes, como 1/2 + 1/4, primeiro corte os maiores até ficarem do tamanho dos menores. Meia pizza cortada ao meio vira 2 quartos. Agora sim: 2/4 + 1/4 = 3/4.\nAtenção: nunca some em cima com em cima e embaixo com embaixo. 1/2 + 1/4 não é 2/6. Confira pelo tamanho: 2/6 é um terço, menos que a metade, e você juntou a metade com mais um pedaço. O resultado tem que ser maior que 1/2.",
+"txt": "Somar frações é juntar pedaços. Mas só dá para contar pedaços juntos quando eles têm o mesmo tamanho, ou seja, o mesmo denominador. 1/4 + 2/4 = 3/4: um quarto mais dois quartos dá três quartos, como 1 maçã + 2 maçãs = 3 maçãs. O denominador não muda, porque ele é o tamanho do pedaço.\nQuando os pedaços são diferentes, como 1/3 + 1/6, primeiro corte os maiores até ficarem do tamanho dos menores. Um terço cortado ao meio vira 2 sextos. Agora sim: 2/6 + 1/6 = 3/6, que é a metade.\nAtenção: nunca some em cima com em cima e embaixo com embaixo. 1/3 + 1/6 não é 2/9. Confira pelo tamanho: 2/9 é menos que 1/3, e você juntou um terço com mais um pedaço. O resultado tem que ser maior que 1/3.",
 "ex": {
-"p": "Quanto é 1/2 + 1/4?",
+"p": "Quanto é 1/4 + 1/8?",
 "passos": [
-"Os pedaços têm tamanhos diferentes (metade e quarto). O menor é o quarto.",
-"Corte a metade em quartos: 1/2 = 2/4.",
-"Agora some os pedaços iguais: 2/4 + 1/4 = 3/4.",
-"Confira o tamanho: 3/4 é mais que 1/2. Faz sentido, porque você juntou mais um pedaço."
+"Os pedaços têm tamanhos diferentes (quarto e oitavo). O menor é o oitavo.",
+"Corte o quarto em oitavos: 1/4 = 2/8.",
+"Agora some os pedaços iguais: 2/8 + 1/8 = 3/8.",
+"Confira o tamanho: 3/8 é mais que 1/4 (2/8). Faz sentido, porque você juntou mais um pedaço."
 ],
-"r": "3/4."
+"r": "3/8."
 },
 "tente": [
 {
@@ -794,23 +794,23 @@
 }
 ],
 "prever": {
-"p": "No laboratório, monte 1/2 + 1/4. Antes de tocar: o resultado vai passar da metade da barra?",
-"r": "Vai: a metade mais um quarto ocupa 3 de 4 partes da barra (3/4)."
+"p": "No laboratório, monte 1/4 + 1/8. Antes de tocar: o resultado vai passar da metade da barra?",
+"r": "Não: 3/8 é menos que 4/8, que é a metade."
 },
 "visual": "fracop"
 },
 {
 "t": "Denominador comum: o menor número da tabuada dos dois",
-"txt": "Quando nenhum denominador cabe no outro (1/3 + 1/4), procure um tamanho de pedaço que sirva para os dois. Esse número é o MMC, o menor múltiplo comum. Você não precisa da aula de MMC para achá-lo: escreva a tabuada de cada denominador até aparecer um número repetido.\nMúltiplos de 3: 3, 6, 9, 12. Múltiplos de 4: 4, 8, 12. O primeiro que aparece nas duas listas é 12. Então os pedaços serão de 1/12.\nDepois, transforme cada fração: 12 ÷ 3 = 4, então 1/3 = 4/12; 12 ÷ 4 = 3, então 1/4 = 3/12. Some: 4/12 + 3/12 = 7/12.\nAtalho: se não achar rápido, multiplique os dois denominadores (3 × 4 = 12). Sempre funciona; às vezes o resultado só precisa ser simplificado no fim.\nSubtrair é igual: mesmo denominador e tire os numeradores. 3/4 − 1/6: múltiplos de 4 (4, 8, 12) e de 6 (6, 12): 9/12 − 2/12 = 7/12.",
+"txt": "Quando nenhum denominador cabe no outro (1/4 + 1/6), procure um tamanho de pedaço que sirva para os dois. Esse número é o MMC, o menor múltiplo comum. Você não precisa da aula de MMC para achá-lo: escreva a tabuada de cada denominador até aparecer um número repetido.\nMúltiplos de 4: 4, 8, 12. Múltiplos de 6: 6, 12. O primeiro que aparece nas duas listas é 12. Então os pedaços serão de 1/12.\nDepois, transforme cada fração: 12 ÷ 4 = 3, então 1/4 = 3/12; 12 ÷ 6 = 2, então 1/6 = 2/12. Some: 3/12 + 2/12 = 5/12.\nAtalho: se não achar rápido, multiplique os dois denominadores (4 × 6 = 24). Sempre funciona; às vezes o resultado só precisa ser simplificado no fim (6/24 + 4/24 = 10/24 = 5/12).\nSubtrair é igual: mesmo denominador e tire os numeradores. 3/4 − 1/6: múltiplos de 4 (4, 8, 12) e de 6 (6, 12): 9/12 − 2/12 = 7/12.",
 "ex": {
-"p": "Quanto é 2/3 + 1/4?",
+"p": "Quanto é 2/5 + 1/3?",
 "passos": [
-"Tabuada do 3: 3, 6, 9, 12. Tabuada do 4: 4, 8, 12. Denominador comum: 12.",
-"2/3: 12 ÷ 3 = 4, então multiplique em cima e embaixo por 4. 2/3 = 8/12.",
-"1/4: 12 ÷ 4 = 3, multiplique por 3. 1/4 = 3/12.",
-"Some os pedaços de mesmo tamanho: 8/12 + 3/12 = 11/12."
+"Tabuada do 5: 5, 10, 15. Tabuada do 3: 3, 6, 9, 12, 15. Denominador comum: 15.",
+"2/5: 15 ÷ 5 = 3, então multiplique em cima e embaixo por 3. 2/5 = 6/15.",
+"1/3: 15 ÷ 3 = 5, multiplique por 5. 1/3 = 5/15.",
+"Some os pedaços de mesmo tamanho: 6/15 + 5/15 = 11/15."
 ],
-"r": "11/12."
+"r": "11/15."
 },
 "tente": [
 {
@@ -818,8 +818,8 @@
 "r": "Denominador 6: 3/6 + 2/6 = 5/6."
 },
 {
-"p": "Quanto é 1/3 + 1/4?",
-"r": "Denominador 12: 4/12 + 3/12 = 7/12."
+"p": "Quanto é 2/3 + 1/5?",
+"r": "Denominador 15: 10/15 + 3/15 = 13/15."
 },
 {
 "p": "Quanto é 3/4 − 1/6?",
@@ -829,15 +829,15 @@
 },
 {
 "t": "Inteiro menos fração: o que sobrou",
-"txt": "Quando a questão pergunta o que sobrou, o inteiro é 1, e 1 pode ser escrito com qualquer denominador: 1 = 2/2 = 3/3 = 5/5 = 12/12. Escolha o mesmo denominador da fração que foi gasta.\nGastou 2/5 do salário: o salário inteiro é 5/5, e sobrou 5/5 − 2/5 = 3/5.\nSe foram gastas duas partes, some as duas primeiro e depois tire do inteiro. Gastou 1/3 em sementes e 1/4 em adubo: gastou 4/12 + 3/12 = 7/12; sobrou 12/12 − 7/12 = 5/12.",
+"txt": "Quando a questão pergunta o que sobrou, o inteiro é 1, e 1 pode ser escrito com qualquer denominador: 1 = 2/2 = 3/3 = 5/5 = 12/12. Escolha o mesmo denominador da fração que foi gasta.\nGastou 2/5 do salário: o salário inteiro é 5/5, e sobrou 5/5 − 2/5 = 3/5.\nSe foram gastas duas partes, some as duas primeiro e depois tire do inteiro. Gastou 1/4 em sementes e 2/5 em adubo: gastou 5/20 + 8/20 = 13/20; sobrou 20/20 − 13/20 = 7/20.",
 "ex": {
-"p": "Uma pessoa gastou 1/3 do dinheiro em sementes e 1/4 em adubo. Que fração do dinheiro sobrou?",
+"p": "Uma pessoa gastou 1/5 do dinheiro em sementes e 1/2 em adubo. Que fração do dinheiro sobrou?",
 "passos": [
-"Some o que foi gasto: 1/3 + 1/4. Denominador comum 12: 4/12 + 3/12 = 7/12.",
-"O dinheiro todo é 12/12.",
-"Sobrou: 12/12 − 7/12 = 5/12."
+"Some o que foi gasto: 1/5 + 1/2. Denominador comum 10: 2/10 + 5/10 = 7/10.",
+"O dinheiro todo é 10/10.",
+"Sobrou: 10/10 − 7/10 = 3/10."
 ],
-"r": "5/12 do dinheiro."
+"r": "3/10 do dinheiro."
 },
 "tente": [
 {
@@ -854,19 +854,19 @@
 "t": "Somar e subtrair decimais: vírgula embaixo de vírgula",
 "txt": "Com decimais, a regra é a mesma das frações: só se junta casa com casa do mesmo tamanho. Décimo com décimo, centésimo com centésimo. Por isso a vírgula fica embaixo da vírgula.\nComplete com zeros para as duas parcelas terem o mesmo número de casas. Número inteiro também tem vírgula, escondida no fim: 5 = 5,00.\nDepois, some ou subtraia como se não houvesse vírgula, e coloque a vírgula do resultado no mesmo lugar.\nTeste: na subtração, confira somando o resultado com o número que você tirou. Tem que voltar ao primeiro número.",
 "ex": {
-"p": "Quanto é 5 − 1,25?",
+"p": "Quanto é 8 − 2,35?",
 "passos": [
-"Escreva o 5 com duas casas: 5,00.",
-"Vírgula embaixo de vírgula: 5,00 em cima e 1,25 embaixo.",
-"Subtraia como inteiros: 500 − 125 = 375. Volte a vírgula ao lugar: 3,75.",
-"Confira: 3,75 + 1,25 = 5,00."
+"Escreva o 8 com duas casas: 8,00.",
+"Vírgula embaixo de vírgula: 8,00 em cima e 2,35 embaixo.",
+"Subtraia como inteiros: 800 − 235 = 565. Volte a vírgula ao lugar: 5,65.",
+"Confira: 5,65 + 2,35 = 8,00."
 ],
-"r": "3,75."
+"r": "5,65."
 },
 "tente": [
 {
-"p": "Quanto é 1,25 + 0,8?",
-"r": "1,25 + 0,80 = 2,05."
+"p": "Quanto é 2,6 + 0,75?",
+"r": "2,60 + 0,75 = 3,35."
 },
 {
 "p": "Quanto é 10 − 3,7?",
@@ -882,23 +882,23 @@
 "t": "Do total ou do restante? Ler antes de calcular",
 "txt": "Esta é a armadilha preferida da banca. A mesma fração dá resultados diferentes conforme a palavra que vem depois dela.\nDo total (da colheita, do tanque, do terreno): a fração é calculada sobre o valor inteiro do começo.\nDo restante (do que sobrou, do resto, do que ficou): primeiro tire o que já foi usado e só depois calcule a fração sobre o que sobrou.\nAntes de fazer qualquer conta, sublinhe no enunciado a palavra que vem depois da fração e escreva ao lado: total ou restante.\nO caminho de volta também cai: se a questão diz quanto sobrou e pergunta quanto havia no início, descubra que fração sobrou. Se sobraram 5/12 e isso é R$ 500,00, então 1/12 vale 500 ÷ 5 = R$ 100,00, e o todo (12/12) vale 12 × 100 = R$ 1.200,00.",
 "ex": {
-"p": "Um tanque de 60 litros estava cheio. De manhã usaram 1/3 da água. À tarde usaram 1/4 do que tinha sobrado. Quanto ficou?",
+"p": "Um tanque de 90 litros estava cheio. De manhã usaram 1/3 da água. À tarde usaram 1/5 do que tinha sobrado. Quanto ficou?",
 "passos": [
-"Manhã, sobre o total: 1/3 de 60 = 60 ÷ 3 = 20 litros. Sobraram 60 − 20 = 40.",
-"Tarde, sobre o restante (do que tinha sobrado): 1/4 de 40 = 10 litros.",
-"Ficou: 40 − 10 = 30 litros.",
-"Compare: se fosse 1/4 do total, seriam 15 litros à tarde e ficariam 60 − 20 − 15 = 25 litros."
+"Manhã, sobre o total: 1/3 de 90 = 90 ÷ 3 = 30 litros. Sobraram 90 − 30 = 60.",
+"Tarde, sobre o restante (do que tinha sobrado): 1/5 de 60 = 12 litros.",
+"Ficou: 60 − 12 = 48 litros.",
+"Compare: se fosse 1/5 do total, seriam 18 litros à tarde e ficariam 90 − 30 − 18 = 42 litros."
 ],
-"r": "30 litros."
+"r": "48 litros."
 },
 "tente": [
 {
-"p": "Um produtor colheu 120 sacas. Vendeu 2/5 da colheita e guardou 1/4 da colheita. Quantas sobraram?",
-"r": "Do total: vendeu 48 e guardou 30. Sobraram 120 − 78 = 42."
+"p": "Um produtor colheu 200 sacas. Vendeu 3/10 da colheita e guardou 1/4 da colheita. Quantas sobraram?",
+"r": "Do total: vendeu 60 e guardou 50. Sobraram 200 − 110 = 90."
 },
 {
-"p": "Plantou milho em 1/4 do terreno e feijão em 2/3 do restante. Que fração ficou sem plantio?",
-"r": "Restante: 3/4. Feijão: 2/3 de 3/4 = 1/2. Sem plantio: 3/4 − 1/2 = 1/4."
+"p": "Plantou milho em 1/3 do terreno e feijão em 1/2 do restante. Que fração ficou sem plantio?",
+"r": "Restante: 2/3. Feijão: 1/2 de 2/3 = 1/3. Sem plantio: 2/3 − 1/3 = 1/3."
 }
 ]
 }
@@ -1014,7 +1014,7 @@
 "blocos": [
 {
 "t": "Multiplicar fração: o de vira vezes",
-"txt": "Na aula 1 você viu que de quer dizer vezes. Metade de três quartos é 1/2 × 3/4.\nA regra: multiplique em cima com em cima e embaixo com embaixo. 1/2 × 3/4 = 3/8. 2/3 × 3/5 = 6/15 = 2/5.\nPor que funciona: pense num quadrado. Pinte 3/4 dele na vertical (cortes em 4). Agora pegue metade dessa parte pintada na horizontal (cortes em 2). O quadrado ficou com 4 × 2 = 8 quadradinhos, e a parte pintada duas vezes tem 3 × 1 = 3. Resultado: 3/8.\nRegra de ouro: multiplicar por um número menor que 1 DIMINUI. Metade de alguma coisa é menor que a coisa. 1/2 × 3/4 = 3/8, menor que 3/4.\nVocê também pode simplificar antes de multiplicar, cortando um número de cima com um de baixo. Em 2/3 × 3/5, o 3 de cima e o 3 de baixo se cancelam: fica 2/5.",
+"txt": "Na aula 1 você viu que de quer dizer vezes. Metade de três quintos é 1/2 × 3/5.\nA regra: multiplique em cima com em cima e embaixo com embaixo. 1/2 × 3/5 = 3/10. 3/4 × 2/3 = 6/12 = 1/2.\nPor que funciona: pense num quadrado. Pinte 3/5 dele na vertical (cortes em 5). Agora pegue metade dessa parte pintada na horizontal (cortes em 2). O quadrado ficou com 5 × 2 = 10 quadradinhos, e a parte pintada duas vezes tem 3 × 1 = 3. Resultado: 3/10.\nRegra de ouro: multiplicar por um número menor que 1 DIMINUI. Metade de alguma coisa é menor que a coisa. 1/2 × 3/5 = 3/10, menor que 3/5.\nVocê também pode simplificar antes de multiplicar, cortando um número de cima com um de baixo. Em 3/4 × 2/3, o 3 de cima e o 3 de baixo se cancelam: fica 2/4 = 1/2.",
 "ex": {
 "p": "Quanto é 2/3 de 3/4?",
 "passos": [
@@ -1043,16 +1043,16 @@
 },
 {
 "t": "Dividir é perguntar: quantas vezes cabe?",
-"txt": "12 ÷ 3 pergunta: quantas vezes o 3 cabe no 12? Cabe 4 vezes. Essa pergunta funciona com qualquer número, inclusive frações e decimais.\n3 ÷ 1/4 pergunta: quantos quartos cabem em 3 inteiros? Em cada inteiro cabem 4 quartos; em 3 inteiros, 12. É a receita de 1/4 de xícara por porção com 3 xícaras: 12 porções.\nPor isso existe a regra do inverso: dividir por 1/4 é o mesmo que multiplicar por 4. Em geral, para dividir por uma fração, multiplique pela fração virada de cabeça para baixo. 3/4 ÷ 3/8 = 3/4 × 8/3 = 24/12 = 2.\nRegra de ouro: dividir por um número menor que 1 AUMENTA. Um pedaço pequeno cabe muitas vezes. 3 ÷ 0,5 = 6, porque meio cabe 2 vezes em cada inteiro.",
+"txt": "12 ÷ 3 pergunta: quantas vezes o 3 cabe no 12? Cabe 4 vezes. Essa pergunta funciona com qualquer número, inclusive frações e decimais.\n2 ÷ 1/4 pergunta: quantos quartos cabem em 2 inteiros? Em cada inteiro cabem 4 quartos; em 2 inteiros, 8. É como uma receita de 1/4 de xícara por porção com 2 xícaras: 8 porções.\nPor isso existe a regra do inverso: dividir por 1/4 é o mesmo que multiplicar por 4. Em geral, para dividir por uma fração, multiplique pela fração virada de cabeça para baixo. 1/2 ÷ 1/8 = 1/2 × 8/1 = 8/2 = 4.\nRegra de ouro: dividir por um número menor que 1 AUMENTA. Um pedaço pequeno cabe muitas vezes. 3 ÷ 0,5 = 6, porque meio cabe 2 vezes em cada inteiro.",
 "ex": {
-"p": "Quanto é 3/4 ÷ 3/8?",
+"p": "Quanto é 2/3 ÷ 1/6?",
 "passos": [
-"Pergunte: quantas vezes 3/8 cabe em 3/4?",
-"Ponha no mesmo tamanho de pedaço: 3/4 = 6/8.",
-"Quantas vezes 3 oitavos cabem em 6 oitavos? 2 vezes.",
-"Pela regra do inverso: 3/4 × 8/3 = 24/12 = 2. Mesmo resultado."
+"Pergunte: quantas vezes 1/6 cabe em 2/3?",
+"Ponha no mesmo tamanho de pedaço: 2/3 = 4/6.",
+"Quantas vezes 1 sexto cabe em 4 sextos? 4 vezes.",
+"Pela regra do inverso: 2/3 × 6/1 = 12/3 = 4. Mesmo resultado."
 ],
-"r": "2."
+"r": "4."
 },
 "tente": [
 {
@@ -1060,8 +1060,8 @@
 "r": "Em cada inteiro cabem 3 terços; em 2 inteiros, 6."
 },
 {
-"p": "Uma receita usa 1/4 de xícara por porção. Com 3 xícaras, quantas porções?",
-"r": "3 ÷ 1/4 = 3 × 4 = 12 porções."
+"p": "Uma receita usa 1/3 de xícara por porção. Com 5 xícaras, quantas porções?",
+"r": "5 ÷ 1/3 = 5 × 3 = 15 porções."
 }
 ],
 "prever": {
@@ -1072,17 +1072,17 @@
 },
 {
 "t": "A regra de ouro da divisão: mexer nos dois juntos não muda nada",
-"txt": "12 ÷ 4 = 3. E 120 ÷ 40? Pense em caixas: 12 caixas para 4 pessoas dá 3 para cada. 120 caixas para 40 pessoas também dá 3 para cada. O número de caixas e o de pessoas ficaram 10 vezes maiores juntos, e a parte de cada um não mudou.\nRegra de ouro: multiplicar (ou dividir) os DOIS números de uma divisão pelo mesmo valor não muda o resultado. 12 ÷ 4 = 120 ÷ 40 = 1.200 ÷ 400 = 3. É a mesma ideia das frações equivalentes, porque fração é divisão: 12/4 = 120/40.\nCompare com as outras contas, que se comportam diferente: 1) na multiplicação, os zeros se somam: 12 × 4 = 48, mas 120 × 40 = 4.800; 2) se só o número de cima cresce, o resultado cresce: 120 ÷ 4 = 30; 3) se só o de baixo cresce, o resultado diminui: 12 ÷ 40 = 0,3.\nÉ essa regra que tira a vírgula da divisão: multiplique os dois por 10, 100 ou 1000 até o número de baixo ficar inteiro. 1,8 ÷ 0,3 = 18 ÷ 3 = 6. 7,5 ÷ 0,25 = 750 ÷ 25 = 30.\nPara conferir, multiplique o resultado pelo número de baixo. 40 × 3 = 120 (certo); 40 × 30 = 1.200 (errado).",
+"txt": "15 ÷ 5 = 3. E 150 ÷ 50? Pense em caixas: 15 caixas para 5 pessoas dá 3 para cada. 150 caixas para 50 pessoas também dá 3 para cada. O número de caixas e o de pessoas ficaram 10 vezes maiores juntos, e a parte de cada um não mudou.\nRegra de ouro: multiplicar (ou dividir) os DOIS números de uma divisão pelo mesmo valor não muda o resultado. 15 ÷ 5 = 150 ÷ 50 = 1.500 ÷ 500 = 3. É a mesma ideia das frações equivalentes, porque fração é divisão: 15/5 = 150/50.\nCompare com as outras contas, que se comportam diferente: 1) na multiplicação, os zeros se somam: 15 × 5 = 75, mas 150 × 50 = 7.500; 2) se só o número de cima cresce, o resultado cresce: 150 ÷ 5 = 30; 3) se só o de baixo cresce, o resultado diminui: 15 ÷ 50 = 0,3.\nÉ essa regra que tira a vírgula da divisão: multiplique os dois por 10, 100 ou 1000 até o número de baixo ficar inteiro. 1,8 ÷ 0,3 = 18 ÷ 3 = 6. 2,4 ÷ 0,08 = 240 ÷ 8 = 30.\nPara conferir, multiplique o resultado pelo número de baixo. 50 × 3 = 150 (certo); 50 × 30 = 1.500 (errado).",
 "ex": {
-"p": "Quantos pacotes de 0,25 kg saem de 7,5 kg de sementes?",
+"p": "Quantos pacotes de 0,25 kg saem de 4,5 kg de sementes?",
 "passos": [
-"A pergunta é quantas vezes 0,25 cabe em 7,5: a conta é 7,5 ÷ 0,25.",
-"Antes de calcular, o tamanho: 0,25 é menor que 1, então o resultado tem que ser maior que 7,5.",
-"O 0,25 tem duas casas. Multiplique os dois por 100: 7,5 × 100 = 750 e 0,25 × 100 = 25.",
-"750 ÷ 25 = 30. Pelo dinheiro: 4 moedas de 25 centavos fazem R$ 1,00; em R$ 7,50 cabem 7 × 4 + 2 = 30 moedas.",
-"Confira: 30 × 0,25 = 7,50."
+"A pergunta é quantas vezes 0,25 cabe em 4,5: a conta é 4,5 ÷ 0,25.",
+"Antes de calcular, o tamanho: 0,25 é menor que 1, então o resultado tem que ser maior que 4,5.",
+"O 0,25 tem duas casas. Multiplique os dois por 100: 4,5 × 100 = 450 e 0,25 × 100 = 25.",
+"450 ÷ 25 = 18. Pelo dinheiro: 4 moedas de 25 centavos fazem R$ 1,00; em R$ 4,50 cabem 4 × 4 + 2 = 18 moedas.",
+"Confira: 18 × 0,25 = 4,50."
 ],
-"r": "30 pacotes."
+"r": "18 pacotes."
 },
 "tente": [
 {
@@ -1094,8 +1094,8 @@
 "r": "× 10 nos dois: 9 ÷ 3 = 3."
 },
 {
-"p": "Quanto é 0,36 ÷ 0,12?",
-"r": "× 100 nos dois: 36 ÷ 12 = 3."
+"p": "Quanto é 0,56 ÷ 0,08?",
+"r": "× 100 nos dois: 56 ÷ 8 = 7."
 },
 {
 "p": "Quanto é 360 ÷ 90?",
@@ -1105,7 +1105,7 @@
 },
 {
 "t": "Multiplicar decimais e andar com a vírgula",
-"txt": "Multiplicar decimais tem duas etapas: 1) multiplique como se não houvesse vírgula; 2) conte quantas casas depois da vírgula os dois números têm juntos e coloque esse número de casas no resultado.\n2,5 × 1,2: 25 × 12 = 300. Os dois têm uma casa cada, duas no total: 3,00 = 3.\nMultiplicar por 10, 100, 1000 anda a vírgula 1, 2 ou 3 casas para a direita (o número cresce). Dividir por 10, 100, 1000 anda para a esquerda (o número diminui). Quando faltar algarismo, complete com zero: 3,2 × 100 = 320; 3,2 ÷ 100 = 0,032.\nDica: estime antes. 2,5 × 1,2 é um pouco mais que 2,5 × 1 = 2,5. Uma resposta como 30 ou 0,3 está fora de tamanho.",
+"txt": "Multiplicar decimais tem duas etapas: 1) multiplique como se não houvesse vírgula; 2) conte quantas casas depois da vírgula os dois números têm juntos e coloque esse número de casas no resultado.\n3,5 × 1,4: 35 × 14 = 490. Os dois têm uma casa cada, duas no total: 4,90 = 4,9.\nMultiplicar por 10, 100, 1000 anda a vírgula 1, 2 ou 3 casas para a direita (o número cresce). Dividir por 10, 100, 1000 anda para a esquerda (o número diminui). Quando faltar algarismo, complete com zero: 3,2 × 100 = 320; 3,2 ÷ 100 = 0,032.\nDica: estime antes. 3,5 × 1,4 é um pouco mais que 3,5 × 1 = 3,5. Uma resposta como 49 ou 0,49 está fora de tamanho.",
 "ex": {
 "p": "Quanto é 0,3 × 0,2?",
 "passos": [
@@ -1138,7 +1138,7 @@
 },
 {
 "t": "Confira o tamanho antes de marcar",
-"txt": "Quase todo erro de fração e decimal dá uma resposta com tamanho impossível. Antes de marcar a alternativa, faça três perguntas rápidas: 1) Multipliquei por um número menor que 1? Então o resultado tem que ser MENOR; 2) Dividi por um número menor que 1? Então o resultado tem que ser MAIOR; 3) Se eu trocar os números por valores redondos, o resultado fica perto do meu?\nNo problema dos pacotes, 7,5 ÷ 0,25 = 18,75 falha na pergunta 3: 18,75 pacotes de 0,25 kg pesariam só 4,7 kg. E 120 ÷ 40 = 30 falha no teste: 30 × 40 = 1.200.\nO laboratório abaixo é um treino relâmpago com números novos a cada rodada. Faça depois de estudar as partes 1 a 4.",
+"txt": "Quase todo erro de fração e decimal dá uma resposta com tamanho impossível. Antes de marcar a alternativa, faça três perguntas rápidas: 1) Multipliquei por um número menor que 1? Então o resultado tem que ser MENOR; 2) Dividi por um número menor que 1? Então o resultado tem que ser MAIOR; 3) Se eu trocar os números por valores redondos, o resultado fica perto do meu?\nExemplo: quem faz 2,5 ÷ 0,5 e acha 0,5 falha na pergunta 2, porque dividiu por um número menor que 1 e o resultado diminuiu (o certo é 25 ÷ 5 = 5). E 150 ÷ 50 = 30 falha no teste: 30 × 50 = 1.500.\nO laboratório abaixo é um treino relâmpago com números novos a cada rodada. Faça depois de estudar as partes 1 a 4.",
 "visual": "sentido"
 }
 ],
@@ -1152,8 +1152,8 @@
 "r": "3/5 × 1/3 = 3/15 = 1/5. Dividir por 3 (maior que 1) diminui."
 },
 {
-"p": "Uma corda de 4,5 m será cortada em pedaços de 0,75 m. Quantos pedaços?",
-"r": "× 100 nos dois: 450 ÷ 75 = 6."
+"p": "Uma corda de 6 m será cortada em pedaços de 0,75 m. Quantos pedaços?",
+"r": "× 100 nos dois: 600 ÷ 75 = 8."
 }
 ],
 "pegadinhas": [
@@ -1254,44 +1254,216 @@
 {
 "t": "Naturais e inteiros",
 "visual": "reta",
-"txt": "Naturais (ℕ): 0, 1, 2, 3… (os de contagem). Inteiros (ℤ): os naturais e os negativos: …, −3, −2, −1, 0, 1, 2… Todo natural é inteiro, mas nem todo inteiro é natural (−5 não é).\nNegativos aparecem em temperatura abaixo de zero, saldo bancário devedor, prejuízo, saldo de gols e altitude abaixo do nível do mar."
+"txt": "Naturais (ℕ): 0, 1, 2, 3… (os de contagem). Inteiros (ℤ): os naturais e os negativos: …, −3, −2, −1, 0, 1, 2… Todo natural é inteiro, mas nem todo inteiro é natural (−5 não é).\nNegativos aparecem em temperatura abaixo de zero, saldo bancário devedor, prejuízo, saldo de gols e altitude abaixo do nível do mar.",
+"ex": {
+"p": "Entre −6, 0, 15 e −1, quais são naturais e quais são inteiros?",
+"passos": [
+"Naturais são os de contar, começando no 0: 0 e 15.",
+"Inteiros são os naturais mais os negativos: −6, 0, 15 e −1 (todos).",
+"−6 e −1 são inteiros, mas não naturais."
+],
+"r": "Naturais: 0 e 15. Inteiros: todos os quatro."
+},
+"tente": [
+{
+"p": "Uma dívida de R$ 40,00 como número inteiro.",
+"r": "−40."
+},
+{
+"p": "Um mergulhador a 12 m abaixo do nível do mar.",
+"r": "−12 m."
+}
+],
+"prever": {
+"p": "Na reta do laboratório, onde fica −3 em relação ao −1: à esquerda ou à direita?",
+"r": "À esquerda: −3 está mais longe do zero pelo lado negativo, então é menor."
+}
 },
 {
 "t": "Comparar inteiros, módulo e oposto",
-"txt": "Na reta, quem está mais à direita é maior. Todo positivo é maior que qualquer negativo, e o zero fica entre eles: −7 < 0 < 2.\nEntre negativos, o maior é o que está mais perto do zero: −5 > −30 (dever 5 reais é melhor que dever 30).\nMódulo (ou valor absoluto) é a distância até o zero, e nunca é negativo: |−9| = 9; |13| = 13; |2 − 10| = |−8| = 8.\nOposto (ou simétrico) é o número do outro lado do zero, à mesma distância: o oposto de 4 é −4, e 4 + (−4) = 0."
+"txt": "Na reta, quem está mais à direita é maior. Todo positivo é maior que qualquer negativo, e o zero fica entre eles: −7 < 0 < 2.\nEntre negativos, o maior é o que está mais perto do zero: −5 > −30 (dever 5 reais é melhor que dever 30).\nMódulo (ou valor absoluto) é a distância até o zero, e nunca é negativo: |−9| = 9; |13| = 13; |2 − 10| = |−8| = 8.\nOposto (ou simétrico) é o número do outro lado do zero, à mesma distância: o oposto de 4 é −4, e 4 + (−4) = 0.",
+"ex": {
+"p": "Coloque em ordem crescente: −9, 4, 0, −2, −15.",
+"passos": [
+"Os negativos vêm primeiro. Entre eles, o mais longe do zero é o menor: −15, depois −9, depois −2.",
+"Depois o zero.",
+"Depois os positivos: 4."
+],
+"r": "−15 < −9 < −2 < 0 < 4."
+},
+"tente": [
+{
+"p": "Quanto é |−12| + |5 − 9|?",
+"r": "12 + |−4| = 12 + 4 = 16."
+},
+{
+"p": "Qual é o oposto de −20?",
+"r": "20, porque −20 + 20 = 0."
+}
+]
 },
 {
 "t": "Ordem das operações",
 "visual": "expr",
-"txt": "1º parênteses, colchetes e chaves (de dentro para fora); 2º potências e raízes; 3º multiplicações e divisões, na ordem em que aparecem; 4º somas e subtrações, na ordem em que aparecem. Exemplo: 18 − 3 × 4 + 6 ÷ 2 = 18 − 12 + 3 = 9.\n'Na ordem em que aparecem' faz diferença: 20 ÷ 4 × 5 = 5 × 5 = 25 (e não 20 ÷ 20 = 1). E 10 − 4 + 3 = 6 + 3 = 9 (e não 10 − 7 = 3)."
+"txt": "1º parênteses, colchetes e chaves (de dentro para fora); 2º potências e raízes; 3º multiplicações e divisões, na ordem em que aparecem; 4º somas e subtrações, na ordem em que aparecem. Exemplo: 20 − 2 × 5 + 8 ÷ 4 = 20 − 10 + 2 = 12.\n'Na ordem em que aparecem' faz diferença: 20 ÷ 4 × 5 = 5 × 5 = 25 (e não 20 ÷ 20 = 1). E 10 − 4 + 3 = 6 + 3 = 9 (e não 10 − 7 = 3).",
+"ex": {
+"p": "Calcule 30 − 4 × 5 + 12 ÷ 3.",
+"passos": [
+"Primeiro multiplicações e divisões: 4 × 5 = 20 e 12 ÷ 3 = 4.",
+"Fica 30 − 20 + 4.",
+"Somas e subtrações da esquerda para a direita: 30 − 20 = 10; 10 + 4 = 14."
+],
+"r": "14."
+},
+"tente": [
+{
+"p": "Quanto é 24 ÷ 6 × 2?",
+"r": "Na ordem em que aparecem: 4 × 2 = 8."
+},
+{
+"p": "Quanto é 50 − (15 − 3 × 4)?",
+"r": "Dentro do parêntese: 15 − 12 = 3. Depois 50 − 3 = 47."
+}
+],
+"prever": {
+"p": "No laboratório, antes de tocar: numa expressão com soma e multiplicação, qual conta vem primeiro?",
+"r": "A multiplicação (e a divisão), da esquerda para a direita. Somas e subtrações por último."
+}
 },
 {
 "t": "Regra de sinais",
 "visual": "sinais",
-"txt": "Soma com sinais iguais: some e mantenha o sinal (−3 − 5 = −8). Sinais diferentes: subtraia e fique com o sinal do maior em valor absoluto (−8 + 5 = −3).\nDois sinais seguidos: + (+) = +; − (−) = +; + (−) = −; − (+) = −. Ex.: 8 − (−3) + (−5) = 8 + 3 − 5 = 6.\nMultiplicação e divisão: sinais iguais dão positivo, diferentes dão negativo: (−4) × (−2) = 8; (−12) ÷ 3 = −4.\nSaldo: com R$ 80 na conta e uma compra de R$ 110, o saldo fica 80 − 110 = −30 (devendo 30)."
+"txt": "Soma com sinais iguais: some e mantenha o sinal (−4 − 6 = −10). Sinais diferentes: subtraia e fique com o sinal do maior em valor absoluto (−9 + 4 = −5).\nDois sinais seguidos: + (+) = +; − (−) = +; + (−) = −; − (+) = −. Ex.: 7 − (−2) + (−6) = 7 + 2 − 6 = 3.\nMultiplicação e divisão: sinais iguais dão positivo, diferentes dão negativo: (−4) × (−2) = 8; (−12) ÷ 3 = −4.\nSaldo: com R$ 80 na conta e uma compra de R$ 110, o saldo fica 80 − 110 = −30 (devendo 30).",
+"ex": {
+"p": "Calcule 6 − (−4) + (−9).",
+"passos": [
+"Menos com menos vira mais: − (−4) = + 4.",
+"Mais com menos vira menos: + (−9) = − 9.",
+"Fica 6 + 4 − 9 = 10 − 9 = 1."
+],
+"r": "1."
+},
+"tente": [
+{
+"p": "Quanto é (−6) × (−3)?",
+"r": "Sinais iguais: positivo. 18."
+},
+{
+"p": "Quanto é (−20) ÷ 4?",
+"r": "Sinais diferentes: negativo. −5."
+},
+{
+"p": "Quanto é −7 − 6?",
+"r": "Dois negativos se juntam: −13."
+}
+],
+"prever": {
+"p": "No laboratório, (−3) × (−2): o resultado vai ser positivo ou negativo?",
+"r": "Positivo, 6: sinais iguais dão positivo."
+}
 },
 {
 "t": "Propriedades úteis",
 "visual": "props",
-"txt": "Comutativa: a ordem não altera a soma nem o produto (3 + 5 = 5 + 3). Associativa: posso agrupar como quiser. Distributiva: 7 × 98 = 7 × (100 − 2) = 700 − 14 = 686.\nElemento neutro: 0 na soma, 1 na multiplicação. Elemento oposto: a + (−a) = 0.\nFechamento: somar, subtrair ou multiplicar inteiros sempre dá inteiro. Nos naturais, a subtração nem sempre fecha (3 − 5 não é natural); foi por isso que os negativos foram criados.\nQualquer número vezes 0 é 0. Não existe divisão por 0 (12 ÷ 0 não tem resultado), mas 0 ÷ 12 = 0."
+"txt": "Comutativa: a ordem não altera a soma nem o produto (3 + 5 = 5 + 3). Associativa: posso agrupar como quiser. Distributiva: 6 × 97 = 6 × (100 − 3) = 600 − 18 = 582.\nElemento neutro: 0 na soma, 1 na multiplicação. Elemento oposto: a + (−a) = 0.\nFechamento: somar, subtrair ou multiplicar inteiros sempre dá inteiro. Nos naturais, a subtração nem sempre fecha (3 − 5 não é natural); foi por isso que os negativos foram criados.\nQualquer número vezes 0 é 0. Não existe divisão por 0 (12 ÷ 0 não tem resultado), mas 0 ÷ 12 = 0.",
+"ex": {
+"p": "Calcule 8 × 102 de cabeça, pela distributiva.",
+"passos": [
+"Quebre o 102: 100 + 2.",
+"8 × 100 = 800 e 8 × 2 = 16.",
+"Some: 800 + 16 = 816."
+],
+"r": "816."
+},
+"tente": [
+{
+"p": "Quanto é 4 × 199?",
+"r": "4 × (200 − 1) = 800 − 4 = 796."
+},
+{
+"p": "Quanto é 25 × 7 × 4? Agrupe para facilitar.",
+"r": "25 × 4 = 100; 100 × 7 = 700."
+}
+],
+"prever": {
+"p": "No laboratório, troque a ordem dos fatores. O produto muda?",
+"r": "Não: é a propriedade comutativa."
+}
 },
 {
 "t": "Fuso horário: contas com horas e sinais",
-"txt": "Fuso é a diferença de horas em relação a uma referência (no Brasil, Brasília). +4 = 4 horas à frente; −2 = 2 horas atrás. Para ir de uma cidade a outra, passe por Brasília: 16h em Dubai (+7) são 16 − 7 = 9h em Brasília; Nova York (−2) fica 9 − 2 = 7h. A prova traz os fusos da época (o horário de verão de outros países muda a diferença); use sempre os números do enunciado.\nAtalho: a diferença entre as cidades é 7 − (−2) = 9 horas. Se passar de 24h, subtraia 24 (dia seguinte); se ficar negativo, some 24 (dia anterior)."
+"txt": "Fuso é a diferença de horas em relação a uma referência (no Brasil, Brasília). +4 = 4 horas à frente; −2 = 2 horas atrás. Para ir de uma cidade a outra, passe por Brasília: 16h em Dubai (+7) são 16 − 7 = 9h em Brasília; Nova York (−2) fica 9 − 2 = 7h. A prova traz os fusos da época (o horário de verão de outros países muda a diferença); use sempre os números do enunciado.\nAtalho: a diferença entre as cidades é 7 − (−2) = 9 horas. Se passar de 24h, subtraia 24 (dia seguinte); se ficar negativo, some 24 (dia anterior).",
+"ex": {
+"p": "Em Brasília são 20 h. Que horas são numa cidade de fuso +5?",
+"passos": [
+"+5 é à frente: 20 + 5 = 25.",
+"Passou de 24: 25 − 24 = 1.",
+"É 1 h do dia seguinte."
+],
+"r": "1 h da madrugada do dia seguinte."
+},
+"tente": [
+{
+"p": "Em Brasília são 2 h. Que horas são numa cidade de fuso −4?",
+"r": "2 − 4 = −2; some 24: 22 h do dia anterior."
+}
+]
 },
 {
 "t": "Potência e raiz",
-"txt": "Potência é multiplicação repetida: 2³ = 2 × 2 × 2 = 8 (e não 2 × 3 = 6). Número elevado a 1 é ele mesmo; elevado a 0 (menos o zero) é 1. Potência de 10: o expoente conta os zeros (10³ = 1.000).\nBase negativa com expoente par dá positivo: (−2)² = 4. Com expoente ímpar, dá negativo: (−2)³ = −8. Atenção: −2² = −4, porque sem parênteses o expoente só pega o 2.\nRaiz quadrada é o número que, multiplicado por ele mesmo, dá o valor: √49 = 7, porque 7 × 7 = 49. Quadrados para saber de cor: 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144.\nRaiz quadrada de número negativo não existe entre os reais (√−9 não existe), mas a raiz cúbica existe: ∛−8 = −2, porque (−2)³ = −8.\nNo campo: um terreno quadrado de 400 m² tem lado √400 = 20 m."
+"txt": "Potência é multiplicação repetida: 2³ = 2 × 2 × 2 = 8 (e não 2 × 3 = 6). Número elevado a 1 é ele mesmo; elevado a 0 (menos o zero) é 1. Potência de 10: o expoente conta os zeros (10³ = 1.000).\nBase negativa com expoente par dá positivo: (−2)² = 4. Com expoente ímpar, dá negativo: (−2)³ = −8. Atenção: −2² = −4, porque sem parênteses o expoente só pega o 2.\nRaiz quadrada é o número que, multiplicado por ele mesmo, dá o valor: √49 = 7, porque 7 × 7 = 49. Quadrados para saber de cor: 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144.\nRaiz quadrada de número negativo não existe entre os reais (√−9 não existe), mas a raiz cúbica existe: ∛−8 = −2, porque (−2)³ = −8.\nNo campo: um terreno quadrado de 400 m² tem lado √400 = 20 m.",
+"ex": {
+"p": "Calcule (−4)² − 3³.",
+"passos": [
+"(−4)² = (−4) × (−4) = 16 (expoente par, base negativa: positivo).",
+"3³ = 3 × 3 × 3 = 27.",
+"16 − 27 = −11."
+],
+"r": "−11."
+},
+"tente": [
+{
+"p": "Quanto é √36 + 2⁴?",
+"r": "6 + 16 = 22."
+},
+{
+"p": "Quanto é (−1)⁵?",
+"r": "Expoente ímpar: −1."
+},
+{
+"p": "Quanto é 10⁴?",
+"r": "10.000 (quatro zeros)."
+}
+]
 },
 {
 "t": "Como a banca cobra",
-"txt": "Saldo e extrato: siga a ordem dos lançamentos, com sinal. 250 − 3 × 120 = 250 − 360 = −110.\nVariação: final menos inicial. De −6 °C para 2 °C: 2 − (−6) = 8 graus (subiu 8).\nMédia com negativos: some com sinal e divida pela quantidade: (−8 + 3 + 1 − 12) ÷ 4 = −16 ÷ 4 = −4 °C.\nSaldo de gols: feitos menos sofridos. 40 − 48 = −8.\nDivisão que não fecha, com viagens ou caixas: arredonde para cima. 8.000 kg em viagens de 1.250 kg dá 6,4: são 7 viagens."
+"txt": "Saldo e extrato: siga a ordem dos lançamentos, com sinal. 180 − 2 × 140 = 180 − 280 = −100.\nVariação: final menos inicial. De −6 °C para 2 °C: 2 − (−6) = 8 graus (subiu 8).\nMédia com negativos: some com sinal e divida pela quantidade: (−8 + 3 + 1 − 12) ÷ 4 = −16 ÷ 4 = −4 °C.\nSaldo de gols: feitos menos sofridos. 40 − 48 = −8.\nDivisão que não fecha, com viagens ou caixas: arredonde para cima. 5.000 kg em viagens de 1.200 kg dá 4,16…: são 5 viagens.",
+"ex": {
+"p": "Uma conta tinha R$ 300,00 e pagou quatro boletos de R$ 95,00. Qual o saldo?",
+"passos": [
+"Total pago: 4 × 95 = 380.",
+"Saldo: 300 − 380 = −80.",
+"Negativo: a conta ficou devendo."
+],
+"r": "−R$ 80,00."
+},
+"tente": [
+{
+"p": "Média de −6, 3, −1 e −8.",
+"r": "Soma: −12. −12 ÷ 4 = −3."
+},
+{
+"p": "Quantas viagens de 1.500 kg para levar 6.500 kg?",
+"r": "6.500 ÷ 1.500 = 4,33…: arredonde para cima, 5 viagens."
+}
+]
 }
 ],
 "exemplos": [
 {
-"p": "De manhã fazia −4 °C. À tarde subiu 11 graus e à noite caiu 9. Qual a temperatura à noite?",
-"r": "−4 + 11 = 7; 7 − 9 = −2 °C."
+"p": "De manhã fazia −5 °C. À tarde subiu 12 graus e à noite caiu 8. Qual a temperatura à noite?",
+"r": "−5 + 12 = 7; 7 − 8 = −1 °C."
 },
 {
 "p": "Calcule 5 + 2 × (8 − 3).",
@@ -1416,39 +1588,196 @@
 {
 "t": "Múltiplos e divisores",
 "visual": "divis",
-"txt": "Um número é múltiplo de outro quando é o resultado de multiplicá-lo por um natural: 35 é múltiplo de 7 porque 35 = 7 × 5. Divisor é o caminho de volta: 7 é divisor de 35 porque 35 ÷ 7 dá resto 0.\nOs múltiplos são infinitos (0, 6, 12, 18, 24… para o 6), e o zero é múltiplo de todos. Os divisores são poucos e acabam no próprio número: D(12) = {1, 2, 3, 4, 6, 12}. O 1 divide todos.\nNúmero primo tem exatamente dois divisores, 1 e ele mesmo (2, 3, 5, 7, 11, 13, 17, 19, 23, 29…). O 1 não é primo (tem um divisor só) e o 2 é o único primo par. Número com mais de dois divisores é composto."
+"txt": "Um número é múltiplo de outro quando é o resultado de multiplicá-lo por um natural: 35 é múltiplo de 7 porque 35 = 7 × 5. Divisor é o caminho de volta: 7 é divisor de 35 porque 35 ÷ 7 dá resto 0.\nOs múltiplos são infinitos (0, 6, 12, 18, 24… para o 6), e o zero é múltiplo de todos. Os divisores são poucos e acabam no próprio número: D(12) = {1, 2, 3, 4, 6, 12}. O 1 divide todos.\nNúmero primo tem exatamente dois divisores, 1 e ele mesmo (2, 3, 5, 7, 11, 13, 17, 19, 23, 29…). O 1 não é primo (tem um divisor só) e o 2 é o único primo par. Número com mais de dois divisores é composto.",
+"ex": {
+"p": "Liste os divisores de 18 e diga se 18 é primo.",
+"passos": [
+"Teste em pares que multiplicados dão 18: 1 × 18, 2 × 9, 3 × 6.",
+"Divisores: 1, 2, 3, 6, 9, 18.",
+"Tem mais de dois divisores: é composto."
+],
+"r": "D(18) = {1, 2, 3, 6, 9, 18}; não é primo."
+},
+"tente": [
+{
+"p": "Liste os divisores de 20.",
+"r": "1, 2, 4, 5, 10, 20."
+},
+{
+"p": "31 é primo?",
+"r": "Não divide por 2, 3 nem 5, e 6 × 6 = 36 já passa de 31. É primo."
+}
+],
+"prever": {
+"p": "No laboratório, peça os divisores de 13. Quantos vão aparecer?",
+"r": "Dois, o 1 e o 13: é primo."
+}
 },
 {
 "t": "Critérios de divisibilidade",
 "visual": "divis:tst",
-"txt": "Por 2: termina em 0, 2, 4, 6 ou 8.\nPor 3: a soma dos algarismos é múltiplo de 3 (2.451 → 2 + 4 + 5 + 1 = 12 → sim).\nPor 4: os dois últimos algarismos formam múltiplo de 4, ou são 00 (1.316 → 16 → sim).\nPor 5: termina em 0 ou 5.\nPor 6: é divisível por 2 e por 3 ao mesmo tempo (234: é par e 2 + 3 + 4 = 9 → sim).\nPor 8: os três últimos algarismos formam múltiplo de 8 (5.120 → 120 = 8 × 15 → sim).\nPor 9: a soma dos algarismos é múltiplo de 9.\nPor 10: termina em 0.\nPor 11: some os algarismos alternando + e −, da direita para a esquerda; se der 0 ou múltiplo de 11, divide (2.728 → 8 − 2 + 7 − 2 = 11 → sim)."
+"txt": "Por 2: termina em 0, 2, 4, 6 ou 8.\nPor 3: a soma dos algarismos é múltiplo de 3 (2.451 → 2 + 4 + 5 + 1 = 12 → sim).\nPor 4: os dois últimos algarismos formam múltiplo de 4, ou são 00 (1.316 → 16 → sim).\nPor 5: termina em 0 ou 5.\nPor 6: é divisível por 2 e por 3 ao mesmo tempo (234: é par e 2 + 3 + 4 = 9 → sim).\nPor 8: os três últimos algarismos formam múltiplo de 8 (5.120 → 120 = 8 × 15 → sim).\nPor 9: a soma dos algarismos é múltiplo de 9.\nPor 10: termina em 0.\nPor 11: some os algarismos alternando + e −, da direita para a esquerda; se der 0 ou múltiplo de 11, divide (2.728 → 8 − 2 + 7 − 2 = 11 → sim).",
+"ex": {
+"p": "3.474 é divisível por 2, 3, 6 e 9?",
+"passos": [
+"Por 2: termina em 4, é par. Sim.",
+"Por 3: 3 + 4 + 7 + 4 = 18, múltiplo de 3. Sim.",
+"Por 6: divide por 2 e por 3. Sim.",
+"Por 9: a soma 18 é múltiplo de 9. Sim."
+],
+"r": "Divide pelos quatro."
+},
+"tente": [
+{
+"p": "1.135 é divisível por 5? E por 3?",
+"r": "Por 5 sim (termina em 5). Por 3 não: 1 + 1 + 3 + 5 = 10."
+},
+{
+"p": "4.728 é divisível por 4?",
+"r": "Sim: 28 é múltiplo de 4."
+}
+],
+"prever": {
+"p": "No laboratório, teste 2.025 por 9. Antes: vai dividir?",
+"r": "Vai: 2 + 0 + 2 + 5 = 9."
+}
 },
 {
 "t": "Decomposição em fatores primos",
 "visual": "fatora",
-"txt": "Todo número composto é um produto de primos, de um jeito só: 60 = 2 × 2 × 3 × 5 = 2² × 3 × 5. Para achar, use o 'pauzinho': divida pelo menor primo possível (2, 3, 5, 7…) e repita até chegar a 1.\nPara saber se um número é primo, teste os primos até a raiz dele: 97 não divide por 2, 3, 5 nem 7, e 11 × 11 = 121 já passa de 97. Logo, 97 é primo.\nQuantos divisores: some 1 a cada expoente e multiplique. 60 = 2² × 3¹ × 5¹ → (2 + 1) × (1 + 1) × (1 + 1) = 12 divisores."
+"txt": "Todo número composto é um produto de primos, de um jeito só: 60 = 2 × 2 × 3 × 5 = 2² × 3 × 5. Para achar, use o 'pauzinho': divida pelo menor primo possível (2, 3, 5, 7…) e repita até chegar a 1.\nPara saber se um número é primo, teste os primos até a raiz dele: 97 não divide por 2, 3, 5 nem 7, e 11 × 11 = 121 já passa de 97. Logo, 97 é primo.\nQuantos divisores: some 1 a cada expoente e multiplique. 60 = 2² × 3¹ × 5¹ → (2 + 1) × (1 + 1) × (1 + 1) = 12 divisores.",
+"ex": {
+"p": "Decomponha 84 em fatores primos e conte os divisores.",
+"passos": [
+"84 ÷ 2 = 42; 42 ÷ 2 = 21; 21 ÷ 3 = 7; 7 ÷ 7 = 1.",
+"84 = 2² × 3 × 7.",
+"Divisores: (2 + 1) × (1 + 1) × (1 + 1) = 12."
+],
+"r": "2² × 3 × 7, com 12 divisores."
+},
+"tente": [
+{
+"p": "Decomponha 90.",
+"r": "90 = 2 × 3² × 5."
+},
+{
+"p": "Quantos divisores tem 50?",
+"r": "50 = 2 × 5²: (1 + 1) × (2 + 1) = 6."
+}
+],
+"prever": {
+"p": "No laboratório, fatore 48. Quantas vezes o 2 vai aparecer?",
+"r": "Quatro vezes: 48 = 2⁴ × 3."
+}
 },
 {
 "t": "MMC: quando vão coincidir de novo",
 "visual": "divis:mm",
-"txt": "Mínimo Múltiplo Comum é o menor múltiplo comum a dois ou mais números (sem contar o zero). Use quando algo se repete em ciclos e você quer saber quando coincide de novo. Ex.: um supervisor vem a cada 6 dias e outro a cada 8 dias. Múltiplos de 6: 6, 12, 18, 24…; de 8: 8, 16, 24… MMC = 24: voltam a se encontrar em 24 dias.\nCom três números vale o mesmo: máquinas revisadas a cada 3, 4 e 6 dias voltam a coincidir em MMC(3, 4, 6) = 12 dias."
+"txt": "Mínimo Múltiplo Comum é o menor múltiplo comum a dois ou mais números (sem contar o zero). Use quando algo se repete em ciclos e você quer saber quando coincide de novo. Ex.: um supervisor vem a cada 4 dias e outro a cada 10 dias. Múltiplos de 4: 4, 8, 12, 16, 20…; de 10: 10, 20… MMC = 20: voltam a se encontrar em 20 dias.\nCom três números vale o mesmo: máquinas revisadas a cada 2, 3 e 5 dias voltam a coincidir em MMC(2, 3, 5) = 30 dias.",
+"ex": {
+"p": "Duas luzes piscam juntas agora, uma a cada 10 segundos e outra a cada 15. Quando piscam juntas de novo?",
+"passos": [
+"É 'juntas de novo': MMC.",
+"Múltiplos de 10: 10, 20, 30. Múltiplos de 15: 15, 30.",
+"O primeiro comum é 30."
+],
+"r": "Daqui a 30 segundos."
+},
+"tente": [
+{
+"p": "MMC de 8 e 12.",
+"r": "24."
+},
+{
+"p": "MMC de 2, 5 e 6.",
+"r": "30."
+}
+],
+"prever": {
+"p": "No laboratório, MMC de 6 e 9. Antes: vai dar 18 ou 54?",
+"r": "18: é o primeiro número que aparece nas duas tabuadas."
+}
 },
 {
 "t": "MDC: dividir em partes iguais e máximas",
-"txt": "Máximo Divisor Comum é o maior número que divide todos ao mesmo tempo. Use para separar em grupos iguais do maior tamanho possível, sem sobra. Ex.: 48 e 60 recenseadores em equipes iguais, sem misturar os grupos. Divisores comuns: 1, 2, 3, 4, 6, 12. MDC = 12 por equipe; equipes: 48 ÷ 12 = 4 e 60 ÷ 12 = 5, total 9.\nAo listar divisores comuns, confira cada divisor do menor número: os comuns de 10 e 20 são 1, 2, 5 e 10 (é fácil esquecer o 5)."
+"txt": "Máximo Divisor Comum é o maior número que divide todos ao mesmo tempo. Use para separar em grupos iguais do maior tamanho possível, sem sobra. Ex.: 40 e 56 recenseadores em equipes iguais, sem misturar os grupos. Divisores comuns: 1, 2, 4, 8. MDC = 8 por equipe; equipes: 40 ÷ 8 = 5 e 56 ÷ 8 = 7, total 12.\nAo listar divisores comuns, confira cada divisor do menor número: os comuns de 10 e 20 são 1, 2, 5 e 10 (é fácil esquecer o 5).",
+"ex": {
+"p": "Fitas de 30 m e 45 m serão cortadas em pedaços iguais, do maior tamanho possível, sem sobra. Qual o tamanho e quantos pedaços?",
+"passos": [
+"'Maior tamanho, sem sobra': MDC.",
+"Divisores de 30: 1, 2, 3, 5, 6, 10, 15, 30. Os que também dividem 45: 1, 3, 5, 15.",
+"MDC = 15 m. Pedaços: 30 ÷ 15 = 2 e 45 ÷ 15 = 3, total 5."
+],
+"r": "15 m cada; 5 pedaços."
+},
+"tente": [
+{
+"p": "MDC de 18 e 27.",
+"r": "9."
+},
+{
+"p": "Turmas de 54 e 72 alunos em grupos iguais, o maior possível, sem misturar. Quantos grupos?",
+"r": "MDC 18; 54 ÷ 18 + 72 ÷ 18 = 3 + 4 = 7 grupos."
+}
+]
 },
 {
 "t": "MMC e MDC pela fatoração",
 "visual": "fatora:dois",
-"txt": "Com números grandes, listar múltiplos cansa. Use a divisão simultânea: escreva os números lado a lado e divida pelo menor primo que divide pelo menos um deles; quem não divide desce igual. Marque os primos que dividiram todos de uma vez.\nMMC = produto de todos os primos da coluna. MDC = produto só dos marcados.\nPelos expoentes: 60 = 2² × 3 × 5 e 72 = 2³ × 3². MDC = primos comuns, com o menor expoente: 2² × 3 = 12. MMC = todos os primos, com o maior expoente: 2³ × 3² × 5 = 360.\nPara dois números, MMC × MDC = produto dos números: 360 × 12 = 60 × 72 = 4.320."
+"txt": "Com números grandes, listar múltiplos cansa. Use a divisão simultânea: escreva os números lado a lado e divida pelo menor primo que divide pelo menos um deles; quem não divide desce igual. Marque os primos que dividiram todos de uma vez.\nMMC = produto de todos os primos da coluna. MDC = produto só dos marcados.\nPelos expoentes: 60 = 2² × 3 × 5 e 72 = 2³ × 3². MDC = primos comuns, com o menor expoente: 2² × 3 = 12. MMC = todos os primos, com o maior expoente: 2³ × 3² × 5 = 360.\nPara dois números, MMC × MDC = produto dos números: 360 × 12 = 60 × 72 = 4.320.",
+"ex": {
+"p": "Calcule o MMC e o MDC de 36 e 48 pela fatoração.",
+"passos": [
+"36 = 2² × 3² e 48 = 2⁴ × 3.",
+"MDC: primos comuns, menor expoente: 2² × 3 = 12.",
+"MMC: todos os primos, maior expoente: 2⁴ × 3² = 144.",
+"Confira: 12 × 144 = 1.728 = 36 × 48."
+],
+"r": "MDC 12; MMC 144."
+},
+"tente": [
+{
+"p": "MDC de 2³ × 5 e 2² × 5².",
+"r": "Comuns, menor expoente: 2² × 5 = 20."
+}
+],
+"prever": {
+"p": "No laboratório, divida 12 e 18 juntos. Quais primos vão dividir os dois de uma vez?",
+"r": "O 2 e o 3: o MDC é 2 × 3 = 6."
+}
 },
 {
 "t": "Propriedades que poupam conta",
-"txt": "Primos entre si são números cujo MDC é 1 (8 e 15). Aí o MMC é o produto: MMC(8, 15) = 120. Dois números consecutivos são sempre primos entre si.\nSe um número divide o outro, o menor é o MDC e o maior é o MMC: MDC(6, 18) = 6 e MMC(6, 18) = 18.\nMultiplicando os números por um mesmo valor, o MDC e o MMC também ficam multiplicados por ele: MDC(4, 6) = 2, então MDC(40, 60) = 20."
+"txt": "Primos entre si são números cujo MDC é 1 (8 e 15). Aí o MMC é o produto: MMC(8, 15) = 120. Dois números consecutivos são sempre primos entre si.\nSe um número divide o outro, o menor é o MDC e o maior é o MMC: MDC(6, 18) = 6 e MMC(6, 18) = 18.\nMultiplicando os números por um mesmo valor, o MDC e o MMC também ficam multiplicados por ele: MDC(6, 9) = 3, então MDC(60, 90) = 30.",
+"tente": [
+{
+"p": "MMC de 9 e 10.",
+"r": "São primos entre si: 9 × 10 = 90."
+},
+{
+"p": "MDC e MMC de 7 e 21.",
+"r": "7 divide 21: MDC 7 e MMC 21."
+}
+]
 },
 {
 "t": "Como decidir qual usar",
-"txt": "A pergunta fala em 'próxima vez juntos', 'coincidir', 'ao mesmo tempo de novo': MMC (resposta maior ou igual aos números).\nA pergunta fala em 'maior tamanho possível', 'sem sobrar', 'partes iguais': MDC (resposta menor ou igual aos números).\nDepois do MDC, veja o que se pede: o tamanho de cada grupo (o próprio MDC) ou quantos grupos (cada número dividido pelo MDC, e somados)."
+"txt": "A pergunta fala em 'próxima vez juntos', 'coincidir', 'ao mesmo tempo de novo': MMC (resposta maior ou igual aos números).\nA pergunta fala em 'maior tamanho possível', 'sem sobrar', 'partes iguais': MDC (resposta menor ou igual aos números).\nDepois do MDC, veja o que se pede: o tamanho de cada grupo (o próprio MDC) ou quantos grupos (cada número dividido pelo MDC, e somados).",
+"ex": {
+"p": "O ônibus A passa a cada 12 min e o B a cada 18 min. Saíram juntos às 9 h. Quando saem juntos de novo?",
+"passos": [
+"'Juntos de novo': MMC.",
+"12 = 2² × 3; 18 = 2 × 3². MMC = 2² × 3² = 36.",
+"9 h + 36 min."
+],
+"r": "9 h 36 min."
+},
+"tente": [
+{
+"p": "36 laranjas e 48 maçãs em sacolas iguais, o máximo por sacola, sem misturar. MMC ou MDC? Quantas frutas por sacola?",
+"r": "MDC: 12 frutas por sacola."
+}
+]
 }
 ],
 "exemplos": [
@@ -1457,8 +1786,8 @@
 "r": "MMC(15, 20) = 60 min: às 8h."
 },
 {
-"p": "Cortar cordas de 24 m e 36 m em pedaços iguais, do maior tamanho, sem sobra.",
-"r": "MDC(24, 36) = 12 m por pedaço."
+"p": "Cortar cordas de 42 m e 70 m em pedaços iguais, do maior tamanho, sem sobra.",
+"r": "MDC(42, 70) = 14 m por pedaço."
 },
 {
 "p": "Decomponha 360 em fatores primos e diga quantos divisores ele tem.",
@@ -1569,50 +1898,191 @@
 "disc": "mat",
 "nivel": "alta",
 "titulo": "Razão, proporção e divisão proporcional",
-"porque": "É a base da regra de três, da porcentagem e da escala de mapas. A divisão proporcional aparece em problemas de lucro e de partilha.",
+"porque": "Razão e proporção são a base da regra de três, da porcentagem, da escala de mapas e das partilhas de lucro. Quem entende que razão é uma divisão e proporção é uma igualdade entre duas divisões resolve essas questões sem decorar fórmula.",
 "blocos": [
 {
-"t": "Razão",
-"txt": "Razão é a comparação de duas grandezas por divisão: a razão entre 15 e 45 é 15/45 = 1/3. Exemplos do dia a dia: escala de mapa (1:50.000), velocidade (km por hora), densidade (habitantes por km²)."
+"t": "Razão: comparar duas quantidades por divisão",
+"txt": "Razão é a comparação de duas quantidades por divisão. A razão de a para b é a/b, ou a ÷ b, e também se escreve a : b (lê-se a para b).\nA ordem importa. A razão de 12 para 48 é 12/48 = 1/4: o primeiro é a quarta parte do segundo. A razão de 48 para 12 é 48/12 = 4: o primeiro é o quádruplo do segundo.\nAntes de dividir, deixe as duas quantidades na mesma unidade. Gramas com gramas, minutos com minutos. Depois simplifique, como em qualquer fração.\nQuando as unidades são diferentes de propósito, a razão vira uma taxa com nome próprio: velocidade (km por hora), preço unitário (reais por quilo), densidade (habitantes por km²) e escala de mapa (1 cm do mapa para 50.000 cm do terreno).",
+"ex": {
+"p": "Qual é a razão entre 250 mL e 2 L?",
+"passos": [
+"Mesma unidade: 2 L = 2.000 mL.",
+"Razão de 250 para 2.000: 250/2.000.",
+"Divida os dois por 250: 1/8.",
+"Leitura: 250 mL é a oitava parte de 2 L."
+],
+"r": "1/8."
+},
+"tente": [
+{
+"p": "Razão de 12 para 18.",
+"r": "12/18 = 2/3."
 },
 {
-"t": "Proporção",
-"txt": "Proporção é a igualdade entre duas razões: a/b = c/d. Propriedade fundamental: o produto dos meios é igual ao dos extremos: a × d = b × c. Ex.: x/12 = 3/4 → 4x = 36 → x = 9."
+"p": "Razão entre 45 minutos e 3 horas.",
+"r": "3 h = 180 min. 45/180 = 1/4."
+}
+]
 },
 {
-"t": "Grandezas diretamente e inversamente proporcionais",
-"txt": "Diretamente: uma aumenta e a outra aumenta na mesma razão (mais quilos, mais caro). Inversamente: uma aumenta e a outra diminui na mesma razão (mais trabalhadores, menos dias).",
+"t": "Proporção e o produto cruzado",
+"txt": "Proporção é a igualdade entre duas razões: a/b = c/d. Lê-se a está para b assim como c está para d. Duas razões formam proporção quando são frações equivalentes: 2/5 = 6/15, porque 6/15 é 2/5 com em cima e embaixo multiplicados por 3.\nPropriedade fundamental: numa proporção, o produto cruzado é igual. Em 2/5 = 6/15, 2 × 15 = 30 e 5 × 6 = 30. Por isso, quando falta um termo, multiplique cruzado e divida.\nHá um caminho mais curto quando os números ajudam: descubra por quanto o denominador foi multiplicado e faça o mesmo em cima. Em x/20 = 3/5, o 5 virou 20 (× 4), então x = 3 × 4 = 12.\nDica: simplifique a razão conhecida antes. Em x/4 = 15/20, 15/20 = 3/4, e x = 3 sem conta grande.",
+"ex": {
+"p": "Em 3/5 = x/40, quanto vale x?",
+"passos": [
+"Produto cruzado: 3 × 40 = 5 × x.",
+"120 = 5x, então x = 120 ÷ 5 = 24.",
+"Pelo atalho: 5 virou 40 (× 8), então x = 3 × 8 = 24.",
+"Confira: 24/40 simplificado por 8 dá 3/5."
+],
+"r": "x = 24."
+},
+"tente": [
+{
+"p": "Em x/16 = 3/8, quanto vale x?",
+"r": "8 × 2 = 16, então x = 3 × 2 = 6."
+},
+{
+"p": "Em 5/8 = x/40, quanto vale x?",
+"r": "8 × 5 = 40, então x = 5 × 5 = 25."
+},
+{
+"p": "4 xícaras de farinha fazem 6 pães. Quantas xícaras para 15 pães?",
+"r": "4/6 = x/15 → 6x = 60 → x = 10."
+}
+]
+},
+{
+"t": "Diretamente ou inversamente proporcionais",
+"txt": "Diretamente proporcionais: quando uma dobra, a outra dobra; quando uma cai pela metade, a outra também. A DIVISÃO entre elas fica sempre igual. Quilos e preço: 2 kg por R$ 9, 4 kg por R$ 18; o preço por quilo (9 ÷ 2 = 18 ÷ 4 = 4,5) não muda.\nInversamente proporcionais: quando uma dobra, a outra cai pela metade. O PRODUTO entre elas fica sempre igual. Velocidade e tempo no mesmo percurso: 60 km/h por 3 h ou 90 km/h por 2 h; 60 × 3 = 90 × 2 = 180 km, a distância, não muda.\nTeste das duas perguntas: 1) se uma aumentar, a outra aumenta ou diminui? 2) aumenta (ou diminui) na mesma razão? Só é proporcional se a resposta 2 for sim.\nAtenção: subir junto não basta. Idade e altura de uma criança sobem juntas, mas não na mesma razão: aos 10 anos ninguém tem o dobro da altura que tinha aos 5. Não são proporcionais.",
+"ex": {
+"p": "Número de torneiras iguais e tempo para encher o mesmo tanque: direta ou inversa?",
+"passos": [
+"Pergunta 1: com mais torneiras, o tempo aumenta ou diminui? Diminui.",
+"Pergunta 2: com o dobro de torneiras, o tempo cai pela metade? Sim, a água entra duas vezes mais rápido.",
+"O que fica fixo é o produto: torneiras × horas = o tamanho do tanque."
+],
+"r": "Inversamente proporcionais."
+},
+"tente": [
+{
+"p": "Litros de combustível comprados e valor pago.",
+"r": "Direta: o dobro de litros custa o dobro."
+},
+{
+"p": "Número de pintores e dias para pintar a mesma casa.",
+"r": "Inversa: o dobro de pintores termina na metade dos dias."
+}
+],
+"prever": {
+"p": "No laboratório, escolha a relação direta e mude a primeira grandeza de 3 para 6. Antes de mexer: o que acontece com a segunda?",
+"r": "Dobra também. Na inversa, ela cairia pela metade."
+},
 "visual": "grandezas"
 },
 {
-"t": "Divisão proporcional",
-"txt": "Para dividir um valor em partes diretamente proporcionais a números dados: some os números, divida o total por essa soma e multiplique por cada número. Ex.: R$ 9.000 entre áreas de 10, 20 e 30 ha. Soma 60; 9.000 ÷ 60 = 150 por hectare. Partes: 1.500, 3.000 e 4.500.",
+"t": "Divisão diretamente proporcional: repartir pelo tamanho",
+"txt": "Repartir um valor em partes diretamente proporcionais a alguns números quer dizer: quem tem o número maior recebe mais, na mesma razão. É assim que se divide um lucro pelo tamanho da área ou pelo dinheiro que cada sócio investiu.\nTrês passos: 1) some os números (são as partes iguais em que o total será cortado); 2) divida o total por essa soma (é o valor de uma parte); 3) multiplique o valor de uma parte pelo número de cada pessoa.\nTeste: some as partes no fim. Tem que dar o total do começo.",
+"ex": {
+"p": "Três sócios dividirão R$ 12.000,00 em partes proporcionais às áreas: 15 ha, 25 ha e 40 ha. Quanto recebe cada um?",
+"passos": [
+"Some as áreas: 15 + 25 + 40 = 80 partes.",
+"Uma parte (1 ha): 12.000 ÷ 80 = R$ 150,00.",
+"Cada um: 15 × 150 = 2.250; 25 × 150 = 3.750; 40 × 150 = 6.000.",
+"Conferindo: 2.250 + 3.750 + 6.000 = 12.000."
+],
+"r": "R$ 2.250,00, R$ 3.750,00 e R$ 6.000,00."
+},
+"tente": [
+{
+"p": "Dividir R$ 2.100,00 em partes proporcionais a 3 e 4.",
+"r": "7 partes de 300: R$ 900,00 e R$ 1.200,00."
+},
+{
+"p": "Dividir 120 sacas proporcionalmente a 1, 2 e 3.",
+"r": "6 partes de 20: 20, 40 e 60 sacas."
+}
+],
+"prever": {
+"p": "No laboratório, reparta 1.800 entre 2 e 4. Antes de tocar: em quantos pedaços iguais a barra vai ser cortada, e quanto vale cada um?",
+"r": "6 pedaços (2 + 4) de 300 cada."
+},
 "visual": "divprop"
 },
 {
-"t": "Razão de partes",
-"txt": "Se a razão entre homens e mulheres é 3:5, pense em 3 + 5 = 8 partes. Com 40 pessoas, cada parte vale 5: homens 15 e mulheres 25."
+"t": "Razão de partes: 3 para 5 não é 3 de 5",
+"txt": "Quando a questão diz que a razão entre homens e mulheres é 3 para 5, ela não está dizendo que 3 de cada 5 pessoas são homens. Está dizendo que, para cada 3 homens, há 5 mulheres. O grupo é formado por blocos de 3 + 5 = 8 pessoas.\nPara achar cada quantidade: 1) some os termos da razão (o tamanho de um bloco); 2) divida o total por essa soma (quantos blocos existem, ou quanto vale uma parte); 3) multiplique por cada termo.\nCompare: 3 de 5 pessoas são homens é a fração 3/5 do total. 3 para 5 é a razão, e a fração de homens no total é 3/8.",
+"ex": {
+"p": "Numa turma de 48 pessoas, a razão entre homens e mulheres é 5 para 7. Quantas são mulheres?",
+"passos": [
+"Um bloco tem 5 + 7 = 12 pessoas.",
+"Quantos blocos cabem em 48? 48 ÷ 12 = 4.",
+"Homens: 5 × 4 = 20. Mulheres: 7 × 4 = 28.",
+"Conferindo: 20 + 28 = 48, e 20/28 simplificado por 4 dá 5/7."
+],
+"r": "28 mulheres."
+},
+"tente": [
+{
+"p": "Razão entre homens e mulheres de 2 para 3, com 35 pessoas. Quantos homens?",
+"r": "5 partes de 7: 14 homens e 21 mulheres."
+},
+{
+"p": "Numa mistura, a razão entre areia e cimento é 4 para 1. Para 30 baldes de mistura, quantos baldes de cimento?",
+"r": "5 partes de 6: 24 de areia e 6 de cimento."
+}
+]
+},
+{
+"t": "Divisão inversamente proporcional",
+"txt": "Inversamente proporcional quer dizer o contrário: quem tem o número MAIOR recebe MENOS. Aparece, por exemplo, ao dividir um prêmio pelo número de faltas.\nO truque é trocar cada número pelo seu inverso e repartir de forma direta: 1) escreva os inversos (2 vira 1/2, 3 vira 1/3); 2) coloque as frações no mesmo denominador (1/2 = 3/6 e 1/3 = 2/6); 3) use os numeradores (3 e 2) como os novos pesos e faça a divisão direta.\nTeste: confira se quem tinha o número maior ficou com a menor parte.",
+"ex": {
+"p": "R$ 700,00 serão divididos entre duas pessoas em partes inversamente proporcionais a 3 e 4. Quanto recebe cada uma?",
+"passos": [
+"Inversos: 1/3 e 1/4. Mesmo denominador: 4/12 e 3/12.",
+"Novos pesos: 4 e 3. Soma: 7 partes.",
+"Uma parte: 700 ÷ 7 = 100.",
+"A pessoa do 3 recebe 4 × 100 = 400; a do 4 recebe 3 × 100 = 300. O número maior ficou com menos."
+],
+"r": "R$ 400,00 e R$ 300,00."
+},
+"tente": [
+{
+"p": "R$ 1.200,00 inversamente proporcionais a 1 e 3.",
+"r": "Inversos 1 e 1/3 → 3/3 e 1/3 → pesos 3 e 1. 4 partes de 300: R$ 900,00 e R$ 300,00."
+}
+]
 }
 ],
 "exemplos": [
 {
-"p": "Dividir R$ 1.800 entre duas pessoas em partes proporcionais a 2 e 4.",
-"r": "2 + 4 = 6; 1.800 ÷ 6 = 300. Partes: 600 e 1.200."
+"p": "Dividir R$ 2.400,00 entre duas pessoas em partes proporcionais a 1 e 3.",
+"r": "1 + 3 = 4; 2.400 ÷ 4 = 600. Partes: 600 e 1.800."
 },
 {
-"p": "Em 3/5 = x/40, quanto vale x?",
-"r": "5x = 120 → x = 24."
+"p": "Em 4/9 = x/36, quanto vale x?",
+"r": "9 × 4 = 36, então x = 4 × 4 = 16."
+},
+{
+"p": "A razão entre meninos e meninas é 4 para 3, e há 12 meninas. Quantos meninos?",
+"r": "3 partes = 12, então 1 parte = 4. Meninos: 4 × 4 = 16."
 }
 ],
 "pegadinhas": [
-"Razão 3:5 não quer dizer 3 de 5 pessoas: são 8 partes no total.",
+"Razão 3:5 não quer dizer 3 de 5 pessoas: são blocos de 8, e a fração do primeiro grupo é 3/8.",
 "Na divisão proporcional, some os pesos antes de dividir.",
+"Na inversa, quem tem o número maior recebe menos.",
+"Mesma unidade antes da razão: 300 g e 1,2 kg viram 300 g e 1.200 g.",
+"Subir junto não basta para ser proporcional: precisa ser na mesma razão.",
 "Confira se o problema pede a maior ou a menor parte."
 ],
 "resumo": [
-"Razão = divisão; proporção = igualdade de razões.",
-"Meios × meios = extremos × extremos.",
-"Divisão proporcional: total ÷ soma dos pesos × cada peso."
+"Razão = divisão (a ordem importa); proporção = igualdade de razões.",
+"Produto cruzado: a/b = c/d → a × d = b × c.",
+"Direta: a divisão fica constante. Inversa: o produto fica constante.",
+"Divisão proporcional: total ÷ soma dos pesos × cada peso.",
+"Razão de partes: some os termos para achar o tamanho do bloco.",
+"Inversa: troque os números pelos inversos e reparta de forma direta."
 ],
 "qs": [
 {
@@ -1626,7 +2096,8 @@
 "3/45"
 ],
 "c": 1,
-"e": "15/45 = 1/3 (simplificando por 15)."
+"e": "15/45 = 1/3 (simplificando por 15).",
+"b": 1
 },
 {
 "nv": 1,
@@ -1639,7 +2110,8 @@
 "8"
 ],
 "c": 2,
-"e": "4x = 3 × 12 = 36, então x = 9."
+"e": "4x = 3 × 12 = 36, então x = 9.",
+"b": 2
 },
 {
 "nv": 2,
@@ -1652,7 +2124,8 @@
 "R$ 1.080,00"
 ],
 "c": 0,
-"e": "2 + 4 = 6; 1.800 ÷ 6 = 300. Maior parte: 4 × 300 = 1.200."
+"e": "2 + 4 = 6; 1.800 ÷ 6 = 300. Maior parte: 4 × 300 = 1.200.",
+"b": 4
 },
 {
 "nv": 2,
@@ -1665,7 +2138,8 @@
 "30"
 ],
 "c": 3,
-"e": "3 + 5 = 8 partes; 40 ÷ 8 = 5 por parte. Mulheres: 5 × 5 = 25."
+"e": "3 + 5 = 8 partes; 40 ÷ 8 = 5 por parte. Mulheres: 5 × 5 = 25.",
+"b": 5
 },
 {
 "nv": 3,
@@ -1678,7 +2152,8 @@
 "R$ 3.000,00"
 ],
 "c": 4,
-"e": "10 + 20 + 30 = 60; 9.000 ÷ 60 = 150 por hectare; 20 × 150 = 3.000."
+"e": "10 + 20 + 30 = 60; 9.000 ÷ 60 = 150 por hectare; 20 × 150 = 3.000.",
+"b": 4
 }
 ]
 },
@@ -1687,49 +2162,164 @@
 "disc": "mat",
 "nivel": "alta",
 "titulo": "Regra de três simples: direta e inversa",
-"porque": "Está no edital com esse nome e cai quase sempre. O erro mais comum é tratar uma inversa como direta.",
+"porque": "Está no edital com esse nome e cai quase sempre, muitas vezes com tempo de trabalho do recenseador. O erro mais comum é tratar uma inversa como direta; o segundo é misturar unidades (minutos com horas). Esta aula ataca os dois.",
 "blocos": [
 {
-"t": "Montar a regra de três",
-"txt": "Coloque as grandezas em colunas, cada uma com sua unidade. Linha 1: os valores conhecidos. Linha 2: o valor conhecido e o x. Ex.: 4 kg custam R$ 18; 10 kg custam x.",
+"t": "Quando usar e como montar o quadro",
+"txt": "Regra de três serve quando duas grandezas variam juntas na mesma razão (diretamente ou inversamente proporcionais) e você conhece três valores e quer o quarto.\nMonte sempre um quadro antes de calcular: 1) uma coluna para cada grandeza, com a unidade no topo; 2) uma linha para cada situação; 3) o x no lugar do valor que falta. Cada coluna só pode ter a mesma unidade: quilo com quilo, real com real.\nO quadro evita o erro de juntar números que não conversam. Em 4 kg custam R$ 18; quanto custam 10 kg?, a coluna quilos tem 4 e 10, e a coluna reais tem 18 e x.",
+"ex": {
+"p": "Monte o quadro: 3 pedreiros levam 20 dias para erguer um galpão. Em quantos dias 5 pedreiros erguem o mesmo galpão?",
+"passos": [
+"Grandezas: pedreiros e dias.",
+"Linha 1 (situação conhecida): 3 pedreiros, 20 dias.",
+"Linha 2 (situação nova): 5 pedreiros, x dias.",
+"Só agora pense se é direta ou inversa (próximo bloco)."
+],
+"r": "Quadro: pedreiros 3 e 5; dias 20 e x."
+},
+"tente": [
+{
+"p": "Monte o quadro: 4 m de mangueira custam R$ 26,00. Quanto custam 9 m?",
+"r": "Metros: 4 e 9. Reais: 26 e x."
+}
+]
+},
+{
+"t": "Direta ou inversa: a pergunta do dobro",
+"txt": "Pergunte: se a primeira grandeza dobrar, a segunda dobra ou cai pela metade?\nSe dobra (mais quilos, mais caro; mais metros, mais passos), é DIRETA. Desenhe as duas setas no quadro apontando no mesmo sentido.\nSe cai pela metade (mais recenseadores, menos dias; mais velocidade, menos tempo; mais animais, a ração dura menos), é INVERSA. Desenhe as setas em sentidos opostos.\nAtenção às palavras que enganam: mais trabalhadores para fazer MAIS trabalho não é o mesmo caso que mais trabalhadores para o MESMO trabalho. Na regra de três simples, só duas grandezas mudam; todo o resto fica igual (mesmo ritmo, mesmo percurso, mesmo consumo).",
+"ex": {
+"p": "Uma ração alimenta 30 animais por 12 dias. Com 40 animais, quantos dias dura? Direta ou inversa?",
+"passos": [
+"Pergunte: se o número de animais dobrar, a ração dura o dobro ou a metade dos dias?",
+"Dura a metade: mais bocas comendo, acaba mais rápido.",
+"Setas em sentidos opostos: é inversa."
+],
+"r": "Inversa."
+},
+"tente": [
+{
+"p": "Sementes e área plantada: 3 kg para cada 100 m². Direta ou inversa?",
+"r": "Direta: o dobro da área pede o dobro de sementes."
+},
+{
+"p": "Torneiras iguais e tempo para encher o mesmo tanque.",
+"r": "Inversa: o dobro de torneiras enche na metade do tempo."
+}
+],
+"prever": {
+"p": "No laboratório, olhe o caso dos recenseadores. Antes de escolher: as setas vão no mesmo sentido ou em sentidos opostos?",
+"r": "Opostos: mais recenseadores, menos dias. É inversa."
+},
 "visual": "regra3"
 },
 {
-"t": "Direta ou inversa?",
-"txt": "Pergunte: se uma grandeza aumentar, a outra aumenta ou diminui? Se aumenta (mais quilos → mais caro), é DIRETA. Se diminui (mais recenseadores → menos dias), é INVERSA. Marque setas: na direta, as setas vão no mesmo sentido; na inversa, em sentidos opostos."
+"t": "Resolver a direta: quanto vale uma unidade",
+"txt": "Na direta, multiplique cruzado: 4/10 = 18/x → 4x = 180 → x = 45.\nUm caminho que dá mais segurança é achar o valor de uma unidade. Se 4 kg custam R$ 18, 1 kg custa 18 ÷ 4 = R$ 4,50. Então 10 kg custam 10 × 4,50 = R$ 45. É a mesma conta, só que dá para conferir cada passo.\nOutro atalho: veja quantas vezes uma linha cabe na outra. 10 kg é 2,5 vezes 4 kg, então o preço é 2,5 × 18 = 45.\nTeste: na direta, se o número da primeira coluna cresceu, o x também tem que ter crescido.",
+"ex": {
+"p": "Andando 60 m, uma pessoa dá 78 passos. Quantos passos em 420 m?",
+"passos": [
+"Direta: mais metros, mais passos.",
+"Quantas vezes 60 cabe em 420? 420 ÷ 60 = 7.",
+"Os passos também são 7 vezes mais: 7 × 78 = 546.",
+"Confira o sentido: andou mais, deu mais passos."
+],
+"r": "546 passos."
+},
+"tente": [
+{
+"p": "4 m de mangueira custam R$ 26,00. Quanto custam 9 m?",
+"r": "1 m = R$ 6,50; 9 × 6,50 = R$ 58,50."
 },
 {
-"t": "Resolver a direta",
-"txt": "Multiplique cruzado. 4/10 = 18/x → 4x = 180 → x = 45. Atalho: 10 kg é 2,5 vezes 4 kg, então o preço é 2,5 × 18 = 45."
+"p": "3 kg de sementes para 100 m². Quantos kg para 450 m²?",
+"r": "450 ÷ 100 = 4,5; 4,5 × 3 = 13,5 kg."
 },
 {
-"t": "Resolver a inversa",
-"txt": "Inverta uma das razões antes de multiplicar cruzado, ou multiplique em linha reta. Ex.: 4 recenseadores levam 15 dias; 6 levam x. Inversa: 4 × 15 = 6 × x → 60 = 6x → x = 10 dias. Confira: mais gente, menos dias. Faz sentido."
+"p": "Uma impressora faz 90 páginas em 3 minutos. Quantas em 10 minutos?",
+"r": "30 por minuto; 30 × 10 = 300."
+}
+]
 },
 {
-"t": "Unidades primeiro",
-"txt": "Antes de montar, deixe tudo na mesma unidade: minutos com minutos, metros com metros. Ex.: 45 min para 30% da bateria; para 70% são 45 × 70 ÷ 30 = 105 min = 1 h 45 min."
+"t": "Resolver a inversa: o produto fica igual",
+"txt": "Na inversa, o que não muda é o produto das duas grandezas. 4 recenseadores em 15 dias fazem 4 × 15 = 60 dias de trabalho de uma pessoa. Essa quantidade de trabalho é a mesma com qualquer número de pessoas. Com 6 recenseadores: 6 × x = 60, então x = 10 dias.\nPor isso, na inversa multiplique em linha reta (cada linha do quadro) e iguale: 4 × 15 = 6 × x.\nSe preferir o produto cruzado, inverta antes uma das colunas. Os dois caminhos dão o mesmo resultado.\nTeste: na inversa, se o número da primeira coluna cresceu, o x tem que ter diminuído.",
+"ex": {
+"p": "Seis torneiras iguais enchem um tanque em 8 horas. Dezesseis torneiras enchem em quanto tempo?",
+"passos": [
+"Inversa: mais torneiras, menos tempo.",
+"Produto fixo: 6 × 8 = 48 horas de uma torneira.",
+"Com 16 torneiras: 16 × x = 48, então x = 3.",
+"Confira o sentido: mais torneiras, menos horas."
+],
+"r": "3 horas."
+},
+"tente": [
+{
+"p": "Ração para 30 animais por 12 dias. Com 40 animais, dura quantos dias?",
+"r": "30 × 12 = 360 = 40 × x → x = 9 dias."
+},
+{
+"p": "A 50 km/h, uma viagem leva 6 h. A 75 km/h, leva quanto?",
+"r": "50 × 6 = 300 = 75 × x → x = 4 h."
+},
+{
+"p": "6 máquinas terminam uma obra em 10 dias. Com 4 máquinas?",
+"r": "6 × 10 = 60 = 4 × x → x = 15 dias."
+}
+]
+},
+{
+"t": "Unidades, horas e o que a questão pergunta",
+"txt": "Antes de montar, deixe cada coluna numa unidade só: minutos com minutos, metros com metros. 1 h 30 min vira 90 min.\nNo fim, devolva o resultado na unidade das alternativas. Cuidado com o tempo, que não é decimal: 125 min = 2 h 05 min (120 + 5), e 1,5 h = 1 h 30 min, não 1 h 50 min.\nLeia exatamente o que se pergunta. De 40% a 100% da bateria são 60% que faltam carregar, não 100%. Mais 3 pessoas num grupo de 8 dá 11 pessoas, não 3.",
+"ex": {
+"p": "Um celular carrega 20% da bateria em 30 minutos. Quanto tempo leva para ir de 20% a 100%?",
+"passos": [
+"O que falta carregar: 100% − 20% = 80%.",
+"Direta: 20% em 30 min. Cada 10% leva 30 ÷ 2 = 15 min.",
+"80% são 8 × 15 = 120 min.",
+"Em horas: 120 min = 2 h."
+],
+"r": "2 h."
+},
+"tente": [
+{
+"p": "Um recenseador percorre 15 km em 3 horas. Em quanto tempo percorre 25 km?",
+"r": "5 km por hora; 25 ÷ 5 = 5 h."
+},
+{
+"p": "Um ciclista faz 20 km em 1 h 20 min. Quanto tempo para 35 km?",
+"r": "80 min ÷ 20 = 4 min por km; 35 × 4 = 140 min = 2 h 20 min."
+}
+]
 }
 ],
 "exemplos": [
 {
-"p": "Andando 50 m, uma pessoa dá 65 passos. Quantos passos em 400 m?",
-"r": "Direta: 400 ÷ 50 = 8; 8 × 65 = 520 passos."
+"p": "Uma máquina enche 150 sacos em 6 horas. Quantos em 10 horas?",
+"r": "Direta: 150 ÷ 6 = 25 por hora; 25 × 10 = 250 sacos."
 },
 {
-"p": "A 60 km/h uma viagem leva 3 h. A 90 km/h, quanto leva?",
-"r": "Inversa: 60 × 3 = 90 × x → x = 2 h."
+"p": "A 40 km/h uma viagem leva 4 h. A 80 km/h, quanto leva?",
+"r": "Inversa: 40 × 4 = 80 × x → x = 2 h."
+},
+{
+"p": "Um estoque de comida dura 12 dias para 6 pessoas. Chegam mais 2 pessoas. Quanto dura agora?",
+"r": "Agora são 8. Inversa: 6 × 12 = 72 = 8 × x → x = 9 dias."
 }
 ],
 "pegadinhas": [
-"Mais trabalhadores, menos tempo: inversa.",
-"Mais velocidade, menos tempo: inversa.",
-"Sempre confira se a resposta faz sentido."
+"Mais trabalhadores para o mesmo trabalho, menos tempo: inversa.",
+"Mais velocidade, menos tempo no mesmo percurso: inversa.",
+"Tempo não é decimal: 2,5 h = 2 h 30 min; 105 min = 1 h 45 min.",
+"Leia o que falta: de 30% a 100% são 70%; mais 5 pessoas num grupo de 10 dá 15.",
+"Sempre confira o sentido: na direta o x cresce junto; na inversa, diminui."
 ],
 "resumo": [
-"Direta: aumenta com aumenta → multiplica cruzado.",
-"Inversa: aumenta com diminui → multiplica em linha.",
-"Iguale as unidades antes."
+"Quadro: uma coluna por grandeza, mesma unidade em cada coluna.",
+"Pergunta do dobro: dobra junto é direta; cai pela metade é inversa.",
+"Direta: valor de uma unidade, ou multiplique cruzado.",
+"Inversa: o produto fica igual; multiplique em linha.",
+"Iguale as unidades antes e devolva o tempo em horas e minutos no fim."
 ],
 "qs": [
 {
@@ -1743,7 +2333,8 @@
 "R$ 50,00"
 ],
 "c": 1,
-"e": "Direta: 4x = 10 × 18 = 180 → x = 45."
+"e": "Direta: 4x = 10 × 18 = 180 → x = 45.",
+"b": 3
 },
 {
 "nv": 2,
@@ -1756,7 +2347,8 @@
 "20"
 ],
 "c": 3,
-"e": "Inversa: 4 × 15 = 6 × x → x = 10 dias."
+"e": "Inversa: 4 × 15 = 6 × x → x = 10 dias.",
+"b": 4
 },
 {
 "nv": 2,
@@ -1769,7 +2361,8 @@
 "260"
 ],
 "c": 0,
-"e": "Direta: 400 é 8 vezes 50; 8 × 65 = 520."
+"e": "Direta: 400 é 8 vezes 50; 8 × 65 = 520.",
+"b": 3
 },
 {
 "nv": 2,
@@ -1782,7 +2375,8 @@
 "3 h"
 ],
 "c": 2,
-"e": "Inversa: 60 × 3 = 90 × x → 180 = 90x → x = 2 h."
+"e": "Inversa: 60 × 3 = 90 × x → 180 = 90x → x = 2 h.",
+"b": 4
 },
 {
 "nv": 3,
@@ -1795,7 +2389,8 @@
 "1 h 45 min"
 ],
 "c": 4,
-"e": "Faltam 70%. Direta: 30% → 45 min; 70% → 45 × 70 ÷ 30 = 105 min = 1 h 45 min."
+"e": "Faltam 70%. Direta: 30% → 45 min; 70% → 45 × 70 ÷ 30 = 105 min = 1 h 45 min.",
+"b": 5
 }
 ]
 },
@@ -1804,63 +2399,204 @@
 "disc": "mat",
 "nivel": "alta",
 "titulo": "Porcentagem: descontos, aumentos e partes de um gráfico",
-"porque": "Caiu em 2010 (desconto de 20% e gráfico de setores) e cai em todo concurso. Quem domina o 'fator' resolve em segundos.",
+"porque": "Caiu em 2010 (desconto de 20% e gráfico de setores) e cai em todo concurso. Porcentagem é só fração com 100 embaixo; quem domina o fator (0,80, 1,25) resolve aumento, desconto e juros em segundos.",
 "blocos": [
 {
-"t": "O que é",
-"txt": "Porcentagem é uma fração de denominador 100: 20% = 20/100 = 0,20. Para achar p% de um valor, multiplique pelo decimal: 20% de 36 = 0,20 × 36 = 7,20.",
+"t": "Por cento é por cem",
+"txt": "O símbolo % quer dizer de cada 100. 20% é 20 de cada 100, ou seja, a fração 20/100, o decimal 0,20 ou a fração simplificada 1/5.\nPara achar p% de um valor, lembre que de é vezes: 20% de 45 = 0,20 × 45 = 9.\nPela ponte do dinheiro: 1% de R$ 100,00 é R$ 1,00. Então 20% de R$ 100,00 são R$ 20,00, e 20% de R$ 45,00 são R$ 9,00.\nAs porcentagens mais comuns são frações que você já conhece: 50% = 1/2, 25% = 1/4, 75% = 3/4, 20% = 1/5, 10% = 1/10 e 1% = 1/100.",
+"ex": {
+"p": "Uma bota de R$ 85,00 teve 20% de desconto. De quanto foi o desconto?",
+"passos": [
+"20% = 0,20.",
+"Desconto = 0,20 × 85 = 17.",
+"Outro caminho: 10% de 85 é 8,50 (divida por 10). 20% é o dobro: 17."
+],
+"r": "R$ 17,00."
+},
+"tente": [
+{
+"p": "25% de 120.",
+"r": "Um quarto de 120 = 30."
+},
+{
+"p": "20% de 150.",
+"r": "10% = 15; 20% = 30."
+}
+],
+"prever": {
+"p": "No laboratório, peça 25% de 240. Antes de mexer: quantos quadradinhos ficam pintados, e quanto vale cada um?",
+"r": "25 de 100 quadradinhos. Cada quadradinho (1%) vale 2,40, então 25% = 60."
+},
 "visual": "porcento"
 },
 {
-"t": "Atalhos de cabeça",
-"txt": "10%: divida por 10 (10% de 240 = 24). 5%: metade de 10% (12). 15% = 10% + 5% (36). 50% = metade; 25% = um quarto; 1% = divida por 100."
+"t": "Atalhos de cabeça: tudo começa nos 10%",
+"txt": "Quase toda porcentagem sai de dois cálculos fáceis: 10% (divida por 10, anda a vírgula uma casa) e 1% (divida por 100, anda duas casas).\nDepois é montar: 5% é a metade de 10%; 15% = 10% + 5%; 20% = 2 × 10%; 30% = 3 × 10%; 35% = 30% + 5%; 2% = 2 × 1%.\n50% é a metade, 25% é a metade da metade e 75% é 50% + 25%.\nAtalho da troca: x% de y é igual a y% de x. 8% de 25 é o mesmo que 25% de 8, que é 2.",
+"ex": {
+"p": "Quanto é 35% de 240?",
+"passos": [
+"10% de 240 = 24.",
+"30% = 3 × 24 = 72.",
+"5% = metade de 10% = 12.",
+"35% = 72 + 12 = 84."
+],
+"r": "84."
+},
+"tente": [
+{
+"p": "15% de 320.",
+"r": "32 + 16 = 48."
+},
+{
+"p": "15% de 80.",
+"r": "8 + 4 = 12."
+},
+{
+"p": "8% de 25.",
+"r": "Troque: 25% de 8 = 2."
+}
+]
 },
 {
 "t": "Aumento e desconto pelo fator",
-"txt": "Aumento de 25%: multiplique por 1,25 (80 × 1,25 = 100). Desconto de 20%: multiplique por 0,80 (36 × 0,80 = 28,80, e o desconto foi de 7,20). Aumentos e descontos sucessivos: multiplique os fatores. +10% e depois −10%: 1,10 × 0,90 = 0,99, ou seja, 1% a menos, e não 'volta ao mesmo preço'.",
+"txt": "Desconto de 20%: você paga 100% − 20% = 80% do preço. Multiplique por 0,80. Aumento de 25%: o novo preço é 100% + 25% = 125% do antigo. Multiplique por 1,25. Esse número (0,80, 1,25) se chama fator.\nO fator resolve numa conta só: 45 × 0,80 = 36 é o preço com desconto; 120 × 1,25 = 150 é o preço com aumento.\nAumentos e descontos seguidos não se somam: multiplique os fatores. +20% e depois −20%: 1,20 × 0,80 = 0,96, ou seja, o preço final é 4% menor, e não igual ao inicial. Dois descontos de 30% e 10%: 0,70 × 0,90 = 0,63, desconto total de 37%, e não 40%.\nPara voltar ao preço de antes, divida pelo fator. Se depois de um aumento de 25% o preço é R$ 75,00, o preço antigo era 75 ÷ 1,25 = R$ 60,00. Tirar 25% de 75 dá 56,25, que está errado: os 25% eram do preço antigo.",
+"ex": {
+"p": "Um produto de R$ 500,00 teve aumento de 20% e depois desconto de 20% sobre o novo preço. Qual o preço final?",
+"passos": [
+"Aumento: 500 × 1,20 = 600.",
+"Desconto sobre o novo preço: 600 × 0,80 = 480.",
+"Pelos fatores de uma vez: 500 × 0,96 = 480.",
+"Não volta a 500 porque o desconto foi calculado sobre um valor maior."
+],
+"r": "R$ 480,00."
+},
+"tente": [
+{
+"p": "Desconto de 15% numa bota de R$ 140,00. Preço final?",
+"r": "140 × 0,85 = R$ 119,00."
+},
+{
+"p": "Aumento de 8% em R$ 2.500,00.",
+"r": "2.500 × 1,08 = R$ 2.700,00."
+},
+{
+"p": "Depois de 10% de aumento, custa R$ 66,00. Quanto custava?",
+"r": "66 ÷ 1,10 = R$ 60,00."
+}
+],
+"prever": {
+"p": "No laboratório, escolha desconto de 30% sobre 50. Antes de mexer: o fator é maior ou menor que 1?",
+"r": "Menor: 0,70. Todo desconto tem fator menor que 1 e todo aumento, maior que 1."
+},
 "visual": "porcento:fat"
 },
 {
-"t": "Gráfico de setores",
-"txt": "Num gráfico de pizza, cada fatia é um percentual do total. Para achar a quantidade, aplique o percentual ao total pesquisado. Se pedirem 'pelo menos o suficiente', some as fatias que atendem à condição antes de calcular."
+"t": "Quanto por cento é, e a variação percentual",
+"txt": "Para saber quanto por cento A é de B, divida A por B e multiplique por 100. 18 de 72: 18 ÷ 72 = 0,25 = 25%.\nPara a variação percentual (quanto subiu ou caiu), a base é sempre o valor ANTIGO: variação ÷ valor antigo × 100.\nDe 400 para 500 sacas, subiu 100. 100 ÷ 400 = 0,25: aumento de 25%.\nDe 500 para 400, caiu 100. 100 ÷ 500 = 0,20: queda de 20%. A mesma diferença dá porcentagens diferentes porque a base mudou.",
+"ex": {
+"p": "A produção de um sítio passou de 1.200 para 1.380 sacas. Qual foi o aumento percentual?",
+"passos": [
+"Quanto aumentou: 1.380 − 1.200 = 180 sacas.",
+"Base: o valor antigo, 1.200.",
+"180 ÷ 1.200 = 0,15 = 15%.",
+"Confira pelo fator: 1.200 × 1,15 = 1.380."
+],
+"r": "15%."
+},
+"tente": [
+{
+"p": "42 é quantos por cento de 280?",
+"r": "42 ÷ 280 = 0,15 = 15%."
 },
 {
-"t": "Quanto por cento é",
-"txt": "Para saber quanto por cento A é de B: A ÷ B × 100. Ex.: 36 de 240 → 36 ÷ 240 = 0,15 = 15%.",
+"p": "Uma escola passou de 400 para 300 alunos. Qual a redução?",
+"r": "100 ÷ 400 = 25%."
+}
+],
+"prever": {
+"p": "No laboratório, pergunte quanto por cento 54 é de 360. Antes de mexer: é mais ou menos que 20%?",
+"r": "Menos: 20% de 360 seriam 72. 54 é 15%."
+},
 "visual": "porcento:qto"
 },
 {
+"t": "Gráfico de setores (pizza)",
+"txt": "No gráfico de setores, a pizza inteira é o total pesquisado: 100% e 360°. Cada 1% vale 3,6°. Uma fatia de 90° (um canto reto) é 1/4 do círculo, ou seja, 25%; meia pizza (180°) é 50%.\nPara achar a quantidade de uma fatia, aplique a porcentagem ao total: 30% de 800 = 240.\nQuando a pergunta junta categorias (pelo menos, no máximo, mais de), some primeiro as fatias que atendem à condição e calcule uma vez só.",
+"ex": {
+"p": "Numa pesquisa com 600 produtores, 45% usam adubo químico e 20% usam só adubo orgânico. Quantos usam algum adubo?",
+"passos": [
+"Algum adubo = químico + só orgânico.",
+"Some as fatias: 45% + 20% = 65%.",
+"65% de 600: 10% = 60; 60% = 360; 5% = 30. Total 390."
+],
+"r": "390 produtores."
+},
+"tente": [
+{
+"p": "Uma fatia de 180° representa quantos por cento?",
+"r": "Meio círculo: 50%."
+},
+{
+"p": "De 500 pessoas, a fatia dos que trabalham no campo é 40%. Quantas pessoas?",
+"r": "10% = 50; 40% = 200."
+}
+]
+},
+{
 "t": "Juros em compras e empréstimos parcelados",
-"txt": "Juros = total pago − valor emprestado. Total pago = número de parcelas × valor da parcela. Exemplo: R$ 15.000 em 60 × R$ 330 → paga 19.800 → juros de 4.800.\nPara dizer quanto por cento os juros representam: juros ÷ valor emprestado × 100. Exemplo: R$ 20.000 em 240 × R$ 170 → paga 40.800 → juros 20.800 → 20.800 ÷ 20.000 = 1,04 = 104%.\nDescontos ou aumentos seguidos não se somam: 20% e depois 10% de desconto dá 0,8 × 0,9 = 0,72, ou seja, 28% de desconto, e não 30%."
+"txt": "Juros = total pago − valor à vista (ou emprestado). O total pago é a entrada mais o número de parcelas vezes o valor de cada parcela.\nExemplo: R$ 15.000,00 em 60 × R$ 330,00: paga 60 × 330 = 19.800; juros de 19.800 − 15.000 = R$ 4.800,00.\nPara dizer quanto por cento os juros representam: juros ÷ valor à vista × 100. R$ 20.000,00 em 240 × R$ 170,00: paga 40.800, juros de 20.800, e 20.800 ÷ 20.000 = 1,04 = 104%.\nAtenção: compare o TOTAL pago com o preço à vista, nunca uma parcela só. E não esqueça a entrada.",
+"ex": {
+"p": "Um fogão custa R$ 1.500,00 à vista ou 10 × R$ 165,00. Os juros correspondem a quantos por cento do preço à vista?",
+"passos": [
+"Total parcelado: 10 × 165 = 1.650.",
+"Juros: 1.650 − 1.500 = 150.",
+"Porcentagem: 150 ÷ 1.500 = 0,10 = 10%."
+],
+"r": "10%."
+},
+"tente": [
+{
+"p": "Moto de R$ 8.000,00 à vista ou 20 × R$ 460,00. Quanto de juros?",
+"r": "9.200 − 8.000 = R$ 1.200,00."
+},
+{
+"p": "R$ 900,00 à vista ou entrada de R$ 300,00 + 3 × R$ 220,00. Quanto a mais?",
+"r": "300 + 660 = 960; R$ 60,00 a mais."
+}
+]
 }
 ],
 "exemplos": [
 {
-"p": "Uma camisa de R$ 36,00 teve desconto de 20%. Qual o desconto e o preço final?",
-"r": "Desconto 0,20 × 36 = R$ 7,20. Preço final 36 × 0,80 = R$ 28,80."
-},
-{
-"p": "De 800 estabelecimentos, 30% vendem o excedente e 25% produzem só para o consumo. Quantos produzem pelo menos o suficiente para o consumo?",
-"r": "30% + 25% = 55%; 0,55 × 800 = 440."
+"p": "Uma calça de R$ 120,00 teve desconto de 15%. Qual o desconto e o preço final?",
+"r": "Desconto 0,15 × 120 = R$ 18,00. Preço final 120 × 0,85 = R$ 102,00."
 },
 {
 "p": "Um celular custa R$ 900,00 à vista ou 10 × R$ 99,00. Quanto se paga de juros e quanto isso representa?",
-"r": "Total: 10 × 99 = 990. Juros: 990 − 900 = 90. Porcentagem: 90 ÷ 900 = 0,10 = 10% do preço à vista."
+"r": "Total: 10 × 99 = 990. Juros: 990 − 900 = 90. Porcentagem: 90 ÷ 900 = 10% do preço à vista."
+},
+{
+"p": "Depois de um desconto de 20%, um produto saiu por R$ 56,00. Qual era o preço cheio?",
+"r": "56 ÷ 0,80 = R$ 70,00."
 }
 ],
 "pegadinhas": [
-"Aumento e desconto de mesmo percentual NÃO se anulam.",
+"Aumento e desconto de mesmo percentual NÃO se anulam: +10% e −10% dão 0,99.",
+"Descontos seguidos não se somam: 20% e 10% dão 28%, não 30%.",
+"Para voltar ao preço antigo, divida pelo fator; não tire a porcentagem do preço novo.",
+"Na variação percentual, a base é o valor antigo.",
 "Leia se a questão pede o desconto ou o preço final.",
-"'Pelo menos' manda somar as categorias que atendem.",
-"Juros: compare o TOTAL pago (parcelas × valor + entrada) com o preço à vista. Não compare uma parcela só."
+"Pelo menos manda somar as categorias que atendem.",
+"Juros: compare o TOTAL pago (entrada + parcelas) com o preço à vista."
 ],
 "resumo": [
-"p% = p/100.",
-"Aumento: × (1 + p); desconto: × (1 − p).",
-"Sucessivos: multiplique os fatores.",
-"Quanto por cento: parte ÷ total × 100.",
-"Juros = parcelas × valor − emprestado; em %: juros ÷ emprestado.",
-"Descontos seguidos multiplicam os fatores (20% e 10% = 28%)."
+"p% = p/100; p% de x = (p/100) × x.",
+"Atalhos: 10% ÷ 10; 1% ÷ 100; 5% é metade de 10%.",
+"Desconto de p%: × (1 − p/100). Aumento: × (1 + p/100). Seguidos: multiplique os fatores.",
+"Preço antigo = preço novo ÷ fator.",
+"Quanto por cento: parte ÷ todo × 100. Variação: diferença ÷ valor antigo × 100.",
+"Pizza: 100% = 360°; 25% = 90°.",
+"Juros = total pago − à vista."
 ],
 "qs": [
 {
@@ -1874,7 +2610,8 @@
 "R$ 28,80"
 ],
 "c": 2,
-"e": "0,20 × 36 = 7,20. R$ 28,80 é o preço final, não o desconto."
+"e": "0,20 × 36 = 7,20. R$ 28,80 é o preço final, não o desconto.",
+"b": 1
 },
 {
 "nv": 1,
@@ -1887,7 +2624,8 @@
 "3,6"
 ],
 "c": 0,
-"e": "10% de 240 = 24; 5% = 12; 15% = 36."
+"e": "10% de 240 = 24; 5% = 12; 15% = 36.",
+"b": 2
 },
 {
 "nv": 2,
@@ -1900,7 +2638,8 @@
 "R$ 95,00"
 ],
 "c": 1,
-"e": "80 × 1,25 = 100."
+"e": "80 × 1,25 = 100.",
+"b": 3
 },
 {
 "nv": 2,
@@ -1913,7 +2652,8 @@
 "200"
 ],
 "c": 3,
-"e": "Pelo menos o suficiente: 30% + 25% = 55%. 0,55 × 800 = 440."
+"e": "Pelo menos o suficiente: 30% + 25% = 55%. 0,55 × 800 = 440.",
+"b": 5
 },
 {
 "nv": 3,
@@ -1926,7 +2666,8 @@
 "R$ 198,00"
 ],
 "c": 4,
-"e": "200 × 1,10 = 220; 220 × 0,90 = 198. Os percentuais não se anulam."
+"e": "200 × 1,10 = 220; 220 × 0,90 = 198. Os percentuais não se anulam.",
+"b": 3
 }
 ]
 },
@@ -1935,46 +2676,206 @@
 "disc": "mat",
 "nivel": "alta",
 "titulo": "Equações do 1º grau e problemas",
-"porque": "Transformar o texto em equação é o que a banca testa. Caiu em 2010 (cafezinhos e sorvete).",
+"porque": "Transformar o texto em equação é o que a banca testa. Caiu em 2010 (cafezinhos e sorvete). A conta em si é curta; o que decide a questão é montar a equação certa e conferir no texto.",
 "blocos": [
 {
-"t": "O que é",
-"txt": "Equação é uma igualdade com um valor desconhecido (x). Resolver é achar o x que torna a igualdade verdadeira. Regra: o que se faz de um lado se faz do outro. Ex.: 3x + 5 = 20 → 3x = 15 → x = 5.",
+"t": "Equação é uma balança em equilíbrio",
+"txt": "Equação é uma igualdade com um valor desconhecido, a incógnita (normalmente x). Resolver é achar o valor de x que torna a igualdade verdadeira. Esse valor é a solução ou raiz.\nPense numa balança: o sinal de igual diz que os dois pratos pesam o mesmo. Para isolar o x sem desequilibrar, tudo o que você faz de um lado faz do outro: tirar 4 dos dois lados, dividir os dois lados por 2.\nO famoso passa para o outro lado trocando o sinal é só um atalho dessa regra. Tirar 4 dos dois lados de 2x + 4 = 18 deixa 2x = 14, como se o +4 tivesse passado como −4. Para desfazer uma multiplicação, divida; para desfazer uma soma, subtraia.",
+"ex": {
+"p": "Resolva 4x + 7 = 31.",
+"passos": [
+"Tire 7 dos dois lados: 4x + 7 − 7 = 31 − 7, ou seja, 4x = 24.",
+"Divida os dois lados por 4: x = 6.",
+"Confira: 4 × 6 + 7 = 24 + 7 = 31. Certo."
+],
+"r": "x = 6."
+},
+"tente": [
+{
+"p": "Resolva 6x − 5 = 25.",
+"r": "Some 5: 6x = 30; divida por 6: x = 5."
+},
+{
+"p": "Resolva x + 9 = 4.",
+"r": "Tire 9: x = −5."
+}
+],
+"prever": {
+"p": "Na balança do laboratório, com 2x + 7 = 19, o que acontece se você tirar 7 só do lado esquerdo?",
+"r": "A balança desequilibra: o lado esquerdo fica mais leve. É preciso tirar 7 dos dois lados."
+},
 "visual": "balanca"
 },
 {
-"t": "Passo a passo",
-"txt": "1) Tire os parênteses (distributiva): 2(x − 3) = 10 → 2x − 6 = 10. 2) Passe os números para um lado e os x para o outro, trocando o sinal: 2x = 16. 3) Divida pelo número que multiplica o x: x = 8. 4) Confira substituindo: 2(8 − 3) = 10. Certo."
+"t": "Passo a passo para qualquer equação do 1º grau",
+"txt": "Siga sempre a mesma ordem: 1) tire os parênteses com a distributiva: 3(x − 2) vira 3x − 6; 2) junte os termos com x de um lado e os números do outro, fazendo a mesma operação nos dois lados; 3) some o que for semelhante (2x + 3x = 5x); 4) divida pelo número que multiplica o x; 5) confira trocando x pelo resultado na equação original.\nQuando há x dos dois lados, tire o x menor dos dois lados: 3x + 2 = x + 14 → 2x + 2 = 14 → 2x = 12 → x = 6.\nAtenção ao sinal: −2x = 8 dá x = −4 (divida por −2, e o sinal vem junto). E na distributiva o número multiplica TODOS os termos do parêntese: 3(x − 2) é 3x − 6, não 3x − 2.",
+"ex": {
+"p": "Resolva 3(x − 4) = 15.",
+"passos": [
+"Distributiva: 3 × x − 3 × 4 = 3x − 12. Fica 3x − 12 = 15.",
+"Some 12 nos dois lados: 3x = 27.",
+"Divida por 3: x = 9.",
+"Confira: 3 × (9 − 4) = 3 × 5 = 15. Certo."
+],
+"r": "x = 9."
+},
+"tente": [
+{
+"p": "Resolva 5x + 1 = 2x + 13.",
+"r": "Tire 2x: 3x + 1 = 13 → 3x = 12 → x = 4."
+},
+{
+"p": "Resolva 5x − 2 = 3x + 8.",
+"r": "2x − 2 = 8 → 2x = 10 → x = 5."
+},
+{
+"p": "Resolva 10 − 3x = 1.",
+"r": "Tire 10: −3x = −9 → x = 3."
+}
+]
 },
 {
 "t": "Do texto para a equação",
-"txt": "Chame de x o que a pergunta quer. 'O dobro' = 2x; 'a metade' = x/2; '12 a mais' = x + 12; 'a soma' = +; 'o restante' = total − parte. Ex.: três cafés e um sorvete custaram R$ 13,60 e o sorvete custa R$ 2,00 a mais que o café: 3x + (x + 2) = 13,60 → 4x = 11,60 → x = 2,90.",
+"txt": "Quatro passos: 1) chame de x exatamente o que a pergunta quer; 2) escreva as outras quantidades em função de x; 3) ache no texto o total que vira o lado direito da igualdade; 4) resolva e confira a resposta NO TEXTO, não só na equação.\nNúmeros consecutivos: x, x + 1, x + 2. O restante: total − x. Se houver troco, calcule primeiro quanto foi gasto (o que foi pago menos o troco).",
+"tabela": {
+"titulo": "Dicionário do português para a matemática",
+"cab": [
+"No texto",
+"Na equação",
+"Exemplo"
+],
+"linhas": [
+[
+"o dobro, o triplo",
+"2x, 3x",
+"o pai tem o triplo da idade do filho: 3x"
+],
+[
+"a metade, a terça parte",
+"x/2, x/3",
+"a metade do salário: x/2"
+],
+[
+"a mais, a menos",
+"x + 12, x − 5",
+"12 a mais que na primeira semana: x + 12"
+],
+[
+"a soma, o total",
+"+ e =",
+"a soma das idades é 48: x + 3x = 48"
+],
+[
+"o restante",
+"total − x",
+"dos 30 animais, os que não são porcos: 30 − x"
+]
+]
+},
+"ex": {
+"p": "João pagou 2 pães e 1 bolo com R$ 20,00 e recebeu R$ 9,00 de troco. O bolo custa R$ 3,50 a mais que cada pão. Quanto custa um pão?",
+"passos": [
+"O que se quer: o preço do pão. Pão = x.",
+"Bolo = x + 3,50.",
+"Gasto: 20 − 9 = 11. Equação: 2x + (x + 3,50) = 11.",
+"3x + 3,50 = 11 → 3x = 7,50 → x = 2,50.",
+"Confira no texto: 2 × 2,50 + 6,00 = 11,00, e 20 − 11 = 9 de troco."
+],
+"r": "R$ 2,50."
+},
+"tente": [
+{
+"p": "Uma mãe tem o quádruplo da idade da filha e a soma das idades é 45. Idade da filha?",
+"r": "x + 4x = 45 → 5x = 45 → x = 9 anos."
+},
+{
+"p": "Em dois dias, 50 entrevistas; no segundo, 8 a mais que no primeiro. Quantas no primeiro?",
+"r": "x + (x + 8) = 50 → 2x = 42 → x = 21."
+},
+{
+"p": "A soma de três números consecutivos é 45. Quais são?",
+"r": "x + x + 1 + x + 2 = 45 → 3x = 42 → 14, 15 e 16."
+}
+],
+"prever": {
+"p": "No laboratório, leia o problema dos cafés. Antes de escolher a equação: quantos x vão aparecer ao todo, somando os cafés e o sorvete?",
+"r": "Quatro: 3x dos cafés e mais um x dentro do preço do sorvete (x + 2)."
+},
 "visual": "eqtexto"
 },
 {
-"t": "Frações na equação",
-"txt": "Multiplique tudo pelo denominador para sumir com a fração: x + x/2 = 45 → (× 2) 2x + x = 90 → 3x = 90 → x = 30."
+"t": "Frações na equação: multiplique tudo para sumir com elas",
+"txt": "Quando a equação tem frações, multiplique TODOS os termos, dos dois lados, pelo denominador (ou pelo menor número que está na tabuada de todos os denominadores). As frações somem e a equação fica comum.\nx + x/4 = 25: multiplicando tudo por 4, fica 4x + x = 100, então 5x = 100 e x = 20.\nAtenção: o número sem fração também é multiplicado. Em x/5 + 2 = 6, multiplicando por 5: x + 10 = 30, e não x + 2 = 30.\nSe só um termo tem fração, também dá para isolar primeiro: x/5 + 2 = 6 → x/5 = 4 → x = 20.",
+"ex": {
+"p": "Resolva x/3 + x/4 = 14.",
+"passos": [
+"Denominadores 3 e 4. Tabuadas: 3, 6, 9, 12 e 4, 8, 12. Multiplique tudo por 12.",
+"12 × x/3 = 4x; 12 × x/4 = 3x; 12 × 14 = 168.",
+"4x + 3x = 168 → 7x = 168 → x = 24.",
+"Confira: 24/3 + 24/4 = 8 + 6 = 14."
+],
+"r": "x = 24."
+},
+"tente": [
+{
+"p": "Um número somado à sua terça parte dá 32. Que número é?",
+"r": "x + x/3 = 32 → (× 3) 4x = 96 → x = 24."
+},
+{
+"p": "Resolva x/3 − 2 = 5.",
+"r": "x/3 = 7 → x = 21."
+}
+]
+},
+{
+"t": "Valor fixo mais valor por unidade",
+"txt": "Muitos problemas têm uma parte fixa e uma parte que depende da quantidade: salário fixo mais um valor por questionário, bandeirada do táxi mais um valor por quilômetro, taxa de entrega mais um valor por item.\nA equação sempre tem a mesma forma: fixo + valor por unidade × x = total.\nO erro mais comum é esquecer a parte fixa e dividir o total direto pelo valor por unidade.",
+"ex": {
+"p": "Uma pessoa recebe R$ 1.500,00 fixos mais R$ 15,00 por visita concluída. Quantas visitas precisa concluir para receber R$ 2.250,00 no mês?",
+"passos": [
+"Equação: 1.500 + 15x = 2.250.",
+"Tire o fixo dos dois lados: 15x = 750.",
+"Divida por 15: x = 50.",
+"Confira: 1.500 + 15 × 50 = 1.500 + 750 = 2.250."
+],
+"r": "50 visitas."
+},
+"tente": [
+{
+"p": "Uma van cobra R$ 8,00 fixos mais R$ 3,00 por km. A corrida custou R$ 44,00. Quantos km?",
+"r": "8 + 3x = 44 → 3x = 36 → x = 12 km."
+}
+]
 }
 ],
 "exemplos": [
 {
-"p": "Em duas semanas um recenseador visitou 84 estabelecimentos; na segunda, 12 a mais que na primeira. Quantos na primeira?",
-"r": "x + (x + 12) = 84 → 2x = 72 → x = 36."
+"p": "Em dois meses, um sítio vendeu 130 sacas; no segundo mês, 20 a mais que no primeiro. Quantas no primeiro?",
+"r": "x + (x + 20) = 130 → 2x = 110 → x = 55."
 },
 {
-"p": "Pagou 3 cafés e 1 sorvete com R$ 20 e recebeu R$ 6,40 de troco; o sorvete custa R$ 2 a mais que o café. Preço do café?",
-"r": "Gasto: 20 − 6,40 = 13,60. 3x + x + 2 = 13,60 → x = 2,90."
+"p": "Num sítio há galinhas e porcos: 20 animais e 50 pés. Quantos porcos?",
+"r": "Porcos = x, galinhas = 20 − x. 4x + 2(20 − x) = 50 → 2x + 40 = 50 → x = 5 porcos."
+},
+{
+"p": "Resolva 3(x − 2) = x + 4.",
+"r": "3x − 6 = x + 4 → 2x = 10 → x = 5."
 }
 ],
 "pegadinhas": [
-"Ao passar um termo para o outro lado, troque o sinal.",
-"Confira a resposta substituindo na equação.",
-"Se houver troco, calcule primeiro quanto foi gasto."
+"O que se faz de um lado faz-se do outro; passar para o outro lado troca o sinal.",
+"Na distributiva, o número multiplica todos os termos: 2(x − 3) = 2x − 6.",
+"Ao tirar fração, multiplique também os números sem fração.",
+"Se houver troco, calcule primeiro quanto foi gasto.",
+"Valor fixo: não divida o total direto pelo valor por unidade.",
+"Confira a resposta substituindo no texto do problema."
 ],
 "resumo": [
-"Isolar o x: números de um lado, x do outro.",
-"Tire parênteses e frações primeiro.",
-"Traduza o texto: dobro, metade, a mais, restante."
+"Equação = balança: mesma operação dos dois lados.",
+"Ordem: parênteses, x de um lado, números do outro, dividir, conferir.",
+"Texto: x é o que se pergunta; o resto em função de x.",
+"Frações: multiplique tudo pelo denominador comum.",
+"Fixo + valor por unidade × x = total."
 ],
 "qs": [
 {
@@ -1988,7 +2889,8 @@
 "6"
 ],
 "c": 0,
-"e": "3x = 15 → x = 5."
+"e": "3x = 15 → x = 5.",
+"b": 1
 },
 {
 "nv": 1,
@@ -2001,7 +2903,8 @@
 "5"
 ],
 "c": 3,
-"e": "2x − 6 = 10 → 2x = 16 → x = 8."
+"e": "2x − 6 = 10 → 2x = 16 → x = 8.",
+"b": 2
 },
 {
 "nv": 2,
@@ -2014,7 +2917,8 @@
 "R$ 2,60"
 ],
 "c": 1,
-"e": "Gasto 13,60. 3x + (x + 2) = 13,60 → 4x = 11,60 → x = 2,90."
+"e": "Gasto 13,60. 3x + (x + 2) = 13,60 → 4x = 11,60 → x = 2,90.",
+"b": 3
 },
 {
 "nv": 2,
@@ -2027,7 +2931,8 @@
 "90"
 ],
 "c": 2,
-"e": "x + x/2 = 45 → 3x/2 = 45 → x = 30."
+"e": "x + x/2 = 45 → 3x/2 = 45 → x = 30.",
+"b": 4
 },
 {
 "nv": 3,
@@ -2040,7 +2945,8 @@
 "36"
 ],
 "c": 4,
-"e": "x + (x + 12) = 84 → 2x = 72 → x = 36."
+"e": "x + (x + 12) = 84 → 2x = 72 → x = 36.",
+"b": 3
 }
 ]
 },
@@ -2049,58 +2955,245 @@
 "disc": "mat",
 "nivel": "média",
 "titulo": "Medidas e conversões: comprimento, área, volume, massa e tempo",
-"porque": "O edital pede o sistema métrico decimal e a conversão de medidas. Hectare é essencial para o Censo Agro.",
+"porque": "O edital pede o sistema métrico decimal e a conversão de medidas, e o Censo Agro mede tudo: hectares de lavoura, litros de leite, sacas de café, horas de trabalho. Quase todo erro aqui é de direção (multiplicar quando devia dividir) ou de tamanho do degrau (usar 10 onde é 100). A aula ensina a escada e um teste de bom senso para nunca errar a direção.",
 "blocos": [
 {
-"t": "Comprimento",
-"txt": "km, hm, dam, m, dm, cm, mm. Cada degrau vale 10 vezes o seguinte. Para descer um degrau, multiplique por 10; para subir, divida por 10. 2,5 km = 2.500 m; 150.000 cm = 1.500 m = 1,5 km.",
+"t": "Comprimento: a escada de degraus de 10",
+"txt": "As unidades de comprimento formam uma escada, da maior para a menor: km, hm, dam, m, dm, cm, mm. Cada degrau vale 10 vezes o degrau seguinte.\nPara descer a escada (de uma unidade maior para uma menor), multiplique por 10 a cada degrau. Para subir (de menor para maior), divida por 10 a cada degrau.\nNa prática, multiplicar por 10 é andar com a vírgula uma casa para a direita; dividir por 10 é andar uma casa para a esquerda. Complete com zeros quando faltarem casas.\nTeste de bom senso: unidade menor, número maior. Se você converteu metros para centímetros e o número diminuiu, a direção está errada.\nAs que mais caem: 1 km = 1.000 m (3 degraus); 1 m = 100 cm (2 degraus); 1 cm = 10 mm.",
+"ex": {
+"p": "Converta 3,8 km em metros e 46 cm em metros.",
+"passos": [
+"De km para m são 3 degraus para baixo: multiplique por 10 × 10 × 10 = 1.000.",
+"3,8 × 1.000: a vírgula anda 3 casas para a direita. 3,8 → 38 → 380 → 3.800.",
+"De cm para m são 2 degraus para cima: divida por 100.",
+"46 ÷ 100: a vírgula anda 2 casas para a esquerda. 46 → 4,6 → 0,46.",
+"Bom senso: metro é menor que quilômetro, então 3.800 é maior que 3,8. Metro é maior que centímetro, então 0,46 é menor que 46."
+],
+"r": "3,8 km = 3.800 m; 46 cm = 0,46 m."
+},
+"tente": [
+{
+"p": "Quantos metros tem 0,7 km?",
+"r": "0,7 × 1.000 = 700 m."
+},
+{
+"p": "Quantos centímetros tem 2,35 m?",
+"r": "2,35 × 100 = 235 cm."
+},
+{
+"p": "Quantos quilômetros são 4.200 m?",
+"r": "4.200 ÷ 1.000 = 4,2 km."
+}
+],
+"prever": {
+"p": "No laboratório, ponha 1 km e desça até o metro. Antes de mexer: quantos degraus e qual número vai aparecer?",
+"r": "Três degraus, cada um × 10: 1 km = 1.000 m."
+},
 "visual": "escada:comp"
 },
 {
-"t": "Área (medidas de superfície)",
-"txt": "Na área, cada degrau vale 100 (porque é comprimento × comprimento): 1 m² = 10.000 cm². No campo: 1 hectare (ha) = 10.000 m² (um quadrado de 100 m × 100 m). 1 km² = 100 ha. 4,5 ha = 45.000 m².",
+"t": "Área: degraus de 100 e o hectare",
+"txt": "Área é medida de superfície, em unidades ao quadrado: km², hm², dam², m², dm², cm², mm². Aqui cada degrau vale 100, não 10.\nPor quê? Um metro quadrado é um quadrado de 1 m por 1 m. Em centímetros, ele tem 100 cm por 100 cm, ou seja, 100 × 100 = 10.000 cm². O comprimento muda 10 em cada lado, e são dois lados: 10 × 10 = 100 por degrau.\nNa vírgula: a cada degrau de área, ande 2 casas.\nNo campo, a unidade é o hectare (ha). Termo: 1 ha = 1 hm² = 10.000 m², um quadrado de 100 m por 100 m (mais ou menos um campo de futebol).\nE 1 km² = 100 ha, porque um quadrado de 1.000 m por 1.000 m tem 1.000.000 m², que dividido por 10.000 dá 100.\nPara passar de m² para hectare, divida por 10.000. De hectare para m², multiplique por 10.000.",
+"tabela": {
+"titulo": "Medidas agrárias",
+"cab": [
+"Unidade",
+"Vale"
+],
+"linhas": [
+[
+"1 hectare (ha)",
+"10.000 m² (100 m × 100 m)"
+],
+[
+"1 km²",
+"100 ha = 1.000.000 m²"
+],
+[
+"1 m²",
+"10.000 cm²"
+]
+]
+},
+"ex": {
+"p": "Um terreno de 300 m por 120 m tem quantos hectares?",
+"passos": [
+"Primeiro a área em m²: 300 × 120 = 36.000 m².",
+"De m² para hectare, divida por 10.000.",
+"36.000 ÷ 10.000 = 3,6 (a vírgula anda 4 casas para a esquerda).",
+"Bom senso: hectare é maior que m², então o número diminui."
+],
+"r": "3,6 ha."
+},
+"tente": [
+{
+"p": "Quantos m² tem 2,7 ha?",
+"r": "2,7 × 10.000 = 27.000 m²."
+},
+{
+"p": "Quantos hectares tem 1,8 km²?",
+"r": "1,8 × 100 = 180 ha."
+},
+{
+"p": "Quantos hectares tem um pasto de 400 m por 250 m?",
+"r": "100.000 m² ÷ 10.000 = 10 ha."
+}
+],
+"prever": {
+"p": "No laboratório, desça 1 m² para dm². O número vai virar 10 ou 100?",
+"r": "100: cada degrau de área vale 100 (10 de cada lado)."
+},
 "visual": "escada:area"
 },
 {
-"t": "Volume e capacidade",
-"txt": "No volume, cada degrau vale 1.000: 1 m³ = 1.000 dm³. Ligação com litros: 1 dm³ = 1 L e 1 m³ = 1.000 L. 1 L = 1.000 mL.",
+"t": "Volume e capacidade: degraus de 1.000 e o litro",
+"txt": "Volume é o espaço ocupado, em unidades ao cubo: m³, dm³, cm³. Cada degrau vale 1.000 (10 de comprimento × 10 de largura × 10 de altura). Na vírgula, ande 3 casas por degrau.\nCapacidade é quanto cabe, em litros. A ponte entre as duas: 1 dm³ = 1 L. Daí saem as que mais caem: 1 m³ = 1.000 L e 1 L = 1.000 mL (e 1 cm³ = 1 mL).\nO caminho de quase toda questão de tanque ou caixa d'água: 1) calcule o volume em m³ (comprimento × largura × altura, tudo em metros); 2) multiplique por 1.000 para ter litros.\nSe as medidas vierem em centímetros, passe para metros antes de multiplicar, ou calcule em dm, que já sai direto em litros.",
+"ex": {
+"p": "Um tanque tem 3 m por 2 m por 0,8 m. Quantos litros cabem nele?",
+"passos": [
+"Volume: 3 × 2 × 0,8 = 6 × 0,8 = 4,8 m³.",
+"Cada m³ tem 1.000 L.",
+"4,8 × 1.000 = 4.800 L."
+],
+"r": "4.800 litros."
+},
+"tente": [
+{
+"p": "Quantos litros são 0,6 m³?",
+"r": "0,6 × 1.000 = 600 L."
+},
+{
+"p": "Quantos m³ são 2.500 L?",
+"r": "2.500 ÷ 1.000 = 2,5 m³."
+},
+{
+"p": "Uma garrafa tem 750 mL. Quantos litros?",
+"r": "750 ÷ 1.000 = 0,75 L."
+}
+],
+"prever": {
+"p": "No laboratório, passe 1 m³ para dm³. Que número vai aparecer, e quantos litros isso é?",
+"r": "1.000 dm³, que são 1.000 litros."
+},
 "visual": "escada:vol"
 },
 {
-"t": "Massa",
-"txt": "kg, hg, dag, g, dg, cg, mg, cada degrau valendo 10. 1 kg = 1.000 g; 1 tonelada (t) = 1.000 kg.",
+"t": "Massa: grama, quilo, tonelada e as medidas do campo",
+"txt": "A massa usa a mesma escada de degraus de 10: kg, hg, dag, g, dg, cg, mg. As que importam: 1 kg = 1.000 g e 1 g = 1.000 mg.\nAcima do quilo: 1 tonelada (t) = 1.000 kg.\nNo campo aparecem medidas que não são decimais e a prova costuma informar, mas vale saber: a saca de café, soja ou milho tem 60 kg; a arroba, usada para gado, vale 15 kg.\nCaminho para saca ou arroba: 1) passe tudo para kg; 2) divida pelo tamanho da saca ou da arroba.",
+"ex": {
+"p": "Uma colheita rendeu 5,4 toneladas de soja. Quantas sacas de 60 kg?",
+"passos": [
+"Passe para kg: 5,4 × 1.000 = 5.400 kg.",
+"Quantas vezes 60 cabe em 5.400? 5.400 ÷ 60.",
+"Corte um zero dos dois: 540 ÷ 6 = 90."
+],
+"r": "90 sacas."
+},
+"tente": [
+{
+"p": "Quantos kg são 2.750 g?",
+"r": "2.750 ÷ 1.000 = 2,75 kg."
+},
+{
+"p": "Um boi pesa 18 arrobas. Quantos kg?",
+"r": "18 × 15 = 270 kg."
+},
+{
+"p": "Quantas toneladas são 3.200 kg?",
+"r": "3.200 ÷ 1.000 = 3,2 t."
+}
+],
+"prever": {
+"p": "No laboratório, passe 1 kg para gramas. Quantos degraus você desce?",
+"r": "Três degraus (hg, dag, g): 1 kg = 1.000 g."
+},
 "visual": "escada:massa"
 },
 {
-"t": "Tempo",
-"txt": "O tempo não é decimal: 1 h = 60 min; 1 min = 60 s; 1 dia = 24 h. 3 h 15 min = 3 × 60 + 15 = 195 min. 50 min = 50 × 60 = 3.000 s. Cuidado: 1,5 h é 1 h 30 min, e não 1 h 50 min.",
+"t": "Tempo: a medida que não é decimal",
+"txt": "O tempo não anda de 10 em 10: 1 dia = 24 h; 1 h = 60 min; 1 min = 60 s. Logo 1 h = 3.600 s.\nDe hora para minuto, multiplique por 60. De minuto para hora, divida por 60, e o que sobrar fica em minutos: 200 min = 3 h e 20 min (3 × 60 = 180, sobram 20).\nAtenção: a parte depois da vírgula numa hora é fração de hora, não minutos. 1,5 h é uma hora e meia = 1 h 30 min (0,5 × 60 = 30), e não 1 h 50 min. 0,25 h = 15 min; 0,2 h = 12 min.\nIntervalo entre dois horários: 1) conte da hora inicial até a próxima hora cheia; 2) conte as horas cheias; 3) some os minutos finais.\nPara somar horários, some minutos com minutos; se passar de 60, troque 60 min por 1 h.",
+"ex": {
+"p": "Uma equipe trabalhou de 8 h 40 min até 15 h 15 min. Quanto tempo?",
+"passos": [
+"De 8 h 40 min até 9 h: 20 min.",
+"De 9 h até 15 h: 6 h.",
+"De 15 h até 15 h 15 min: 15 min.",
+"Some: 6 h + 20 min + 15 min = 6 h 35 min."
+],
+"r": "6 h 35 min."
+},
+"tente": [
+{
+"p": "Quantos minutos são 2 h 40 min?",
+"r": "2 × 60 + 40 = 160 min."
+},
+{
+"p": "Quanto é 3,75 h em horas e minutos?",
+"r": "0,75 × 60 = 45: 3 h 45 min."
+},
+{
+"p": "Quantos segundos tem 12 min?",
+"r": "12 × 60 = 720 s."
+}
+],
+"prever": {
+"p": "No laboratório, transforme 1,5 h em minutos. Vai dar 90 ou 150?",
+"r": "90 minutos: 1 h = 60 min e meia hora = 30 min."
+},
 "visual": "tempo"
 },
 {
-"t": "Massa e tempo no campo",
-"txt": "Massa: 1 t = 1.000 kg; 1 kg = 1.000 g. No campo: a saca de café ou de soja tem 60 kg; a arroba, usada para gado, vale 15 kg.\nTempo não é decimal: 1 h = 60 min; 1 min = 60 s; 1 dia = 24 h. 0,5 h = 30 min; 0,25 h = 15 min; 1,2 h = 1 h 12 min (0,2 × 60 = 12).\nIntervalo entre horários: conte até a próxima hora cheia, depois as horas inteiras, depois os minutos (de 7 h 45 min a 16 h 20 min: 15 min + 8 h + 20 min = 8 h 35 min)."
+"t": "Problemas com mais de uma conversão",
+"txt": "As questões mais difíceis juntam duas coisas: uma conversão e uma conta (vazão, rendimento, mistura de unidades).\nCaminho seguro: 1) escreva cada dado com a unidade; 2) escolha a unidade da resposta e converta tudo para ela antes de calcular; 3) faça a conta; 4) teste o bom senso.\nVazão (litros por segundo, por exemplo) é quantidade dividida pelo tempo. Se o tempo vier em minutos e a pergunta for por segundo, passe os minutos para segundos primeiro.\nSomar medidas com unidades diferentes só depois de convertê-las para a mesma unidade: 1,2 km + 300 m = 1.200 m + 300 m = 1.500 m.\nFração de uma capacidade: primeiro a capacidade em litros, depois a fração.",
+"ex": {
+"p": "Uma bomba tirou 36.000 L de um açude em 20 minutos. Quantos litros por segundo?",
+"passos": [
+"A resposta é por segundo: passe 20 min para segundos. 20 × 60 = 1.200 s.",
+"Vazão = litros ÷ segundos = 36.000 ÷ 1.200.",
+"Corte dois zeros: 360 ÷ 12 = 30.",
+"Bom senso: 30 L por segundo × 1.200 s = 36.000 L. Confere."
+],
+"r": "30 L/s."
+},
+"tente": [
+{
+"p": "Quanto é 1,6 km + 450 m + 3 hm, em metros?",
+"r": "1.600 + 450 + 300 = 2.350 m."
+},
+{
+"p": "Um tanque de 2 m³ está com 2/5 da capacidade. Quantos litros tem?",
+"r": "2.000 L; 2/5 de 2.000 = 800 L."
+}
+]
 }
 ],
 "exemplos": [
 {
-"p": "54.000 litros de água escoaram em 15 minutos. Quantos litros por segundo?",
-"r": "15 min = 900 s; 54.000 ÷ 900 = 60 L/s."
+"p": "Uma torneira despeja 18.000 litros em 10 minutos. Quantos litros por segundo?",
+"r": "10 min = 600 s; 18.000 ÷ 600 = 30 L/s."
 },
 {
-"p": "Quantos hectares tem um terreno de 200 m × 150 m?",
-"r": "30.000 m² ÷ 10.000 = 3 ha."
+"p": "Quantos hectares tem um terreno de 500 m × 80 m?",
+"r": "40.000 m² ÷ 10.000 = 4 ha."
+},
+{
+"p": "Quanto é 2,2 h em horas e minutos?",
+"r": "0,2 × 60 = 12: 2 h 12 min."
 }
 ],
 "pegadinhas": [
-"Área: degraus de 100; volume: degraus de 1.000.",
-"Tempo não usa vírgula decimal como minutos: 1,5 h = 1 h 30 min.",
-"1 ha = 10.000 m²."
+"Comprimento anda de 10 em 10; área, de 100 em 100; volume, de 1.000 em 1.000.",
+"Unidade menor, número maior: se o número diminuiu ao descer a escada, a direção está errada.",
+"1,5 h é 1 h 30 min, e não 1 h 50 min.",
+"1 ha = 10.000 m²; 1 km² = 100 ha.",
+"Converta tudo para a mesma unidade antes de somar ou dividir."
 ],
 "resumo": [
-"Comprimento ×10; área ×100; volume ×1.000.",
+"Comprimento × 10; área × 100; volume × 1.000 por degrau.",
 "1 m³ = 1.000 L; 1 dm³ = 1 L.",
 "1 ha = 10.000 m²; 1 km² = 100 ha.",
-"1 h = 60 min = 3.600 s."
+"1 t = 1.000 kg; saca 60 kg; arroba 15 kg.",
+"1 h = 60 min = 3.600 s; decimal de hora × 60 dá minutos."
 ],
 "qs": [
 {
@@ -2114,7 +3207,8 @@
 "0,25 m"
 ],
 "c": 2,
-"e": "1 km = 1.000 m; 2,5 × 1.000 = 2.500 m."
+"e": "1 km = 1.000 m; 2,5 × 1.000 = 2.500 m.",
+"b": 1
 },
 {
 "nv": 1,
@@ -2127,7 +3221,8 @@
 "225 min"
 ],
 "c": 1,
-"e": "3 × 60 + 15 = 195 min."
+"e": "3 × 60 + 15 = 195 min.",
+"b": 5
 },
 {
 "nv": 2,
@@ -2140,7 +3235,8 @@
 "4.500.000 m²"
 ],
 "c": 0,
-"e": "1 ha = 10.000 m²; 4,5 × 10.000 = 45.000 m²."
+"e": "1 ha = 10.000 m²; 4,5 × 10.000 = 45.000 m².",
+"b": 2
 },
 {
 "nv": 2,
@@ -2153,7 +3249,8 @@
 "600"
 ],
 "c": 1,
-"e": "15 min = 900 s; 54.000 ÷ 900 = 60 L/s."
+"e": "15 min = 900 s; 54.000 ÷ 900 = 60 L/s.",
+"b": 6
 },
 {
 "nv": 3,
@@ -2166,7 +3263,8 @@
 "4,5 L"
 ],
 "c": 3,
-"e": "Volume: 2 × 1,5 × 1 = 3 m³ = 3.000 L."
+"e": "Volume: 2 × 1,5 × 1 = 3 m³ = 3.000 L.",
+"b": 3
 }
 ]
 },
@@ -2175,66 +3273,155 @@
 "disc": "mat",
 "nivel": "média",
 "titulo": "Áreas, perímetros e volumes",
-"porque": "Terrenos, tanques de peixe e silos: o Censo Agro mede área e volume o tempo todo, e a prova usa esses contextos.",
+"porque": "Terrenos, cercas, tanques de peixe e silos: o Censo Agro mede área e volume o tempo todo, e a prova usa esses contextos. O erro que mais custa ponto é confundir as três medidas: perímetro (contorno, em metros), área (superfície, em m²) e volume (espaço, em m³). A aula separa as três e mostra de onde vem cada fórmula, para você não depender de decorar.",
 "blocos": [
 {
-"t": "Perímetro",
-"txt": "Perímetro é o contorno: a soma de todos os lados. Retângulo de 40 m × 25 m: 40 + 25 + 40 + 25 = 130 m (ou 2 × (40 + 25)). Serve para calcular cerca, muro ou caminhada em volta.",
+"t": "Perímetro: o contorno",
+"txt": "Perímetro é o comprimento do contorno de uma figura: a soma de todos os lados. A unidade é de comprimento (m, km), nunca m².\nPense numa cerca: o perímetro responde quantos metros de arame dão uma volta completa no terreno.\nNo retângulo, há dois lados de cada tamanho: perímetro = 2 × (comprimento + largura). No quadrado, os quatro lados são iguais: perímetro = 4 × lado.\nCerca com vários fios (ou várias voltas): perímetro × número de fios.\nFigura com lados diferentes: some lado por lado. Não precisa de fórmula.",
+"ex": {
+"p": "Um pasto retangular mede 70 m por 45 m. Quantos metros de arame para cercá-lo com 4 fios?",
+"passos": [
+"Uma volta: 70 + 45 + 70 + 45, ou 2 × (70 + 45) = 2 × 115 = 230 m.",
+"Quatro fios são quatro voltas: 4 × 230 = 920 m.",
+"Bom senso: a unidade é metro, porque é comprimento de arame."
+],
+"r": "920 m de arame."
+},
+"tente": [
+{
+"p": "Perímetro de um quadrado de 18 m de lado.",
+"r": "4 × 18 = 72 m."
+},
+{
+"p": "Um terreno tem lados de 12 m, 20 m, 15 m e 23 m. Qual o perímetro?",
+"r": "12 + 20 + 15 + 23 = 70 m."
+}
+],
+"prever": {
+"p": "No laboratório, aumente o comprimento do retângulo em 1 m. O perímetro aumenta 1 m ou 2 m?",
+"r": "2 m: o comprimento aparece duas vezes no contorno."
+},
 "visual": "geom:per"
 },
 {
-"t": "Áreas das figuras",
-"txt": "Retângulo: base × altura (40 × 25 = 1.000 m²). Quadrado: lado × lado. Triângulo: base × altura ÷ 2 (30 × 20 ÷ 2 = 300 m²). Trapézio: (base maior + base menor) × altura ÷ 2. Círculo: π × raio², com π ≈ 3,14. Figura irregular: divida em retângulos e triângulos e some.",
-"tabela": {
-"titulo": "Fórmulas de área",
-"cab": [
-"Figura",
-"Fórmula",
-"Exemplo"
+"t": "Área do retângulo e do quadrado: contar quadradinhos",
+"txt": "Área é o tamanho da superfície, medida em quadradinhos. Um metro quadrado (m²) é um quadrado de 1 m de cada lado.\nNum retângulo de 5 m por 3 m cabem 3 fileiras de 5 quadradinhos: 5 × 3 = 15 m². Por isso a área do retângulo é base × altura (ou comprimento × largura).\nNo quadrado, base e altura são iguais: área = lado × lado = lado².\nCuidado: dobrar o lado não dobra a área. Um quadrado de lado 2 tem área 4; de lado 4, área 16 (quatro vezes maior), porque dobram as duas medidas.\nResposta em hectare: calcule em m² e divida por 10.000.",
+"ex": {
+"p": "Um terreno de 120 m por 75 m. Qual a área em m² e em hectares?",
+"passos": [
+"Área = 120 × 75.",
+"120 × 75 = 120 × 70 + 120 × 5 = 8.400 + 600 = 9.000 m².",
+"Em hectares: 9.000 ÷ 10.000 = 0,9 ha."
 ],
-"linhas": [
-[
-"Retângulo",
-"base × altura",
-"40 × 25 = 1.000 m²"
+"r": "9.000 m² = 0,9 ha."
+},
+"tente": [
+{
+"p": "Área de um quadrado de 12 m de lado.",
+"r": "12 × 12 = 144 m²."
+},
+{
+"p": "Área de um retângulo de 35 m por 8 m.",
+"r": "35 × 8 = 280 m²."
+},
+{
+"p": "Um terreno de 250 m por 200 m tem quantos hectares?",
+"r": "50.000 m² = 5 ha."
+}
 ],
-[
-"Quadrado",
-"lado × lado",
-"—"
-],
-[
-"Triângulo",
-"base × altura ÷ 2",
-"30 × 20 ÷ 2 = 300 m²"
-],
-[
-"Trapézio",
-"(base maior + base menor) × altura ÷ 2",
-"—"
-],
-[
-"Círculo",
-"π × raio², com π ≈ 3,14",
-"—"
-],
-[
-"Figura irregular",
-"divida em retângulos e triângulos e some",
-"—"
-]
-]
+"prever": {
+"p": "No laboratório, com o retângulo, dobre a base. A área dobra ou fica quatro vezes maior?",
+"r": "Dobra: só uma das medidas dobrou."
 },
 "visual": "geom"
 },
 {
-"t": "Volume",
-"txt": "Paralelepípedo (caixa, tanque): comprimento × largura × altura. Cubo: aresta³. Cilindro: área da base (π × r²) × altura. Para litros, lembre: 1 m³ = 1.000 L. Tanque de 10 m × 6 m × 1,5 m = 90 m³ = 90.000 L.",
+"t": "Triângulo, trapézio e círculo: de onde vêm as fórmulas",
+"txt": "Triângulo: é metade de um retângulo com a mesma base e a mesma altura. Por isso área = base × altura ÷ 2. A altura é a medida reta (em pé) da base até o vértice de cima, não o lado inclinado.\nTrapézio: tem duas bases paralelas, uma maior e uma menor. Juntando dois trapézios iguais, um de cabeça para baixo, forma-se um paralelogramo com base (B + b). Por isso área = (B + b) × h ÷ 2.\nCírculo: área = π × r², com π ≈ 3,14 e r o raio (metade do diâmetro). O contorno do círculo (circunferência) mede 2 × π × r.\nQuando a questão dá a área e pede uma medida, use a mesma fórmula e desfaça as contas de trás para a frente.",
+"tabela": {
+"titulo": "Fórmulas de área",
+"cab": [
+"Figura",
+"Área"
+],
+"linhas": [
+[
+"Retângulo",
+"base × altura"
+],
+[
+"Quadrado",
+"lado × lado"
+],
+[
+"Triângulo",
+"base × altura ÷ 2"
+],
+[
+"Trapézio",
+"(base maior + base menor) × altura ÷ 2"
+],
+[
+"Círculo",
+"π × raio² (π ≈ 3,14)"
+]
+]
+},
+"ex": {
+"p": "Um canteiro em trapézio tem bases de 16 m e 10 m e altura de 6 m. Qual a área?",
+"passos": [
+"Some as bases: 16 + 10 = 26.",
+"Multiplique pela altura: 26 × 6 = 156.",
+"Divida por 2: 156 ÷ 2 = 78."
+],
+"r": "78 m²."
+},
+"tente": [
+{
+"p": "Área de um triângulo de base 16 m e altura 9 m.",
+"r": "16 × 9 ÷ 2 = 72 m²."
+},
+{
+"p": "Área de um círculo de raio 4 m (π = 3,14).",
+"r": "3,14 × 16 = 50,24 m²."
+},
+{
+"p": "Um triângulo tem área 40 m² e base 10 m. Qual a altura?",
+"r": "10 × h ÷ 2 = 40, então 10 × h = 80 e h = 8 m."
+}
+]
+},
+{
+"t": "Figuras compostas e áreas com buraco",
+"txt": "Terreno de formato irregular: divida em retângulos e triângulos que você saiba calcular, ache a área de cada parte e some.\nTerreno com um galpão, lago ou casa no meio: calcule a área total e subtraia a área do que não conta (a área livre é o que sobra).\nDesenhe sempre. Um rabisco com as medidas em cada lado evita somar a mesma parte duas vezes.\nCuidado com o L: um terreno em forma de L pode ser dividido em dois retângulos de mais de um jeito; qualquer divisão dá o mesmo total, desde que as partes não se sobreponham.",
+"ex": {
+"p": "Um terreno de 80 m por 50 m tem uma casa de 12 m por 9 m. Qual a área livre?",
+"passos": [
+"Área total: 80 × 50 = 4.000 m².",
+"Área da casa: 12 × 9 = 108 m².",
+"Livre: 4.000 − 108 = 3.892 m²."
+],
+"r": "3.892 m²."
+},
+"tente": [
+{
+"p": "Um terreno é formado por um retângulo de 30 m × 12 m e outro de 8 m × 6 m, encostados. Qual a área total?",
+"r": "360 + 48 = 408 m²."
+},
+{
+"p": "Um quadrado de 20 m de lado tem um canteiro triangular de base 6 m e altura 4 m. Qual a área sem o canteiro?",
+"r": "400 − 12 = 388 m²."
+}
+]
+},
+{
+"t": "Volume: caixa, cubo e cilindro em litros",
+"txt": "Volume é o espaço que um sólido ocupa, medido em cubinhos. Um metro cúbico (m³) é um cubo de 1 m de cada lado.\nCaixa (paralelepípedo): a base tem comprimento × largura cubinhos, e há tantas camadas quanto a altura. Volume = comprimento × largura × altura.\nCubo: aresta × aresta × aresta = aresta³.\nCilindro (silo, caixa redonda): área da base × altura = π × r² × h.\nPara litros: 1 m³ = 1.000 L. Calcule em m³ e multiplique por 1.000. Se a questão diz 'cheio pela metade' ou '3/4 da capacidade', aplique a fração depois.",
 "tabela": {
 "titulo": "Fórmulas de volume",
 "cab": [
 "Sólido",
-"Fórmula"
+"Volume"
 ],
 "linhas": [
 [
@@ -2246,8 +3433,8 @@
 "aresta³"
 ],
 [
-"Cilindro",
-"π × r² × altura"
+"Cilindro (silo)",
+"π × raio² × altura"
 ],
 [
 "Em litros",
@@ -2255,36 +3442,62 @@
 ]
 ]
 },
+"ex": {
+"p": "Um silo cilíndrico tem 3 m de raio e 4 m de altura. Qual o volume (π = 3,14)?",
+"passos": [
+"Área da base: π × r² = 3,14 × 3 × 3 = 3,14 × 9 = 28,26 m².",
+"Volume: área da base × altura = 28,26 × 4 = 113,04 m³.",
+"Se pedisse litros: 113,04 × 1.000 = 113.040 L."
+],
+"r": "113,04 m³."
+},
+"tente": [
+{
+"p": "Volume de uma caixa de 4 m × 3 m × 2 m, em litros.",
+"r": "24 m³ = 24.000 L."
+},
+{
+"p": "Volume de um cubo de 3 m de aresta.",
+"r": "3 × 3 × 3 = 27 m³."
+},
+{
+"p": "Um tanque de 5 m × 2 m × 1 m está com 3/4 da capacidade. Quantos litros?",
+"r": "10 m³ = 10.000 L; 3/4 = 7.500 L."
+}
+],
+"prever": {
+"p": "No laboratório, dobre só a altura da caixa. O volume dobra ou fica oito vezes maior?",
+"r": "Dobra: mudou uma medida só. Ficaria 8 vezes maior se as três dobrassem."
+},
 "visual": "geom:vol"
-},
-{
-"t": "Unidades",
-"txt": "Perímetro em m; área em m² ou ha; volume em m³ ou litros. Converta antes de calcular se as medidas estiverem em unidades diferentes."
-},
-{
-"t": "Trapézio e figuras compostas na prática",
-"txt": "Trapézio: some as duas bases, multiplique pela altura e divida por 2. Bases 30 e 20, altura 12: 50 × 12 ÷ 2 = 300 m².\nFigura composta: divida em retângulos e triângulos, calcule cada parte e some. Se houver um 'buraco' (galpão, lago, casa), subtraia a área dele.\nCerca com várias voltas: perímetro × número de voltas."
 }
 ],
 "exemplos": [
 {
-"p": "Quantos metros de arame para cercar com 3 fios um pasto de 50 m × 30 m?",
-"r": "Perímetro 2 × (50 + 30) = 160 m; 3 fios: 480 m."
+"p": "Quantos metros de arame para cercar com 3 fios um pasto de 60 m × 35 m?",
+"r": "Perímetro 2 × (60 + 35) = 190 m; 3 fios: 570 m."
 },
 {
-"p": "Área de um terreno de 200 m × 150 m em hectares.",
-"r": "30.000 m² = 3 ha."
+"p": "Área de um terreno de 400 m × 150 m em hectares.",
+"r": "60.000 m² = 6 ha."
+},
+{
+"p": "Uma caixa d'água cúbica de 1,5 m de aresta tem quantos litros?",
+"r": "1,5 × 1,5 × 1,5 = 3,375 m³ = 3.375 L."
 }
 ],
 "pegadinhas": [
-"Perímetro soma; área multiplica.",
-"Triângulo: não esqueça de dividir por 2.",
+"Perímetro soma lados (m); área multiplica (m²); volume multiplica três medidas (m³).",
+"Triângulo e trapézio: não esqueça de dividir por 2.",
+"A altura do triângulo é a medida reta, não o lado inclinado.",
+"Círculo: use o raio, que é metade do diâmetro.",
 "Volume em m³ vira litros multiplicando por 1.000."
 ],
 "resumo": [
 "Perímetro = soma dos lados.",
-"Retângulo b × h; triângulo b × h ÷ 2; círculo π r².",
-"Volume da caixa = c × l × a; 1 m³ = 1.000 L."
+"Retângulo b × h; triângulo b × h ÷ 2; trapézio (B + b) × h ÷ 2; círculo π r².",
+"Figura composta: divida e some; com buraco, subtraia.",
+"Caixa c × l × a; cilindro π r² h; 1 m³ = 1.000 L."
 ],
 "qs": [
 {
@@ -2298,7 +3511,8 @@
 "100 m"
 ],
 "c": 3,
-"e": "2 × (40 + 25) = 130 m."
+"e": "2 × (40 + 25) = 130 m.",
+"b": 1
 },
 {
 "nv": 1,
@@ -2311,7 +3525,8 @@
 "10.000 m²"
 ],
 "c": 0,
-"e": "40 × 25 = 1.000 m²."
+"e": "40 × 25 = 1.000 m².",
+"b": 2
 },
 {
 "nv": 2,
@@ -2324,7 +3539,8 @@
 "100 m²"
 ],
 "c": 2,
-"e": "30 × 20 ÷ 2 = 300 m²."
+"e": "30 × 20 ÷ 2 = 300 m².",
+"b": 3
 },
 {
 "nv": 2,
@@ -2337,7 +3553,8 @@
 "3.000 ha"
 ],
 "c": 3,
-"e": "200 × 150 = 30.000 m²; 30.000 ÷ 10.000 = 3 ha."
+"e": "200 × 150 = 30.000 m²; 30.000 ÷ 10.000 = 3 ha.",
+"b": 2
 },
 {
 "nv": 3,
@@ -2350,7 +3567,8 @@
 "90.000 L"
 ],
 "c": 4,
-"e": "10 × 6 × 1,5 = 90 m³ = 90.000 L."
+"e": "10 × 6 × 1,5 = 90 m³ = 90.000 L.",
+"b": 5
 }
 ]
 },
@@ -2359,53 +3577,172 @@
 "disc": "mat",
 "nivel": "básica",
 "titulo": "Tabelas, gráficos e quadros informativos",
-"porque": "É o assunto mais 'IBGE' da Matemática. Em 2010 caíram gráfico de setores e gráfico de barras. São pontos de leitura atenta, sem conta difícil.",
+"porque": "É o assunto mais 'IBGE' da Matemática: o instituto vive de tabelas e gráficos, e em 2010 caíram gráfico de setores e de barras. A conta costuma ser fácil (somar, subtrair, porcentagem, média). O ponto se perde na leitura: unidade ignorada, linha errada da tabela, gráfico lido pelo tamanho e não pelo número. Esta aula treina um jeito fixo de ler.",
 "blocos": [
 {
-"t": "Antes de tudo",
-"txt": "Leia o título, a fonte e a unidade (mil, toneladas, %). Muitas questões erradas vêm de ignorar que os números estão 'em mil' ou que o eixo não começa no zero.",
+"t": "Antes de qualquer conta: título, unidade e fonte",
+"txt": "Todo gráfico e toda tabela tem três informações em volta dos números. Leia nesta ordem:\n1) Título: diz o que está sendo medido, onde e quando. 2) Unidade: aparece no título, no eixo ou entre parênteses, como 'em mil', 'em toneladas', 'em %'. 3) Fonte: quem produziu os dados (IBGE, por exemplo).\nA unidade muda a resposta. Se o título diz 'em mil litros' e a barra mostra 120, a produção é de 120 mil litros, ou seja, 120.000 litros.\nAtenção: o eixo vertical de um gráfico pode não começar no zero. Aí uma barra parece o dobro da outra sem ser. Compare sempre os números, não o tamanho do desenho.\nDepois, leia a pergunta e sublinhe o que ela pede: o maior, o total, a diferença, a média ou uma parte em porcentagem.",
+"ex": {
+"p": "Um gráfico se chama 'Rebanho bovino do município (em mil cabeças)' e a barra de 2025 mostra 3,2. Quantos animais são?",
+"passos": [
+"A unidade está no título: mil cabeças.",
+"3,2 mil = 3,2 × 1.000.",
+"3,2 × 1.000 = 3.200."
+],
+"r": "3.200 cabeças de gado."
+},
+"tente": [
+{
+"p": "Uma tabela diz 'Área plantada (em hectares)' e mostra 45,5 para milho. O que isso significa?",
+"r": "45,5 hectares de milho, ou 455.000 m²."
+},
+{
+"p": "Um eixo vai de 80 a 100. Uma barra chega a 90 e outra a 100. A segunda é o dobro da primeira?",
+"r": "Não. Parece o dobro no desenho, mas 100 é só 10 a mais que 90."
+}
+],
+"prever": {
+"p": "No laboratório, ligue 'Mostrar as partes'. Antes de olhar: onde costuma ficar a fonte de um gráfico?",
+"r": "Embaixo do gráfico, em letra pequena (Fonte: ...)."
+},
 "visual": "dados"
 },
 {
-"t": "Tabela",
-"txt": "Cruze a linha com a coluna para achar o dado. Para comparar, subtraia; para o total, some; para a média, some e divida pela quantidade."
+"t": "Tabela: cruzar linha e coluna",
+"txt": "Numa tabela, cada linha é uma categoria (um mês, um sítio, um município) e cada coluna é uma informação sobre ela. O dado que você quer está no cruzamento.\nPasse o dedo pela linha certa até a coluna certa. Em tabela grande, é aí que se erra: pular uma linha.\nO que a pergunta pede e o que fazer: 1) 'o maior' ou 'o menor': compare os números da coluna; 2) 'o total': some; 3) 'quanto a mais' ou 'a diferença': subtraia o maior do menor; 4) 'de janeiro a março': some só esses meses, incluindo os dois das pontas.",
+"ex": {
+"p": "Tabela de mudas vendidas por um viveiro: maio 230, junho 185, julho 260, agosto 210. Quantas foram vendidas de junho a agosto? Quantas a mais em julho que em junho?",
+"passos": [
+"De junho a agosto são três meses: junho, julho e agosto.",
+"Some: 185 + 260 + 210 = 655.",
+"Julho a mais que junho: 260 − 185 = 75."
+],
+"r": "655 mudas; 75 a mais."
+},
+"tente": [
+{
+"p": "Com a mesma tabela do viveiro, qual mês vendeu menos?",
+"r": "Junho, com 185."
 },
 {
-"t": "Gráfico de barras ou colunas",
-"txt": "Compara quantidades entre categorias. Use os números escritos nas barras quando houver; o tamanho visual pode enganar."
+"p": "Ainda no viveiro, quanto venderam nos quatro meses?",
+"r": "230 + 185 + 260 + 210 = 885."
+}
+]
 },
 {
-"t": "Gráfico de setores (pizza)",
-"txt": "Mostra partes de um todo; as fatias somam 100%. Quantidade = percentual × total."
+"t": "Gráfico de barras ou colunas: comparar categorias",
+"txt": "Barras (deitadas) e colunas (em pé) comparam quantidades entre categorias: municípios, culturas, anos.\nQuando o valor está escrito na barra, use o número escrito. Quando não está, leia na escala do eixo, seguindo uma linha reta do topo da barra até o eixo.\nBarras duplas (duas cores lado a lado) comparam duas coisas na mesma categoria, como homens e mulheres em cada município. Use a legenda para saber qual cor é qual.\nPergunta de 'quanto a mais': subtraia. 'Quantas vezes maior': divida.",
+"ex": {
+"p": "Um gráfico de colunas mostra hectares de café em três sítios: X, 18; Y, 54; Z, 27. Quantas vezes a área de Y é maior que a de X? E quanto a mais Y tem que Z?",
+"passos": [
+"'Quantas vezes': divida. 54 ÷ 18 = 3.",
+"'Quanto a mais': subtraia. 54 − 27 = 27 hectares."
+],
+"r": "3 vezes; 27 ha a mais."
+},
+"tente": [
+{
+"p": "Colunas: A, 340 famílias; B, 410; C, 295. Quanto B tem a mais que C?",
+"r": "410 − 295 = 115."
+}
+]
 },
 {
-"t": "Gráfico de linhas",
-"txt": "Mostra evolução no tempo. Subida = aumento; descida = queda; o ponto mais alto é o máximo do período."
+"t": "Gráfico de setores (pizza): partes de um todo",
+"txt": "O gráfico de setores mostra como um total se divide em partes. As fatias somam 100% (o círculo inteiro).\nPara achar a quantidade de uma fatia: parte = porcentagem × total. 15% de 600 = 0,15 × 600 = 90.\nSe a questão juntar fatias ('até a 2ª visita', 'lavoura ou pecuária'), some as porcentagens primeiro e aplique uma vez só.\nO restante: 100% menos as fatias dadas.\nO círculo tem 360°. Cada 1% vale 3,6°: 25% é um quarto do círculo (90°); 50% é metade (180°).\nPara o caminho de volta (quantos por cento?): parte ÷ total × 100.",
+"ex": {
+"p": "De 500 produtores, um gráfico de setores mostra 42% com lavoura, 28% com pecuária e o restante com outras atividades. Quantos têm outras atividades?",
+"passos": [
+"Restante: 100% − 42% − 28% = 30%.",
+"30% de 500 = 0,30 × 500.",
+"Atalho: 10% de 500 é 50, então 30% é 3 × 50 = 150."
+],
+"r": "150 produtores."
+},
+"tente": [
+{
+"p": "De 2.000 domicílios, 35% têm internet por fibra. Quantos domicílios?",
+"r": "0,35 × 2.000 = 700."
 },
 {
-"t": "Média e gráficos: passo a passo",
-"txt": "Média aritmética: some todos os valores e divida pela quantidade de valores (45 + 60 + 38 + 52 = 195; 195 ÷ 4 = 48,75).\nSetores: parte = porcentagem × total (45% de 800 = 0,45 × 800 = 360). As fatias somam 100%.\nLinhas: a maior subida é o trecho em que a diferença entre dois meses seguidos é maior; calcule as diferenças, não confie só no desenho.\nBarras: para 'quanto a mais', subtraia; para 'o total', some todas as barras."
+"p": "Uma fatia representa 90 de 360 entrevistados. Quantos por cento?",
+"r": "90 ÷ 360 = 0,25 = 25%."
+},
+{
+"p": "Quantos graus tem a fatia de 50%?",
+"r": "Metade do círculo: 180°."
+}
+]
+},
+{
+"t": "Gráfico de linhas: evolução no tempo",
+"txt": "O gráfico de linhas mostra como um valor muda ao longo do tempo. Linha subindo é aumento; descendo é queda; reta na horizontal, estável.\nMaior valor do período: o ponto mais alto. Menor valor: o ponto mais baixo.\nMaior subida ou maior queda entre dois períodos seguidos: calcule a diferença de cada par de meses vizinhos e compare. Não confie só na inclinação do desenho, porque a escala pode enganar.\nVariação do período inteiro: valor final menos valor inicial.",
+"ex": {
+"p": "Preço da arroba (R$): jan 250, fev 262, mar 255, abr 270, mai 268. Qual foi a maior subida de um mês para o seguinte?",
+"passos": [
+"jan → fev: 262 − 250 = +12.",
+"fev → mar: 255 − 262 = −7 (queda).",
+"mar → abr: 270 − 255 = +15.",
+"abr → mai: 268 − 270 = −2 (queda).",
+"Maior subida: +15."
+],
+"r": "De março para abril, R$ 15,00."
+},
+"tente": [
+{
+"p": "Com os preços da arroba, qual foi a variação de janeiro a maio?",
+"r": "268 − 250 = R$ 18,00 de aumento."
+}
+]
+},
+{
+"t": "Média aritmética",
+"txt": "Média é o valor que cada item teria se o total fosse dividido igualmente. Média = soma de todos os valores ÷ quantidade de valores.\nConte quantos valores são (meses, sítios, dias) e divida por esse número, não pelo maior valor nem por 10.\nTeste de bom senso: a média fica sempre entre o menor e o maior valor.\nCaminho de volta: se a média de 5 dias é 12, o total é 5 × 12 = 60. Isso resolve questões de 'qual era o valor que faltava'.",
+"ex": {
+"p": "Mudas vendidas: maio 230, junho 185, julho 260, agosto 210. Qual a média mensal?",
+"passos": [
+"Some: 230 + 185 + 260 + 210 = 885.",
+"São 4 meses: 885 ÷ 4.",
+"885 ÷ 4 = 221,25.",
+"Bom senso: está entre 185 e 260."
+],
+"r": "221,25 mudas por mês."
+},
+"tente": [
+{
+"p": "Notas 7, 9, 6 e 8. Qual a média?",
+"r": "30 ÷ 4 = 7,5."
+},
+{
+"p": "A média de 3 dias de chuva foi 20 mm. Dois dias tiveram 15 mm e 25 mm. Quanto choveu no terceiro?",
+"r": "Total 60; 60 − 15 − 25 = 20 mm."
+}
+]
 }
 ],
 "exemplos": [
 {
-"p": "Produção de leite (mil litros): jan 120, fev 95, mar 140, abr 110. Qual a média mensal?",
-"r": "(120 + 95 + 140 + 110) ÷ 4 = 465 ÷ 4 = 116,25 mil litros."
+"p": "Ovos coletados (dúzias): seg 36, ter 41, qua 29, qui 34. Qual a média diária?",
+"r": "(36 + 41 + 29 + 34) ÷ 4 = 140 ÷ 4 = 35 dúzias."
 },
 {
-"p": "Num gráfico de setores com 800 estabelecimentos, a fatia de pecuária é 30%.",
-"r": "0,30 × 800 = 240 estabelecimentos."
+"p": "Num gráfico de setores com 1.500 estabelecimentos, a fatia de avicultura é 12%.",
+"r": "0,12 × 1.500 = 180 estabelecimentos."
 }
 ],
 "pegadinhas": [
 "Confira a unidade: '120' pode ser 120 mil.",
-"Média: divida pela quantidade de valores, não pelo maior.",
-"'A mais que' pede diferença."
+"O eixo pode não começar no zero: compare números, não tamanhos.",
+"Média: divida pela quantidade de valores.",
+"'A mais que' pede subtração; 'quantas vezes' pede divisão.",
+"Junte as fatias antes de aplicar a porcentagem."
 ],
 "resumo": [
-"Título, fonte, unidade.",
-"Tabela: cruzar linha e coluna.",
-"Setores: percentual × total.",
+"Título, unidade, fonte.",
+"Tabela: cruze linha e coluna.",
+"Setores: parte = % × total; 360° = 100%.",
+"Linhas: compare as diferenças entre meses vizinhos.",
 "Média = soma ÷ quantidade."
 ],
 "qs": [
@@ -2420,7 +3757,8 @@
 "todos tiveram a mesma produção"
 ],
 "c": 2,
-"e": "140 mil litros em março é o maior valor."
+"e": "140 mil litros em março é o maior valor.",
+"b": 2
 },
 {
 "nv": 2,
@@ -2433,7 +3771,8 @@
 "255 mil litros"
 ],
 "c": 0,
-"e": "120 + 95 + 140 = 355 mil litros."
+"e": "120 + 95 + 140 = 355 mil litros.",
+"b": 2
 },
 {
 "nv": 2,
@@ -2446,7 +3785,8 @@
 "30"
 ],
 "c": 1,
-"e": "0,30 × 800 = 240."
+"e": "0,30 × 800 = 240.",
+"b": 4
 },
 {
 "nv": 2,
@@ -2459,7 +3799,8 @@
 "2.410"
 ],
 "c": 3,
-"e": "1.430 − 980 = 450."
+"e": "1.430 − 980 = 450.",
+"b": 3
 },
 {
 "nv": 3,
@@ -2472,7 +3813,8 @@
 "116,25 mil litros"
 ],
 "c": 4,
-"e": "465 ÷ 4 = 116,25 mil litros."
+"e": "465 ÷ 4 = 116,25 mil litros.",
+"b": 6
 }
 ]
 },
@@ -2481,55 +3823,186 @@
 "disc": "mat",
 "nivel": "básica",
 "titulo": "Mapas, croquis, escalas e representações gráficas",
-"porque": "O último item do edital de Matemática conversa direto com o trabalho de campo: escala, orientação e croqui.",
+"porque": "O último item do edital de Matemática conversa direto com o trabalho de campo: o recenseador usa mapa, escala, rosa dos ventos e croqui para achar cada estabelecimento. As questões juntam uma multiplicação com uma conversão de centímetros para quilômetros, e é na conversão que se erra. A aula ensina uma tabela de conversão fixa e o jeito de se orientar sem decorar.",
 "blocos": [
 {
-"t": "Escala numérica",
-"txt": "1:100.000 quer dizer que 1 unidade no mapa vale 100.000 iguais no terreno: 1 cm = 100.000 cm = 1 km. Para achar a distância real: medida no mapa × denominador, depois converta. Para achar a escala: distância real (em cm) ÷ distância no mapa (em cm). Ex.: 4 km = 400.000 cm em 8 cm → 1:50.000.",
+"t": "Escala numérica: do mapa para o terreno",
+"txt": "Escala é a razão entre a medida no mapa e a medida real. 1:40.000 (lê-se 'um para quarenta mil') quer dizer: 1 unidade no mapa vale 40.000 unidades iguais no terreno. 1 cm no mapa vale 40.000 cm no chão.\nCaminho para a distância real: 1) multiplique a medida do mapa pelo denominador da escala; 2) o resultado sai em centímetros; 3) converta.\nConversões que resolvem quase tudo: centímetros ÷ 100 = metros; metros ÷ 1.000 = quilômetros. Ou direto: centímetros ÷ 100.000 = quilômetros.\nAtalho para 1 cm: corte cinco zeros do denominador e tenha quilômetros. 1:400.000 → 4 km; 1:250.000 → 2,5 km; 1:50.000 → 0,5 km.\nQuanto maior o denominador, menor o detalhe: 1:1.000.000 mostra um estado inteiro; 1:10.000 mostra ruas de um povoado.",
+"ex": {
+"p": "Num mapa de escala 1:40.000, uma estrada mede 9 cm. Qual o comprimento real?",
+"passos": [
+"Multiplique pelo denominador: 9 × 40.000 = 360.000 cm.",
+"Para metros, ÷ 100: 3.600 m.",
+"Para quilômetros, ÷ 1.000: 3,6 km."
+],
+"r": "3,6 km."
+},
+"tente": [
+{
+"p": "Na escala 1:300.000, quanto vale 1 cm no terreno?",
+"r": "300.000 cm = 3 km."
+},
+{
+"p": "Na escala 1:10.000, um caminho mede 15 cm. Quantos metros?",
+"r": "150.000 cm = 1.500 m."
+},
+{
+"p": "Na escala 1:80.000, 4,5 cm valem quanto?",
+"r": "360.000 cm = 3,6 km."
+}
+],
+"prever": {
+"p": "No laboratório, mude a escala de 1:50.000 para 1:100.000 sem mexer na medida. A distância real dobra ou cai pela metade?",
+"r": "Dobra: cada centímetro passa a valer o dobro de terreno."
+},
 "visual": "mapa"
 },
 {
-"t": "Escala gráfica",
-"txt": "É uma régua desenhada no mapa (por exemplo, um segmento marcado 0 a 1 km). Compare a distância que você quer medir com essa régua."
+"t": "Achar a escala: do terreno para o mapa",
+"txt": "Quando a questão dá a distância real e a medida no mapa, e pede a escala, faça o caminho de volta.\n1) Passe a distância real para centímetros (km × 100.000, ou m × 100). 2) Divida pela medida do mapa, também em centímetros. 3) O resultado é o denominador: a escala é 1 : resultado.\nAs duas medidas precisam estar na mesma unidade. Esse é o erro mais comum: dividir quilômetros por centímetros.",
+"ex": {
+"p": "Dois povoados a 9 km um do outro aparecem a 15 cm no mapa. Qual a escala?",
+"passos": [
+"Real em cm: 9 km × 100.000 = 900.000 cm.",
+"Divida pela medida do mapa: 900.000 ÷ 15 = 60.000.",
+"Escala: 1:60.000."
+],
+"r": "1:60.000."
+},
+"tente": [
+{
+"p": "Uma ponte de 300 m aparece com 6 cm. Qual a escala?",
+"r": "30.000 cm ÷ 6 = 5.000: 1:5.000."
 },
 {
-"t": "Orientação",
-"txt": "Rosa dos ventos: Norte (N), Sul (S), Leste (L ou E), Oeste (O ou W). Olhando para o Norte, o Leste fica à direita e o Oeste, à esquerda. Colaterais: NE, NO, SE, SO, entre os principais."
+"p": "Uma estrada de 15 km aparece com 5 cm. Qual a escala?",
+"r": "1.500.000 ÷ 5 = 300.000: 1:300.000."
+}
+]
 },
 {
-"t": "Croqui e esquema",
-"txt": "Croqui é um desenho simples, feito à mão, que mostra a posição dos elementos (estrada, rio, casa, porteira) sem precisão de medida. Esquema e representação gráfica mostram relações (sequência, rota, organização) de forma simplificada. Leia a legenda e as setas.",
+"t": "Escala gráfica: a régua desenhada no mapa",
+"txt": "Escala gráfica é um segmento desenhado no mapa com a distância real que ele representa, por exemplo um trecho de 2 cm marcado '1 km'.\nPara usar: 1) descubra quanto vale 1 cm (se 2 cm valem 1 km, 1 cm vale 0,5 km); 2) multiplique pela medida que você quer.\nVantagem: se o mapa for ampliado ou reduzido na impressão, a régua muda junto e continua certa. A escala numérica, não.\nDá para transformar uma na outra: 1 cm = 500 m é o mesmo que 1:50.000 (500 m = 50.000 cm).",
+"ex": {
+"p": "Na escala gráfica, 3 cm correspondem a 1,5 km. Uma trilha mede 8 cm no mapa. Qual o comprimento real?",
+"passos": [
+"1 cm vale 1,5 ÷ 3 = 0,5 km.",
+"8 cm valem 8 × 0,5 = 4 km."
+],
+"r": "4 km."
+},
+"tente": [
+{
+"p": "Se 1 cm corresponde a 250 m, quanto valem 6 cm?",
+"r": "6 × 250 = 1.500 m = 1,5 km."
+},
+{
+"p": "Uma escala gráfica diz 1 cm = 4 km. Qual é a escala numérica?",
+"r": "4 km = 400.000 cm: 1:400.000."
+}
+]
+},
+{
+"t": "Orientação: rosa dos ventos e direita e esquerda",
+"txt": "Pontos cardeais: Norte (N), Sul (S), Leste (L, ou E de East) e Oeste (O, ou W de West). Colaterais ficam no meio: Nordeste (entre Norte e Leste), Sudeste, Sudoeste e Noroeste.\nNos mapas, o Norte fica para cima. Então o Leste fica à direita, o Oeste à esquerda e o Sul embaixo.\nQuando a pessoa muda de direção, imagine-se no lugar dela: de frente para o Norte, a sua direita é o Leste. De frente para o Sul, tudo inverte: a direita é o Oeste e a esquerda é o Leste.\nDica: o Sol nasce do lado Leste e se põe do lado Oeste.\nVirar à direita é girar 90° no sentido dos ponteiros do relógio: Norte → Leste → Sul → Oeste → Norte.",
+"ex": {
+"p": "Um recenseador anda para o Leste e vira à esquerda. Para onde vai? Depois vira à esquerda de novo. E agora?",
+"passos": [
+"À esquerda é o sentido contrário ao do relógio: Leste → Norte.",
+"Mais uma à esquerda: Norte → Oeste."
+],
+"r": "Primeiro Norte, depois Oeste."
+},
+"tente": [
+{
+"p": "Andando para o Oeste, vira à direita. Para onde vai?",
+"r": "Para o Norte (Oeste → Norte no sentido do relógio)."
+},
+{
+"p": "De frente para o Leste, o que fica à sua direita?",
+"r": "O Sul."
+},
+{
+"p": "Qual é a direção entre o Sul e o Oeste?",
+"r": "Sudoeste."
+}
+],
+"prever": {
+"p": "No laboratório, escolha uma saída e uma chegada que esteja acima e à direita dela. Qual direção da rosa dos ventos vai aparecer?",
+"r": "Nordeste: acima é Norte, à direita é Leste."
+},
 "visual": "croqui"
 },
 {
-"t": "Distância e tempo",
-"txt": "Depois de converter a escala, use velocidade para estimar o tempo: tempo = distância ÷ velocidade. 3,5 km a 5 km/h = 0,7 h = 42 min."
+"t": "Croqui e esquemas",
+"txt": "Termo: croqui é um desenho simples, feito à mão, que mostra a posição dos elementos (estrada, rio, casa, porteira, igreja) sem precisão de medida. O recenseador usa para achar o estabelecimento e voltar a ele.\nUm bom croqui tem: a seta do Norte, os pontos de referência, a legenda dos símbolos e, se der, as distâncias aproximadas anotadas.\nEsquema ou representação gráfica mostra relações simplificadas: sequência de passos, rota, organização. Leia a legenda e as setas antes de responder.\nDistância percorrida é a soma dos trechos andados. Distância em linha reta (do ponto de saída ao de chegada) é outra coisa, sempre menor ou igual.",
+"ex": {
+"p": "No croqui, da escola se anda 200 m para o Sul e depois 150 m para o Oeste até o posto. Qual a distância percorrida? Onde fica o posto em relação à escola?",
+"passos": [
+"Percorrida: some os trechos, 200 + 150 = 350 m.",
+"O posto ficou abaixo (Sul) e à esquerda (Oeste) da escola.",
+"Entre Sul e Oeste: Sudoeste."
+],
+"r": "350 m percorridos; o posto fica a Sudoeste da escola."
+},
+"tente": [
+{
+"p": "Num croqui com o Norte para cima, o rio passa acima da casa. Em que direção está o rio?",
+"r": "Ao Norte da casa."
 },
 {
-"t": "Orientação sem mapa",
-"txt": "Com o Norte para cima: Leste à direita, Oeste à esquerda, Sul embaixo.\nDe frente para o Norte, a direita é o Leste. De frente para o Sul, a direita é o Oeste e a esquerda é o Leste.\nO Sol nasce a Leste e se põe a Oeste.\nColaterais: Nordeste (entre Norte e Leste), Sudeste, Sudoeste e Noroeste.\nNo croqui, marque sempre a seta do Norte e os pontos de referência (estrada, rio, porteira, igreja)."
+"p": "Da porteira: 120 m ao Leste, 80 m ao Norte, 50 m ao Leste. Distância percorrida?",
+"r": "120 + 80 + 50 = 250 m."
+}
+]
+},
+{
+"t": "Distância, velocidade e tempo",
+"txt": "Três fórmulas da mesma ideia: velocidade = distância ÷ tempo; tempo = distância ÷ velocidade; distância = velocidade × tempo.\nAs unidades precisam combinar: velocidade em km/h pede distância em km e tempo em horas.\nSe o tempo sai com vírgula, passe a parte decimal para minutos multiplicando por 60: 0,5 h = 30 min; 0,75 h = 45 min; 0,4 h = 24 min.\nSe o tempo vem em horas e minutos, transforme em horas decimais: 1 h 30 min = 1,5 h; 2 h 15 min = 2,25 h.\nQuestão completa de mapa: 1) escala → distância real em km; 2) tempo = distância ÷ velocidade; 3) converta para minutos.",
+"ex": {
+"p": "Numa escala gráfica, 1 cm = 0,5 km. Um caminho mede 9 cm. A pé, a 6 km/h, quanto tempo leva?",
+"passos": [
+"Distância real: 9 × 0,5 = 4,5 km.",
+"Tempo: 4,5 ÷ 6 = 0,75 h.",
+"Em minutos: 0,75 × 60 = 45 min."
+],
+"r": "45 minutos."
+},
+"tente": [
+{
+"p": "Uma moto anda 60 km em 1 h 15 min. Qual a velocidade média?",
+"r": "1 h 15 min = 1,25 h; 60 ÷ 1,25 = 48 km/h."
+},
+{
+"p": "A 4 km/h, quanto tempo para andar 2,6 km?",
+"r": "2,6 ÷ 4 = 0,65 h = 39 min."
+}
+]
 }
 ],
 "exemplos": [
 {
-"p": "Mapa 1:20.000; distância de 6,5 cm.",
-"r": "6,5 × 20.000 = 130.000 cm = 1.300 m = 1,3 km."
+"p": "Mapa 1:25.000; distância de 14 cm.",
+"r": "14 × 25.000 = 350.000 cm = 3.500 m = 3,5 km."
 },
 {
-"p": "Caminhando para o Norte, viro à direita. Para onde vou?",
-"r": "Para o Leste."
+"p": "Caminhando para o Sul, viro à direita. Para onde vou?",
+"r": "Para o Oeste (no sentido do relógio, depois do Sul vem o Oeste)."
 }
 ],
 "pegadinhas": [
-"Converta cm para m (÷ 100) e m para km (÷ 1.000).",
+"Converta cm para m (÷ 100) e m para km (÷ 1.000); cm para km, ÷ 100.000.",
+"Para achar a escala, as duas medidas na mesma unidade.",
+"De frente para o Sul, a direita é o Oeste.",
 "0,7 h são 42 min, e não 70 min.",
-"Croqui não tem escala exata."
+"Croqui não tem escala exata; percorrida é a soma dos trechos."
 ],
 "resumo": [
-"Real = mapa × denominador.",
+"Real = mapa × denominador (em cm, depois converta).",
 "Escala = real ÷ mapa (mesma unidade).",
-"Voltado ao Norte: Leste à direita.",
-"Tempo = distância ÷ velocidade."
+"Norte para cima: Leste à direita.",
+"Virar à direita: N → L → S → O.",
+"Tempo = distância ÷ velocidade; decimal de hora × 60."
 ],
 "qs": [
 {
@@ -2543,7 +4016,8 @@
 "10 m"
 ],
 "c": 1,
-"e": "100.000 cm = 1.000 m = 1 km."
+"e": "100.000 cm = 1.000 m = 1 km.",
+"b": 1
 },
 {
 "nv": 2,
@@ -2556,7 +4030,8 @@
 "1,5 km"
 ],
 "c": 2,
-"e": "6,5 × 20.000 = 130.000 cm = 1.300 m = 1,3 km."
+"e": "6,5 × 20.000 = 130.000 cm = 1.300 m = 1,3 km.",
+"b": 1
 },
 {
 "nv": 2,
@@ -2569,7 +4044,8 @@
 "1:32.000"
 ],
 "c": 0,
-"e": "4 km = 400.000 cm; 400.000 ÷ 8 = 50.000. Escala 1:50.000."
+"e": "4 km = 400.000 cm; 400.000 ÷ 8 = 50.000. Escala 1:50.000.",
+"b": 2
 },
 {
 "nv": 2,
@@ -2582,7 +4058,8 @@
 "Sudoeste"
 ],
 "c": 2,
-"e": "Voltado para o Norte, o Leste fica à direita."
+"e": "Voltado para o Norte, o Leste fica à direita.",
+"b": 4
 },
 {
 "nv": 3,
@@ -2595,7 +4072,8 @@
 "1 h 24 min"
 ],
 "c": 3,
-"e": "7 cm = 3,5 km. 3,5 ÷ 5 = 0,7 h = 42 min."
+"e": "7 cm = 3,5 km. 3,5 ÷ 5 = 0,7 h = 42 min.",
+"b": 6
 }
 ]
 }
