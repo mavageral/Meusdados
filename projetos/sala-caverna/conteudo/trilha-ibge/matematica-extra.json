@@ -1,20 +1,38 @@
 {
-"m01":[
-{"nv":2,"p":"Qual das frações abaixo é a maior?","o":["3/5","1/2","2/3","5/9","3/7"],"c":2,"e":"Em decimal: 3/5 = 0,6; 1/2 = 0,5; 2/3 ≈ 0,67; 5/9 ≈ 0,56; 3/7 ≈ 0,43. A maior é 2/3.","b":5},
-{"nv":1,"p":"O resultado de 1,25 + 0,8 é","o":["1,33","2,05","2,5","1,105","20,5"],"c":1,"e":"Alinhe as vírgulas: 1,25 + 0,80 = 2,05.","b":10},
-{"nv":2,"p":"O resultado de 3/4 ÷ 3/8 é","o":["2","9/32","1/2","3/2","6/32"],"c":0,"e":"Multiplique pelo inverso: 3/4 × 8/3 = 24/12 = 2.","b":8},
-{"nv":2,"p":"Uma lata de 20 litros está com 3/5 da sua capacidade ocupada por leite. Quantos litros de leite há na lata?","o":["15","8","12","4","3"],"c":2,"e":"20 ÷ 5 = 4; 4 × 3 = 12 litros.","b":1},
-{"nv":3,"p":"Um produtor gastou 1/3 do seu dinheiro em sementes e 1/4 em adubo, e ainda lhe sobraram R$ 500,00. Quanto ele tinha no início?","o":["R$ 1.000,00","R$ 1.500,00","R$ 2.000,00","R$ 1.200,00","R$ 900,00"],"c":3,"e":"Gastou 1/3 + 1/4 = 7/12; sobrou 5/12. Se 5/12 = 500, então 1/12 = 100 e o total = 1.200.","b":12},
-{"nv":1,"p":"Qual das frações abaixo é a MENOR?","o":["1/2","1/3","1/5","1/4","1/6"],"c":4,"e":"Mesmo numerador: quanto maior o denominador, menor a fração (o inteiro foi dividido em mais partes). A menor é 1/6.","b":5},
-{"nv":2,"p":"A ordem crescente dos números 0,5; 2/5 e 3/4 é","o":["0,5 < 2/5 < 3/4","3/4 < 0,5 < 2/5","2/5 < 3/4 < 0,5","2/5 < 0,5 < 3/4","0,5 < 3/4 < 2/5"],"c":3,"e":"Passe tudo para decimal: 2/5 = 0,4; 0,5; 3/4 = 0,75. Crescente: 0,4 < 0,5 < 0,75.","b":5},
-{"nv":2,"p":"No sítio A, 3/8 da área é pasto; no sítio B, 2/5 da área é pasto. Qual sítio tem a maior FRAÇÃO da área com pasto?","o":["O sítio A, pois 8 é maior que 5","O sítio A, pois 3/8 = 0,38 e 2/5 = 0,25","Os dois têm a mesma fração","Não é possível comparar frações diferentes","O sítio B, pois 2/5 = 0,4 e 3/8 = 0,375"],"c":4,"e":"3 ÷ 8 = 0,375 e 2 ÷ 5 = 0,4. Como 0,4 > 0,375, o sítio B tem a maior fração. Pelo produto cruzado: 2 × 8 = 16 > 3 × 5 = 15.","b":5},
-{"nv":1,"p":"O número decimal 0,75 corresponde à fração","o":["3/4","7/5","75/10","1/75","4/3"],"c":0,"e":"0,75 = 75/100. Dividindo os dois por 25: 3/4.","b":9},
-{"nv":2,"p":"Dividindo 7,5 kg de sementes em pacotes de 0,25 kg, quantos pacotes se obtêm?","o":["3","300","18,75","30","1,875"],"c":3,"e":"7,5 ÷ 0,25: multiplique os dois por 100 para tirar a vírgula: 750 ÷ 25 = 30 pacotes.","b":10},
-{"nv":1,"p":"A fração 18/24, na forma irredutível, é","o":["9/12","6/8","2/3","3/4","4/3"],"c":3,"e":"MDC(18, 24) = 6: 18 ÷ 6 = 3 e 24 ÷ 6 = 4, então 3/4. 9/12 e 6/8 são equivalentes, mas ainda dá para simplificar.","b":4},
-{"nv":2,"p":"O número misto 3 inteiros e 2/5 corresponde à fração","o":["17/5","6/5","32/5","15/2","13/5"],"c":0,"e":"Multiplique o inteiro pelo denominador e some o numerador: 3 × 5 + 2 = 17. Fica 17/5. (32/5 seria ler o misto como o número 32.)","b":2},
-{"nv":2,"p":"A fração geratriz da dízima periódica 0,363636… é","o":["36/100","9/25","3/11","36/90","4/11"],"c":4,"e":"O período é 36 (dois algarismos): 36/99. Simplificando por 9: 4/11. Conferindo: 4 ÷ 11 = 0,3636…","b":11},
-{"nv":2,"p":"O resultado de 0,36 ÷ 0,12 é","o":["0,3","0,03","3","30","0,0432"],"c":2,"e":"Multiplique dividendo e divisor por 100 para o divisor ficar inteiro: 36 ÷ 12 = 3. (0,0432 seria a multiplicação.)","b":10},
-{"nv":3,"p":"Um agricultor plantou milho em 1/4 de um terreno e feijão em 2/3 do restante. Que fração do terreno ficou sem plantio?","o":["1/12","1/4","5/12","1/3","1/6"],"c":1,"e":"O restante depois do milho é 3/4. Feijão: 2/3 de 3/4 = 6/12 = 1/2. Sem plantio: 3/4 − 1/2 = 1/4. Quem tira 2/3 do terreno todo chega a 1/12 (errado: a fração era do restante).","b":12}
+"m01a":[
+{"nv":2,"p":"O número misto 3 inteiros e 2/5 corresponde à fração","o":["17/5","6/5","32/5","15/2","13/5"],"c":0,"e":"Multiplique o inteiro pelo denominador e some o numerador: 3 × 5 + 2 = 17. Fica 17/5. (32/5 seria ler o misto como o número 32.)","b":3},
+{"nv":1,"p":"Qual número decimal é igual a 3/5?","o":["0,35","0,6","3,5","0,53","0,15"],"c":1,"e":"3 ÷ 5 = 0,6. Pela ponte do dinheiro: 1/5 = R$ 0,20 e três quintos = R$ 0,60.","b":1},
+{"nv":2,"p":"A fração 9/4 é igual a","o":["9,4","0,94","2,25","4,9","2,4"],"c":2,"e":"9 ÷ 4 = 2 e sobra 1: 2 inteiros e 1/4 = 2,25.","b":3},
+{"nv":3,"p":"Em uma região, 200 litros de água custam R$ 6,00. Em outra região, a água custa 2/3 desse valor. Quanto custam 100 litros de água nessa outra região?","o":["R$ 1,00","R$ 3,00","R$ 4,00","R$ 2,00","R$ 1,50"],"c":3,"e":"2/3 de R$ 6,00: R$ 6,00 ÷ 3 = R$ 2,00; vezes 2 = R$ 4,00 por 200 litros. 100 litros são a metade: R$ 2,00.","b":2},
+{"nv":2,"p":"Qual destes números é o MAIOR?","o":["2/5","0,45","3/10","1/4","1/2"],"c":4,"e":"Pela ponte do dinheiro: 1/2 = R$ 0,50; 2/5 = R$ 0,40; 0,45 = R$ 0,45; 3/10 = R$ 0,30; 1/4 = R$ 0,25. O maior é 1/2.","b":4}
+],
+"m01b":[
+{"nv":2,"p":"Qual das frações abaixo é a maior?","o":["3/5","1/2","2/3","5/9","3/7"],"c":2,"e":"Em decimal: 3/5 = 0,6; 1/2 = 0,5; 2/3 ≈ 0,67; 5/9 ≈ 0,56; 3/7 ≈ 0,43. A maior é 2/3.","b":3},
+{"nv":1,"p":"Simplificando 75/100 ao máximo, obtém-se","o":["15/20","7/10","1/4","3/4","25/100"],"c":3,"e":"75 e 100 dividem por 25: 3/4. 15/20 é equivalente, mas ainda simplifica por 5.","b":2},
+{"nv":2,"p":"Qual igualdade está ERRADA?","o":["1/2 = 50/100","3/4 = 6/8","2/5 = 4/10","1/3 = 3/9","1/2 = 2/3"],"c":4,"e":"1/2 = 0,5 e 2/3 ≈ 0,67. De 1/2 para 2/3 somou-se 1 em cima e embaixo, e isso muda o valor. Nas outras, multiplicou-se em cima e embaixo pelo mesmo número.","b":1},
+{"nv":2,"p":"Em ordem decrescente, os números 0,6; 5/8 e 0,58 ficam","o":["5/8 > 0,6 > 0,58","0,6 > 5/8 > 0,58","0,58 > 0,6 > 5/8","0,6 > 0,58 > 5/8","5/8 > 0,58 > 0,6"],"c":0,"e":"5/8 = 0,625. Com três casas: 0,625 > 0,600 > 0,580. Decrescente é do maior para o menor.","b":4},
+{"nv":3,"p":"Ana leu 5/12 de um livro e Bia leu 3/8 do mesmo livro. Quem leu mais?","o":["Bia, pois 8 é menor que 12","Ana, pois 5/12 = 10/24 e 3/8 = 9/24","Bia, pois 3/8 = 0,5","As duas leram a mesma parte","Não dá para comparar"],"c":1,"e":"Denominador comum 24: 5/12 = 10/24 e 3/8 = 9/24. Ana leu 1/24 a mais. Produto cruzado: 5 × 8 = 40 > 3 × 12 = 36.","b":3}
+],
+"m01c":[
+{"nv":1,"p":"O decimal 0,35 escrito como fração irredutível é","o":["35/10","3/5","1/35","7/2","7/20"],"c":4,"e":"0,35 = trinta e cinco centésimos = 35/100. Dividindo por 5: 7/20. O todo é 1: 0,35 é um número, como 7 ou 3.","b":3},
+{"nv":1,"p":"A fração 3/8 em decimal é","o":["0,375","0,38","3,8","0,83","2,6"],"c":0,"e":"3 ÷ 8: 30 ÷ 8 = 3 (sobra 6); 60 ÷ 8 = 7 (sobra 4); 40 ÷ 8 = 5. Resultado 0,375.","b":4},
+{"nv":2,"p":"Como se lê o número 2,05?","o":["Dois inteiros e cinco décimos","Dois inteiros e cinco centésimos","Dois inteiros e cinquenta centésimos","Duzentos e cinco","Vinte inteiros e cinco décimos"],"c":1,"e":"O 0 ocupa os décimos e o 5 ocupa os centésimos: 2,05 = 2 + 5/100.","b":1},
+{"nv":2,"p":"Qual dos números abaixo é igual a 0,7?","o":["0,07","0,007","0,70","7,0","0,77"],"c":2,"e":"Zero no fim, depois da vírgula, não muda o valor: 0,7 = 0,70 = 0,700. Zero logo depois da vírgula muda: 0,07 é dez vezes menor.","b":2},
+{"nv":3,"p":"Qual destes números NÃO é igual a 1,25?","o":["5/4","125/100","10/8","12/5","1 + 1/4"],"c":3,"e":"1,25 = 125/100 = 5/4 = 10/8 = 1 + 1/4. Já 12/5 = 12 ÷ 5 = 2,4.","b":4}
+],
+"m01d":[
+{"nv":2,"p":"O resultado de 1/3 + 1/4 é","o":["2/7","7/12","1/7","2/12","4/7"],"c":1,"e":"Tabuada do 3 e do 4 se encontram no 12: 1/3 = 4/12 e 1/4 = 3/12. Soma: 7/12.","b":2},
+{"nv":2,"p":"Uma pessoa gastou 2/5 do salário. Que fração do salário sobrou?","o":["2/5","1/5","3/5","5/2","3/10"],"c":2,"e":"O salário inteiro é 5/5. Sobrou 5/5 − 2/5 = 3/5.","b":3},
+{"nv":2,"p":"O resultado de 5 − 1,25 é","o":["4,75","3,25","4,25","3,75","0,75"],"c":3,"e":"Escreva 5 como 5,00 e alinhe as vírgulas: 5,00 − 1,25 = 3,75. Confira: 3,75 + 1,25 = 5.","b":4},
+{"nv":3,"p":"Um agricultor plantou milho em 1/4 de um terreno e feijão em 2/3 do restante. Que fração do terreno ficou sem plantio?","o":["1/12","5/12","1/3","1/6","1/4"],"c":4,"e":"O restante depois do milho é 3/4. Feijão: 2/3 de 3/4 = 6/12 = 1/2. Sem plantio: 3/4 − 1/2 = 1/4. Quem tira 2/3 do terreno todo chega a 1/12 (errado: a fração era do restante).","b":5},
+{"nv":3,"p":"Um produtor gastou 1/3 do seu dinheiro em sementes e 1/4 em adubo, e ainda lhe sobraram R$ 500,00. Quanto ele tinha no início?","o":["R$ 1.200,00","R$ 1.000,00","R$ 1.500,00","R$ 2.000,00","R$ 900,00"],"c":0,"e":"Gastou 1/3 + 1/4 = 7/12; sobrou 5/12. Se 5/12 = 500, então 1/12 = 100 e o total (12/12) = 1.200.","b":5}
+],
+"m01e":[
+{"nv":1,"p":"O resultado de 2/3 × 3/5 é","o":["5/8","6/8","10/9","2/5","5/15"],"c":3,"e":"Em cima × em cima, embaixo × embaixo: 6/15. Simplificando por 3: 2/5.","b":1},
+{"nv":1,"p":"O resultado de 120 ÷ 40 é","o":["30","300","0,3","80","3"],"c":4,"e":"Tire um zero dos dois: 12 ÷ 4 = 3. Conferindo: 40 × 3 = 120. Se fosse 30, daria 40 × 30 = 1.200.","b":3},
+{"nv":2,"p":"Sem fazer a conta, qual resultado é MAIOR que 8?","o":["8 ÷ 0,5","8 × 0,5","8 ÷ 2","8 × 0,9","8 − 0,5"],"c":0,"e":"Dividir por um número menor que 1 aumenta: 8 ÷ 0,5 = 16 (meio cabe 16 vezes em 8). Multiplicar por menor que 1 diminui.","b":5},
+{"nv":2,"p":"Quanto é 1/2 de 3/4?","o":["3/2","3/8","4/6","1/4","5/4"],"c":1,"e":"De é vezes: 1/2 × 3/4 = 3/8. Metade de três quartos tem que ser menor que três quartos.","b":1},
+{"nv":3,"p":"Uma corda de 4,5 m será cortada em pedaços de 0,75 m. Quantos pedaços saem?","o":["3","60","6","0,6","5"],"c":2,"e":"4,5 ÷ 0,75: multiplique os dois por 100: 450 ÷ 75 = 6. Conferindo: 6 × 0,75 = 4,50.","b":3}
 ],
 "m02":[
 {"nv":1,"p":"O valor de √81 + 2³ é","o":["15","17","89","12","25"],"c":1,"e":"√81 = 9 (porque 9 × 9 = 81) e 2³ = 2 × 2 × 2 = 8. Então 9 + 8 = 17.","b":7},
