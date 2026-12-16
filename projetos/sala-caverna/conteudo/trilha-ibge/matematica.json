@@ -1392,7 +1392,7 @@
 },
 {
 "t": "Fuso horário: contas com horas e sinais",
-"txt": "Fuso é a diferença de horas em relação a uma referência (no Brasil, Brasília). +4 = 4 horas à frente; −2 = 2 horas atrás. Para ir de uma cidade a outra, passe por Brasília: 16h em Dubai (+7) são 16 − 7 = 9h em Brasília; Nova York (−2) fica 9 − 2 = 7h. A prova traz os fusos da época (o horário de verão de outros países muda a diferença); use sempre os números do enunciado.\nAtalho: a diferença entre as cidades é 7 − (−2) = 9 horas. Se passar de 24h, subtraia 24 (dia seguinte); se ficar negativo, some 24 (dia anterior).",
+"txt": "Fuso é a diferença de horas em relação a uma referência (no Brasil, Brasília). +4 = 4 horas à frente; −2 = 2 horas atrás.\nPara ir de uma cidade a outra, passe por Brasília: 16h em Dubai (+7) são 16 − 7 = 9h em Brasília; Nova York (−2) fica 9 − 2 = 7h.\nA prova traz os fusos da época (o horário de verão de outros países muda a diferença); use sempre os números do enunciado.\nAtalho: a diferença entre as cidades é 7 − (−2) = 9 horas. Se passar de 24h, subtraia 24 (dia seguinte); se ficar negativo, some 24 (dia anterior).",
 "ex": {
 "p": "Em Brasília são 20 h. Que horas são numa cidade de fuso +5?",
 "passos": [
@@ -1758,7 +1758,16 @@
 "p": "MDC e MMC de 7 e 21.",
 "r": "7 divide 21: MDC 7 e MMC 21."
 }
-]
+],
+"ex": {
+"p": "Calcule o MDC e o MMC de 8 e 9.",
+"passos": [
+"8 = 2³ e 9 = 3²: não há primo em comum.",
+"Então 8 e 9 são primos entre si: MDC = 1.",
+"O MMC é o produto: 8 × 9 = 72."
+],
+"r": "MDC 1; MMC 72."
+}
 },
 {
 "t": "Como decidir qual usar",
@@ -1954,7 +1963,7 @@
 },
 {
 "t": "Diretamente ou inversamente proporcionais",
-"txt": "Diretamente proporcionais: quando uma dobra, a outra dobra; quando uma cai pela metade, a outra também. A DIVISÃO entre elas fica sempre igual. Quilos e preço: 2 kg por R$ 9, 4 kg por R$ 18; o preço por quilo (9 ÷ 2 = 18 ÷ 4 = 4,5) não muda.\nInversamente proporcionais: quando uma dobra, a outra cai pela metade. O PRODUTO entre elas fica sempre igual. Velocidade e tempo no mesmo percurso: 60 km/h por 3 h ou 90 km/h por 2 h; 60 × 3 = 90 × 2 = 180 km, a distância, não muda.\nTeste das duas perguntas: 1) se uma aumentar, a outra aumenta ou diminui? 2) aumenta (ou diminui) na mesma razão? Só é proporcional se a resposta 2 for sim.\nAtenção: subir junto não basta. Idade e altura de uma criança sobem juntas, mas não na mesma razão: aos 10 anos ninguém tem o dobro da altura que tinha aos 5. Não são proporcionais.",
+"txt": "Diretamente proporcionais: quando uma dobra, a outra dobra; quando uma cai pela metade, a outra também. A DIVISÃO entre elas fica sempre igual. Quilos e preço: 2 kg por R$ 9, 4 kg por R$ 18; o preço por quilo (9 ÷ 2 = 18 ÷ 4 = 4,5) não muda.\nInversamente proporcionais: quando uma dobra, a outra cai pela metade. O PRODUTO entre elas fica sempre igual. Velocidade e tempo no mesmo percurso: 60 km/h por 3 h ou 90 km/h por 2 h; 60 × 3 = 90 × 2 = 180 km, a distância, não muda.\nUse as duas perguntas: 1) se uma aumentar, a outra aumenta ou diminui? 2) aumenta (ou diminui) na mesma razão? Só é proporcional se a resposta 2 for sim.\nAtenção: subir junto não basta. Idade e altura de uma criança sobem juntas, mas não na mesma razão: aos 10 anos ninguém tem o dobro da altura que tinha aos 5. Não são proporcionais.",
 "ex": {
 "p": "Número de torneiras iguais e tempo para encher o mesmo tanque: direta ou inversa?",
 "passos": [
@@ -2424,8 +2433,8 @@
 }
 ],
 "prever": {
-"p": "No laboratório, peça 25% de 240. Antes de mexer: quantos quadradinhos ficam pintados, e quanto vale cada um?",
-"r": "25 de 100 quadradinhos. Cada quadradinho (1%) vale 2,40, então 25% = 60."
+"p": "No laboratório, mude a porcentagem para 10%, mantendo o 240. Antes de mexer: quantos quadradinhos ficam pintados e quanto vale o resultado?",
+"r": "10 de 100 quadradinhos. Cada um vale 2,40, então 10% de 240 = 24."
 },
 "visual": "porcento"
 },
@@ -2741,7 +2750,7 @@
 "titulo": "Dicionário do português para a matemática",
 "cab": [
 "No texto",
-"Na equação",
+"Conta",
 "Exemplo"
 ],
 "linhas": [
@@ -3137,8 +3146,8 @@
 }
 ],
 "prever": {
-"p": "No laboratório, transforme 1,5 h em minutos. Vai dar 90 ou 150?",
-"r": "90 minutos: 1 h = 60 min e meia hora = 30 min."
+"p": "No laboratório, transforme 2,25 h em horas e minutos. Antes de mexer: vai dar 2 h 25 min ou 2 h 15 min?",
+"r": "2 h 15 min: 0,25 h é um quarto de hora, 0,25 × 60 = 15 min."
 },
 "visual": "tempo"
 },
@@ -3355,11 +3364,11 @@
 ],
 [
 "Triângulo",
-"base × altura ÷ 2"
+"base × altura ÷ 2"
 ],
 [
 "Trapézio",
-"(base maior + base menor) × altura ÷ 2"
+"(base maior + base menor) × altura ÷ 2"
 ],
 [
 "Círculo",
@@ -3425,7 +3434,7 @@
 ],
 "linhas": [
 [
-"Paralelepípedo (caixa, tanque)",
+"Caixa ou tanque",
 "comprimento × largura × altura"
 ],
 [
@@ -3602,8 +3611,8 @@
 }
 ],
 "prever": {
-"p": "No laboratório, ligue 'Mostrar as partes'. Antes de olhar: onde costuma ficar a fonte de um gráfico?",
-"r": "Embaixo do gráfico, em letra pequena (Fonte: ...)."
+"p": "No laboratório, troque para o gráfico de setores (pizza). Antes de mexer: somando todas as fatias, quanto dá?",
+"r": "100%: o círculo inteiro é o total."
 },
 "visual": "dados"
 },
