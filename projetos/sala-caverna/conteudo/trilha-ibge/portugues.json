@@ -8,31 +8,173 @@
 "blocos": [
 {
 "t": "O que é regência",
-"txt": "É a relação entre uma palavra (verbo ou nome) e o complemento que ela pede, com ou sem preposição. 'Obedecer' pede 'a': quem obedece, obedece A alguém. 'Visitar' não pede preposição: quem visita, visita alguém."
+"txt": "É a relação entre uma palavra (verbo ou nome) e o complemento que ela pede, com ou sem preposição. 'Obedecer' pede 'a': quem obedece, obedece A alguém. 'Visitar' não pede preposição: quem visita, visita alguém.\nComo achar a regência, do zero: pegue o verbo e faça a pergunta que ele exige. Quem gosta, gosta DE alguma coisa: a preposição 'de' aparece na pergunta. Quem compra, compra alguma coisa: não aparece preposição. A preposição que aparece na pergunta é a que vai na frase.\nPor que isso cai: na fala do dia a dia, muita gente diz 'assisti o filme' ou 'cheguei em casa'. A prova cobra a forma da norma-padrão, que nem sempre é a que a gente fala.",
+"ex": {
+"p": "Qual preposição o verbo 'gostar' pede? Complete: 'O agricultor gosta ___ chuva de março.'",
+"passos": [
+"Faça a pergunta ao verbo: quem gosta, gosta DE quê?",
+"A pergunta trouxe 'de'.",
+"'De' + 'a' (artigo de 'chuva') = 'da'."
+],
+"r": "'O agricultor gosta da chuva de março.'"
+},
+"tente": [
+{
+"p": "O verbo 'comprar' pede preposição? 'A cooperativa comprou ___ sementes.'",
+"r": "Não. Quem compra, compra algo: 'comprou as sementes'."
+},
+{
+"p": "O verbo 'precisar' pede qual preposição? 'A equipe precisa ___ mais mapas.'",
+"r": "'De': quem precisa, precisa DE algo. 'Precisa de mais mapas'."
+}
+]
 },
 {
 "t": "Verbos que mais caem",
 "txt": "Assistir: no sentido de ver, pede 'a' (assistir AO jogo); no sentido de ajudar, não pede (o médico assistiu o paciente). Obedecer e desobedecer: pedem 'a' (obedecer AO supervisor). Aspirar: desejar pede 'a' (aspirar AO cargo); cheirar não pede. Preferir: preferir algo A outra coisa, sem 'mais' e sem 'do que' (prefiro o mapa AO GPS). Chegar e ir: pedem 'a' (chegou AO posto, e não 'no posto'). Namorar: sem preposição (namora o vizinho). Esquecer e lembrar: sem pronome, sem preposição (esqueci o horário); com pronome, com 'de' (esqueci-me DO horário). Pagar e perdoar: a coisa vem sem preposição e a pessoa, com 'a' (pagou a conta AO funcionário).",
-"visual": "regencia"
+"visual": "regencia",
+"ex": {
+"p": "Escolha a forma da norma-padrão: 'Ontem eu assisti (o / ao) jogo do time da vila.'",
+"passos": [
+"Qual é o sentido de 'assistir' aqui? Ver, presenciar.",
+"No sentido de ver, 'assistir' pede 'a'.",
+"'A' + 'o' (artigo de 'jogo') = 'ao'."
+],
+"r": "'Assisti ao jogo.'"
+},
+"tente": [
+{
+"p": "'Prefiro café (do que / a) chá.' Qual é a forma da prova?",
+"r": "'Prefiro café a chá': preferir algo A outra coisa, sem 'do que'."
+},
+{
+"p": "'Ela chegou (no / ao) sítio antes do almoço.'",
+"r": "'Chegou ao sítio': chegar pede 'a'. 'Chegar no' é coloquial."
+},
+{
+"p": "'O técnico perdoou (o / ao) atraso (o / ao) colega.'",
+"r": "'Perdoou o atraso ao colega': a coisa sem preposição, a pessoa com 'a'."
+}
+],
+"prever": {
+"p": "No laboratório, antes de tocar no verbo 'obedecer', responda: ele vai pedir preposição? Qual?",
+"r": "Vai pedir 'a': quem obedece, obedece A alguém ou A alguma coisa."
+}
 },
 {
 "t": "Regência nominal",
 "txt": "Nomes também pedem preposição: acessível A, favorável A, obediente A, apto A ou PARA, residente EM, situado EM, contrário A, alheio A. Ex.: 'O questionário é acessível a todos.'",
-"visual": "regencia:nom"
+"visual": "regencia:nom",
+"ex": {
+"p": "Complete: 'A estrada nova é útil ___ moradores da serra.'",
+"passos": [
+"'Útil' é um nome (adjetivo). Pergunte: útil A quem?",
+"A pergunta trouxe 'a'.",
+"'A' + 'os' (artigo de 'moradores') = 'aos'."
+],
+"r": "'Útil aos moradores.'"
+},
+"tente": [
+{
+"p": "'O sítio fica situado ___ Rua da Ponte.'",
+"r": "'Na': situado pede 'em'; em + a = na."
+},
+{
+"p": "'O secretário é natural ___ Boa Vista.'",
+"r": "'De': natural de um lugar."
+}
+],
+"prever": {
+"p": "No laboratório, olhe a palavra 'residente'. Antes de escolher: ela pede 'a', 'em' ou 'de'?",
+"r": "'Em': residente EM algum lugar (residente na vila, no bairro)."
+}
 },
 {
 "t": "Crase",
-"txt": "Crase é a junção da preposição 'a' com o artigo 'a': a + a = à. Acontece quando a palavra de antes pede 'a' e a palavra seguinte é feminina e aceita artigo. Truque: troque por uma palavra masculina. Se aparecer 'ao', há crase: 'Fui à feira' → 'Fui ao mercado'. Não há crase antes de palavra masculina (a pé), de verbo (começou a chover), de pronome pessoal (entreguei a ele) e de palavra no plural depois de 'a' sozinho (refiro-me a pessoas). Há crase nas horas (às 8 horas) e em locuções femininas (à noite, às vezes, à medida que).",
-"visual": "crase"
+"txt": "Crase é a junção da preposição 'a' com o artigo 'a': a + a = à. Acontece quando a palavra de antes pede 'a' e a palavra seguinte é feminina e aceita artigo. Truque: troque por uma palavra masculina. Se aparecer 'ao', há crase: 'Fui à feira' → 'Fui ao mercado'. Não há crase antes de palavra masculina (a pé), de verbo (começou a chover), de pronome pessoal (entreguei a ele) e de palavra no plural depois de 'a' sozinho (refiro-me a pessoas). Há crase nas horas (às 8 horas) e em locuções femininas (à noite, às vezes, à medida que).\nPasso a passo para decidir a crase: 1) a palavra de antes pede 'a'? (vou A, refiro-me A, obedeço A). 2) a palavra de depois é feminina e aceita 'a' antes dela (a feira, a escola)? Se as duas respostas forem sim, há crase. Se uma for não, não há.",
+"visual": "crase",
+"ex": {
+"p": "Há crase? 'O recenseador voltou ___ escola para buscar o colete.'",
+"passos": [
+"Quem volta, volta A algum lugar: o verbo pede 'a'.",
+"'Escola' é feminina e aceita artigo: 'a escola'.",
+"Teste do masculino: 'voltou ao colégio'. Apareceu 'ao', então há crase."
+],
+"r": "'Voltou à escola.'"
+},
+"tente": [
+{
+"p": "'Os técnicos começaram ___ medir a área.'",
+"r": "Sem crase: 'a' antes de verbo (medir) nunca tem crase."
+},
+{
+"p": "'Entregue o crachá ___ coordenadora.'",
+"r": "'À': entregar algo A alguém; 'coordenadora' aceita artigo. Teste: 'ao coordenador'."
+},
+{
+"p": "'Ele foi ___ pé até a ponte.'",
+"r": "Sem crase: 'pé' é palavra masculina."
+}
+],
+"prever": {
+"p": "No laboratório, antes de trocar a palavra por uma masculina, adivinhe: 'Fui ___ praça' vai virar 'ao' ou 'o'?",
+"r": "Vira 'ao' ('fui ao largo'). Então 'Fui à praça' tem crase."
+}
 },
 {
 "t": "Regência nominal: lista que mais cai",
-"txt": "Pedem A: acessível, alheio, apto (ou para), avesso, contrário, favorável, fiel, igual, nocivo, obediente, prejudicial, propício, relativo, semelhante, útil.\nPedem EM: residente, situado, morador, versado.\nPedem DE: ávido, capaz, cheio, natural, passível.\nPedem POR: responsável.\nCom crase: 'contrário à venda', 'favorável à proposta' (a + a)."
+"txt": "Pedem A: acessível, alheio, apto (ou para), avesso, contrário, favorável, fiel, igual, nocivo, obediente, prejudicial, propício, relativo, semelhante, útil.\nPedem EM: residente, situado, morador, versado.\nPedem DE: ávido, capaz, cheio, natural, passível.\nPedem POR: responsável.\nCom crase: 'contrário à venda', 'favorável à proposta' (a + a).",
+"ex": {
+"p": "Complete: 'Esse adubo é prejudicial ___ saúde e nocivo ___ peixes.'",
+"passos": [
+"Prejudicial e nocivo estão na lista do 'a'.",
+"'Saúde' é feminina: a + a = à.",
+"'Peixes' é masculino plural: a + os = aos."
+],
+"r": "'Prejudicial à saúde e nocivo aos peixes.'"
+},
+"tente": [
+{
+"p": "'O fiscal é responsável ___ entrega dos tablets.'",
+"r": "'Pela': responsável pede 'por'; por + a = pela."
+},
+{
+"p": "'A sala estava cheia ___ caixas.'",
+"r": "'De': cheio de alguma coisa."
+}
+]
 },
 {
 "t": "Crase: obrigatória, proibida e facultativa",
 "txt": "Obrigatória: horas ('às 8 horas'); locuções femininas ('às pressas', 'à noite', 'à vista', 'à medida que'); 'à moda de' ('arroz à grega').\nProibida: antes de palavra masculina ('a pé', 'a cavalo'), de verbo ('começou a trabalhar'), de pronomes pessoais e de tratamento ('a ela', 'a Vossa Excelência'), de 'uma' ('fomos a uma reunião') e entre palavras repetidas ('cara a cara').\nFacultativa: antes de possessivo feminino no singular ('à sua casa' ou 'a sua casa'), antes de nome próprio feminino ('à Maria' ou 'a Maria') e depois de 'até' ('até à porta' ou 'até a porta').",
-"visual": "crase:casos"
+"visual": "crase:casos",
+"ex": {
+"p": "Classifique a crase: 'A reunião começa ___ duas horas da tarde.'",
+"passos": [
+"É indicação de hora exata.",
+"Hora exata leva crase obrigatória: 'às duas horas'.",
+"Com horas exatas, use sempre 'às'."
+],
+"r": "'Às duas horas' (crase obrigatória)."
+},
+"tente": [
+{
+"p": "'Ficaram frente ___ frente com o fiscal.'",
+"r": "Sem crase: palavras repetidas ('frente a frente')."
+},
+{
+"p": "'Mandei o relatório ___ Vossa Senhoria.'",
+"r": "Sem crase: antes de pronome de tratamento não há crase."
+},
+{
+"p": "'Levei o mapa até ___ porteira.'",
+"r": "Facultativa: depois de 'até', pode 'até a porteira' ou 'até à porteira'."
+}
+],
+"prever": {
+"p": "No laboratório, antes de ver os casos: 'à noite' é obrigatória, proibida ou facultativa?",
+"r": "Obrigatória: locução feminina ('à noite', 'à tarde', 'às vezes')."
+}
 }
 ],
 "exemplos": [
@@ -49,12 +191,14 @@
 "'Prefiro mais... do que...' está errado; o certo é 'prefiro isto àquilo'.",
 "'Chegar no' é coloquial; na prova, 'chegar ao'.",
 "Não há crase antes de verbo nem de palavra masculina ('a pé', 'a cavalo').",
-"'Namorar com' aparece em alguns dicionários como uso brasileiro, mas a prova segue a norma tradicional: 'namorar alguém'."
+"'Namorar com' aparece em alguns dicionários como uso brasileiro, mas a prova segue a norma tradicional: 'namorar alguém'.",
+"'Assistir o jogo' é coloquial; na prova, 'assistir ao jogo' (sentido de ver)."
 ],
 "resumo": [
 "Assistir (ver), obedecer, aspirar (desejar), chegar e ir pedem 'a'.",
 "Preferir A, sem 'mais' e sem 'do que'.",
-"Crase: troque por masculino; se virar 'ao', tem crase."
+"Crase: troque por masculino; se virar 'ao', tem crase.",
+"Para achar a regência, faça a pergunta ao verbo ou ao nome: a preposição que aparece é a que vai na frase."
 ],
 "qs": [
 {
@@ -133,25 +277,159 @@
 "blocos": [
 {
 "t": "Concordância verbal: a regra",
-"txt": "O verbo concorda com o sujeito em número e pessoa: 'Os recenseadores chegaram'. Ache o sujeito perguntando 'quem?' ou 'o que?' ao verbo, mesmo quando ele vem depois: 'Chegaram os questionários novos' (o que chegou? os questionários).",
-"visual": "concordancia"
+"txt": "O verbo concorda com o sujeito em número e pessoa: 'Os recenseadores chegaram'. Ache o sujeito perguntando 'quem?' ou 'o que?' ao verbo, mesmo quando ele vem depois: 'Chegaram os questionários novos' (o que chegou? os questionários).\nDo zero: sujeito é quem faz ou sofre a ação, aquilo de que se fala. O verbo 'acompanha' o sujeito: um sujeito no singular pede verbo no singular; no plural, verbo no plural.\nO método em 3 passos: 1) ache o verbo; 2) pergunte 'quem?' ou 'o que?' antes dele; 3) a resposta é o sujeito, e o verbo concorda com o núcleo dele (a palavra principal). Em 'A lista dos produtores sumiu', o que sumiu? A lista (núcleo 'lista', singular), e não 'os produtores'.",
+"visual": "concordancia",
+"ex": {
+"p": "Complete: 'O resultado das últimas pesquisas ___ ontem.' (sair, no passado)",
+"passos": [
+"Ache o verbo: 'sair'.",
+"Pergunte: o que saiu? O resultado (das pesquisas é só um detalhe).",
+"Núcleo 'resultado', singular: verbo no singular."
+],
+"r": "'O resultado das últimas pesquisas saiu ontem.'"
+},
+"tente": [
+{
+"p": "'Ainda ___ dois setores para visitar.' (faltar, no presente)",
+"r": "'Faltam': o que falta? Dois setores (plural), mesmo vindo depois do verbo."
+},
+{
+"p": "'A caixa com os coletes ___ no carro.' (estar, no passado)",
+"r": "'Estava': o que estava? A caixa (singular)."
+}
+],
+"prever": {
+"p": "No laboratório, em 'O aluno dedicado estuda', antes de trocar para o plural, aposte: quantas palavras vão mudar?",
+"r": "Todas as quatro: 'Os alunos dedicados estudam'. Artigo, adjetivo e verbo acompanham o núcleo."
+}
 },
 {
 "t": "Sujeito composto",
-"txt": "Antes do verbo, o verbo vai ao plural: 'O recenseador e o supervisor chegaram'. Depois do verbo, pode concordar com o mais próximo ou ir ao plural: 'Chegou o recenseador e o supervisor' ou 'Chegaram...'."
+"txt": "Antes do verbo, o verbo vai ao plural: 'O recenseador e o supervisor chegaram'. Depois do verbo, pode concordar com o mais próximo ou ir ao plural: 'Chegou o recenseador e o supervisor' ou 'Chegaram...'.",
+"ex": {
+"p": "Complete: 'A técnica e o motorista ___ cedo.' (sair, no passado)",
+"passos": [
+"Sujeito: 'a técnica e o motorista', dois núcleos (composto).",
+"O sujeito composto vem antes do verbo.",
+"Antes do verbo, o verbo vai ao plural."
+],
+"r": "'A técnica e o motorista saíram cedo.'"
+},
+"tente": [
+{
+"p": "'___ o fiscal e a recenseadora.' (chegar, no passado; sujeito depois do verbo)",
+"r": "'Chegou' ou 'Chegaram': depois do verbo, pode concordar com o mais próximo ou ir ao plural."
+},
+{
+"p": "'Eu e você ___ no mesmo setor.' (trabalhar, no presente)",
+"r": "'Trabalhamos': 'eu' + outra pessoa = nós."
+}
+]
 },
 {
 "t": "Verbos impessoais",
-"txt": "'Haver' com sentido de existir ou acontecer fica no singular: 'Havia muitos estabelecimentos', 'Houve problemas'. 'Existir' concorda: 'Existiam muitos estabelecimentos'. 'Fazer' indicando tempo fica no singular: 'Faz três meses que o edital saiu'."
+"txt": "'Haver' com sentido de existir ou acontecer fica no singular: 'Havia muitos estabelecimentos', 'Houve problemas'. 'Existir' concorda: 'Existiam muitos estabelecimentos'. 'Fazer' indicando tempo fica no singular: 'Faz três meses que o edital saiu'.\nComo reconhecer o 'haver' impessoal: troque por 'existir'. Se a troca funciona e o sentido continua, o 'haver' fica no singular. Atenção: o verbo que acompanha o 'haver' também fica no singular: 'Deve haver erros' (e não 'devem haver').",
+"ex": {
+"p": "Escolha: '(Houve / Houveram) muitas reclamações na reunião.'",
+"passos": [
+"Troque por 'existir/acontecer': 'Aconteceram muitas reclamações'. Funciona.",
+"Então o 'haver' é impessoal (não tem sujeito).",
+"Verbo impessoal fica no singular."
+],
+"r": "'Houve muitas reclamações.'"
+},
+"tente": [
+{
+"p": "'(Faz / Fazem) cinco anos que a ponte caiu.'",
+"r": "'Faz': 'fazer' indicando tempo fica no singular."
+},
+{
+"p": "'(Pode / Podem) haver atrasos na entrega.'",
+"r": "'Pode': o auxiliar do 'haver' impessoal também fica no singular."
+},
+{
+"p": "'(Existia / Existiam) duas porteiras no sítio.'",
+"r": "'Existiam': 'existir' tem sujeito (duas porteiras) e concorda."
+}
+]
 },
 {
 "t": "Com a partícula 'se'",
-"txt": "Verbo que pede objeto direto + se = voz passiva, e o verbo concorda: 'Vendem-se terrenos', 'Registraram-se novos estabelecimentos'. Verbo com preposição + se = sujeito indeterminado, e o verbo fica no singular: 'Precisa-se de recenseadores'."
+"txt": "Verbo que pede objeto direto + se = voz passiva, e o verbo concorda: 'Vendem-se terrenos', 'Registraram-se novos estabelecimentos'. Verbo com preposição + se = sujeito indeterminado, e o verbo fica no singular: 'Precisa-se de recenseadores'.",
+"ex": {
+"p": "Escolha: '(Aluga-se / Alugam-se) casas na vila.'",
+"passos": [
+"'Alugar' pede objeto direto (aluga-se algo), sem preposição.",
+"Então a frase é passiva: 'casas são alugadas'.",
+"'Casas' é o sujeito, no plural: o verbo vai ao plural."
+],
+"r": "'Alugam-se casas.'"
+},
+"tente": [
+{
+"p": "'(Trata-se / Tratam-se) de questões difíceis.'",
+"r": "'Trata-se': 'tratar de' tem preposição; o verbo fica no singular."
+},
+{
+"p": "'(Fez-se / Fizeram-se) as medições do terreno.'",
+"r": "'Fizeram-se': 'fazer' pede objeto direto; 'as medições foram feitas'."
+}
+]
 },
 {
 "t": "Concordância nominal",
 "txt": "O adjetivo concorda com o substantivo: 'documentos anexos', 'apostila anexa'. 'Obrigado' concorda com quem fala: ela diz 'obrigada'; elas, 'obrigadas'. 'Meio' advérbio (= um pouco) não varia: 'meio preocupada'; 'meio' numeral (= metade) varia: 'meia xícara', 'meio-dia e meia'. 'Bastante' varia quando é adjetivo ('bastantes questões') e não varia quando é advérbio ('estudou bastante'). 'Menos' nunca varia.",
-"visual": "concordancia:erro"
+"visual": "concordancia:erro",
+"ex": {
+"p": "Complete: 'Seguem ___ as cópias dos documentos.' (anexo)",
+"passos": [
+"'Anexo' é adjetivo: concorda com o substantivo.",
+"O substantivo é 'cópias' (feminino plural).",
+"Então: 'anexas'."
+],
+"r": "'Seguem anexas as cópias.'"
+},
+"tente": [
+{
+"p": "'Ela ficou ___ nervosa antes da prova.' (meio)",
+"r": "'Meio': aqui é advérbio (= um pouco) e não varia."
+},
+{
+"p": "'Comprei ___ quilo de feijão.' (meio)",
+"r": "'Meio': é numeral (metade) e concorda com 'quilo' (masculino)."
+},
+{
+"p": "'Havia ___ pessoas na fila.' (menos)",
+"r": "'Menos': nunca varia. Não existe 'menas'."
+}
+],
+"prever": {
+"p": "No laboratório, na caça ao erro, antes de tocar: em 'Ela ficou meia cansada', onde está o erro?",
+"r": "Em 'meia': no sentido de 'um pouco', é 'meio cansada', sem variar."
+}
+},
+{
+"t": "Casos que confundem: coletivo, 'a maioria' e porcentagem",
+"txt": "Coletivo no singular pede verbo no singular: 'A turma chegou', 'O povo votou'.\nExpressões como 'a maioria de', 'grande parte de', 'metade de' + plural aceitam o verbo no singular (concordando com 'maioria') ou no plural (com o que vem depois): 'A maioria dos produtores respondeu' ou 'responderam'. As duas formas são aceitas.\nPorcentagem: o verbo costuma concordar com o número ('1% votou', '30% votaram') ou com o que vem depois ('30% da população votou').\n'Um dos que': o verbo vai, de preferência, ao plural: 'Ele é um dos que mais estudam'.",
+"ex": {
+"p": "Complete: 'O grupo de recenseadores ___ ao posto às 7h.' (chegar, no passado)",
+"passos": [
+"Pergunte: o que chegou? O grupo.",
+"'Grupo' é coletivo no singular; 'de recenseadores' é só detalhe.",
+"Verbo no singular."
+],
+"r": "'O grupo de recenseadores chegou.'"
+},
+"tente": [
+{
+"p": "'A maioria dos moradores ___ a pesquisa.' (aprovar, no passado)",
+"r": "'Aprovou' ou 'aprovaram': as duas são aceitas."
+},
+{
+"p": "'A equipe ___ o setor em dois dias.' (terminar, no passado)",
+"r": "'Terminou': coletivo no singular."
+}
+]
 }
 ],
 "exemplos": [
@@ -168,13 +446,17 @@
 "'Haviam muitos...' está errado (= existir). 'Houveram problemas' também.",
 "'Fazem dois anos' está errado: 'Faz dois anos'.",
 "'Precisam-se de...' está errado: 'Precisa-se de...'.",
-"'Meio cansada' (advérbio, invariável); 'meia hora' (numeral)."
+"'Meio cansada' (advérbio, invariável); 'meia hora' (numeral).",
+"'Devem haver erros' está errado: 'Deve haver erros'.",
+"Sujeito longe do verbo: o verbo concorda com o núcleo, e não com a palavra mais perto ('A lista dos nomes sumiu')."
 ],
 "resumo": [
 "Verbo concorda com o sujeito, mesmo posposto.",
 "Haver (existir) e fazer (tempo): singular.",
 "VTD + se concorda; VTI + se fica no singular.",
-"Meio advérbio não varia; obrigado varia."
+"Meio advérbio não varia; obrigado varia.",
+"Método: ache o verbo, pergunte 'quem?' ou 'o que?', e concorde com o núcleo do sujeito.",
+"Troque 'haver' por 'existir': se funcionar, singular."
 ],
 "qs": [
 {
@@ -253,34 +535,179 @@
 "blocos": [
 {
 "t": "Pessoais retos e oblíquos",
-"txt": "Retos são sujeito: eu, tu, ele, nós, vós, eles. Oblíquos são complemento: me, te, se, o, a, lhe, nos, vos, os, as, lhes, mim, ti, si, comigo. Se a palavra é sujeito de um verbo no infinitivo, use o reto: 'Isto é para EU resolver' (eu resolvo). Depois de preposição sem verbo, use o oblíquo: 'Isto é para MIM', 'entre MIM e você'.",
-"visual": "pronomes"
+"txt": "Retos são sujeito: eu, tu, ele, nós, vós, eles. Oblíquos são complemento: me, te, se, o, a, lhe, nos, vos, os, as, lhes, mim, ti, si, comigo. Se a palavra é sujeito de um verbo no infinitivo, use o reto: 'Isto é para EU resolver' (eu resolvo). Depois de preposição sem verbo, use o oblíquo: 'Isto é para MIM', 'entre MIM e você'.\nTeste rápido: depois de 'para', veja se vem um verbo. Se vem ('para ___ fazer'), quem faz é sujeito: use 'eu' ou 'tu'. Se não vem verbo ('para ___.'), use 'mim' ou 'ti'.",
+"visual": "pronomes",
+"ex": {
+"p": "Complete: 'O vigia guardou a chave para ___ abrir o galpão.' e 'O vigia guardou a chave para ___.'",
+"passos": [
+"Na primeira, depois do pronome vem o verbo 'abrir': quem abre é sujeito.",
+"Sujeito pede pronome reto: 'eu'.",
+"Na segunda, não há verbo depois: o pronome é complemento da preposição 'para': 'mim'."
+],
+"r": "'para eu abrir' / 'para mim'."
+},
+"tente": [
+{
+"p": "'Trouxeram a balança para ___ pesar o milho.' (eu / mim)",
+"r": "'eu': quem pesa sou eu (sujeito de 'pesar')."
+},
+{
+"p": "'Ficou combinado entre ___ e o técnico.' (eu / mim)",
+"r": "'mim': depois de preposição ('entre') sem verbo."
+}
+],
+"prever": {
+"p": "Antes de abrir o quadro: em 'para ___ ler', o pronome faz a ação ou recebe a ação?",
+"r": "Faz: ele é sujeito de 'ler', então é 'eu'."
+}
 },
 {
 "t": "O, a, lhe",
 "txt": "'O' e 'a' substituem objeto direto (sem preposição): 'Vi o produtor' → 'Vi-o'. 'Lhe' substitui objeto indireto (com 'a'): 'Entreguei ao produtor' → 'Entreguei-lhe'. 'Lhe' também pode ter valor de posse: 'A brisa tocava-lhe o rosto' = tocava o seu rosto.",
-"visual": "pronomes:tro"
+"visual": "pronomes:tro",
+"ex": {
+"p": "Troque o termo destacado por pronome: 'O técnico chamou O VAQUEIRO' e 'O técnico respondeu AO VAQUEIRO'.",
+"passos": [
+"'Chamou o vaqueiro': sem preposição, é objeto direto → 'o'.",
+"'Respondeu ao vaqueiro': com 'a', é objeto indireto → 'lhe'.",
+"Fica: 'O técnico chamou-o' e 'O técnico respondeu-lhe'."
+],
+"r": "'chamou-o' / 'respondeu-lhe'."
+},
+"tente": [
+{
+"p": "'Avisei a vizinha.' Troque 'a vizinha' por pronome.",
+"r": "'Avisei-a': objeto direto (sem preposição)."
+},
+{
+"p": "'Mostrei o caminho ao motorista.' Troque 'ao motorista' por pronome.",
+"r": "'Mostrei-lhe o caminho': objeto indireto (com 'a')."
+}
+],
+"prever": {
+"p": "No quadro, antes de ver: se o verbo pede 'a' (entregar A alguém), qual pronome entra?",
+"r": "'Lhe'."
+}
 },
 {
 "t": "Demonstrativos",
-"txt": "Este, esta, isto: perto de quem fala, ou o que ainda vai ser dito ('esta apostila que tenho em mãos'). Esse, essa, isso: perto de quem ouve, ou o que já foi dito ('esse assunto que você comentou'). Aquele, aquela, aquilo: longe dos dois."
+"txt": "Este, esta, isto: perto de quem fala, ou o que ainda vai ser dito ('esta apostila que tenho em mãos'). Esse, essa, isso: perto de quem ouve, ou o que já foi dito ('esse assunto que você comentou'). Aquele, aquela, aquilo: longe dos dois.",
+"ex": {
+"p": "Complete: 'Guarde bem ___ conselho: confira o endereço duas vezes.' e 'Confira o endereço duas vezes. ___ conselho evita retrabalho.'",
+"passos": [
+"Na primeira, o conselho ainda vai ser dito (vem depois dos dois-pontos): 'este'.",
+"Na segunda, o conselho já foi dito antes: 'esse'.",
+"Regra: este = o que vem; esse = o que já foi."
+],
+"r": "'este' / 'Esse'."
+},
+"tente": [
+{
+"p": "Apontando o chapéu na cabeça de quem ouve: '___ chapéu é seu?'",
+"r": "'Esse': perto de quem ouve."
+},
+{
+"p": "Apontando o morro lá longe: '___ morro é alto.'",
+"r": "'Aquele': longe dos dois."
+}
+]
 },
 {
 "t": "Relativos",
-"txt": "Que, quem, o qual, onde, cujo. 'Cujo' indica posse e concorda com a coisa possuída, SEM artigo depois: 'o produtor cujas terras ficam na serra', e nunca 'cujas as terras'. 'Onde' só para lugar físico: 'a vila onde mora'."
+"txt": "Que, quem, o qual, onde, cujo. 'Cujo' indica posse e concorda com a coisa possuída, SEM artigo depois: 'o produtor cujas terras ficam na serra', e nunca 'cujas as terras'. 'Onde' só para lugar físico: 'a vila onde mora'.",
+"ex": {
+"p": "Una as frases com 'cujo': 'Visitei a fazenda. As cercas da fazenda são novas.'",
+"passos": [
+"Há posse: as cercas são DA fazenda.",
+"'Cujo' concorda com a coisa possuída (cercas): 'cujas'.",
+"Sem artigo depois: nunca 'cujas as'."
+],
+"r": "'Visitei a fazenda cujas cercas são novas.'"
+},
+"tente": [
+{
+"p": "'O sítio ___ dono viajou está fechado.' (cujo / cujo o)",
+"r": "'cujo': sem artigo."
+},
+{
+"p": "'A reunião ___ discutimos o mapa foi longa.' Pode usar 'onde'?",
+"r": "Não: reunião não é lugar físico. Use 'em que' ou 'na qual'."
+}
+]
 },
 {
 "t": "Colocação do pronome oblíquo",
 "txt": "Próclise (antes do verbo) é obrigatória com palavra que atrai: não, nunca, ninguém, que, quem, já, sempre, também: 'Não ME disseram'. Na norma-padrão, não se começa frase com pronome oblíquo: 'Disseram-me o endereço', e não 'Me disseram'. Futuro do presente e do pretérito no início da frase, sem palavra atrativa, pedem mesóclise: 'Dir-me-ia o endereço', 'Entregar-lhe-ei o mapa'. Nunca se põe o pronome depois do futuro ('Entregarei-lhe' está errado).",
-"visual": "pronomes:col"
+"visual": "pronomes:col",
+"ex": {
+"p": "Corrija: 'Nunca disseram-me a verdade.'",
+"passos": [
+"'Nunca' é palavra que atrai o pronome.",
+"O pronome vai para antes do verbo (próclise).",
+"Fica: 'Nunca me disseram a verdade.'"
+],
+"r": "'Nunca me disseram a verdade.'"
+},
+"tente": [
+{
+"p": "Está na norma-padrão? 'Me empresta a caneta.'",
+"r": "Não: frase não começa com oblíquo. 'Empresta-me a caneta.'"
+},
+{
+"p": "Corrija: 'Avisarei-te amanhã.'",
+"r": "'Avisar-te-ei amanhã' (mesóclise no futuro, sem palavra atrativa)."
+}
+],
+"prever": {
+"p": "Antes do quadro: em 'Ninguém ___ viu' (o), o pronome vai antes ou depois do verbo?",
+"r": "Antes: 'Ninguém o viu' ('ninguém' atrai)."
+}
 },
 {
 "t": "Possessivos e o 'lhe' com valor de posse",
-"txt": "Possessivos indicam a quem algo pertence: meu, teu, seu, nosso, vosso (e femininos e plurais). 'Seu' pode ficar ambíguo ('Ana falou com Pedro sobre seu carro': de quem?); para desfazer, use 'dele' ou 'dela'. O oblíquo 'lhe' às vezes vale um possessivo: 'A brisa tocava-lhe o corpo' = tocava o corpo dela. Teste: troque por 'seu/sua' ou 'dele/dela'. Se a frase continuar com o mesmo sentido, é posse. Em 'Faltava-lhe vontade', 'lhe' é 'a ele' ou 'a ela' (falta a alguém), sem posse."
+"txt": "Possessivos indicam a quem algo pertence: meu, teu, seu, nosso, vosso (e femininos e plurais). 'Seu' pode ficar ambíguo ('Ana falou com Pedro sobre seu carro': de quem?); para desfazer, use 'dele' ou 'dela'. O oblíquo 'lhe' às vezes vale um possessivo: 'A brisa tocava-lhe o corpo' = tocava o corpo dela. Teste: troque por 'seu/sua' ou 'dele/dela'. Se a frase continuar com o mesmo sentido, é posse. Em 'Faltava-lhe vontade', 'lhe' é 'a ele' ou 'a ela' (falta a alguém), sem posse.",
+"ex": {
+"p": "Desfaça a dúvida: 'Marta levou o filho do vizinho em seu carro.'",
+"passos": [
+"'Seu' pode ser de Marta ou do vizinho: ambiguidade.",
+"Use 'dele' ou 'dela' para deixar claro.",
+"'...no carro dela' (de Marta) ou '...no carro dele' (do vizinho)."
+],
+"r": "'Marta levou o filho do vizinho no carro dela.'"
+},
+"tente": [
+{
+"p": "Em 'Doía-lhe o joelho', 'lhe' indica posse?",
+"r": "Sim: 'doía o joelho dele' (o joelho dele)."
+},
+{
+"p": "Em 'Sobrou-lhe tempo', 'lhe' indica posse?",
+"r": "Não: 'sobrou tempo a ele'."
+}
+]
 },
 {
 "t": "Pronomes de tratamento",
-"txt": "Servem para se dirigir a alguém com respeito: você (informal), o senhor ou a senhora, Vossa Senhoria (V. Sa., tratamento formal em documentos), Vossa Excelência (V. Exa., altas autoridades: presidente, ministros, governadores, parlamentares, juízes), Vossa Magnificência (reitores), Vossa Santidade (papa).\nRegra que cai: verbo e possessivos ficam na 3ª pessoa. 'Vossa Excelência está satisfeito?' e 'Vossa Senhoria trouxe seus documentos?' (e não 'vossos').\nUse 'Vossa' falando COM a pessoa e 'Sua' falando DELA: 'Sua Excelência, o governador, chegou.'\nComplemento, fora da gramática: desde o Decreto 9.758/2019, entre agentes públicos federais usa-se só 'senhor' ou 'senhora'. A prova de Português continua cobrando as formas e a concordância acima."
+"txt": "Servem para se dirigir a alguém com respeito: você (informal), o senhor ou a senhora, Vossa Senhoria (V. Sa., tratamento formal em documentos), Vossa Excelência (V. Exa., altas autoridades: presidente, ministros, governadores, parlamentares, juízes), Vossa Magnificência (reitores), Vossa Santidade (papa).\nRegra que cai: verbo e possessivos ficam na 3ª pessoa. 'Vossa Excelência está satisfeito?' e 'Vossa Senhoria trouxe seus documentos?' (e não 'vossos').\nUse 'Vossa' falando COM a pessoa e 'Sua' falando DELA: 'Sua Excelência, o governador, chegou.'\nComplemento, fora da gramática: desde o Decreto 9.758/2019, entre agentes públicos federais usa-se só 'senhor' ou 'senhora'. A prova de Português continua cobrando as formas e a concordância acima.",
+"ex": {
+"p": "Complete: 'Vossa Senhoria ___ (trouxe/trouxestes) ___ (seus/vossos) documentos?'",
+"passos": [
+"Pronome de tratamento leva o verbo para a 3ª pessoa: 'trouxe'.",
+"O possessivo também fica na 3ª pessoa: 'seus'.",
+"'Vossos' e 'trouxestes' estão errados, apesar do 'Vossa'."
+],
+"r": "'Vossa Senhoria trouxe seus documentos?'"
+},
+"tente": [
+{
+"p": "Falando COM o governador: '___ Excelência' (Vossa / Sua)",
+"r": "'Vossa'."
+},
+{
+"p": "Falando DO governador para outra pessoa: '___ Excelência chegou.'",
+"r": "'Sua'."
+}
+]
 }
 ],
 "exemplos": [
@@ -296,7 +723,8 @@
 "pegadinhas": [
 "'Para mim fazer' está errado; 'para eu fazer' está certo.",
 "'Cujo o', 'cuja a' nunca.",
-"'Não disseram-me' está errado: o 'não' puxa o pronome para antes."
+"'Não disseram-me' está errado: o 'não' puxa o pronome para antes.",
+"'Lhe' não substitui objeto direto: 'Eu lhe vi' está errado; o certo é 'Eu o vi'."
 ],
 "resumo": [
 "Sujeito de infinitivo: eu. Depois de preposição: mim.",
@@ -304,7 +732,8 @@
 "Este = aqui ou o que vem; esse = aí ou o que foi dito.",
 "Cujo sem artigo; onde só para lugar.",
 "'Lhe' indica posse quando dá para trocar por seu/sua ou dele/dela.",
-"Vossa Excelência (falando com), Sua Excelência (falando de); verbo sempre na 3ª pessoa."
+"Vossa Excelência (falando com), Sua Excelência (falando de); verbo sempre na 3ª pessoa.",
+"Palavras que atraem o pronome: não, nunca, ninguém, que, quem, já, sempre, também."
 ],
 "qs": [
 {
@@ -383,37 +812,197 @@
 "blocos": [
 {
 "t": "As dez classes",
-"txt": "Variáveis: substantivo (nomeia), adjetivo (caracteriza), artigo (o, a, um, uma), numeral, pronome e verbo. Invariáveis: advérbio (circunstância de tempo, lugar, modo, intensidade: cedo, aqui, bem, muito), preposição (liga palavras: a, ante, após, até, com, contra, de, desde, em, entre, para, per, perante, por, sem, sob, sobre, trás) e conjunção (liga orações). A interjeição exprime emoção (ah!, ufa!).\nAtenção: essas 18 são as preposições essenciais da gramática tradicional (Cunha & Cintra; Bechara). 'Per' e 'trás' são de uso antigo e hoje aparecem quase só em expressões ('de per si', 'por trás de'), mas continuam na lista. 'Trás' também pode ser advérbio, como em 'ficou para trás'.",
-"visual": "classes"
+"txt": "Variáveis: substantivo (nomeia), adjetivo (caracteriza), artigo (o, a, um, uma), numeral, pronome e verbo. Invariáveis: advérbio (circunstância de tempo, lugar, modo, intensidade: cedo, aqui, bem, muito), preposição (liga palavras: a, ante, após, até, com, contra, de, desde, em, entre, para, per, perante, por, sem, sob, sobre, trás) e conjunção (liga orações). A interjeição exprime emoção (ah!, ufa!).\nAtenção: essas 18 são as preposições essenciais da gramática tradicional (Cunha & Cintra; Bechara). 'Per' e 'trás' são de uso antigo e hoje aparecem quase só em expressões ('de per si', 'por trás de'), mas continuam na lista. 'Trás' também pode ser advérbio, como em 'ficou para trás'.\nDo zero, o jeito mais rápido de descobrir a classe: pergunte o que a palavra FAZ na frase. Dá nome a algo? Substantivo. Diz como algo é? Adjetivo. Indica ação ou estado? Verbo. Diz quando, onde, como ou quanto? Advérbio. Liga duas palavras? Preposição. Liga duas orações (dois verbos)? Conjunção.",
+"visual": "classes",
+"ex": {
+"p": "Classifique as palavras de 'O velho trator quebrou ontem.'",
+"passos": [
+"'O': vem antes do nome e o determina: artigo.",
+"'velho': diz como é o trator: adjetivo. 'trator': dá nome: substantivo.",
+"'quebrou': ação: verbo. 'ontem': diz quando: advérbio de tempo."
+],
+"r": "artigo, adjetivo, substantivo, verbo, advérbio."
+},
+"tente": [
+{
+"p": "Em 'Saímos com o mapa', qual é a classe de 'com'?",
+"r": "Preposição: liga 'saímos' a 'o mapa'."
+},
+{
+"p": "Em 'Ufa! Terminamos o setor', qual é a classe de 'Ufa'?",
+"r": "Interjeição: exprime alívio."
+}
+],
+"prever": {
+"p": "No laboratório, antes de classificar, pense: 'muito', em 'muito longe', é adjetivo ou advérbio?",
+"r": "Advérbio de intensidade: modifica outro advérbio (longe) e não varia."
+}
 },
 {
 "t": "A classe depende do uso",
 "txt": "A mesma palavra muda de classe conforme a função. 'O andar do produtor era lento': 'andar' é substantivo (vem com artigo). 'Visitou toda a área': 'toda' é pronome indefinido, não preposição. 'Ele chegou cedo': 'cedo' é advérbio.",
-"visual": "classes-uso"
+"visual": "classes-uso",
+"ex": {
+"p": "Qual é a classe de 'jantar' em 'O jantar da equipe atrasou'?",
+"passos": [
+"Olhe a vizinhança: há um artigo antes ('O').",
+"Palavra com artigo funcionando como nome é substantivo.",
+"Compare: 'Vamos jantar cedo' (aí é verbo)."
+],
+"r": "Substantivo."
+},
+"tente": [
+{
+"p": "Em 'Ele fala alto', qual é a classe de 'alto'?",
+"r": "Advérbio: diz como ele fala (modo)."
+},
+{
+"p": "Em 'O muro alto cercava o sítio', qual é a classe de 'alto'?",
+"r": "Adjetivo: caracteriza o muro."
+}
+],
+"prever": {
+"p": "No laboratório, antes de olhar a resposta: 'o olhar' e 'vou olhar' têm a mesma classe?",
+"r": "Não. 'O olhar' é substantivo (tem artigo); 'vou olhar' é verbo."
+}
 },
 {
 "t": "Conjunções coordenativas",
-"txt": "Aditivas: e, nem. Adversativas (oposição): mas, porém, contudo, todavia, entretanto, no entanto. Alternativas: ou... ou, ora... ora. Conclusivas: logo, portanto, por isso, assim. Explicativas: pois (antes do verbo), porque, que."
+"txt": "Aditivas: e, nem. Adversativas (oposição): mas, porém, contudo, todavia, entretanto, no entanto. Alternativas: ou... ou, ora... ora. Conclusivas: logo, portanto, por isso, assim. Explicativas: pois (antes do verbo), porque, que.\nTruque para a prova: as conjunções adversativas (mas, porém, contudo, todavia, entretanto, no entanto) são todas trocáveis entre si. Se a questão pede para substituir 'mas', procure outra palavra desse grupo nas alternativas.",
+"ex": {
+"p": "Qual é o sentido de 'portanto' em 'O rio encheu; portanto, a estrada fechou'?",
+"passos": [
+"A segunda parte é consequência da primeira.",
+"Ideia de conclusão: grupo das conclusivas.",
+"Pode ser trocada por 'logo' ou 'por isso'."
+],
+"r": "Conclusão."
+},
+"tente": [
+{
+"p": "Que palavra pode substituir 'contudo' em 'Choveu, contudo o barco saiu'?",
+"r": "Qualquer adversativa: mas, porém, todavia, entretanto, no entanto."
+},
+{
+"p": "Em 'Leve o colete, pois vai fazer frio', qual é o sentido de 'pois'?",
+"r": "Explicação: o 'pois' antes do verbo explica o pedido."
+}
+]
 },
 {
 "t": "Conjunções subordinativas",
-"txt": "Causais: porque, como, já que, visto que. Concessivas (apesar de): embora, ainda que, mesmo que. Condicionais: se, caso. Temporais: quando, enquanto, assim que. Finais: para que, a fim de que. Consecutivas: tão... que. Conformativas: conforme, segundo, como."
+"txt": "Causais: porque, como, já que, visto que. Concessivas (apesar de): embora, ainda que, mesmo que. Condicionais: se, caso. Temporais: quando, enquanto, assim que. Finais: para que, a fim de que. Consecutivas: tão... que. Conformativas: conforme, segundo, como.\nA diferença que mais cai: 'mas' (adversativa) apresenta uma oposição depois do fato; 'embora' (concessiva) apresenta um obstáculo que não impediu o fato. 'Choveu, mas a coleta terminou' = 'Embora tenha chovido, a coleta terminou'. Repare que 'embora' pede o verbo no subjuntivo (tenha chovido, chovesse).",
+"ex": {
+"p": "Qual é o sentido de 'como' em 'Como a ponte caiu, a equipe voltou'?",
+"passos": [
+"A queda da ponte é o motivo da volta.",
+"Ideia de causa.",
+"Pode ser trocado por 'já que' ou 'visto que'."
+],
+"r": "Causa."
+},
+"tente": [
+{
+"p": "Em 'Fizemos como o supervisor mandou', qual é o sentido de 'como'?",
+"r": "Conformidade: 'conforme o supervisor mandou'."
+},
+{
+"p": "Em 'Saiu cedo para que não pegasse chuva', qual é o sentido?",
+"r": "Finalidade: 'para que' indica o objetivo."
+}
+]
 },
 {
 "t": "Como responder 'substituir sem mudar o sentido'",
-"txt": "Identifique a relação (oposição? causa? conclusão?) e escolha outra conjunção do mesmo grupo. 'Mas' pode virar 'porém'; 'portanto' pode virar 'logo'; 'embora' pode virar 'ainda que'."
+"txt": "Identifique a relação (oposição? causa? conclusão?) e escolha outra conjunção do mesmo grupo. 'Mas' pode virar 'porém'; 'portanto' pode virar 'logo'; 'embora' pode virar 'ainda que'.",
+"ex": {
+"p": "Troque 'embora' sem mudar o sentido: 'Embora estivesse cansado, terminou o setor.'",
+"passos": [
+"Relação: o cansaço era obstáculo, mas não impediu. É concessão.",
+"Procure outra concessiva: 'ainda que', 'mesmo que'.",
+"Mantenha o verbo no subjuntivo."
+],
+"r": "'Ainda que estivesse cansado, terminou o setor.'"
+},
+"tente": [
+{
+"p": "Troque 'logo' sem mudar o sentido: 'Pensou bem, logo acertou.'",
+"r": "'Portanto' ou 'por isso' (conclusão)."
+},
+{
+"p": "Troque 'se' sem mudar o sentido: 'Se faltar luz, use a lanterna.'",
+"r": "'Caso falte luz' (condição; o verbo muda para o subjuntivo 'falte')."
+}
+]
 },
 {
 "t": "Substantivo e adjetivo: as flexões",
-"txt": "Gênero: masculino e feminino (o produtor, a produtora). Alguns têm uma só forma, e o artigo mostra o gênero: o estudante, a estudante; o colega, a colega.\nNúmero: singular e plural (estabelecimento → estabelecimentos; animal → animais; cidadão → cidadãos; pão → pães; mão → mãos).\nGrau do substantivo: aumentativo (casarão) e diminutivo (casinha). Grau do adjetivo: comparativo (mais alto que, tão alto quanto, menos alto que) e superlativo (altíssimo, muito alto, o mais alto de todos).\nFormas especiais: bom → melhor → ótimo; mau → pior → péssimo; grande → maior → máximo; pequeno → menor → mínimo.\nColetivo: palavra no singular que indica um conjunto: rebanho (gado), cardume (peixes), enxame (abelhas), arquipélago (ilhas), frota (veículos)."
+"txt": "Gênero: masculino e feminino (o produtor, a produtora). Alguns têm uma só forma, e o artigo mostra o gênero: o estudante, a estudante; o colega, a colega.\nNúmero: singular e plural (estabelecimento → estabelecimentos; animal → animais; cidadão → cidadãos; pão → pães; mão → mãos).\nGrau do substantivo: aumentativo (casarão) e diminutivo (casinha). Grau do adjetivo: comparativo (mais alto que, tão alto quanto, menos alto que) e superlativo (altíssimo, muito alto, o mais alto de todos).\nFormas especiais: bom → melhor → ótimo; mau → pior → péssimo; grande → maior → máximo; pequeno → menor → mínimo.\nColetivo: palavra no singular que indica um conjunto: rebanho (gado), cardume (peixes), enxame (abelhas), arquipélago (ilhas), frota (veículos).",
+"ex": {
+"p": "Qual é o plural de 'pastel' e de 'balão'?",
+"passos": [
+"Oxítona terminada em -el: troca por -éis (papel → papéis); se não for oxítona, vira -eis (nível → níveis).",
+"Pastel → pastéis.",
+"Balão → balões (como leão → leões)."
+],
+"r": "pastéis / balões."
+},
+"tente": [
+{
+"p": "Qual é o superlativo absoluto sintético de 'difícil'?",
+"r": "'Dificílimo'."
+},
+{
+"p": "Qual é o coletivo de 'lobos'?",
+"r": "'Alcateia'."
+}
+]
 },
 {
 "t": "Artigo e numeral",
-"txt": "Artigo definido (o, a, os, as) indica um ser determinado: 'o recenseador do setor'. Artigo indefinido (um, uma, uns, umas) indica um ser qualquer: 'um recenseador chegou'.\nNumeral: cardinal (um, dois, cem), ordinal (primeiro, décimo, centésimo), multiplicativo (dobro, triplo) e fracionário (metade, um terço).\nAtenção: 'um' pode ser artigo ('Chegou um recenseador') ou numeral ('Chegou um recenseador, e não dois')."
+"txt": "Artigo definido (o, a, os, as) indica um ser determinado: 'o recenseador do setor'. Artigo indefinido (um, uma, uns, umas) indica um ser qualquer: 'um recenseador chegou'.\nNumeral: cardinal (um, dois, cem), ordinal (primeiro, décimo, centésimo), multiplicativo (dobro, triplo) e fracionário (metade, um terço).\nAtenção: 'um' pode ser artigo ('Chegou um recenseador') ou numeral ('Chegou um recenseador, e não dois').",
+"ex": {
+"p": "Em 'Comprei uma enxada, e não duas', 'uma' é artigo ou numeral?",
+"passos": [
+"A frase compara quantidades: uma, e não duas.",
+"A ideia é de quantidade exata.",
+"Então é numeral."
+],
+"r": "Numeral."
+},
+"tente": [
+{
+"p": "Em 'Ele chegou em décimo lugar', qual é o tipo de numeral?",
+"r": "Ordinal: indica ordem."
+},
+{
+"p": "Em 'Gastou metade do adubo', qual é o tipo de numeral?",
+"r": "Fracionário."
+}
+]
 },
 {
 "t": "Advérbio e locução adverbial",
-"txt": "Advérbio modifica verbo, adjetivo ou outro advérbio e indica circunstância: tempo (ontem, cedo, já, sempre), lugar (aqui, lá, perto), modo (bem, mal, depressa e a maioria dos terminados em -mente), intensidade (muito, pouco, bastante, tão), afirmação (sim, certamente), negação (não, nunca) e dúvida (talvez, provavelmente).\nLocução adverbial: duas ou mais palavras com o mesmo papel (à noite, às pressas, de repente, de vez em quando).\nAdvérbio não varia: 'Elas estavam meio cansadas' (meio = um pouco).\nInterjeição expressa emoção: Nossa! Ufa! Oba! Ai!"
+"txt": "Advérbio modifica verbo, adjetivo ou outro advérbio e indica circunstância: tempo (ontem, cedo, já, sempre), lugar (aqui, lá, perto), modo (bem, mal, depressa e a maioria dos terminados em -mente), intensidade (muito, pouco, bastante, tão), afirmação (sim, certamente), negação (não, nunca) e dúvida (talvez, provavelmente).\nLocução adverbial: duas ou mais palavras com o mesmo papel (à noite, às pressas, de repente, de vez em quando).\nAdvérbio não varia: 'Elas estavam meio cansadas' (meio = um pouco).\nInterjeição expressa emoção: Nossa! Ufa! Oba! Ai!",
+"ex": {
+"p": "Classifique os advérbios de 'Talvez ele volte amanhã'.",
+"passos": [
+"'Talvez': mostra incerteza: dúvida.",
+"'amanhã': diz quando: tempo.",
+"Os dois não variam."
+],
+"r": "dúvida e tempo."
+},
+"tente": [
+{
+"p": "Em 'Saiu de repente', qual é a locução adverbial e o que indica?",
+"r": "'De repente': modo."
+},
+{
+"p": "Em 'Ela anda depressa', qual é a circunstância?",
+"r": "Modo."
+}
+]
 }
 ],
 "exemplos": [
@@ -430,7 +1019,8 @@
 "'Pois' antes do verbo explica; 'porque' pode explicar ou indicar causa.",
 "Artigo antes da palavra pode transformá-la em substantivo.",
 "Portanto (conclusão) não é o mesmo que porém (oposição).",
-"Questão que mostra a lista completa (a, ante, após, até, com, contra, de, desde, em, entre, para, per, perante, por, sem, sob, sobre, trás) e pergunta quais NÃO são preposições: nenhuma. 'Per' e 'trás' são antigas, mas são preposições."
+"Questão que mostra a lista completa (a, ante, após, até, com, contra, de, desde, em, entre, para, per, perante, por, sem, sob, sobre, trás) e pergunta quais NÃO são preposições: nenhuma. 'Per' e 'trás' são antigas, mas são preposições.",
+"'Embora' (concessão) pede subjuntivo: 'embora chovesse', e não 'embora chovia'."
 ],
 "resumo": [
 "Oposição: mas, porém, contudo, todavia, entretanto, no entanto.",
@@ -438,7 +1028,8 @@
 "Concessão: embora, ainda que, mesmo que.",
 "A classe depende do contexto.",
 "Preposições essenciais (18): a, ante, após, até, com, contra, de, desde, em, entre, para, per, perante, por, sem, sob, sobre, trás.",
-"bom → melhor → ótimo; mau → pior → péssimo. Coletivos: rebanho, cardume, enxame, frota."
+"bom → melhor → ótimo; mau → pior → péssimo. Coletivos: rebanho, cardume, enxame, frota.",
+"Para saber a classe, pergunte o que a palavra faz na frase: nomeia, caracteriza, age, situa ou liga?"
 ],
 "qs": [
 {
@@ -517,33 +1108,178 @@
 "blocos": [
 {
 "t": "Regulares e irregulares",
-"txt": "Regulares seguem o modelo da conjugação sem mudar o radical: cantar (canto, cantei), vender, partir. Irregulares mudam o radical: fazer (fiz, fez), trazer (trouxe), pôr (pus, pôs), ver (vi, viu), vir (vim, veio), ter (tive), querer (quis), saber (soube).",
-"visual": "verbos"
+"txt": "Regulares seguem o modelo da conjugação sem mudar o radical: cantar (canto, cantei), vender, partir. Irregulares mudam o radical: fazer (fiz, fez), trazer (trouxe), pôr (pus, pôs), ver (vi, viu), vir (vim, veio), ter (tive), querer (quis), saber (soube).\nDo zero: verbo indica ação (correr), estado (estar) ou fenômeno (chover). Ele muda de forma conforme a pessoa (eu, tu, ele...), o tempo (presente, passado, futuro) e o modo (certeza, dúvida, ordem). Para saber se é regular, conjugue no presente e no pretérito perfeito: se a parte inicial (o radical) não muda, é regular.",
+"visual": "verbos",
+"ex": {
+"p": "O verbo 'dizer' é regular ou irregular?",
+"passos": [
+"Presente: eu digo. O radical 'diz' virou 'dig'.",
+"Pretérito: eu disse. Mudou de novo.",
+"Radical muda: irregular."
+],
+"r": "Irregular (digo, disse)."
+},
+"tente": [
+{
+"p": "'Plantar' é regular ou irregular?",
+"r": "Regular: planto, plantei; o radical 'plant' não muda."
+},
+{
+"p": "Qual é o pretérito perfeito de 'pôr' na 3ª pessoa? 'Ontem ele ___ a cerca.'",
+"r": "'Pôs'."
+}
+],
+"prever": {
+"p": "No laboratório, antes de conjugar 'caber' no presente, aposte: 'eu cabo' ou 'eu caibo'?",
+"r": "'Eu caibo': caber é irregular."
+}
 },
 {
 "t": "Formas que mais confundem",
-"txt": "Verbos terminados em -ear ganham 'i' nas formas em que o acento cai no radical: clarear → clareio, clareia, que ele clareie; mas clareamos. Ver e vir no futuro do subjuntivo: 'quando eu VIR' (ver) e 'quando eu VIER' (vir): 'Se o supervisor vir o erro...'. Derivados seguem o primitivo: intervir como vir (ele interveio); manter e deter como ter (manteve, deteve); prever como ver (se eu previr)."
+"txt": "Verbos terminados em -ear ganham 'i' nas formas em que o acento cai no radical: clarear → clareio, clareia, que ele clareie; mas clareamos. Ver e vir no futuro do subjuntivo: 'quando eu VIR' (ver) e 'quando eu VIER' (vir): 'Se o supervisor vir o erro...'. Derivados seguem o primitivo: intervir como vir (ele interveio); manter e deter como ter (manteve, deteve); prever como ver (se eu previr).",
+"ex": {
+"p": "Complete com 'passear': 'Espero que vocês ___ no domingo.'",
+"passos": [
+"Verbo em -ear: ganha 'i' quando o acento cai no radical.",
+"Presente do subjuntivo, 3ª do plural: passeiem (o acento cai em 'sei').",
+"Compare: 'nós passeamos' (acento fora do radical, sem 'i')."
+],
+"r": "'passeiem'."
+},
+"tente": [
+{
+"p": "Complete com 'ver': 'Se você ___ o fiscal, avise.'",
+"r": "'Vir' (futuro do subjuntivo de ver)."
+},
+{
+"p": "Complete com 'deter': 'A polícia ___ o suspeito ontem.'",
+"r": "'Deteve' (como 'teve')."
+},
+{
+"p": "Complete com 'frear': 'Eu ___ antes da ponte.' (presente)",
+"r": "'Freio'."
+}
+]
 },
 {
 "t": "Vozes verbais",
-"txt": "Ativa: o sujeito pratica a ação ('O recenseador preencheu os questionários'). Passiva analítica: ser + particípio ('Os questionários foram preenchidos pelo recenseador'). Passiva sintética: verbo transitivo direto + se ('Preencheram-se os questionários'). Reflexiva: o sujeito pratica e sofre ('Ela se feriu com a enxada')."
+"txt": "Ativa: o sujeito pratica a ação ('O recenseador preencheu os questionários'). Passiva analítica: ser + particípio ('Os questionários foram preenchidos pelo recenseador'). Passiva sintética: verbo transitivo direto + se ('Preencheram-se os questionários'). Reflexiva: o sujeito pratica e sofre ('Ela se feriu com a enxada').",
+"ex": {
+"p": "Qual é a voz de 'O muro foi pintado pelos voluntários'?",
+"passos": [
+"O sujeito 'o muro' pratica a ação? Não, sofre.",
+"Há 'ser' + particípio (foi pintado) e o agente com 'por'.",
+"É passiva analítica."
+],
+"r": "Passiva analítica."
+},
+"tente": [
+{
+"p": "Qual é a voz de 'Os voluntários pintaram o muro'?",
+"r": "Ativa: o sujeito pratica a ação."
+},
+{
+"p": "Qual é a voz de 'O menino se olhou no espelho'?",
+"r": "Reflexiva: o menino pratica e sofre a ação."
+}
+]
 },
 {
 "t": "Passar da ativa para a passiva",
-"txt": "O objeto direto vira sujeito; o sujeito vira agente da passiva (com 'por'); o verbo 'ser' fica no MESMO tempo do verbo da ativa, e o principal vai para o particípio. 'O recenseador visitará os estabelecimentos' (futuro) → 'Os estabelecimentos serão visitados pelo recenseador'.",
-"visual": "verbos:voz"
+"txt": "O objeto direto vira sujeito; o sujeito vira agente da passiva (com 'por'); o verbo 'ser' fica no MESMO tempo do verbo da ativa, e o principal vai para o particípio. 'O recenseador visitará os estabelecimentos' (futuro) → 'Os estabelecimentos serão visitados pelo recenseador'.\nRoteiro para não errar: 1) ache o objeto direto (o que foi feito?); 2) ele sobe para o começo e vira sujeito; 3) descubra o tempo do verbo da ativa; 4) ponha 'ser' nesse tempo e o verbo principal no particípio, concordando com o novo sujeito; 5) o antigo sujeito entra com 'por' (pelo, pela).",
+"visual": "verbos:voz",
+"ex": {
+"p": "Passe para a passiva analítica: 'A prefeitura consertou a ponte.'",
+"passos": [
+"Objeto direto: 'a ponte'. Vira sujeito.",
+"Tempo de 'consertou': pretérito perfeito. 'Ser' no mesmo tempo: foi.",
+"Particípio concordando com 'a ponte': consertada. Agente: pela prefeitura."
+],
+"r": "'A ponte foi consertada pela prefeitura.'"
+},
+"tente": [
+{
+"p": "Passe para a passiva: 'O técnico revisa os mapas.'",
+"r": "'Os mapas são revisados pelo técnico.' (presente → são)"
+},
+{
+"p": "Passe para a passiva: 'Os alunos farão a prova.'",
+"r": "'A prova será feita pelos alunos.' (futuro → será)"
+}
+],
+"prever": {
+"p": "No laboratório, antes de transformar, responda: se o verbo ativo está no futuro, o 'ser' vai para que tempo?",
+"r": "Para o futuro também: será ou serão."
+}
 },
 {
 "t": "Tempos verbais e correlação",
-"txt": "Cada tempo combina com outro. Se + pretérito do subjuntivo pede futuro do pretérito: 'Se o homem cuidasse da natureza, teria mais saúde'. Se + futuro do subjuntivo pede futuro do presente: 'Se o homem cuidar da natureza, terá mais saúde'. O pretérito imperfeito do indicativo (cantava, esmurrava, fazia) mostra ação que durava ou se repetia no passado: 'Todo verão a família ia à praia'. Repetido ('esmurrava e esmurrava'), dá ideia de ação contínua e insistente. O pretérito perfeito (cantou, fez) mostra ação acabada: 'Ontem ele chegou'. O mais-que-perfeito (cantara, tinha cantado) mostra ação anterior a outra já passada."
+"txt": "Cada tempo combina com outro. Se + pretérito do subjuntivo pede futuro do pretérito: 'Se o homem cuidasse da natureza, teria mais saúde'. Se + futuro do subjuntivo pede futuro do presente: 'Se o homem cuidar da natureza, terá mais saúde'. O pretérito imperfeito do indicativo (cantava, esmurrava, fazia) mostra ação que durava ou se repetia no passado: 'Todo verão a família ia à praia'. Repetido ('esmurrava e esmurrava'), dá ideia de ação contínua e insistente. O pretérito perfeito (cantou, fez) mostra ação acabada: 'Ontem ele chegou'. O mais-que-perfeito (cantara, tinha cantado) mostra ação anterior a outra já passada.",
+"ex": {
+"p": "Complete: 'Se o barco ___ cedo, chegaríamos antes da chuva.' (sair)",
+"passos": [
+"A segunda parte está no futuro do pretérito (chegaríamos).",
+"Futuro do pretérito combina com 'se' + pretérito do subjuntivo.",
+"Pretérito do subjuntivo de sair: saísse."
+],
+"r": "'Se o barco saísse cedo, chegaríamos antes da chuva.'"
+},
+"tente": [
+{
+"p": "Complete: 'Se você estudar, ___ a vaga.' (conseguir)",
+"r": "'Conseguirá': se + futuro do subjuntivo combina com futuro do presente."
+},
+{
+"p": "Em 'Antigamente, o rio enchia todo março', que ideia o pretérito imperfeito dá?",
+"r": "Hábito, ação que se repetia no passado."
+}
+]
 },
 {
 "t": "Modos verbais e formas nominais",
-"txt": "Indicativo: fato certo (ele estuda, estudou, estudará). Subjuntivo: dúvida, desejo ou hipótese (que ele estude, se ele estudasse, quando ele estudar).\nImperativo: ordem, pedido ou conselho. Afirmativo: 'Preencha o questionário.' Negativo, que vem do subjuntivo: 'Não preencha a lápis.'\nFormas nominais: infinitivo (estudar, fazer), gerúndio (estudando, fazendo) e particípio (estudado, feito).\nCuidado: o gerundismo ('vou estar enviando') é vício de linguagem. Na escrita formal, prefira 'enviarei' ou 'vou enviar'."
+"txt": "Indicativo: fato certo (ele estuda, estudou, estudará). Subjuntivo: dúvida, desejo ou hipótese (que ele estude, se ele estudasse, quando ele estudar).\nImperativo: ordem, pedido ou conselho. Afirmativo: 'Preencha o questionário.' Negativo, que vem do subjuntivo: 'Não preencha a lápis.'\nFormas nominais: infinitivo (estudar, fazer), gerúndio (estudando, fazendo) e particípio (estudado, feito).\nCuidado: o gerundismo ('vou estar enviando') é vício de linguagem. Na escrita formal, prefira 'enviarei' ou 'vou enviar'.",
+"ex": {
+"p": "Passe para o imperativo negativo, falando com 'você': 'Assine a ficha.'",
+"passos": [
+"O imperativo negativo vem do presente do subjuntivo.",
+"Presente do subjuntivo de assinar (você): que você assine.",
+"Acrescente 'não'."
+],
+"r": "'Não assine a ficha.'"
+},
+"tente": [
+{
+"p": "Em 'Talvez ele traga o mapa', o verbo está em que modo?",
+"r": "Subjuntivo (dúvida)."
+},
+{
+"p": "Reescreva sem gerundismo: 'Vou estar ligando amanhã.'",
+"r": "'Vou ligar amanhã' ou 'Ligarei amanhã'."
+}
+]
 },
 {
 "t": "O valor de cada tempo do indicativo",
-"txt": "Presente: fato atual ou habitual ('Ele estuda todo dia').\nPretérito perfeito: ação concluída ('Ele estudou ontem').\nPretérito imperfeito: hábito ou ação em andamento no passado, sem fim definido ('Quando criança, ele estudava no sítio'; 'Chovia quando cheguei').\nPretérito mais-que-perfeito: passado anterior a outro passado ('Quando cheguei, ele já saíra' = já tinha saído).\nFuturo do presente: fato futuro ('estudará'). Futuro do pretérito: hipótese ('estudaria, se pudesse') ou pedido educado ('Gostaria de falar com o senhor')."
+"txt": "Presente: fato atual ou habitual ('Ele estuda todo dia').\nPretérito perfeito: ação concluída ('Ele estudou ontem').\nPretérito imperfeito: hábito ou ação em andamento no passado, sem fim definido ('Quando criança, ele estudava no sítio'; 'Chovia quando cheguei').\nPretérito mais-que-perfeito: passado anterior a outro passado ('Quando cheguei, ele já saíra' = já tinha saído).\nFuturo do presente: fato futuro ('estudará'). Futuro do pretérito: hipótese ('estudaria, se pudesse') ou pedido educado ('Gostaria de falar com o senhor').",
+"ex": {
+"p": "Qual é o valor de 'gostaria' em 'Gostaria de uma informação'?",
+"passos": [
+"É futuro do pretérito.",
+"Não há hipótese na frase; é um pedido.",
+"O futuro do pretérito suaviza o pedido: é cortesia."
+],
+"r": "Pedido educado (cortesia)."
+},
+"tente": [
+{
+"p": "'Quando o fiscal chegou, a equipe já almoçara.' Troque 'almoçara' por forma composta.",
+"r": "'Tinha almoçado'."
+},
+{
+"p": "Em 'O censo acontece a cada dez anos', o presente indica fato atual ou habitual?",
+"r": "Habitual: algo que se repete."
+}
+]
 }
 ],
 "exemplos": [
@@ -559,7 +1295,8 @@
 "pegadinhas": [
 "'Se ele ver' está errado: 'se ele vir'.",
 "'Precisa-se de ajudantes' não é passiva: é sujeito indeterminado.",
-"Na passiva, o tempo do 'ser' é o mesmo do verbo ativo."
+"Na passiva, o tempo do 'ser' é o mesmo do verbo ativo.",
+"Na passiva, o particípio concorda com o novo sujeito: 'as cercas foram consertadas'."
 ],
 "resumo": [
 "Irregulares: fiz, trouxe, pus, vim, vi.",
@@ -568,7 +1305,8 @@
 "Mesmo tempo verbal na transformação.",
 "Se cuidasse → teria; se cuidar → terá.",
 "Pretérito imperfeito = ação que durava ou se repetia no passado.",
-"Imperativo negativo vem do subjuntivo: 'Não preencha'. Formas nominais: infinitivo, gerúndio, particípio."
+"Imperativo negativo vem do subjuntivo: 'Não preencha'. Formas nominais: infinitivo, gerúndio, particípio.",
+"Ativa → passiva: objeto vira sujeito; 'ser' no mesmo tempo; particípio concordando; agente com 'por'."
 ],
 "qs": [
 {
@@ -647,12 +1385,54 @@
 "blocos": [
 {
 "t": "A regra de ouro da vírgula",
-"txt": "NUNCA separe com vírgula o sujeito do verbo, nem o verbo do seu complemento. Errado: 'O recenseador, visitou o sítio'. Errado: 'O supervisor explicou, as regras'. Errado: 'O recenseador, a supervisora e o motorista, chegaram juntos'.",
-"visual": "pontuacao:ouro"
+"txt": "NUNCA separe com vírgula o sujeito do verbo, nem o verbo do seu complemento. Errado: 'O recenseador, visitou o sítio'. Errado: 'O supervisor explicou, as regras'. Errado: 'O recenseador, a supervisora e o motorista, chegaram juntos'.\nDo zero: a frase em ordem direta tem três partes coladas: QUEM (sujeito) + FAZ (verbo) + O QUÊ (complemento). A vírgula não entra entre elas. Para testar, ache o verbo e pergunte 'quem?' antes dele: tudo o que responde é o sujeito, e fica sem vírgula até o verbo, por mais longo que seja.",
+"visual": "pontuacao:ouro",
+"ex": {
+"p": "Onde está o erro? 'Todos os moradores do assentamento, receberam a visita.'",
+"passos": [
+"Ache o verbo: 'receberam'.",
+"Quem recebeu? 'Todos os moradores do assentamento': é o sujeito.",
+"A vírgula separa sujeito e verbo: está errada."
+],
+"r": "'Todos os moradores do assentamento receberam a visita.'"
+},
+"tente": [
+{
+"p": "Está certa? 'A equipe entregou, os tablets ao coordenador.'",
+"r": "Errada: separa o verbo 'entregou' do complemento 'os tablets'."
+},
+{
+"p": "Está certa? 'O homem que mora perto da ponte cria cabras.'",
+"r": "Certa: o sujeito longo ('O homem que mora perto da ponte') fica colado ao verbo."
+}
+],
+"prever": {
+"p": "No laboratório, antes de mover a vírgula, responda: quantas vírgulas cabem entre o sujeito e o verbo?",
+"r": "Nenhuma (a não ser que haja um trecho intercalado com duas vírgulas, como um aposto)."
+}
 },
 {
 "t": "Onde a vírgula é usada",
-"txt": "Para separar itens de uma enumeração ('milho, feijão e arroz'); o vocativo, que é chamar alguém ('Dona Maria, a senhora pode me atender?'); o aposto, que explica um termo ('João, o supervisor, chegou'); o adjunto adverbial deslocado para o início, opcional se for curto ('Em 2027, haverá novo censo'); orações coordenadas, especialmente antes de 'mas' e 'porém'; datas e lugares ('Brasília, 31 de janeiro de 2027')."
+"txt": "Para separar itens de uma enumeração ('milho, feijão e arroz'); o vocativo, que é chamar alguém ('Dona Maria, a senhora pode me atender?'); o aposto, que explica um termo ('João, o supervisor, chegou'); o adjunto adverbial deslocado para o início, opcional se for curto ('Em 2027, haverá novo censo'); orações coordenadas, especialmente antes de 'mas' e 'porém'; datas e lugares ('Brasília, 31 de janeiro de 2027').\nComo pensar: a vírgula marca algo que 'sai da ordem' ou se intromete na frase. Se você pode tirar o trecho e a frase continua inteira ('João, o supervisor, chegou' → 'João chegou'), ele vai entre vírgulas.",
+"ex": {
+"p": "Pontue: 'Seu José o senhor plantou milho feijão e mandioca este ano?'",
+"passos": [
+"'Seu José' é quem está sendo chamado: vocativo, com vírgula.",
+"'milho, feijão e mandioca' é enumeração: vírgula entre os itens, e o 'e' dispensa a última.",
+"O resto segue a ordem direta."
+],
+"r": "'Seu José, o senhor plantou milho, feijão e mandioca este ano?'"
+},
+"tente": [
+{
+"p": "Pontue: 'Na semana passada a estrada ficou fechada.'",
+"r": "'Na semana passada, a estrada ficou fechada.' (adjunto adverbial no início; a vírgula é recomendada)."
+},
+{
+"p": "Pontue: 'Ana a técnica mediu o terreno.'",
+"r": "'Ana, a técnica, mediu o terreno.' (aposto entre vírgulas)."
+}
+]
 },
 {
 "t": "Explicativa x restritiva",
@@ -682,19 +1462,99 @@
 ]
 ]
 },
-"visual": "pontuacao:exp"
+"visual": "pontuacao:exp",
+"ex": {
+"p": "Qual é a diferença? A) 'Os alunos que estudaram passaram.' B) 'Os alunos, que estudaram, passaram.'",
+"passos": [
+"Em A, sem vírgulas, a oração restringe: só os que estudaram passaram.",
+"Em B, com vírgulas, a oração explica: todos estudaram, e todos passaram.",
+"A vírgula muda o sentido."
+],
+"r": "A = só alguns; B = todos."
+},
+"tente": [
+{
+"p": "'As vacas que estavam doentes foram vacinadas.' Todas as vacas foram vacinadas?",
+"r": "Não: só as doentes (restritiva, sem vírgulas)."
+},
+{
+"p": "'O Brasil, que é um país grande, tem muitos climas.' Por que há vírgulas?",
+"r": "É explicativa: o Brasil é um só, e a oração só explica."
+}
+],
+"prever": {
+"p": "No laboratório, antes de pôr as vírgulas, aposte: com vírgulas, a frase fala de todos ou só de alguns?",
+"r": "De todos: com vírgulas, a oração explica e generaliza."
+}
 },
 {
 "t": "Outros sinais",
-"txt": "Ponto e vírgula: separa partes longas ou que já têm vírgulas. Dois-pontos: anunciam enumeração, explicação ou fala ('Levou três itens: o DMC, o crachá e o manual'). Travessão: fala de personagem ou destaque. Aspas: citação. Reticências: interrupção ou suspense."
+"txt": "Ponto e vírgula: separa partes longas ou que já têm vírgulas. Dois-pontos: anunciam enumeração, explicação ou fala ('Levou três itens: o DMC, o crachá e o manual'). Travessão: fala de personagem ou destaque. Aspas: citação. Reticências: interrupção ou suspense.",
+"ex": {
+"p": "Escolha o sinal: 'O motorista avisou ___ a ponte caiu.'",
+"passos": [
+"Depois de 'avisou' vem o conteúdo do aviso, uma explicação.",
+"Dois-pontos anunciam explicação ou fala.",
+"Fica: 'avisou: a ponte caiu'."
+],
+"r": "Dois-pontos."
+},
+"tente": [
+{
+"p": "Que sinal marca uma fala de personagem num diálogo?",
+"r": "Travessão (—)."
+},
+{
+"p": "Que sinal usar numa citação exata de um documento?",
+"r": "Aspas."
+}
+]
 },
 {
 "t": "Frase, oração e período",
-"txt": "Frase: todo enunciado com sentido completo, com ou sem verbo ('Socorro!', 'Que calor!', 'O recenseador chegou.').\nOração: enunciado organizado em torno de um verbo ou locução verbal.\nPeríodo: frase com uma ou mais orações. Período simples tem um verbo ('O recenseador chegou.'); período composto tem dois ou mais ('O recenseador chegou e começou a entrevista.').\nDica: conte os verbos para saber quantas orações há. No período composto, as orações se ligam por coordenação, quando são independentes ('e', 'mas', 'portanto'), ou por subordinação, quando uma depende da outra ('Quando choveu, a coleta parou.')."
+"txt": "Frase: todo enunciado com sentido completo, com ou sem verbo ('Socorro!', 'Que calor!', 'O recenseador chegou.').\nOração: enunciado organizado em torno de um verbo ou locução verbal.\nPeríodo: frase com uma ou mais orações. Período simples tem um verbo ('O recenseador chegou.'); período composto tem dois ou mais ('O recenseador chegou e começou a entrevista.').\nDica: conte os verbos para saber quantas orações há. No período composto, as orações se ligam por coordenação, quando são independentes ('e', 'mas', 'portanto'), ou por subordinação, quando uma depende da outra ('Quando choveu, a coleta parou.').",
+"ex": {
+"p": "Quantas orações há em 'Quando o sol nasceu, a equipe saiu e visitou três sítios'?",
+"passos": [
+"Conte os verbos: nasceu, saiu, visitou.",
+"Três verbos = três orações.",
+"É período composto."
+],
+"r": "Três orações (período composto)."
+},
+"tente": [
+{
+"p": "'Que noite fria!' É frase? Tem oração?",
+"r": "É frase (tem sentido completo), mas não tem verbo: não tem oração."
+},
+{
+"p": "'O técnico chegou cedo ao posto.' Período simples ou composto?",
+"r": "Simples: um verbo só (chegou)."
+}
+]
 },
 {
 "t": "Outros sinais: cada um com exemplo",
-"txt": "Ponto e vírgula: separa orações longas ou que já têm vírgula ('No norte, plantam milho; no sul, criam gado').\nDois-pontos: anunciam enumeração, explicação, citação ou fala ('Disse apenas isto: volte amanhã').\nTravessão: introduz a fala no diálogo ('— Volte amanhã', disse o produtor) ou destaca uma explicação, como fariam as vírgulas.\nAspas: citação literal, gíria, palavra estrangeira ou ironia. Parênteses: informação acessória ('O IBGE (fundado em 1936) …').\nReticências: interrupção, hesitação ou suspense. Interrogação só na pergunta direta: a indireta não leva '?' ('Quero saber se ele veio.')."
+"txt": "Ponto e vírgula: separa orações longas ou que já têm vírgula ('No norte, plantam milho; no sul, criam gado').\nDois-pontos: anunciam enumeração, explicação, citação ou fala ('Disse apenas isto: volte amanhã').\nTravessão: introduz a fala no diálogo ('— Volte amanhã', disse o produtor) ou destaca uma explicação, como fariam as vírgulas.\nAspas: citação literal, gíria, palavra estrangeira ou ironia. Parênteses: informação acessória ('O IBGE (fundado em 1936) …').\nReticências: interrupção, hesitação ou suspense. Interrogação só na pergunta direta: a indireta não leva '?' ('Quero saber se ele veio.').",
+"ex": {
+"p": "Pontue com ponto e vírgula: 'Na seca o gado emagrece na chuva o pasto volta.'",
+"passos": [
+"Há duas partes que já pedem vírgula por dentro ('Na seca, ...' e 'na chuva, ...').",
+"Para separar as duas partes, use ponto e vírgula.",
+"Fica: 'Na seca, o gado emagrece; na chuva, o pasto volta.'"
+],
+"r": "'Na seca, o gado emagrece; na chuva, o pasto volta.'"
+},
+"tente": [
+{
+"p": "'Quero saber se a balsa já saiu?' A interrogação está certa?",
+"r": "Não: é pergunta indireta; termina com ponto."
+},
+{
+"p": "Que sinal indica hesitação em 'Eu... não sei'?",
+"r": "Reticências."
+}
+]
 }
 ],
 "exemplos": [
@@ -710,13 +1570,15 @@
 "pegadinhas": [
 "Sujeito longo continua sem vírgula antes do verbo.",
 "Com vírgulas, a oração explica e generaliza; sem, restringe.",
-"Dois-pontos antes de enumeração anunciada."
+"Dois-pontos antes de enumeração anunciada.",
+"Sujeito com 'que' no meio ('O homem que mora ali cria cabras') continua sem vírgula antes do verbo."
 ],
 "resumo": [
 "Sujeito | verbo | complemento: sem vírgula entre eles.",
 "Vírgula: enumeração, vocativo, aposto, adjunto deslocado, antes de 'mas'.",
 "Explicativa (com vírgulas) x restritiva (sem).",
-"Período simples: 1 verbo; composto: 2 ou mais. Conte os verbos para contar as orações."
+"Período simples: 1 verbo; composto: 2 ou mais. Conte os verbos para contar as orações.",
+"Teste da vírgula: se der para tirar o trecho e a frase continuar inteira, ele vai entre vírgulas."
 ],
 "qs": [
 {
@@ -795,25 +1657,128 @@
 "blocos": [
 {
 "t": "Como um texto se organiza",
-"txt": "Em geral: introdução (apresenta o tema), desenvolvimento (explica, dá exemplos, argumenta) e conclusão (fecha, resume ou propõe). Cada parágrafo costuma ter uma ideia central."
+"txt": "Em geral: introdução (apresenta o tema), desenvolvimento (explica, dá exemplos, argumenta) e conclusão (fecha, resume ou propõe). Cada parágrafo costuma ter uma ideia central.\nPense num texto como uma escada: cada frase se apoia na anterior. Uma frase que começa com 'Por isso', 'Além disso' ou com um pronome ('Ela', 'Isso') precisa de um degrau antes dela. A frase que não depende de nenhuma outra é a que abre o texto.",
+"ex": {
+"p": "Qual frase abre o texto? I. 'Essa conta ajuda a planejar escolas.' II. 'O censo conta quantas pessoas moram em cada lugar.'",
+"passos": [
+"A frase I começa com 'Essa conta': retoma algo dito antes.",
+"A frase II apresenta o tema sem depender de nada.",
+"Então II abre, e I vem depois."
+],
+"r": "II, I."
+},
+"tente": [
+{
+"p": "Num texto, qual é o papel da conclusão?",
+"r": "Fechar: resumir, concluir ou propor algo a partir do que foi dito."
+},
+{
+"p": "O que costuma ter cada parágrafo?",
+"r": "Uma ideia central."
+}
+]
 },
 {
 "t": "Coesão: as pistas",
-"txt": "Palavras que retomam algo já dito (ele, ela, isso, esse, o qual, sinônimos) e conectivos que indicam continuação (além disso, também), oposição (no entanto, porém), causa (porque, já que), conclusão (portanto, por isso, assim) ou exemplo (por exemplo). Uma frase com 'Por isso' ou 'Ela' NÃO pode abrir a sequência: ela precisa de algo antes."
+"txt": "Palavras que retomam algo já dito (ele, ela, isso, esse, o qual, sinônimos) e conectivos que indicam continuação (além disso, também), oposição (no entanto, porém), causa (porque, já que), conclusão (portanto, por isso, assim) ou exemplo (por exemplo). Uma frase com 'Por isso' ou 'Ela' NÃO pode abrir a sequência: ela precisa de algo antes.",
+"ex": {
+"p": "Em 'Os pescadores saíram cedo. Eles voltaram com o barco cheio', a que se refere 'Eles'?",
+"passos": [
+"'Eles' é pronome: retoma algo já dito.",
+"Procure antes um termo masculino plural.",
+"Só há 'os pescadores'."
+],
+"r": "Aos pescadores."
+},
+"tente": [
+{
+"p": "Que tipo de conectivo é 'além disso'?",
+"r": "De adição (soma uma informação)."
+},
+{
+"p": "Em 'A ponte caiu. Por isso, o caminho ficou mais longo', o que 'por isso' indica?",
+"r": "Consequência / conclusão."
+}
+]
 },
 {
 "t": "Ordenar frases",
 "txt": "1) Ache a frase que apresenta o tema sem retomar nada. 2) Siga as pistas: quem retoma o quê? 3) Termine com a frase de conclusão (assim, portanto, por isso). 4) Leia a ordem escolhida em voz baixa e veja se faz sentido.",
-"visual": "sequencia"
+"visual": "sequencia",
+"ex": {
+"p": "Ordene: I. 'Depois, lava as mãos e os baldes.' II. 'Por fim, guarda o leite na geladeira.' III. 'Primeiro, a produtora ordenha as vacas.'",
+"passos": [
+"Procure a frase que abre sem depender de nada: III ('Primeiro').",
+"Siga as pistas de tempo: 'Depois' (I) vem em seguida.",
+"'Por fim' (II) fecha."
+],
+"r": "III, I, II."
+},
+"tente": [
+{
+"p": "Uma frase que começa com 'Portanto' costuma ficar em que posição?",
+"r": "No fim: ela conclui."
+},
+{
+"p": "Pode um texto começar com 'Isso mostra que...'?",
+"r": "Não: 'isso' retoma algo que precisa vir antes."
+}
+],
+"prever": {
+"p": "No laboratório, antes de arrastar as frases, procure: qual delas não retoma nada e pode abrir?",
+"r": "A que apresenta o tema sem pronome que retoma e sem conectivo de continuação."
+}
 },
 {
 "t": "Escolher o conectivo",
 "txt": "Veja a relação entre as duas partes. Ideias contrárias: oposição (no entanto). Uma é consequência da outra: conclusão (por isso). Uma soma informação: adição (além disso).",
-"visual": "sequencia:con"
+"visual": "sequencia:con",
+"ex": {
+"p": "Complete: 'A seca durou meses; ___, o rebanho sobreviveu.'",
+"passos": [
+"A seca longa faria esperar que o rebanho morresse.",
+"Mas ele sobreviveu: as ideias se opõem.",
+"Conectivo de oposição: 'no entanto', 'porém', 'mesmo assim'."
+],
+"r": "'no entanto' (oposição)."
+},
+"tente": [
+{
+"p": "Complete: 'Choveu muito; ___, a estrada alagou.'",
+"r": "'por isso' ou 'portanto' (consequência)."
+},
+{
+"p": "Complete: 'O DMC é leve. ___, a bateria dura o dia todo.'",
+"r": "'Além disso' (adição)."
+}
+],
+"prever": {
+"p": "No laboratório, antes de escolher o conectivo, leia as duas partes e diga: elas se opõem, somam ou uma é consequência da outra?",
+"r": "Essa resposta decide o grupo do conectivo: oposição, adição ou conclusão."
+}
 },
 {
 "t": "Reescrita: trocar, reorganizar e adequar",
-"txt": "A banca pede para reescrever um trecho sem mudar o sentido nem errar a norma. Três tipos: (1) substituição de palavra ou expressão: o sinônimo precisa caber no contexto e manter a regência e a concordância ('apesar de' troca por 'embora', mas o verbo vai para o subjuntivo: 'Apesar de chover, saímos' → 'Embora chovesse, saímos');\n(2) reorganização do período: mudar a ordem das orações exige ajustar vírgulas e conectivos ('Quando o sol nasceu, saímos' = 'Saímos quando o sol nasceu'); voz ativa e passiva também são reescrita;\n(3) adequação da linguagem: num aviso oficial ou relatório usa-se linguagem formal, clara e objetiva, sem gírias; numa conversa informal o registro pode ser mais solto.\nConfira sempre: o sentido mudou? surgiu erro de concordância, regência, crase ou pontuação?"
+"txt": "A banca pede para reescrever um trecho sem mudar o sentido nem errar a norma. Três tipos: (1) substituição de palavra ou expressão: o sinônimo precisa caber no contexto e manter a regência e a concordância ('apesar de' troca por 'embora', mas o verbo vai para o subjuntivo: 'Apesar de chover, saímos' → 'Embora chovesse, saímos');\n(2) reorganização do período: mudar a ordem das orações exige ajustar vírgulas e conectivos ('Quando o sol nasceu, saímos' = 'Saímos quando o sol nasceu'); voz ativa e passiva também são reescrita;\n(3) adequação da linguagem: num aviso oficial ou relatório usa-se linguagem formal, clara e objetiva, sem gírias; numa conversa informal o registro pode ser mais solto.\nConfira sempre: o sentido mudou? surgiu erro de concordância, regência, crase ou pontuação?",
+"ex": {
+"p": "Reescreva sem mudar o sentido: 'Apesar de estar cansada, a técnica terminou o setor.' Use 'embora'.",
+"passos": [
+"'Apesar de' e 'embora' indicam concessão.",
+"'Embora' pede verbo flexionado no subjuntivo.",
+"'estar' vira 'estivesse'."
+],
+"r": "'Embora estivesse cansada, a técnica terminou o setor.'"
+},
+"tente": [
+{
+"p": "Reorganize: 'Saímos quando a chuva parou.' Comece por 'Quando'.",
+"r": "'Quando a chuva parou, saímos.' (a oração deslocada para o início ganha vírgula)"
+},
+{
+"p": "Adeque ao registro formal: 'Galera, a reunião rolou ontem.'",
+"r": "Algo como: 'Prezados, a reunião foi realizada ontem.'"
+}
+]
 }
 ],
 "exemplos": [
@@ -829,14 +1794,16 @@
 "pegadinhas": [
 "Frase com pronome que retoma ('ela', 'isso') não abre o texto.",
 "'Portanto' conclui; 'porém' opõe.",
-"Releia a sequência completa antes de marcar."
+"Releia a sequência completa antes de marcar.",
+"Na reescrita, troque o conectivo pelo do MESMO grupo e ajuste o verbo ('apesar de chover' → 'embora chovesse')."
 ],
 "resumo": [
 "Introdução, desenvolvimento, conclusão.",
 "Pronomes retomam; conectivos ligam.",
 "Comece pela frase independente; termine pela conclusiva.",
 "Reescrita correta: mesmo sentido e norma culta (concordância, regência, crase, pontuação).",
-"Documento oficial ou instrução: linguagem formal, clara e objetiva."
+"Documento oficial ou instrução: linguagem formal, clara e objetiva.",
+"Ordenar: comece pela frase que não depende de nenhuma; siga as pistas de tempo e de retomada; feche com a conclusiva."
 ],
 "qs": [
 {
@@ -915,7 +1882,7 @@
 "blocos": [
 {
 "t": "Mal x mau",
-"txt": "Mal é o oposto de bem: 'dormiu mal'. Mau é o oposto de bom: 'tempo mau', 'mau momento'. Teste: troque por bem/bom.",
+"txt": "Mal é o oposto de bem: 'dormiu mal'. Mau é o oposto de bom: 'tempo mau', 'mau momento'. Teste: troque por bem/bom.\nPor que funciona: 'mal' e 'bem' são advérbios (dizem como algo acontece); 'mau' e 'bom' são adjetivos (dizem como algo é). Se 'bem' cabe, é 'mal'; se 'bom' cabe, é 'mau'.",
 "tabela": {
 "titulo": "Mal x mau",
 "cab": [
@@ -935,7 +1902,26 @@
 "tempo mau, mau momento"
 ]
 ]
+},
+"ex": {
+"p": "Complete: 'O ___ tempo atrasou a colheita, e o trator funcionou ___ na lama.'",
+"passos": [
+"Primeira lacuna: troque por 'bom/bem'. 'O bom tempo' funciona; então é 'mau'.",
+"Segunda lacuna: 'o trator funcionou bem' funciona; então é 'mal'.",
+"Confira: 'mau' acompanha um nome (tempo); 'mal' acompanha um verbo (funcionou)."
+],
+"r": "'mau' / 'mal'."
+},
+"tente": [
+{
+"p": "'Ele é um ___ motorista.'",
+"r": "'mau': cabe 'bom motorista'."
+},
+{
+"p": "'A chave encaixou ___ na fechadura.'",
+"r": "'mal': cabe 'encaixou bem'."
 }
+]
 },
 {
 "t": "Os porquês",
@@ -969,7 +1955,26 @@
 "Não sei o porquê"
 ]
 ]
+},
+"ex": {
+"p": "Complete: 'Ninguém sabe ___ a balsa atrasou. Ela atrasou ___ o rio baixou.'",
+"passos": [
+"Primeira lacuna: dá para pôr 'motivo' depois ('por que motivo'): é 'por que', separado.",
+"Segunda lacuna: é a explicação, a resposta: 'porque', junto.",
+"Nenhum está no fim da frase nem tem artigo antes."
+],
+"r": "'por que' / 'porque'."
+},
+"tente": [
+{
+"p": "'Você faltou ___?' (fim da pergunta)",
+"r": "'por quê': no fim da frase leva acento."
+},
+{
+"p": "'Explique o ___ da sua resposta.'",
+"r": "'porquê': com artigo, é substantivo (= o motivo)."
 }
+]
 },
 {
 "t": "Há x a",
@@ -993,20 +1998,100 @@
 "daqui a dois dias; a três quilômetros"
 ]
 ]
+},
+"ex": {
+"p": "Complete: 'A vila fica ___ duas horas daqui, e a estrada foi aberta ___ dez anos.'",
+"passos": [
+"Primeira: distância, não é passado: 'a'.",
+"Segunda: tempo passado; dá para trocar por 'faz' (faz dez anos): 'há'.",
+"Fica: 'a duas horas' e 'há dez anos'."
+],
+"r": "'a' / 'há'."
+},
+"tente": [
+{
+"p": "'A prova será daqui ___ dois meses.'",
+"r": "'a': futuro."
+},
+{
+"p": "'Moro aqui ___ muito tempo.'",
+"r": "'há': passado (= faz muito tempo)."
 }
+]
 },
 {
 "t": "Letras que confundem",
 "txt": "X depois de ditongo e de 'en': caixa, peixe, enxada, enxame (exceções: encher e derivados, como enchente; e palavras de radical com ch, como encharcar, de charco). G nos substantivos em -agem: viagem, garagem (o verbo é com j: que eles viajem). S nos adjetivos de origem e títulos: português, francesa, princesa. Z nos substantivos abstratos derivados de adjetivos: rapidez (rápido), beleza (belo). Palavras sempre cobradas: exceção, privilégio, beneficente, mortadela, asterisco.",
-"visual": "ortografia"
+"visual": "ortografia",
+"ex": {
+"p": "Escreva corretamente: 'fai_a' (de terra) e 'pe_quisa'.",
+"passos": [
+"'fai_a': depois de ditongo (ai), usa-se x: faixa.",
+"'pesquisa': escreve-se com s (vem de 'pesquisar').",
+"Fica: faixa, pesquisa."
+],
+"r": "faixa / pesquisa."
+},
+"tente": [
+{
+"p": "Escreva o substantivo de 'triste' com a terminação certa (-esa ou -eza).",
+"r": "'Tristeza': substantivo abstrato derivado de adjetivo, com z."
+},
+{
+"p": "Adjetivo de quem nasce na França: 'franc_s'.",
+"r": "'Francês': origem, com s."
+}
+],
+"prever": {
+"p": "No laboratório, antes de escolher a letra: depois de 'en', como em 'en_ada', vem x ou ch?",
+"r": "Vem x (enxada), com exceções como 'encher' e 'encharcar'."
+}
 },
 {
 "t": "Outros pares",
-"txt": "Mas (porém) x mais (quantidade). Onde (lugar em que se está) x aonde (lugar a que se vai, com verbos de movimento). Sessão (reunião) x seção (divisão) x cessão (ato de ceder). A fim de (finalidade) x afim (semelhante)."
+"txt": "Mas (porém) x mais (quantidade). Onde (lugar em que se está) x aonde (lugar a que se vai, com verbos de movimento). Sessão (reunião) x seção (divisão) x cessão (ato de ceder). A fim de (finalidade) x afim (semelhante).",
+"ex": {
+"p": "Complete: 'O barco é pequeno, ___ aguenta a correnteza. Precisamos de ___ dois remos.'",
+"passos": [
+"Primeira lacuna: ideia de oposição (pequeno, porém aguenta): 'mas'.",
+"Segunda lacuna: ideia de quantidade (dois remos a mais): 'mais'.",
+"Teste: 'porém' cabe na primeira; 'menos' (o contrário) cabe na segunda."
+],
+"r": "'mas' / 'mais'."
+},
+"tente": [
+{
+"p": "'___ você vai com esse mapa?' (onde / aonde)",
+"r": "'Aonde': 'ir' é verbo de movimento (ir a algum lugar)."
+},
+{
+"p": "'O cartório fez a ___ do terreno ao município.' (cessão, sessão, seção)",
+"r": "'cessão': ato de ceder."
+}
+]
 },
 {
 "t": "Hífen pelo Acordo Ortográfico",
-"txt": "Prefixo terminado em vogal + palavra que começa com a MESMA vogal: hífen (micro-ondas, anti-inflamatório, contra-ataque).\nPrefixo terminado em vogal + vogal DIFERENTE: junta (autoescola, infraestrutura, extraoficial).\nPrefixo terminado em vogal + palavra com r ou s: dobra a letra e junta (antirrugas, antissocial, contrarregra, minissaia).\nPalavra que começa com h: hífen (anti-higiênico, super-homem). Ex-, vice-, pré-, pós- e pró- (com acento): sempre hífen (ex-diretor, vice-prefeito, pré-escola, pós-graduação). Sub- antes de r ou b: hífen (sub-região, sub-base). Co- junta sempre (coautor, cooperar).\nCompostos que perderam a ideia de composição se escrevem juntos: girassol, paraquedas, mandachuva. Dias da semana têm hífen: segunda-feira."
+"txt": "Prefixo terminado em vogal + palavra que começa com a MESMA vogal: hífen (micro-ondas, anti-inflamatório, contra-ataque).\nPrefixo terminado em vogal + vogal DIFERENTE: junta (autoescola, infraestrutura, extraoficial).\nPrefixo terminado em vogal + palavra com r ou s: dobra a letra e junta (antirrugas, antissocial, contrarregra, minissaia).\nPalavra que começa com h: hífen (anti-higiênico, super-homem). Ex-, vice-, pré-, pós- e pró- (com acento): sempre hífen (ex-diretor, vice-prefeito, pré-escola, pós-graduação). Sub- antes de r ou b: hífen (sub-região, sub-base). Co- junta sempre (coautor, cooperar).\nCompostos que perderam a ideia de composição se escrevem juntos: girassol, paraquedas, mandachuva. Dias da semana têm hífen: segunda-feira.",
+"ex": {
+"p": "Junte com hífen ou sem: 'semi' + 'árido'; 'anti' + 'ferrugem'; 'auto' + 'retrato'.",
+"passos": [
+"'semi' termina em i e 'árido' começa com a: vogais diferentes, junta: semiárido.",
+"'anti' + 'ferrugem' (f): consoante que não é r nem s, junta: antiferrugem.",
+"'auto' + 'retrato' (r): dobra o r e junta: autorretrato."
+],
+"r": "semiárido, antiferrugem, autorretrato."
+},
+"tente": [
+{
+"p": "'micro' + 'ônibus'",
+"r": "'micro-ônibus': vogais iguais (o + o) pedem hífen."
+},
+{
+"p": "'pós' + 'graduação'",
+"r": "'pós-graduação': 'pós' com acento leva sempre hífen."
+}
+]
 }
 ],
 "exemplos": [
@@ -1022,13 +2107,15 @@
 "pegadinhas": [
 "'Há dois anos' (passado); 'daqui a dois anos' (futuro).",
 "Viagem (substantivo, g) x viajem (verbo, j).",
-"Escreve-se beneficente, e não 'beneficiente'."
+"Escreve-se beneficente, e não 'beneficiente'.",
+"'Onde' é lugar em que se está; 'aonde' pede verbo de movimento (ir, levar, chegar)."
 ],
 "resumo": [
 "Mal/bem; mau/bom.",
 "Por que (pergunta), por quê (fim), porque (resposta), porquê (substantivo).",
 "Há = passado; a = futuro ou distância.",
-"Hífen: vogal igual separa (micro-ondas); diferente junta (autoescola); r/s dobra (antissocial); h separa (anti-higiênico)."
+"Hífen: vogal igual separa (micro-ondas); diferente junta (autoescola); r/s dobra (antissocial); h separa (anti-higiênico).",
+"Teste mal/mau com bem/bom; há/a com 'faz'; por que/porque com 'motivo'."
 ],
 "qs": [
 {
@@ -1107,20 +2194,100 @@
 "blocos": [
 {
 "t": "Sílaba tônica",
-"txt": "Oxítona: tônica na última (café). Paroxítona: na penúltima (fácil). Proparoxítona: na antepenúltima (lâmpada).",
-"visual": "acento"
+"txt": "Oxítona: tônica na última (café). Paroxítona: na penúltima (fácil). Proparoxítona: na antepenúltima (lâmpada).\nComo achar a sílaba tônica: fale a palavra chamando alguém de longe ('caa-FÉ!'). A sílaba que você estica é a tônica. Depois conte de trás para frente: última = oxítona; penúltima = paroxítona; antepenúltima = proparoxítona.",
+"visual": "acento",
+"ex": {
+"p": "Classifique: 'recenseador', 'número', 'mapa'.",
+"passos": [
+"Re-cen-se-a-DOR: tônica na última → oxítona.",
+"NÚ-me-ro: tônica na antepenúltima → proparoxítona.",
+"MA-pa: tônica na penúltima → paroxítona."
+],
+"r": "oxítona, proparoxítona, paroxítona."
+},
+"tente": [
+{
+"p": "'Cadastro': qual é a sílaba tônica?",
+"r": "'DAS' (ca-DAS-tro): paroxítona."
+},
+{
+"p": "'Pólen': oxítona ou paroxítona?",
+"r": "Paroxítona (PÓ-len)."
+}
+],
+"prever": {
+"p": "Antes do laboratório: diga 'fazenda' em voz alta. Qual sílaba fica mais forte?",
+"r": "'ZEN' (fa-ZEN-da): paroxítona."
+}
 },
 {
 "t": "Regras básicas",
-"txt": "Proparoxítonas: TODAS acentuadas (lâmpada, estatística, árvore). Oxítonas: acentuadas se terminam em a(s), e(s), o(s), em, ens (sofá, café, avô, também, parabéns). Paroxítonas: acentuadas se terminam em l, n, r, x, ps, ã(s), ão(s), i(s), us, um, uns ou ditongo (fácil, hífen, açúcar, tórax, bíceps, ímã, órfão, júri, vírus, álbum, história, água). Paroxítonas terminadas em a, e, o, em NÃO levam acento (casa, item, nuvem)."
+"txt": "Proparoxítonas: TODAS acentuadas (lâmpada, estatística, árvore). Oxítonas: acentuadas se terminam em a(s), e(s), o(s), em, ens (sofá, café, avô, também, parabéns). Paroxítonas: acentuadas se terminam em l, n, r, x, ps, ã(s), ão(s), i(s), us, um, uns ou ditongo (fácil, hífen, açúcar, tórax, bíceps, ímã, órfão, júri, vírus, álbum, história, água). Paroxítonas terminadas em a, e, o, em NÃO levam acento (casa, item, nuvem).",
+"ex": {
+"p": "Por que 'útil' tem acento e 'cerca' não?",
+"passos": [
+"As duas são paroxítonas (Ú-til, CER-ca).",
+"Paroxítona terminada em 'l' é acentuada: 'útil'.",
+"Paroxítona terminada em 'a' não leva acento: 'cerca'."
+],
+"r": "Pelo final: 'l' acentua; 'a' não."
+},
+"tente": [
+{
+"p": "'Jacaré' tem acento por quê?",
+"r": "Oxítona terminada em 'e'."
+},
+{
+"p": "'Bambu' leva acento?",
+"r": "Não: oxítona terminada em 'u' não se acentua."
+}
+]
 },
 {
 "t": "Hiatos e ditongos abertos",
-"txt": "I e U tônicos que formam hiato e ficam sozinhos na sílaba (ou com s) são acentuados: saída, baú, país. Não se acentuam se vierem antes de 'nh' (rainha) ou se formarem sílaba com l, m, n, r, z (Raul, ruim). Ditongos abertos éi, ói, éu levam acento só nas oxítonas e monossílabos (papéis, herói, chapéu); nas paroxítonas, o Acordo tirou (ideia, assembleia, heroico, jiboia)."
+"txt": "I e U tônicos que formam hiato e ficam sozinhos na sílaba (ou com s) são acentuados: saída, baú, país. Não se acentuam se vierem antes de 'nh' (rainha) ou se formarem sílaba com l, m, n, r, z (Raul, ruim). Ditongos abertos éi, ói, éu levam acento só nas oxítonas e monossílabos (papéis, herói, chapéu); nas paroxítonas, o Acordo tirou (ideia, assembleia, heroico, jiboia).",
+"ex": {
+"p": "Por que 'saúde' tem acento e 'ruim' não?",
+"passos": [
+"Em sa-Ú-de, o 'u' é tônico, forma hiato e fica sozinho na sílaba: leva acento.",
+"Em ru-IM, o 'i' forma sílaba com 'm'.",
+"Com l, m, n, r, z na mesma sílaba, não há acento."
+],
+"r": "'saúde': u sozinho no hiato; 'ruim': i junto do m."
+},
+"tente": [
+{
+"p": "'Moinho' leva acento no 'i'?",
+"r": "Não: vem antes de 'nh'."
+},
+{
+"p": "'Jiboia' ou 'jibóia'?",
+"r": "'Jiboia': paroxítona com ditongo 'oi' perdeu o acento no Acordo."
+}
+]
 },
 {
 "t": "Acentos diferenciais e o Acordo",
-"txt": "Pôr (verbo) x por (preposição). Pôde (passado) x pode (presente). Têm e vêm (plural) x tem e vem (singular). Sem acento depois do Acordo: voo, enjoo, creem, leem, veem, para (verbo)."
+"txt": "Pôr (verbo) x por (preposição). Pôde (passado) x pode (presente). Têm e vêm (plural) x tem e vem (singular). Sem acento depois do Acordo: voo, enjoo, creem, leem, veem, para (verbo).",
+"ex": {
+"p": "Complete: 'Eles ___ (tem/têm) mapas e ___ (vem/vêm) amanhã.'",
+"passos": [
+"O sujeito é plural ('Eles').",
+"No plural, 'ter' e 'vir' levam circunflexo.",
+"'têm' e 'vêm'."
+],
+"r": "'têm' / 'vêm'."
+},
+"tente": [
+{
+"p": "'Hoje ele ___ sair cedo.' (pode / pôde)",
+"r": "'pode': presente, sem acento."
+},
+{
+"p": "'O avião fez um ___ curto.' (voo / vôo)",
+"r": "'voo': o Acordo tirou o acento."
+}
+]
 }
 ],
 "exemplos": [
@@ -1136,7 +2303,8 @@
 "pegadinhas": [
 "Ideia, assembleia, heroico: sem acento desde o Acordo.",
 "Item e nuvem não têm acento; hífen e pólen têm.",
-"Ruim não tem acento (o 'i' forma sílaba com 'm')."
+"Ruim não tem acento (o 'i' forma sílaba com 'm').",
+"Monossílabos tônicos seguem a regra das oxítonas: pá, pé, pó, mês, três levam acento; 'pau', 'mar' e 'tu' não."
 ],
 "resumo": [
 "Proparoxítonas: sempre.",
@@ -1221,26 +2389,133 @@
 "blocos": [
 {
 "t": "Sinônimos e antônimos",
-"txt": "Sinônimos têm sentido parecido NO CONTEXTO: 'zelar pela confidencialidade' = cuidar. Antônimos têm sentido oposto: escasso x abundante. Na prova, sempre teste a troca dentro da frase.",
-"visual": "sentidos"
+"txt": "Sinônimos têm sentido parecido NO CONTEXTO: 'zelar pela confidencialidade' = cuidar. Antônimos têm sentido oposto: escasso x abundante. Na prova, sempre teste a troca dentro da frase.\nNa prova, não escolha o sinônimo do dicionário: escolha o que cabe NA FRASE. Leia a frase com cada alternativa no lugar da palavra. A que não muda o sentido é a certa.",
+"visual": "sentidos",
+"ex": {
+"p": "Em 'O técnico foi ÁGIL na contagem', qual palavra pode substituir 'ágil'? (rápido / lento / rígido)",
+"passos": [
+"Coloque cada opção na frase.",
+"'Foi rápido na contagem' mantém o sentido.",
+"'Lento' é o antônimo; 'rígido' muda o sentido."
+],
+"r": "'rápido' (sinônimo); antônimo: 'lento'."
+},
+"tente": [
+{
+"p": "Antônimo de 'precoce'.",
+"r": "'tardio'."
+},
+{
+"p": "Em 'O terreno é FÉRTIL', um sinônimo no contexto.",
+"r": "'produtivo'."
+}
+],
+"prever": {
+"p": "Antes do laboratório: em 'O dado é PRECISO', 'preciso' quer dizer 'exato' ou 'necessário'?",
+"r": "'Exato' nessa frase. Em 'É preciso sair', seria 'necessário'."
+}
 },
 {
 "t": "Homônimos",
 "txt": "Mesma pronúncia ou mesma escrita, sentidos diferentes. Homófonos (mesmo som, escrita diferente): censo (contagem) x senso (juízo, 'bom senso'); sessão (reunião) x seção (divisão, departamento) x cessão (ato de ceder); concerto (apresentação musical) x conserto (reparo); cela (cômodo de prisão) x sela (arreio do cavalo); acender (pôr fogo) x ascender (subir); caçar (animais) x cassar (anular). Homógrafos (mesma escrita, som diferente): colher (verbo) x colher (talher). Perfeitos (mesma escrita e som): são (sadio), são (verbo ser), são (santo).",
-"visual": "sentidos:hom"
+"visual": "sentidos:hom",
+"ex": {
+"p": "Complete: 'A ___ de vacinação abre às oito, na ___ de saúde da prefeitura.' (sessão/seção)",
+"passos": [
+"A primeira é um evento com hora marcada: 'sessão' (reunião, encontro).",
+"A segunda é uma divisão do órgão: 'seção'.",
+"Dica: seção tem 'ç' de 'corte' (divisão)."
+],
+"r": "'sessão' / 'seção'."
+},
+"tente": [
+{
+"p": "'Ao anoitecer, ela ___ a lamparina.' (acendeu / ascendeu)",
+"r": "'acendeu' (de acender: pôr fogo). Ascender é subir."
+},
+{
+"p": "'O mecânico fez o ___ da bomba d'água.' (concerto / conserto)",
+"r": "'conserto': reparo."
+}
+],
+"prever": {
+"p": "Antes do quadro: qual se escreve com 'c': o 'senso' do bom senso ou o 'censo' do IBGE?",
+"r": "O do IBGE: 'censo' (contagem)."
+}
 },
 {
 "t": "Parônimos",
 "txt": "Palavras parecidas, mas diferentes: comprimento (medida) x cumprimento (saudação); descrição (descrever) x discrição (reserva); ratificar (confirmar) x retificar (corrigir); emigrar (sair do país) x imigrar (entrar); eminente (importante) x iminente (prestes a acontecer); tráfego (trânsito) x tráfico (comércio ilegal).",
-"visual": "sentidos:par"
+"visual": "sentidos:par",
+"ex": {
+"p": "Complete: 'A tempestade era ___ e o prefeito, um homem ___, pediu calma.' (iminente/eminente)",
+"passos": [
+"'Iminente': prestes a acontecer (a tempestade).",
+"'Eminente': importante, de destaque (o prefeito).",
+"Truque: 'iminente' tem 'i' de 'imediato'."
+],
+"r": "'iminente' / 'eminente'."
+},
+"tente": [
+{
+"p": "'Muitos italianos ___ para o Brasil.' (emigraram / imigraram)",
+"r": "'imigraram': entraram no Brasil."
+},
+{
+"p": "'O vigia agiu com ___.' (descrição / discrição)",
+"r": "'discrição': reserva."
+}
+],
+"prever": {
+"p": "Antes do quadro: 'cumprimento' tem a ver com medida ou com saudação?",
+"r": "Saudação. Medida é 'comprimento'."
+}
 },
 {
 "t": "Sentido no contexto",
-"txt": "Denotação é o sentido literal ('coração' = órgão). Conotação é o sentido figurado ('o coração se mantinha acordado' = a emoção, a expectativa). A banca pergunta o sentido 'no texto': releia o trecho."
+"txt": "Denotação é o sentido literal ('coração' = órgão). Conotação é o sentido figurado ('o coração se mantinha acordado' = a emoção, a expectativa). A banca pergunta o sentido 'no texto': releia o trecho.",
+"ex": {
+"p": "Em 'O motorista tem um pé de chumbo', 'pé de chumbo' está em sentido literal?",
+"passos": [
+"Literal seria um pé feito de chumbo: não faz sentido.",
+"Quer dizer que ele dirige rápido, pisa fundo.",
+"É sentido figurado (conotação)."
+],
+"r": "Não: sentido figurado."
+},
+"tente": [
+{
+"p": "'A FOLHA da bananeira secou.' Sentido literal ou figurado?",
+"r": "Literal (denotação)."
+},
+{
+"p": "'Ela tem nervos de AÇO.' Literal ou figurado?",
+"r": "Figurado: 'nervos de aço' = muito calma, resistente."
+}
+]
 },
 {
 "t": "Linguagem figurada que mais cai",
-"txt": "Comparação: aproxima duas coisas com 'como', 'feito', 'que nem' ('forte como um touro').\nMetáfora: comparação sem a palavra 'como' ('Ele é uma fera').\nPersonificação: dá ação humana a coisas ('a seca castigou a lavoura').\nHipérbole: exagero ('já disse mil vezes').\nMetonímia: troca a parte pelo todo, o autor pela obra ('li Machado de Assis').\nPolissemia: uma palavra com vários sentidos, decididos pelo contexto (banco de sentar, banco de dinheiro)."
+"txt": "Comparação: aproxima duas coisas com 'como', 'feito', 'que nem' ('forte como um touro').\nMetáfora: comparação sem a palavra 'como' ('Ele é uma fera').\nPersonificação: dá ação humana a coisas ('a seca castigou a lavoura').\nHipérbole: exagero ('já disse mil vezes').\nMetonímia: troca a parte pelo todo, o autor pela obra ('li Machado de Assis').\nPolissemia: uma palavra com vários sentidos, decididos pelo contexto (banco de sentar, banco de dinheiro).",
+"ex": {
+"p": "Classifique: 'O vento sussurrava na janela.'",
+"passos": [
+"Sussurrar é ação humana.",
+"O vento é coisa, não pessoa.",
+"Dar ação humana a coisa = personificação."
+],
+"r": "Personificação."
+},
+"tente": [
+{
+"p": "'Morri de rir com a história.'",
+"r": "Hipérbole (exagero)."
+},
+{
+"p": "'Ela é rápida como um raio.'",
+"r": "Comparação (tem 'como')."
+}
+]
 }
 ],
 "exemplos": [
@@ -1256,7 +2531,8 @@
 "pegadinhas": [
 "Censo é do IBGE; senso é de 'bom senso'.",
 "Seção = divisão; sessão = reunião; cessão = ceder.",
-"Retificar corrige; ratificar confirma."
+"Retificar corrige; ratificar confirma.",
+"Cassar (anular: 'cassar o mandato') não é caçar (animais)."
 ],
 "resumo": [
 "Sinônimo depende do contexto.",
@@ -1360,33 +2636,197 @@
 "Inferência, sem inventar"
 ]
 ]
+},
+"ex": {
+"p": "Frase: 'Choveu forte a noite toda e, de manhã, o rio estava acima da ponte.' Qual afirmação é compreensão e qual é interpretação? I. 'Choveu a noite toda.' II. 'A ponte provavelmente ficou sem passagem.'",
+"passos": [
+"I está escrito com outras palavras: é compreensão.",
+"II não está escrito, mas o texto permite concluir (água acima da ponte): é interpretação.",
+"Nenhuma traz informação de fora do texto."
+],
+"r": "I = compreensão; II = interpretação."
+},
+"tente": [
+{
+"p": "'O mercado fechou mais cedo por falta de luz.' Concluir que 'houve problema de energia' é compreender ou interpretar?",
+"r": "Compreender: o texto diz isso (falta de luz)."
+},
+{
+"p": "Na mesma frase, concluir que 'a cidade toda ficou sem luz' é válido?",
+"r": "Não: extrapola. O texto só fala do mercado."
 }
+]
 },
 {
 "t": "Método em 5 passos",
-"txt": "1) Leia as perguntas antes, para saber o que procurar. 2) Leia o texto inteiro uma vez, sem parar. 3) Resuma cada parágrafo em poucas palavras. 4) Para cada questão, volte ao trecho citado (a linha indicada). 5) Elimine alternativas."
+"txt": "1) Leia as perguntas antes, para saber o que procurar. 2) Leia o texto inteiro uma vez, sem parar. 3) Resuma cada parágrafo em poucas palavras. 4) Para cada questão, volte ao trecho citado (a linha indicada). 5) Elimine alternativas.\nNa prova, use o tempo assim: texto com 4 ou 5 questões leva uns 10 minutos. Se travar numa questão, marque o número e siga; volte no fim.",
+"ex": {
+"p": "Pergunta: 'Segundo o texto, por que a reunião foi adiada?' O que você procura no texto ANTES de ler tudo?",
+"passos": [
+"A pergunta pede uma causa.",
+"Procure palavras de causa perto de 'reunião': porque, pois, por causa de, já que.",
+"Ao ler o texto, você já sabe onde parar e conferir."
+],
+"r": "Uma causa ligada à reunião (palavras como 'porque', 'pois')."
+},
+"tente": [
+{
+"p": "Qual é o passo 1 do método?",
+"r": "Ler as perguntas antes do texto."
+},
+{
+"p": "Por que resumir cada parágrafo em poucas palavras?",
+"r": "Para achar rápido o trecho de cada questão e ver a ideia principal."
+}
+]
 },
 {
 "t": "Como eliminar alternativas",
-"txt": "Descarte a que EXTRAPOLA (diz mais do que o texto), a que REDUZ (pega só um pedaço como se fosse o todo), a que CONTRADIZ o texto e a que usa palavras absolutas sem apoio (sempre, nunca, todos, apenas, jamais). Sobra a que o texto sustenta."
+"txt": "Descarte a que EXTRAPOLA (diz mais do que o texto), a que REDUZ (pega só um pedaço como se fosse o todo), a que CONTRADIZ o texto e a que usa palavras absolutas sem apoio (sempre, nunca, todos, apenas, jamais). Sobra a que o texto sustenta.",
+"ex": {
+"p": "Frase: 'Parte dos agricultores da vila usa adubo orgânico.' Qual alternativa o texto sustenta? a) Todos usam adubo orgânico. b) Alguns agricultores usam adubo orgânico. c) O adubo orgânico é o melhor.",
+"passos": [
+"a) 'Todos' diz mais do que 'parte': extrapola.",
+"c) Opinião que o texto não dá: extrapola.",
+"b) 'Alguns' = 'parte': o texto sustenta."
+],
+"r": "b."
+},
+"tente": [
+{
+"p": "'A seca atrasou o plantio.' A alternativa 'A seca impediu o plantio' é válida?",
+"r": "Não: atrasar não é impedir. Extrapola."
+},
+{
+"p": "Qual palavra numa alternativa deve acender o alerta?",
+"r": "Absolutas: sempre, nunca, todos, apenas, jamais."
+}
+]
 },
 {
 "t": "Tipos de pergunta",
-"txt": "Ideia principal; o que é dito sobre algo; o sentido de uma palavra no contexto; a que termo um pronome se refere; a relação entre partes (causa, oposição); a intenção do autor ou o efeito de um trecho."
+"txt": "Ideia principal; o que é dito sobre algo; o sentido de uma palavra no contexto; a que termo um pronome se refere; a relação entre partes (causa, oposição); a intenção do autor ou o efeito de um trecho.",
+"ex": {
+"p": "Classifique a pergunta: 'No trecho, a palavra ELA refere-se a...'",
+"passos": [
+"Pergunta sobre a quem um pronome se refere: referência.",
+"Volte ao trecho e procure, antes do pronome, um nome feminino singular.",
+"Teste trocando o pronome pelo nome."
+],
+"r": "Tipo: a que termo o pronome se refere."
+},
+"tente": [
+{
+"p": "'Qual é a ideia central do texto?' Onde ela costuma aparecer?",
+"r": "No primeiro parágrafo ou na conclusão; confira com o resumo dos parágrafos."
+},
+{
+"p": "Em 'O conectivo MAS estabelece relação de...', qual tipo de pergunta é?",
+"r": "Relação entre partes (no caso, oposição)."
+}
+]
 },
 {
 "t": "Texto para treino",
 "txt": "Às cinco da manhã, Dona Lurdes já está no curral. Ela tira o leite das quatro vacas, separa uma parte para os netos e leva o restante à cooperativa da vila, a três quilômetros dali. Com o dinheiro, compra o que a horta não dá: sal, óleo, café. Quando o recenseador chegou, ela desconfiou: 'Mais um que vem perguntar e some', disse. Ele explicou que as respostas eram sigilosas e que os números ajudariam a decidir onde abrir estradas e postos de saúde. Dona Lurdes pensou um pouco, chamou o rapaz para o café e respondeu a todas as perguntas. No fim, pediu só uma coisa: 'Volta para contar o que vocês descobriram.' (Texto escrito para este treino.)",
-"visual": "compreensao"
+"visual": "compreensao",
+"ex": {
+"p": "No texto de Dona Lurdes, o que mudou a decisão dela de responder?",
+"passos": [
+"Volte ao trecho: primeiro ela desconfiou.",
+"Depois, ele explicou que as respostas eram sigilosas e ajudariam a decidir estradas e postos.",
+"Logo depois ela 'pensou um pouco' e respondeu."
+],
+"r": "A explicação do recenseador: sigilo e utilidade dos dados."
+},
+"tente": [
+{
+"p": "Quantas vacas Dona Lurdes tem?",
+"r": "Quatro (está escrito: compreensão)."
+},
+{
+"p": "Pode-se concluir que Dona Lurdes é pobre?",
+"r": "Não com certeza: o texto não diz. Seria extrapolar."
+}
+],
+"prever": {
+"p": "Antes de ler o texto, leia a primeira questão do laboratório e diga: que informação você vai caçar?",
+"r": "A que a pergunta pede (ex.: para que ela leva o leite). Leia já procurando esse trecho."
+}
 },
 {
 "t": "Ler manuais, instruções e avisos",
 "txt": "O Recenseador trabalha com manual, orientações técnicas e telas do DMC; a prova pode trazer um texto desse tipo.\nComo ler: (1) identifique o objetivo (o que a instrução quer que se faça); (2) siga a ordem dos passos e as palavras de sequência (primeiro, em seguida, depois, por fim); (3) marque as condições (se, caso, somente quando, exceto) e as proibições (não, nunca, é vedado); (4) note o que é obrigatório (deve) e o que é opcional (pode).\nAs alternativas erradas costumam inverter a ordem dos passos, trocar 'deve' por 'pode' ou ignorar uma condição.\nEm texto com imagem (aviso, cartaz, ilustração), a resposta precisa combinar o que a imagem mostra com o que a frase diz.",
-"visual": "instrucao"
+"visual": "instrucao",
+"ex": {
+"p": "Aviso: 'Caso o morador não esteja, deixe o comunicado e retorne em outro dia. Não deixe o questionário com vizinhos.' O recenseador PODE entregar o questionário à vizinha?",
+"passos": [
+"Procure a proibição: 'Não deixe o questionário com vizinhos'.",
+"A condição 'caso o morador não esteja' manda deixar o comunicado, não o questionário.",
+"Então não pode."
+],
+"r": "Não: o aviso proíbe."
+},
+"tente": [
+{
+"p": "No mesmo aviso, o que fazer se o morador não estiver?",
+"r": "Deixar o comunicado e voltar em outro dia."
+},
+{
+"p": "'O recenseador pode usar o tablet próprio' e 'O recenseador deve usar o DMC': qual é obrigação?",
+"r": "'Deve usar o DMC'. 'Pode' é opção."
+}
+],
+"prever": {
+"p": "Antes de abrir: quais palavras do aviso você vai sublinhar primeiro?",
+"r": "As de condição (se, caso, exceto) e as de proibição/obrigação (não, nunca, deve)."
+}
 },
 {
 "t": "Tipos e gêneros de texto",
-"txt": "Tipos (o modo de organizar o texto): narrativo (conta fatos, com personagens, tempo e lugar); descritivo (mostra como algo é); dissertativo-argumentativo (defende uma tese com argumentos); expositivo (explica um assunto sem defender opinião); injuntivo ou instrucional (dá ordens e passos: manuais, receitas, avisos).\nGêneros (os textos do dia a dia): notícia (fato recente, objetiva), reportagem (aprofunda um tema), crônica (cotidiano, curta, tom pessoal), artigo de opinião (tese do autor), carta, aviso, manual, receita, anúncio.\nUm gênero pode misturar tipos: a crônica narra e também opina."
+"txt": "Tipos (o modo de organizar o texto): narrativo (conta fatos, com personagens, tempo e lugar); descritivo (mostra como algo é); dissertativo-argumentativo (defende uma tese com argumentos); expositivo (explica um assunto sem defender opinião); injuntivo ou instrucional (dá ordens e passos: manuais, receitas, avisos).\nGêneros (os textos do dia a dia): notícia (fato recente, objetiva), reportagem (aprofunda um tema), crônica (cotidiano, curta, tom pessoal), artigo de opinião (tese do autor), carta, aviso, manual, receita, anúncio.\nUm gênero pode misturar tipos: a crônica narra e também opina.",
+"ex": {
+"p": "Que tipo de texto é: 'O produtor deve guardar as notas fiscais porque elas comprovam a renda e evitam problemas com o banco.'?",
+"passos": [
+"Há uma opinião ('deve guardar').",
+"Há argumentos ('porque comprovam... e evitam...').",
+"Opinião + argumentos = dissertativo-argumentativo."
+],
+"r": "Dissertativo-argumentativo."
+},
+"tente": [
+{
+"p": "'A casa tinha telhado de palha, paredes de barro e uma porta azul.' Tipo?",
+"r": "Descritivo."
+},
+{
+"p": "'Misture a farinha, junte o ovo e leve ao forno.' Tipo e gênero?",
+"r": "Injuntivo; gênero receita."
+}
+]
+},
+{
+"t": "Segundo texto para treino: o posto de saúde",
+"txt": "No posto de saúde de Vila Nova, a fila começa antes do sol. Antes, a enfermeira Cida atendia sozinha; desde março, um médico vem duas vezes por semana. Mesmo assim, quem mora nos sítios mais distantes ainda perde o dia inteiro para ser atendido, porque o ônibus só passa de manhã e volta à tarde. Cida acredita que a solução não é só mais médicos: 'Se a estrada fosse boa, metade dessa fila nem existiria.' (Texto escrito para este treino.)\nLeia com o método: pergunta primeiro, texto inteiro, resumo de cada ideia, volta ao trecho, eliminação.",
+"ex": {
+"p": "Segundo o texto, por que quem mora longe perde o dia inteiro?",
+"passos": [
+"Procure uma causa: a palavra 'porque' aparece.",
+"'porque o ônibus só passa de manhã e volta à tarde'.",
+"Não é por falta de médico: isso o texto não diz como causa."
+],
+"r": "Por causa do horário do ônibus (só de manhã e de volta à tarde)."
+},
+"tente": [
+{
+"p": "O que mudou desde março?",
+"r": "Um médico passou a vir duas vezes por semana."
+},
+{
+"p": "Para Cida, qual seria a solução principal?",
+"r": "Uma estrada boa (não só mais médicos)."
+}
+]
 }
 ],
 "exemplos": [
@@ -1408,7 +2848,8 @@
 "Compreender = o que diz; interpretar = o que se conclui.",
 "Leia as perguntas, depois o texto.",
 "Elimine o que extrapola, reduz ou contradiz.",
-"Instrução: objetivo, ordem dos passos, condições (se, caso, exceto), deve x pode."
+"Instrução: objetivo, ordem dos passos, condições (se, caso, exceto), deve x pode.",
+"Ao travar numa questão, marque e siga; volte no fim."
 ],
 "qs": [
 {

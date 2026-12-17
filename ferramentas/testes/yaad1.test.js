@@ -207,14 +207,15 @@ const CENARIOS = {
       const f = frentes().find(x => x.id === "ibge2027"), seg = blocksOf(new Date(2026, 10, 30)), dom = blocksOf(new Date(2026, 10, 29)), depois = blocksOf(new Date(2027, 1, 1));
       const ibge = seg.find(b => b.foco); openBlock("2026-11-30", bkey(ibge));
       return { antes, sem, de_novo, f: !!f, pool: M.prep.ibge2027.pool.length, seg: ibge.l, c: ibge.c, kind: kindOf(ibge), mats: matsOfBlock(ibge).length,
-        fe: seg.some(b => /Bíblia/.test(b.l)) && seg.some(b => /Oração/.test(b.l)), sexta: blocksOf(new Date(2026, 11, 4)).some(b => /ANBIMA/.test(b.l)),
+        fe: seg.some(b => /Bíblia/.test(b.l)) && seg.some(b => /Oração/.test(b.l)), sexta: blocksOf(new Date(2026, 11, 4)).filter(b => b.foco).length === 2 && blocksOf(new Date(2026, 11, 4)).some(b => /Oração/.test(b.l)), sab: blocksOf(new Date(2026, 11, 5)).some(b => b.foco && /Portuguesa/.test(b.l)), semana: [0, 1, 2, 3, 4, 5, 6].reduce((n, i) => n + blocksOf(new Date(2026, 10, 29 + i)).filter(b => b.foco && b.fm).length, 0),
         dom: dom.some(b => b.foco && /opcional/.test(b.l)), depois: depois.some(b => b.foco), kindF: FLOW.kind, idF: FLOW.id, bF: !!FLOW.b,
         top: topGoal().g.id, ativa: frenteAtiva().id };
     });
     ok(!r.antes, "metas do IBGE apareceram sem a frente");
     ok(r.sem && !r.de_novo && r.f && r.pool === 24, "semente do IBGE errada (repetiu ou sem as 24 questões)");
     ok(/IBGE: Conhecimentos Técnicos/.test(r.seg) && r.c === "op" && r.kind === "estudo" && r.mats === 0, "bloco de segunda não virou IBGE");
-    ok(r.fe && r.sexta && r.dom && !r.depois, "agenda mexeu em fé ou ANBIMA de sexta, ou não voltou depois da prova");
+    ok(r.fe && r.sexta && r.sab && r.dom && !r.depois, "agenda mexeu em fé, não pôs IBGE na sexta e no sábado, ou não voltou depois da prova");
+    ok(r.semana === 11, "a semana deveria ter 11 blocos de IBGE (de segunda a sábado): " + r.semana);
     ok(r.kindF === "licao" && r.idF === "t01" && r.bF, "bloco IBGE não abriu a primeira aula de Técnicos do curso: " + r.kindF + " / " + r.idF);
     ok(r.top === "ibge-insc" && r.ativa === "ibge2027", "missão não prioriza a inscrição do IBGE: " + r.top);
     const m = await p.evaluate(() => { closeSheet(); const f = frentes()[0]; f.ok[0] = true; return Math.round(goalProgress(GOALS.find(g => g.id === "ibge-insc")) * 100); });
@@ -624,11 +625,28 @@ const CENARIOS = {
       const velho = { id: "etr-m01-14", topic: "Frações, decimais e números racionais: operações", p: "Dividindo 7,5 kg de sementes em pacotes de 0,25 kg, quantos pacotes se obtêm?", certa: "30", e: "7,5 ÷ 0,25: multiplique os dois por 100 para tirar a vírgula: 750 ÷ 25 = 30 pacotes." };
       const ra = rfAula(velho); o.velho = ra && ra.L ? ra.L.id : "nada";
       closeSheet(); return o; });
-    ok(R.ordem === "m01a,m01b,m01c,m01d,m01e,m02", "as 5 aulas de frações não abrem a Matemática em ordem: " + R.ordem);
+    ok(R.ordem === "m01a,m01b,m01c,m01d,m01e,m04", "as 5 aulas de frações não abrem a Matemática em ordem: " + R.ordem);
     ok(R.ciclo.every(Boolean), "alguma aula de frações sem exemplo resolvido, tente no papel, previsão antes do laboratório ou bloco nas questões: " + JSON.stringify(R.ciclo));
     ok(R.seq === "tr-ex>tr-tente>tr-prever>vx" && R.passos >= 3 && R.det === 2 && R.fechado, "ordem do bloco: teoria, exemplo resolvido, tente no papel, preveja e só então o laboratório: " + JSON.stringify([R.seq, R.passos, R.det]));
     ok(R.fabNoRodape && R.semSobrepor && R.vaza <= 0 && R.nw, "o botão Dúvida? cobre o texto, encosta no Próximo, a aula vaza para o lado ou as contas curtas quebram linha: " + JSON.stringify(R));
     ok(R.velho === "m01e", "erro antigo da m01 (7,5 ÷ 0,25) não encontrou a aula nova de dividir: " + R.velho);
+  },
+  "Português no formato novo: p01 a p11 com exemplo resolvido e tente em todo bloco, preveja nos laboratórios, segundo texto de treino e agenda com 11 blocos do IBGE": async (p) => {
+    await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); });
+    const R = await p.evaluate(() => {
+      const o = { falta: [] }, por = trilha().por.filter(L => /^p(0\d|1[01])$/.test(L.id));
+      por.forEach(L => { if (!L.blocos.every(b => b.ex && b.ex.passos && b.ex.passos.length >= 2 && b.tente && b.tente.length >= 2 && (!b.visual || b.prever))) o.falta.push(L.id); });
+      o.n = por.length; const p11 = licao("p11"); o.t2 = p11.blocos.some(b => /posto de saúde/.test(b.t));
+      o.q1 = (p11.qs[0] || {}).p || ""; o.nq = p11.qs.length;
+      closeSheet(); openLicao("p09"); const sb = document.querySelector("#shb"); o.ex = sb.querySelectorAll(".tr-ex").length; o.tente = sb.querySelectorAll(".tr-tente").length; o.vaza = sb.scrollWidth - sb.clientWidth; closeSheet();
+      const f = frenteIBGE(); let sem = 0; for (let i = 0; i < 7; i++) { const d = new Date(2026, 11, 7 + i); sem += focoBlocos(d, weekFor(d)[d.getDay()].b).filter(b => /^IBGE/.test(b.l || "")).length; } o.sem = sem; o.agv = f && f.agenda && f.agenda.v;
+      render(); const pcs = [...document.querySelectorAll(".pc")].map(x => x.dataset.act || x.dataset.tabgo || ""); o.pc = pcs.join(","); o.radar = pcs.indexOf("oport"); o.diag = pcs.indexOf("diag");
+      return o; });
+    ok(R.radar > 2 && (R.diag < 0 || R.diag < R.radar), "até a prova, o carrossel da tela inicial ainda abre com o Radar em vez do que é do IBGE: " + R.pc);
+    ok(R.n === 11 && R.falta.length === 0, "aula de Português sem exemplo resolvido, tente no papel ou preveja no laboratório: " + JSON.stringify(R.falta));
+    ok(R.t2 && /cooperativa/.test(R.q1) && R.nq >= 20, "faltou o segundo texto de treino ou mudou a posição das questões antigas da p11: " + JSON.stringify([R.t2, R.q1.slice(0, 40), R.nq]));
+    ok(R.ex === 4 && R.tente === 4 && R.vaza <= 0, "a aula de acentuação não mostrou exemplo e tente em cada bloco, ou vaza: " + JSON.stringify(R));
+    ok(R.sem === 12 && R.agv === 2, "a semana de 7/12 não tem 11 blocos do IBGE mais o domingo opcional: " + JSON.stringify([R.sem, R.agv]));
   },
   "Matemática inteira no formato novo: m02 a m11 com exemplo resolvido, tente no papel e preveja; questões antigas no mesmo lugar e prática sem os números da prova": async (p) => {
     await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); });
@@ -656,6 +674,7 @@ const CENARIOS = {
       M.metaIBGE = 60; o.r60 = rumoIBGE().ord.map(x => x.d + ">" + x.alvo).sort().join(",");
       M.metaIBGE = 45; const d = document.createElement("div"); d.innerHTML = rumoHTML(); document.body.append(d);
       o.txt = d.textContent; o.btn = (d.querySelector("[data-rumo]") || {}).dataset; o.btn = o.btn ? o.btn.rumo + ":" + o.btn.k : "";
+      { const keep = rcProxima; window.rcProxima = () => ({ k: "div", modo: "rev", txt: "Revisão: Dividir" }); o.rev = rumoAcao("mat", { fracas: [] }).a; window.rcProxima = () => ({ k: "div", modo: "estudo", txt: "Dividir" }); o.est = rumoAcao("mat", { fracas: [] }).a; window.rcProxima = keep; }
       d.querySelector('[data-meta="55"]').click(); o.meta = M.metaIBGE; o.press = (document.querySelector('.rumo [data-meta="55"]') || {}).getAttribute?.("aria-pressed");
       document.querySelector(".rumo [data-rumo]").click(); o.kind = FLOW && FLOW.kind; closeSheet(); o.missao = GOALS.find(g => g.id === "ibge-prova").n; document.querySelectorAll(".rumo").forEach(x => x.closest("div") && x.closest("div").remove());
       openTrilha(); const sb = document.querySelector("#shb"); o.curso = !!sb.querySelector(".rumo"); o.vaza = sb.scrollWidth - sb.clientWidth; closeSheet();
@@ -664,8 +683,8 @@ const CENARIOS = {
     ok(R.r50 === "40|mat:6>11,por:6>11,tec:28>28|3|50", "a meta de 50 não foi repartida pela matéria mais barata: " + R.r50);
     ok(R.r60 === "mat>15,por>15,tec>30", "a meta de 60 (gabaritar) não chegou ao máximo de cada matéria: " + R.r60);
     ok(/Rumo aos 45 pontos/.test(R.txt) && /Faltam 5 pontos para chegar aos 45/.test(R.txt) && /Mais 3 questões certas/.test(R.txt) && /Estudar agora/.test(R.txt) && /60 · gabaritar/.test(R.txt) && /Quanto mirar nos simulados/.test(R.txt), "o texto do painel está incompleto: " + R.txt.slice(0, 200));
-    ok(R.btn === "rc:div", "a ação principal deveria abrir a Recuperação da base de Matemática: " + R.btn);
-    ok(R.meta === 55 && R.press === "true" && R.kind === "recup", "trocar a meta ou abrir a ação falhou: " + JSON.stringify([R.meta, R.press, R.kind]));
+    ok(R.btn === "licao:" && R.rev === "rc" && R.est === "licao", "até a prova, a fração só deveria voltar quando a revisão vence; senão, a próxima aula: " + JSON.stringify([R.btn, R.rev, R.est]));
+    ok(R.meta === 55 && R.press === "true" && R.kind === "licao", "trocar a meta ou abrir a ação falhou: " + JSON.stringify([R.meta, R.press, R.kind]));
     ok(/meta de 55 de 60/.test(R.missao), "o título da missão não acompanha a meta: " + R.missao);
     ok(R.curso && R.vaza <= 0, "o painel não aparece no Curso da prova ou vaza para o lado: " + JSON.stringify([R.curso, R.vaza]));
   },
@@ -983,12 +1002,16 @@ const CENARIOS = {
     ok(c.rv.includes("t02") && c.n === 3 && c.st.step === 1 && c.st.prox === "2026-11-30", "revisão não avançou para 3 dias: " + JSON.stringify(c));
     await p.clock.setFixedTime(new Date(2026, 10, 30, 8, 30));
     const d = await p.evaluate(() => { closeSheet(); const ibge = blocksOf(new Date(2026, 10, 30)).find(b => b.foco); return { prox: proximaLicao("tec").id, passo: passoHoje(frenteIBGE()).topico || "" }; });
-    ok(d.prox === "t03" && /Situações especiais/.test(d.passo), "a próxima aula não prioriza o reforço ou o passo não mostra a aula: " + JSON.stringify(d));
+    ok(d.prox === "t01" && /Estabelecimento/.test(d.passo), "até 09/01 a próxima aula deveria cobrir o edital (aula nova antes do reforço): " + JSON.stringify(d));
+    await p.clock.setFixedTime(new Date(2027, 0, 12, 8, 30));
+    const d2 = await p.evaluate(() => ({ prox: proximaLicao("tec").id }));
+    ok(d2.prox === "t03", "depois de 09/01 o reforço deveria vir antes da aula nova: " + JSON.stringify(d2));
+    await p.clock.setFixedTime(new Date(2026, 10, 30, 8, 30));
   },
   "IBGE: simulado completo, chance estatística, plano e regra de não contar duas vezes": async (p) => {
     const a = await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); openSimulado(); const S = M.simulado.atual, B = Object.fromEntries(bancoIBGE().map(b => [b.key, b]));
       const mats = S.qs.map(q => B[q.key].mat); return { n: S.qs.length, tec: mats.filter(m => m === "Conhecimentos Técnicos").length, mat: mats.filter(m => m === "Matemática").length, por: mats.filter(m => m === "Língua Portuguesa").length, banco: bancoIBGE().length }; });
-    ok(a.n === 60 && a.tec === 30 && a.mat === 15 && a.por === 15 && a.banco === 639, "simulado fora do formato do edital: " + JSON.stringify(a));
+    ok(a.n === 60 && a.tec === 30 && a.mat === 15 && a.por === 15 && a.banco === 644, "simulado fora do formato do edital: " + JSON.stringify(a));
     const b = await p.evaluate(() => { const S = M.simulado.atual, B = Object.fromEntries(bancoIBGE().map(b => [b.key, b]));
       S.qs.forEach((q, i) => S.resp[q.key] = i % 3 === 0 ? (B[q.key].c + 1) % 5 : B[q.key].c); FLOW.next();
       const h = M.simulado.hist.slice(-1)[0]; return { pts: h.pts, atual: M.simulado.atual, erros: M.erros.filter(e => e.id.startsWith("esim-")).length, marco: marcosDe(frenteIBGE()).find(m => /Simulado completo 1/.test(m.r)).ok, txt: document.querySelector("#shb").textContent }; });
@@ -1016,9 +1039,9 @@ const CENARIOS = {
     const b = await p.evaluate(() => { openSimulado(); const S = M.simulado.atual, B = Object.fromEntries(bancoIBGE().map(b => [b.key, b]));
       S.qs = S.qs.filter(q => !/^L:t0[12]:/.test(q.key)).slice(0, 55).concat([0, 1, 2, 3, 4].map(i => ({ key: "L:t02:" + i, ord: [0, 1, 2, 3, 4] })));
       S.qs.forEach(q => S.resp[q.key] = /^L:t02:/.test(q.key) ? (B[q.key].c + 1) % 5 : B[q.key].c); FLOW.next();
-      const A = aptidao(); return { st: trEstado("t02"), motivo: trSt("t02").motivo, fraca: A.fracas.some(x => x.L.id === "t02"), txt: document.querySelector("#shb").textContent, hist: M.simulado.hist.slice(-1)[0].apt, prox: proximaLicao("tec").id }; });
+      const A = aptidao(); return { st: trEstado("t02"), motivo: trSt("t02").motivo, fraca: A.fracas.some(x => x.L.id === "t02"), txt: document.querySelector("#shb").textContent, hist: M.simulado.hist.slice(-1)[0].apt, prox: proximaLicao("tec").id, jogo: rotaCandidatos().some(c => c.tipo === "jogo" && c.id === "t02") }; });
     ok(b.st === "reforco" && b.motivo === "simulado" && /O app ajustou o seu estudo/.test(b.txt), "simulado com erros não mandou a aula para reforço: " + JSON.stringify({ st: b.st, motivo: b.motivo }));
-    ok(b.fraca && b.prox === "t02" && typeof b.hist === "number", "ponto fraco não apareceu ou não virou a próxima aula: " + JSON.stringify({ fraca: b.fraca, prox: b.prox, hist: b.hist }));
+    ok(b.fraca && b.jogo && b.prox !== "t02" && typeof b.hist === "number", "ponto fraco não virou treino (Bate e volta) ou travou a cobertura do edital: " + JSON.stringify({ fraca: b.fraca, prox: b.prox, jogo: b.jogo, hist: b.hist }));
     const tm = await p.evaluate(() => termometroHTML());
     ok(/role="meter"/.test(tm) && /corte/.test(tm) && !/Estimativa provisória/.test(tm), "com respostas nas 3 matérias, o termômetro não mostrou a nota firme");
   },
