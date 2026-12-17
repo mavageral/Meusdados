@@ -1449,6 +1449,71 @@
 ],
 "c": 1,
 "e": "'Apenas escolas' reduz o que o texto diz (escolas, postos e estradas). Desconfie de 'apenas', 'só', 'sempre' e 'nunca'."
+},
+{
+"nv": 1,
+"p": "'Desde março, um médico vem ao posto duas vezes por semana. Mesmo assim, quem mora nos sítios mais distantes ainda perde o dia inteiro para ser atendido.' A expressão 'Mesmo assim' introduz a ideia de que",
+"o": [
+"a vinda do médico resolveu o problema",
+"o médico deixou de vir ao posto",
+"quem mora longe passou a ser atendido mais rápido",
+"apesar da vinda do médico, ainda há dificuldade para quem mora longe",
+"o posto fechou em março"
+],
+"c": 3,
+"e": "'Mesmo assim' marca oposição: o médico vem, mas quem mora nos sítios distantes ainda perde o dia."
+},
+{
+"nv": 2,
+"p": "A enfermeira de um posto de saúde diz: 'A solução não é só mais médicos. Se a estrada fosse boa, metade dessa fila nem existiria.' Segundo ela,",
+"o": [
+"o posto precisa apenas de mais médicos",
+"melhorar a estrada reduziria a fila",
+"a fila não tem solução",
+"a estrada não influencia a fila",
+"a fila é causada pela falta de enfermeiras"
+],
+"c": 1,
+"e": "Ela liga a fila à estrada ruim. 'Apenas de mais médicos' contradiz: ela diz que a solução 'não é só mais médicos'."
+},
+{
+"nv": 2,
+"p": "'Quem mora nos sítios mais distantes ainda perde o dia inteiro para ser atendido no posto.' A alternativa que EXTRAPOLA a frase é:",
+"o": [
+"Há moradores que perdem o dia inteiro para ser atendidos.",
+"Morar longe dificulta o atendimento no posto.",
+"Alguns moradores vivem em sítios distantes.",
+"Ser atendido custa o dia inteiro a quem mora longe.",
+"Todos os moradores da cidade perdem o dia inteiro no posto."
+],
+"c": 4,
+"e": "A frase fala só de quem mora nos sítios mais distantes, não de todos os moradores."
+},
+{
+"nv": 1,
+"p": "'Quem mora longe perde o dia inteiro para ser atendido, porque o ônibus só passa de manhã e volta à tarde.' A palavra 'porque' introduz",
+"o": [
+"uma oposição ao atendimento",
+"uma conclusão sobre a fila",
+"a causa de quem mora longe perder o dia",
+"uma comparação entre o ônibus e o posto",
+"uma condição para ser atendido"
+],
+"c": 2,
+"e": "'porque o ônibus só passa de manhã...' explica o motivo (causa) de perder o dia."
+},
+{
+"nv": 2,
+"p": "Em 'Se a estrada fosse boa, metade dessa fila nem existiria', a frase expressa",
+"o": [
+"uma hipótese sobre o efeito de melhorar a estrada",
+"um fato já comprovado pela prefeitura",
+"uma ordem dada aos moradores",
+"uma crítica ao médico",
+"uma descrição do posto"
+],
+"c": 0,
+"e": "'Se ... fosse ... existiria': é uma condição imaginada (hipótese), não um fato."
 }
 ]
 }
