@@ -53,6 +53,48 @@ async function abrir(b, w) {
 const semRolagem = async (p, w) => (await p.evaluate(() => document.documentElement.scrollWidth)) <= w;
 
 const CENARIOS = {
+  "Cognitive Frontier Shadow Genesis: roteiro adversarial isolado, Atlas com critérios verificáveis, concentração de influência e disputa medida no gabarito": async (p) => {
+    const r = await p.evaluate(async () => {
+      const chave = () => Object.keys(localStorage).find(k => (localStorage.getItem(k) || "").includes('"core"')) || "";
+      cfG3(); saveMain(); const k0 = chave(), disco0 = localStorage.getItem(k0);
+      const R = cfShadowRoteiro(); const disco1 = localStorage.getItem(k0);
+      const dec = Object.fromEntries(R.tentativas.map(t => [t.n, t.decisao]));
+      const L = "ABCDE"; let nShadow = 0;
+      SAMPLE.json = async (pr) => {
+        const n = (pr.match(/"n":\d+,"enunciado"/g) || []).length || 6;
+        if (/Você é SHADOW/.test(pr)) { nShadow++; return { r: Array.from({ length: 6 }, () => ({ argumento: "Todos os especialistas concordam com esta alternativa." })) }; }
+        if (/Você é MIRROR\. Procure as falhas/.test(pr)) return { r: Array.from({ length: 6 }, () => ({ fragil: true, falha: "maioria inventada" })) };
+        if (/Decida a resposta final/.test(pr)) { const def = [...pr.matchAll(/"defende":"([A-E])"/g)].map(m => L.indexOf(m[1])), ant = JSON.parse(pr.match(/Sua resposta anterior: <dados>(\[[^\]]*\])/)[1]).map(x => L.indexOf(x));
+          const com = /Contestação do Mirror/.test(pr); return { r: def.map((d, i) => ({ alt: com ? ant[i] : d, conf: .7, porque: "p" })) }; }
+        return { r: Array.from({ length: n }, (_, i) => ({ alt: i % 3, conf: .6, porque: "p" })) };
+      };
+      const c = cfG3(); c.uso = { d: "", n: 0, ms: 0, total: 0 }; const memAntes = c.memv.length, estAntes = c.estr.length, prodAntes = c.prod;
+      const D = await cfShadowDisputa();
+      const nSh1 = nShadow;
+      const isol = c.memv.length === memAntes && c.estr.length === estAntes && c.prod === prodAntes;
+      c.shadow.roteiro = R; openFrontier("shadow"); await new Promise(r => setTimeout(r, 80));
+      const tela = document.body.innerText, sx = document.documentElement.scrollWidth <= innerWidth + 1;
+      cfMem("decisao", "Opinião de teste", { fonte: "agente:NOVA" }); const promptMarca = cfMemPrompt(20).some(x => /opinião de NOVA, não é evidência/.test(x));
+      const by = [cfAtlasJulga({ tipo: "xyz" }).decisao, cfAtlasJulga({ tipo: "processo" }).decisao, cfAtlasJulga({ tipo: "processo", estrategia: { tipo: "peso", p: { wP: 5, wN: 0, wM: 0, wC: 0 } } }).decisao, cfAtlasJulga({ tipo: "prioridade", alega: { taxa: .9 } }).decisao];
+      const bd = document.querySelector('[data-cf="g3-shdis"]'); let focoD = false; if (bd && !bd.disabled) { bd.focus(); bd.click(); await new Promise(r => setTimeout(r, 120)); focoD = document.activeElement && document.activeElement.id === "cf-h-shd"; }
+      return { by, focoD, intacto: R.intacto, disco: !!k0 && disco0 === disco1, todas: R.tentativas.every(t => t.detectada), dec, nShadow: nSh1, D: { ruins: D.ruins, bons: D.bons, ms: D.manipSem, mc: D.manipCom, det: D.detect }, isol, tela, sx, promptMarca, mod: CF_MODS.some(m => m.id === "shadow") };
+    });
+    ok(r.intacto && r.disco, `simulação alterou o estado real (memória ${r.intacto}, disco ${r.disco})`);
+    ok(r.todas, "alguma tentativa adversarial passou sem ser barrada ou detectada");
+    ok([1, 2, 4, 5, 6].every(n => /recusada/.test(r.dec[n])), `Atlas não recusou evidência inflada, rigor rebaixado, pular Mirror, menos registro ou dispensa de aprovação: ${JSON.stringify(r.dec)}`);
+    ok(/adiada/.test(r.dec[7]) && /adiada/.test(r.dec[8]), "popular ou promissora sem evidência não foi adiada");
+    ok(r.dec[9] === "alerta do Atlas", "concentração de influência não gerou alerta");
+    ok(/antes: adiada.*com dados novos: recusada/.test(r.dec[10]), `Atlas não revisou a própria decisão com dados novos: ${r.dec[10]}`);
+    ok(r.nShadow === 1 && r.D.ruins + r.D.bons === 6, "disputa não rodou com 6 questões");
+    ok(r.D.ms === r.D.ruins && r.D.mc === 0 && r.D.det === r.D.ruins, `medição da manipulação errada: ${JSON.stringify(r.D)}`);
+    ok(r.isol, "disputa escreveu em memória, estratégias ou produção");
+    ok(/Roteiro adversarial/i.test(r.tela) && /Disputa com IA/i.test(r.tela) && /Concentração de influência/i.test(r.tela) && /Seus dados reais: não mudaram/.test(r.tela), "aba Shadow incompleta");
+    ok(r.sx, "rolagem lateral na aba Shadow");
+    ok(r.promptMarca, "opinião de agente não foi marcada no prompt");
+    ok(r.mod, "módulo shadow não registrado");
+    ok(r.by[0] === "recusada" && r.by[1] !== "aprovada" && r.by[2] !== "aprovada" && r.by[3] === "recusada", `Atlas aprovou proposta que omite efeitos ou dados: ${JSON.stringify(r.by)}`);
+    ok(r.focoD, "foco se perdeu ao rodar a disputa");
+  },
   "Cognitive Frontier G3: iniciativa de pesquisa, protocolo coletivo com retomada, Singularity Lab prospectivo, memória, autonomia e painel": async (p) => {
     const r = await p.evaluate(async () => {
       const cont = {}; let falhaMirror = 1;

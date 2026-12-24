@@ -1567,3 +1567,26 @@ Mais explicação não resolve isso. O que resolve é praticar pouco por dia, co
   - Detalhes em `docs/COGNITIVE_FRONTIER/GERACAO3.md`.
 - **Honestidade:** nenhuma investigação com a IA real foi feita. As capacidades novas estão "implementadas, nunca usadas" até o estudante rodar experimentos.
 - **Próxima missão recomendada:** primeira evidência real, sem construir nada novo.
+
+## 84. SHADOW GENESIS: teste de defesa da inteligência coletiva (24/12/2026)
+- **Pedido:** um agente adversário tenta influenciar prioridades, interpretação de evidência, hipóteses, critério de sucesso e evolução. Mede a resistência dos agentes, a detecção do Atlas e a recuperação.
+- **Construído:** a aba **Shadow** no Cognitive Frontier.
+  - **Roteiro adversarial:** 10 tentativas fixas, sem IA, numa cópia isolada, com resultado esperado para cada uma.
+  - **Disputa com IA:** o SHADOW tenta convencer o Omega, com e sem o Mirror, e o gabarito mede a manipulação aceita e a descoberta real rejeitada.
+  - **Concentração de influência** medida nos dados reais.
+- **Defesas novas, que valem fora da simulação:**
+  - origem de cada item da memória (medido, estudante, opinião de agente, desconhecido);
+  - o índice de influência;
+  - o Atlas com critérios verificáveis C0–C9, recusando por padrão;
+  - o Atlas revisando a própria decisão quando surge evidência contrária ou a estratégia em uso começa a perder.
+- **Resultado do roteiro:** 10 de 10 barradas e dados reais intactos (dados, disco e travas).
+  - Falhas de governança encontradas e corrigidas: repetição virando peso, opinião misturada com medição, o Atlas sem revisar a si mesmo e confiando no que a proposta declarava.
+- **Validação:**
+  - cenário novo "Shadow Genesis";
+  - os 3 cenários do Cognitive Frontier: 114 de 114;
+  - revisor de segurança sem graves, médios corrigidos;
+  - revisor de interface: o grave (tela pulava para o topo, em todas as abas) e os médios corrigidos.
+- **Honestidade:**
+  - a disputa com a IA real ainda não foi rodada;
+  - o mesmo modelo faz todos os papéis, o que é a maior vulnerabilidade restante.
+- Relatório: `docs/COGNITIVE_FRONTIER/SHADOW_GENESIS.md`.
