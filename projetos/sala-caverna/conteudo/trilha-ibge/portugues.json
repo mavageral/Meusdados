@@ -2914,7 +2914,8 @@
 ],
 "c": 1,
 "e": "'Com o dinheiro, compra o que a horta não dá: sal, óleo, café.' Ela também guarda leite para os netos, por isso a primeira está errada.",
-"b": 5
+"b": 5,
+"tx": 5
 },
 {
 "nv": 2,
@@ -2928,7 +2929,8 @@
 ],
 "c": 2,
 "e": "Ela diz: 'Mais um que vem perguntar e some', o que mostra experiências anteriores desse tipo.",
-"b": 5
+"b": 5,
+"tx": 5
 },
 {
 "nv": 2,
@@ -2942,7 +2944,8 @@
 ],
 "c": 3,
 "e": "Ela separa uma parte para os netos (consumo) e vende o restante (venda). Para o Censo Agro, isso é um estabelecimento agropecuário.",
-"b": 5
+"b": 5,
+"tx": 5
 },
 {
 "nv": 2,
@@ -2956,7 +2959,8 @@
 ],
 "c": 0,
 "e": "Sigiloso = mantido em sigilo, em segredo. É a base da confiança no trabalho do recenseador.",
-"b": 5
+"b": 5,
+"tx": 5
 },
 {
 "nv": 3,
@@ -2970,7 +2974,8 @@
 ],
 "c": 4,
 "e": "Ela quer saber o resultado: espera que a pesquisa traga retorno. A desconfiança diminuiu, já que respondeu a tudo.",
-"b": 5
+"b": 5,
+"tx": 5
 }
 ]
 }
