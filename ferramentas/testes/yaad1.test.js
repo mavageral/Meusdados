@@ -83,6 +83,7 @@ const CENARIOS = {
     ok(lim === "limite", "limite diário de IA não bloqueou");
     await p.evaluate(() => { M.core.cfg.limiteDia = 24; CF_UI.tab = "omega"; cfDraw(); }); await p.waitForTimeout(150);
     ok(/Assinaturas conferidas: \d+ de \d+ mensagens íntegras/.test(await p.textContent("#cf-sigs")), "conferência de assinaturas não aparece");
+    ok(/Validação estatística/.test(await p.textContent(".cf")) && /McNemar/.test(await p.textContent(".cf")) && /Motor de evolução/.test(await p.textContent(".cf")), "Validação estatística (7 estratégias, McNemar) e motor de evolução na tela");
     ok(/Revisão independente: Mirror/.test(await p.textContent(".cf")) && /Voto da maioria/.test(await p.textContent(".cf")) && /Emergentes/.test(await p.textContent(".cf")) && /Geração 1/.test(await p.textContent(".cf")), "métricas de emergência ou geração ausentes");
     await p.evaluate(() => { CF_UI.tab = "labs"; CF_UI.mtxt = "1/2 + 1/4 = 1/3"; cfDraw(); });
     await p.click('[data-cf="mirror"]'); await p.waitForTimeout(150);
