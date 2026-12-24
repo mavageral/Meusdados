@@ -38,6 +38,14 @@ const APP = "file://" + path.resolve(__dirname, "../projetos/sala-caverna/index.
     const tw = cfTwin(); etapa="twin"; ok("twin", tw.length > 30, `${tw.length} aulas modeladas`);
     ok("quantum", Math.abs(cfQSim(2, CF_QPRE.BELL.ops)[3] - .5) < 1e-12, "Bell exato");
     etapa="comandos"; ok("comandos", /testes passaram/.test(await cfComando("AUDIT SYSTEM")) && /não implementado/.test(await cfComando("DEEP RESEARCH: x")), "real e não implementado");
+    etapa="g3"; { const c = cfG3(); let sd = 11; const rnd = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; };
+      const mk = (id, t) => { const det = []; for (let i = 0; i < 36; i++) { const cc = i % 4, pr = rnd() < .95, cr = rnd() < .72, w = a => a ? cc : (cc + 1) % 4; det.push(["x" + id + i, cc, "M", 4, w(pr), .8, w(rnd() < .5), .6, w(rnd() < .5), .6, w(cr), .7]); } c.hist.push({ id, t, n: 36, det, acC: 0 }); };
+      const h0 = c.hist.length; const T0 = Date.now() + 1e7; mk("S1", T0); const bom = cfNovaEstr({ tipo: "peso", p: { wP: 3, wN: 0, wM: 0, wC: 0 } }, "aud-bom"), ruim = cfNovaEstr({ tipo: "peso", p: { wP: 0, wN: 3, wM: 0, wC: 0 } }, "aud-ruim"); bom.t = ruim.t = T0 + 1; mk("S2", T0 + 2); mk("S3", T0 + 3);
+      const sb = cfEstrStatus(bom).st, sr = cfEstrStatus(ruim).st; const prodAntes = c.prod; c.prod = prodAntes;
+      ok("singlab", sb === "comprovada" && sr === "refutada" && cfValEstr({ tipo: "eval" }) === null, `melhor: ${sb}; pior: ${sr}; código arbitrário recusado`);
+      ok("iniciativa", cfDetectar().length > 0, `${cfDetectar().length} lacunas detectadas nos próprios dados`);
+      cfMemSync(); const n1 = c.memv.length; cfMemSync(); ok("memoria-evolutiva", c.memv.length === n1 && c.memv.some(m => m.tipo === "validado") && c.memv.some(m => m.tipo === "rejeitado"), `${n1} registros; repetir a sincronização não duplica`);
+      c.hist.splice(h0); c.estr = c.estr.filter(x => x !== bom && x !== ruim); }
     ok("log", M.core.log.length > 10, `${M.core.log.length} eventos`);
     } catch (e) { out["erro em " + etapa] = { ok: false, d: JSON.stringify(e && (e.code || e.message) || e) }; }
     out.chamadas = chamadas; saveMain(); return out; });

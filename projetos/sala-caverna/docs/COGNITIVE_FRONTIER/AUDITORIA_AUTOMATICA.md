@@ -7,7 +7,7 @@ Gerada por `node ferramentas/auditar-frontier.js` em 2026-12-24. IA simulada (20
 | autoteste | ✓ passou | 15/15 |
 | omega | ✓ passou | 2 experimentos de 24 questões |
 | independencia | ✓ passou | 0 questões repetidas entre os dois conjuntos |
-| medicao | ✓ passou | Prometheus 5, conta direta no gabarito 5 |
+| medicao | ✓ passou | Prometheus 4, conta direta no gabarito 4 |
 | assinaturas | ✓ passou | 20/20 válidas; alteração detectada |
 | memoria | ✓ passou | geração 1 sem, geração 2 com memória (4 lições) |
 | estatistica | ✓ passou | 7 estratégias, 48 questões, intervalos e McNemar |
@@ -20,7 +20,10 @@ Gerada por `node ferramentas/auditar-frontier.js` em 2026-12-24. IA simulada (20
 | twin | ✓ passou | 44 aulas modeladas |
 | quantum | ✓ passou | Bell exato |
 | comandos | ✓ passou | real e não implementado |
-| log | ✓ passou | 48 eventos |
+| singlab | ✓ passou | melhor: comprovada; pior: refutada; código arbitrário recusado |
+| iniciativa | ✓ passou | 7 lacunas detectadas nos próprios dados |
+| memoria-evolutiva | ✓ passou | 12 registros; repetir a sincronização não duplica |
+| log | ✓ passou | 62 eventos |
 | persistencia | ✓ passou | depois de recarregar: 2 experimentos, Sala TJAM sim, 20 mensagens |
 
 ## Estado de cada módulo sem IA disponível
@@ -50,3 +53,7 @@ Gerada por `node ferramentas/auditar-frontier.js` em 2026-12-24. IA simulada (20
 | Neural Interface Research | planejado |
 | Holographic · 3D | planejado |
 | Sala TJAM | planejado |
+| Iniciativa de pesquisa | parcial |
+| Memória evolutiva | real |
+| Singularity Lab | parcial |
+| Painel de evolução | real |
