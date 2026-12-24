@@ -53,6 +53,68 @@ async function abrir(b, w) {
 const semRolagem = async (p, w) => (await p.evaluate(() => document.documentElement.scrollWidth)) <= w;
 
 const CENARIOS = {
+  "Cognitive Frontier G3: iniciativa de pesquisa, protocolo coletivo com retomada, Singularity Lab prospectivo, memória, autonomia e painel": async (p) => {
+    const r = await p.evaluate(async () => {
+      const cont = {}; let falhaMirror = 1;
+      const rN = pr => { const n = (pr.match(/"n":\d+,"enunciado"/g) || [1]).length; return { r: Array.from({ length: n }, (_, i) => ({ alt: i % 3, conf: i % 2 ? .9 : .5, porque: "p" })) }; };
+      SAMPLE.json = async (pr) => {
+        const k = /Você é PROMETHEUS, investigador/.test(pr) ? "pro" : /Você é NOVA\. Não concorde/.test(pr) ? "nova" : /Você é MIRROR\. Procure falhas/.test(pr) ? "mir" : /Você é OMEGA, coordenador/.test(pr) ? "ome" : "exp";
+        cont[k] = (cont[k] || 0) + 1;
+        if (k === "pro") return { hipotese: "Os dois agentes leem o enunciado do mesmo jeito errado", mecanismo: "m", metodo: "comparar", evidencia_necessaria: "e" };
+        if (k === "nova") return { alternativas: ["As alternativas têm distratores fortes", "Falta conta intermediária"], questiona: "A amostra é pequena" };
+        if (k === "mir") { if (falhaMirror-- > 0) throw new Error("rede"); return { r: [{ contra: "c1", refutaria: "r1" }, { contra: "c2", refutaria: "r2" }, { contra: "c3", refutaria: "r3" }] }; }
+        if (k === "ome") return { testar: 0, teste: { tipo: "estrategia", estrategia: { tipo: "peso", p: { wP: 1, wN: 1, wM: 2, wC: 1, conf: true } } }, justificativa: "Dar peso ao contestador", subobjetivos: ["medir 50 questões"], questoes_abertas: ["A confiança do Mirror prevê acerto?"], recurso: { chamadas: 4, motivo: "m" } };
+        if (/Você é o OMEGA/.test(pr)) return { ...rN(pr), proposta: { problema: "p", evidencia: "e", solucao: "s", custo: "c", riscos: "r", testes: "t", esperado: "x" } };
+        if (/Avalie de forma independente/.test(pr)) return { veredito: "v" };
+        return rN(pr);
+      };
+      M.core = null; const c = cfG3(); c.cfg.limiteDia = 48; c.plano = { n: 24, mem: "alternar" };
+      const roda = async () => { const x = cfExpNovo(); x.rapido = true; for (let i = 0; i < 7; i++) await cfCiclo(x); return x; };
+      await roda(); await roda();
+      const det = c.hist[0].det && c.hist[0].det.length === 24 && c.hist[0].det[0].length === 12;
+      const novas = cfIniciativa(), item = c.pesq.slice().sort((a, b) => b.prio - a.prio)[0];
+      await cfG3Act("g3-aut", { id: item.id });
+      let erro1 = ""; try { await cfInvestiga(item); } catch (e) { erro1 = item.estado; }
+      const proAntes = cont.pro; await cfInvestiga(item); const proRet = cont.pro;
+      const s = c.estr.find(x => x.id === item.estr);
+      const x3 = await roda(); const st = cfEstrStatus(s);
+      openFrontier("pesq"); const tp = document.querySelector(".cf").textContent, ovP = document.querySelector("#shb").scrollWidth <= document.querySelector("#shb").clientWidth;
+      const bUn = document.querySelector('[data-cf="g3-un"]'); bUn && bUn.click(); await new Promise(r => setTimeout(r, 50)); const un = !!CF_UI.un && /Toque|→/.test(document.querySelector(".cf").textContent);
+      openFrontier("evo"); const te = document.querySelector(".cf").textContent, ovE = document.querySelector("#shb").scrollWidth <= document.querySelector("#shb").clientWidth;
+      const outro = c.pesq.find(p => p.estado === "proposta"); if (outro) await cfG3Act("g3-aut", { id: outro.id });
+      cfSbSet(true); c.auto.ativo = true; c.auto.teto = 16; const u0 = c.uso.n; await cfG3Tick(); const autoFez = outro ? outro.estado === "concluída" || outro.estado === "aguardando experimento" : null, gastou = c.uso.n - u0;
+      c.auto.teto = 4; c.auto.n = 4; const outro2 = c.pesq.find(p => p.estado === "proposta"); if (outro2) await cfG3Act("g3-aut", { id: outro2.id }); await cfG3Tick(); cfSbSet(false);
+      const nAntes = (c.plano && c.plano.n) || 6, am = { id: "pam", pergunta: "Teste de amostra", passos: { omega: { teste: { tipo: "amostra", n: 36, materia: cfBanco()[0].mat } } }, hips: [] }; delete c.plano.prop; delete c.plano.pesq; cfAtlasExecuta(am);
+      const propOk = !!c.plano.prop && c.plano.n === nAntes; await cfG3Act("g3-usaplano", {}); const usou = c.plano.n === 36 && c.plano.pesq === "pam"; cfExpNovo(); const volta = c.plano.n === nAntes && !c.plano.pesq; c.exp.estado = "encerrado";
+      const pc = c.pesq.find(x => x.estado === "proposta") || c.pesq[0]; pc.estado = "autorizada"; const u1 = c.uso.total; CF_G3_CANCEL = true; c.auto.ativo = true; let parou = ""; try { await cfInvestiga(pc, true); } catch (e) { parou = e.code; } const semGasto = c.uso.total === u1; CF_G3_CANCEL = false; c.auto.ativo = false;
+      c.pesq.forEach(x => { if (x !== pc) x.estado = "proposta"; }); openFrontier("pesq"); const b1 = document.querySelector('[data-cf="g3-aut"]'), id1 = b1 && b1.dataset.id; b1.focus(); b1.click(); await new Promise(r => setTimeout(r, 80));
+      const foco = document.activeElement && document.activeElement.dataset && document.activeElement.dataset.id === id1 && document.activeElement.dataset.cf === "g3-inv";
+      const fake = { passos: { omega: { teste: { tipo: "estrategia", estrategia: { tipo: "eval", p: {} } } } } }; cfAtlasExecuta(fake);
+      const dup = { passos: { omega: { teste: { tipo: "estrategia", estrategia: { tipo: "agente", p: { ag: "C" } } } } } }; cfAtlasExecuta(dup);
+      return { det, novas, erro1, proAntes, proDepois: proRet, hips: item.hips.map(h => h.de + ":" + h.st), estado: item.estado, estr: !!s && s.t > 0, evo: c.evo.length, pros: st.pros.n, stS: st.st,
+        aberta: c.memv.some(m => m.tipo === "aberta"), decisao: c.memv.some(m => m.tipo === "decisao"), tp: /Perguntas que o sistema encontrou/.test(tp) && /Hipóteses concorrentes/.test(tp) && /Mirror, contra/.test(tp) && /Mapa de ligações/.test(tp), ovP, un,
+        te: /Painel de evolução/.test(te) && /mapa de capacidades/i.test(te) && /Singularity Lab/.test(te) && /Ciclos de evolução/.test(te) && /Teste em dados novos/.test(te), ovE, autoFez, gastou,
+        pedido: c.pedidos.some(x => /Teto diário/.test(x.txt)), fake: /recusou/.test(fake.exec || ""), dup: /já existe/.test(dup.exec || ""), mods: CF_MODS.filter(m => ["initiative","memv","singlab","evopanel"].includes(m.id)).length,
+        propOk, usou, volta, parou, semGasto, foco,
+        auto: (await cfAutoteste()).every(t => t.ok), prodBloq: (await cfG3Act("g3-prod", { id: s.id }), c.prod === "omega") };
+    });
+    ok(r.det, "registro por questão (alternativa e confiança de cada agente) não foi gravado");
+    ok(r.novas >= 1, "iniciativa não detectou nenhuma lacuna");
+    ok(r.erro1 === "interrompida" && r.proDepois === r.proAntes && r.estado !== "interrompida", `retomada falhou: ${JSON.stringify(r)}`);
+    ok(r.hips.length === 3 && r.hips[0] === "PROMETHEUS:em teste" && r.hips[1].startsWith("NOVA"), "hipóteses concorrentes: " + r.hips);
+    ok(r.estr && r.evo === 1 && r.pros === 24 && r.stS === "em teste", `Singularity Lab prospectivo: ${r.pros} ${r.stS}`);
+    ok(r.aberta && r.decisao, "memória evolutiva sem questão em aberto ou decisão");
+    ok(r.tp && r.ovP && r.un, "aba Pesquisa incompleta, com rolagem lateral ou universo sem navegação");
+    ok(r.te && r.ovE, "aba Evolução incompleta ou com rolagem lateral");
+    ok(r.autoFez !== false && r.gastou <= 16, `pesquisa automática: ${r.autoFez} ${r.gastou}`);
+    ok(r.pedido, "teto da pesquisa automática não gerou pedido de recurso");
+    ok(r.fake && r.dup, "Atlas aceitou estratégia inválida ou repetida");
+    ok(r.mods === 4 && r.auto, "registro de módulos ou autoteste");
+    ok(r.prodBloq, "produção aceitou estratégia não comprovada");
+    ok(r.propOk && r.usou && r.volta, `amostra da pesquisa mudou o plano sem toque ou não voltou: ${r.propOk} ${r.usou} ${r.volta}`);
+    ok(r.parou === "parado" && r.semGasto, "parar não interrompeu a investigação");
+    ok(r.foco, "foco pulou para outra pergunta depois de autorizar");
+  },
   "Cognitive Frontier: observatório, OMEGA-007 medido no gabarito, assinaturas, Mirror, Cerberus, quântico e Sala TJAM": async (p) => {
     await p.evaluate(() => {
       const r6 = (extra) => ({ r: Array.from({ length: 6 }, () => ({ alt: 0, conf: .7, porque: "p" })), ...extra });

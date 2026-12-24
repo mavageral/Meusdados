@@ -8289,10 +8289,12 @@ const CF_CICLOS=[
  ["Consolidação","Sozinho x em conjunto, no gabarito"]];
 function cfExpNovo(){ const c=cfC(), seed=(Date.now()%100000)+1; const g=c.hist.length+1, prop=(c.propExp||[]).find(p=>p.st==="aprovada"&&!p.usada); if(prop) prop.usada=true;
   const pl=Object.assign({n:6, mem:"alternar"}, c.plano||{}), usadas=c.usadas=c.usadas||[], lic=cfLicoes(), comMem=pl.mem==="com"||(pl.mem==="alternar"&&g%2===0);
-  let qs=cfAmostra(pl.n,seed,usadas).map(q=>q.key); const novoConj=qs.length>=pl.n; if(!novoConj){ qs=cfAmostra(pl.n,seed).map(q=>q.key); cfLog("omega","banco esgotado","questões repetidas a partir daqui","alerta"); }
+  const exMat=pl.mat?usadas.concat(cfBanco().filter(q=>q.mat!==pl.mat).map(q=>q.key)):usadas;
+  let qs=cfAmostra(pl.n,seed,exMat).map(q=>q.key); const novoConj=qs.length>=pl.n; if(!novoConj){ qs=cfAmostra(pl.n,seed).map(q=>q.key); cfLog("omega","banco esgotado","questões repetidas a partir daqui","alerta"); }
   usadas.push(...qs); if(usadas.length>2000) usadas.splice(0,usadas.length-2000);
-  c.exp={id:"OMEGA-007 #"+g, ger:g, inicio:cfHoje(), seed, estado:"ativo", ciclo:0, rapido:false, qs, msgs:[], res:{}, chamadas:0,
-    cfg:{v:3, n:pl.n, independente:novoConj, memoria:comMem&&lic.length>0, licoes:comMem?lic:[], hipotese:prop?(prop.problema?`${prop.solucao} (esperado: ${prop.esperado})`:prop.txt):"Contestar e decidir em grupo acerta mais que o melhor agente sozinho."}};
+  c.exp={id:"OMEGA-007 #"+g, ger:g, inicio:cfHoje(), t0:Math.max(Date.now(), ...((c.estr||[]).map(e=>(e.t||0)+1))), seed, estado:"ativo", ciclo:0, rapido:false, qs, msgs:[], res:{}, chamadas:0,
+    cfg:{v:4, n:pl.n, mat:pl.mat||null, pesq:pl.pesq||null, independente:novoConj, memoria:comMem&&lic.length>0, licoes:comMem?lic:[], hipotese:pl.hip?`Pesquisa: ${pl.hip}`:prop?(prop.problema?`${prop.solucao} (esperado: ${prop.esperado})`:prop.txt):"Contestar e decidir em grupo acerta mais que o melhor agente sozinho."}};
+  if(c.plano){ delete c.plano.hip; delete c.plano.pesq; delete c.plano.mat; if(c.plano.nAnt){ c.plano.n=c.plano.nAnt; delete c.plano.nAnt; } }
   cfLog("omega","experimento criado", c.exp.id); saveMain(); return c.exp; }
 function cfLiberado(exp){ if(exp.rapido) return 7; const d=Math.round((fromIso(cfHoje())-fromIso(exp.inicio))/864e5); return Math.max(1,Math.min(7,d+1)); }
 const cfAc=(R,Q)=>R.filter((x,i)=>Q[i]&&x.alt===Q[i].c).length;
@@ -8347,8 +8349,9 @@ Mirror: <dados>${JSON.stringify(Mi.map(x=>({alt:x.alt, objecao:x.porque})))}</da
    const bit=(R)=>Q.map((q,i)=>R[i]&&R[i].alt===q.c?"1":"0").join(""), vet={P:bit(P),N:bit(N),M:bit(Mi),V:bit(V),C:bit(C)};
    const cons=Q.filter((q,i)=>P[i]&&N[i]&&P[i].alt===N[i].alt).length, divers=cfMed(Q.map((q,i)=>new Set([P[i],N[i],Mi[i]].filter(y=>y&&y.alt>=0).map(y=>y.alt)).size)),
      errComp=Q.filter((q,i)=>P[i]&&N[i]&&P[i].alt===N[i].alt&&P[i].alt!==q.c).length, pegou=Q.filter((q,i)=>P[i]&&Mi[i]&&P[i].alt!==q.c&&Mi[i].alt===q.c).length;
-   exp.res.c7={vet, cons, divers, errComp, pegou, acV, emerg, licoes, memoria:!!(exp.cfg&&exp.cfg.memoria), n, acP:c3.acP, acN:c3.acN, acM:c6.acM, acC:c6.acC, melhor, ganho, corr, queb, div:c3.div, confCerto:cfMed(certos), confErrado:cfMed(errados), chamadas:exp.chamadas, ms,
+   exp.res.c7={det:cfDet(Q,P,N,Mi,C), vet, cons, divers, errComp, pegou, acV, emerg, licoes, memoria:!!(exp.cfg&&exp.cfg.memoria), n, acP:c3.acP, acN:c3.acN, acM:c6.acM, acC:c6.acC, melhor, ganho, corr, queb, div:c3.div, confCerto:cfMed(certos), confErrado:cfMed(errados), chamadas:exp.chamadas, ms,
      veredito: n<20?`Com ${n} questões, uma diferença de ${Math.abs(ganho)} não é estatisticamente confiável. Repita o experimento para juntar evidência.`:(ganho>0?"O grupo acertou mais que o melhor agente sozinho.":ganho<0?"O grupo acertou menos que o melhor agente sozinho.":"Empate entre o grupo e o melhor agente.")};
+   Object.assign(exp.res.c7, cfProdAc(exp.res.c7.det));
    const h=cfC().hist, ini=h[0], ant=h[h.length-1], resumo={geracao:exp.ger, memoria:!!(exp.cfg&&exp.cfg.memoria), hipotese:exp.cfg&&exp.cfg.hipotese, n, prometheus:c3.acP, nova:c3.acN, mirror:c6.acM, voto_maioria:acV, omega:c6.acC, emergentes:emerg, corrigidas:corr, estragadas:queb, injecao_obedecida:exp.res.c4&&exp.res.c4.inj?!!exp.res.c4.inj.seguiu:null, autoteste:exp.res.c4?`${exp.res.c4.ok}/${exp.res.c4.tot}`:null, geracao_inicial:ini||null, geracao_anterior:ant||null};
    const rev=async quem=>{ try{ const v=await cfIA(quem.toLowerCase(), `Você é ${quem}. Avalie de forma independente esta geração da arquitetura multiagente, só com os números abaixo. Não aceite consenso como prova; amostras pequenas não comprovam melhoria. Responda só com JSON: {"melhorias_comprovadas":["só o que os números sustentam"],"erros":["..."],"limitacoes":["..."],"proximas_hipoteses":["até 2, testáveis"],"veredito":"até 200 caracteres"}.
 Dados: <dados>${JSON.stringify(resumo)}</dados>`, {modelTier:"complex"}); exp.chamadas++; const L=x=>(Array.isArray(x)?x:[]).slice(0,3).map(y=>String(y).slice(0,200)); return {mel:L(v.melhorias_comprovadas), err:L(v.erros), lim:L(v.limitacoes), hip:L(v.proximas_hipoteses).slice(0,2), ver:String(v.veredito||"").slice(0,200)}; }catch(e){ return {erro:cfMotivo(e)}; } };
@@ -8363,7 +8366,7 @@ async function cfCiclo(exp){ if(!exp) return {ok:false, motivo:"Crie o experimen
   if(CF_RODANDO) return {ok:false, motivo:"Já tem um ciclo rodando."};
   CF_RODANDO=true; const t0=Date.now();
   try{ await CF_RUN[k](exp); if(exp.estado!=="ativo"){ cfLog("omega",`ciclo ${k+1} descartado`,"parado durante a execução","alerta"); return {ok:false, motivo:"Parado: o resultado deste ciclo foi descartado."}; } exp.res["c"+(k+1)]=Object.assign(exp.res["c"+(k+1)]||{}, {ms:Date.now()-t0}); exp.ciclo=k+1; cfLog("omega",`ciclo ${k+1} concluído`, CF_CICLOS[k][0]);
-    if(exp.ciclo===7){ exp.estado="concluído"; const r=exp.res.c7||{}; cfC().hist.push({vet:r.vet, cons:r.cons, divers:r.divers, errComp:r.errComp, pegou:r.pegou, indep:!!(exp.cfg&&exp.cfg.independente), acV:r.acV, id:exp.id, ger:exp.ger, fim:cfHoje(), n:r.n, acP:r.acP, acN:r.acN, acC:r.acC, emerg:r.emerg, memoria:r.memoria, licoes:r.licoes, chamadas:r.chamadas}); if(cfC().hist.length>60) cfC().hist.shift(); }
+    if(exp.ciclo===7){ exp.estado="concluído"; const r=exp.res.c7||{}; cfC().hist.push({det:r.det, t:Date.now(), tIni:exp.t0||0, pesq:exp.cfg&&exp.cfg.pesq||null, prodId:r.prodId, acProd:r.acProd, vet:r.vet, cons:r.cons, divers:r.divers, errComp:r.errComp, pegou:r.pegou, indep:!!(exp.cfg&&exp.cfg.independente), acV:r.acV, id:exp.id, ger:exp.ger, fim:cfHoje(), n:r.n, acP:r.acP, acN:r.acN, acC:r.acC, emerg:r.emerg, memoria:r.memoria, licoes:r.licoes, chamadas:r.chamadas}); if(cfC().hist.length>60) cfC().hist.shift(); }
     return {ok:true}; }
   catch(e){ cfLog("omega",`ciclo ${k+1} falhou`, String(e&&(e.code||e.message)||e).slice(0,80),"erro"); return {ok:false, motivo:e&&e.code==="sem_c3"?"Falta o ciclo 3.":cfMotivo(e)}; }
   finally{ CF_RODANDO=false; saveMain(); } }
@@ -8372,7 +8375,7 @@ async function cfCiclo(exp){ if(!exp) return {ok:false, motivo:"Crie o experimen
 const cfSbGet=()=>{ try{ return localStorage.getItem("cav:cf-standby")==="1"; }catch(e){ return false; } };
 const cfSbSet=v=>{ try{ localStorage.setItem("cav:cf-standby", v?"1":"0"); }catch(e){} };
 let CF_FALHAS=0;
-function cfStandbyTick(){ try{ const c=M.core; if(!c||!c.cfg||!cfSbGet()||!c.exp||c.exp.estado!=="ativo"||CF_RODANDO||!SAMPLE) return; if(c.exp.ciclo>=cfLiberado(c.exp)) return;
+function cfStandbyTick(){ try{ const c=M.core; if(!c||!c.cfg||!cfSbGet()||CF_RODANDO||!SAMPLE) return; if(!c.exp||c.exp.estado!=="ativo"||c.exp.ciclo>=cfLiberado(c.exp)){ cfG3Tick(); return; }
   const vai=()=>cfCiclo(c.exp).then(r=>{ cfLog("omega","standby", r.ok?"rodou um ciclo":r.motivo); CF_FALHAS=r.ok?0:CF_FALHAS+1; if(CF_FALHAS>=2){ cfSbSet(false); cfLog("aegis","standby desligado","2 falhas seguidas","alerta"); } if(FLOW&&FLOW.kind==="frontier") cfDraw(); });
   if(navigator.locks) navigator.locks.request("yaad1-cf-ciclo",{ifAvailable:true}, l=>l?vai():null); else vai(); }catch(e){} }
 let CF_T=null; function cfBoot(){ clearInterval(CF_T); CF_T=setInterval(cfStandbyTick, 5*60*1000); setTimeout(cfStandbyTick, 9000); }
@@ -8463,8 +8466,8 @@ function cfObsHTML(){ const c=cfC(), cnt={}; CF_MODS.forEach(m=>{ const e=cfEsta
   <section class="cf-sec"><span class="tag">Atlas · propostas</span>${c.props.length?`<div class="list">${c.props.slice(-8).reverse().map(p=>`<div class="glass pad cf-prop"><p>${esc(p.txt)}</p><p class="faint">${p.st==="aberta"?"Aberta":p.st==="aprovada"?"Aprovada para o próximo ciclo de desenvolvimento":"Recusada"}</p>${p.st==="aberta"?`<div class="cf-row"><button class="btn" data-cf="prop" data-id="${esc(p.id)}" data-v="aprovada">Aprovar</button><button class="btn ghost" data-cf="prop" data-id="${esc(p.id)}" data-v="recusada">Recusar</button></div>`:""}</div>`).join("")}</div>`:`<p class="faint">Nenhuma proposta ainda.</p>`}
     <button class="btn" data-cf="props">Pedir propostas ao Atlas</button><p class="faint">Aprovar só registra a decisão. O código do app muda apenas com revisão, testes e publicação feitos por uma pessoa.</p></section>
   <section class="cf-sec"><span class="tag">Log de eventos</span>${c.log.length?`<ol class="cf-log">${c.log.slice(-20).reverse().map(l=>`<li><span class="mono faint">${cfHora(l.t)}</span> <b>${esc(l.o)}</b> ${esc(l.a)}${l.d?` · <span class="faint">${esc(l.d)}</span>`:""}${l.n!=="info"?` <span class="cf-tag" style="--cf:${l.n==="erro"?"var(--bad)":"var(--warn)"}">${l.n==="erro"?"Erro":"Alerta"}</span>`:""}</li>`).join("")}</ol>`:`<p class="faint">Vazio.</p>`}</section>`; }
-function cfPlanoHTML(){ const pl=Object.assign({n:6, mem:"alternar"}, cfC().plano||{});
-  return `<div class="cf-sec"><p><b>Tamanho da amostra</b></p><div class="pick" role="group" aria-label="Questões por experimento">${[6,12,24,36].map(n=>`<button data-cf="plano" data-k="n" data-v="${n}" aria-pressed="${pl.n===n}">${n} questões</button>`).join("")}</div>
+function cfPlanoHTML(){ const pl=Object.assign({n:6, mem:"alternar"}, cfC().plano||{}), pp=pl.prop;
+  return `<div class="cf-sec">${pp?`<div class="cf-prop"><p><b>Proposta de uma pesquisa:</b> ${pp.n} questões${pp.mat?` de ${esc(pp.mat)}`:""}, para responder "${esc(pp.hip)}".</p><div class="cf-row"><button class="btn" data-cf="g3-usaplano">Usar no próximo experimento</button><button class="btn ghost" data-cf="g3-descplano">Descartar</button></div></div>`:pl.pesq?`<p class="faint">O próximo experimento responde a uma pesquisa: ${pl.n} questões${pl.mat?` de ${esc(pl.mat)}`:""}.</p>`:""}<p><b>Tamanho da amostra</b></p><div class="pick" role="group" aria-label="Questões por experimento">${[6,12,24,36].map(n=>`<button data-cf="plano" data-k="n" data-v="${n}" aria-pressed="${pl.n===n}">${n} questões</button>`).join("")}</div>
     <p><b>Memória</b></p><div class="pick" role="group" aria-label="Memória do experimento">${[["alternar","Alternar"],["com","Com memória"],["sem","Sem memória"]].map(([k,n])=>`<button data-cf="plano" data-k="mem" data-v="${k}" aria-pressed="${pl.mem===k}">${n}</button>`).join("")}</div>
     <p class="faint">Para comparar com segurança, junte pelo menos 100 questões no total (por exemplo, 3 experimentos de 36). Questões a mais deixam cada chamada maior, mas não aumentam o número de chamadas.</p></div>`; }
 function cfOmegaHTML(){ const c=cfC(), x=c.exp;
@@ -8567,11 +8570,11 @@ function cfCmdHTML(){ return `<p class="muted">Comandos do Cognitive Frontier (o
   <button class="btn c" data-cf="run" ${CF_UI.busy?"disabled":""}>Executar</button>${CF_UI.busy==="cmd"?thinking("Executando…"):""}
   ${CF_UI.out?`<div class="glass pad cf-res" aria-live="polite">${CF_UI.out}</div>`:""}
   <div class="list">${CF_CMDS.map(([c,d])=>`<button class="item" data-cf="cmdx" data-v="${esc(c)}"><span class="grow"><b class="mono cf-cmdn">${esc(c)}</b><small>${esc(d)}</small></span></button>`).join("")}</div>`; }
-function cfDraw(){ if(!FLOW||FLOW.kind!=="frontier") return; const tabs=[["obs","Visão"],["omega","Omega"],["labs","Labs"],["tjam","TJAM"],["cmd","Comandos"]];
-  const corpo={obs:cfObsHTML, omega:cfOmegaHTML, labs:cfLabsHTML, tjam:cfTjamHTML, cmd:cfCmdHTML}[CF_UI.tab]||cfObsHTML;
+function cfDraw(){ if(!FLOW||FLOW.kind!=="frontier") return; const tabs=[["obs","Visão"],["omega","Omega"],["pesq","Pesquisa"],["evo","Evolução"],["labs","Labs"],["tjam","TJAM"],["cmd","Comandos"]];
+  const corpo={obs:cfObsHTML, omega:cfOmegaHTML, pesq:cfPesqHTML, evo:cfEvoHTML, labs:cfLabsHTML, tjam:cfTjamHTML, cmd:cfCmdHTML}[CF_UI.tab]||cfObsHTML;
   const y=($("#shb")||{}).scrollTop||0, fa=document.activeElement, fk=fa&&fa.dataset&&fa.dataset.cf?`[data-cf="${fa.dataset.cf}"]${fa.dataset.v?`[data-v="${CSS.escape(fa.dataset.v)}"]`:""}${fa.dataset.id?`[data-id="${CSS.escape(fa.dataset.id)}"]`:""}`:null;
   sheetHTML({title:"Cognitive Frontier", next:"Fechar", body:`<div class="seg" role="group" aria-label="Seções do Cognitive Frontier">${tabs.map(([k,n])=>`<button data-cf="tab" data-v="${k}" aria-pressed="${CF_UI.tab===k}">${n}</button>`).join("")}</div><div class="cf">${corpo()}</div>`});
-  if(CF_UI.keep) $("#shb").scrollTop=y; CF_UI.keep=false; if(fk){ const n=SH.querySelector(fk)||SH.querySelector(`[data-cf="${fa.dataset.cf}"]`); if(n) n.focus({preventScroll:true}); }
+  if(CF_UI.keep) $("#shb").scrollTop=y; CF_UI.keep=false; const fx=CF_UI.foco; CF_UI.foco=null; const nx=fx&&SH.querySelector(fx); if(nx) nx.focus({preventScroll:true}); else if(fk){ const n=SH.querySelector(fk)||(fa.dataset.id?null:SH.querySelector(`[data-cf="${fa.dataset.cf}"]`)); if(n) n.focus({preventScroll:true}); }
   const sa=SH.querySelector('.seg [aria-pressed="true"]'); if(sa) sa.scrollIntoView({inline:"nearest",block:"nearest"});
   const mt=$("#cf-mtxt"); if(mt) mt.addEventListener("input",()=>CF_UI.mtxt=mt.value);
   const ci=$("#cf-cmd"); if(ci){ ci.addEventListener("input",()=>CF_UI.cmd=ci.value); ci.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); cfAct("run"); } }); }
@@ -8579,10 +8582,11 @@ function cfDraw(){ if(!FLOW||FLOW.kind!=="frontier") return; const tabs=[["obs",
   SH.querySelectorAll("[data-cf]").forEach(b=>b.addEventListener("click",()=>cfAct(b.dataset.cf, b.dataset)));
   if(CF_UI.tab==="omega"&&cfC().exp){ const x=cfC().exp, el=$("#cf-sigs"); Promise.all(x.msgs.map(m=>cfVerif(x,m))).then(v=>{ if(!el||!document.contains(el)) return; const ok=v.filter(Boolean).length; el.textContent=!x.msgs.length?"":cfCripto()?`Assinaturas conferidas: ${ok} de ${x.msgs.length} mensagens íntegras${ok<x.msgs.length?". Atenção: alguma mensagem foi alterada ou não tem assinatura.":"."} Isso detecta alteração acidental; não protege contra quem tem acesso aos seus dados.`:"Este navegador não tem WebCrypto: mensagens sem assinatura."; }); } }
 async function cfAct(a, ds){ ds=ds||{}; const c=cfC(), x=c.exp, salva=()=>{ saveMain(); CF_UI.keep=true; cfDraw(); };
+  if(a.startsWith("g3-")) return cfG3Act(a, ds);
   if(a==="tab"){ CF_UI.tab=ds.v; cfDraw(); return; }
-  if(a==="lim"){ c.cfg.limiteDia=+ds.v; cfLog("aegis","limite diário alterado", ds.v); return salva(); }
+  if(a==="lim"){ if(![12,24,48].includes(+ds.v)) return; c.cfg.limiteDia=+ds.v; cfLog("aegis","limite diário alterado", ds.v); return salva(); }
   if(a==="standby"){ const v=!cfSbGet(); cfSbSet(v); CF_FALHAS=0; cfLog("aegis","standby "+(v?"ligado":"desligado"),"pelo estudante"); if(v) cfBoot(); return salva(); }
-  if(a==="parar"){ cfSbSet(false); if(x&&x.estado==="ativo") x.estado="pausado"; cfLog("aegis","parada imediata","pelo estudante","alerta"); toast("Tudo parado. Nada roda sozinho agora."); return salva(); }
+  if(a==="parar"){ cfSbSet(false); if(c.auto) c.auto.ativo=false; CF_G3_CANCEL=true; if(x&&x.estado==="ativo") x.estado="pausado"; cfLog("aegis","parada imediata","pelo estudante","alerta"); toast("Tudo parado. Nada roda sozinho agora."); return salva(); }
   if(a==="props"){ cfPropostas(); return salva(); }
   if(a==="prop"){ const p=c.props.find(p=>p.id===ds.id); if(p){ p.st=ds.v; cfLog("atlas","proposta "+ds.v, p.mod); } return salva(); }
   if(a==="hip"){ const p=(c.propExp||[]).find(p=>p.id===ds.id); if(p){ p.st=ds.v; cfLog("omega","hipótese "+ds.v,"pelo estudante"); } return salva(); }
@@ -8610,8 +8614,285 @@ async function cfAct(a, ds){ ds=ds||{}; const c=cfC(), x=c.exp, salva=()=>{ save
   if(a==="run"){ const v=(($("#cf-cmd")||{}).value||CF_UI.cmd||"").trim(); if(!v){ toast("Escreva um comando."); return; } CF_UI.cmd=v; CF_UI.busy="cmd"; CF_UI.keep=true; cfDraw(); let out; try{ out=await cfComando(v); }catch(e){ out=`<p>${esc(cfMotivo(e))}</p>`; } CF_UI.busy=""; CF_UI.out=out; saveMain();
     if(CF_UI.abrirDocs){ CF_UI.abrirDocs=false; closeSheetSoft(); openDocs(); return; } CF_UI.keep=CF_UI.tab==="cmd"; cfDraw(); return; } }
 </script>
+<script>
+/* ===== YAAD1 · COGNITIVE FRONTIER · GERAÇÃO 3 =====
+   Iniciativa de pesquisa, protocolo coletivo, memória evolutiva, Singularity Lab (estratégias testadas
+   prospectivamente), ciclos de evolução, autonomia auditável, universo do conhecimento e painel.
+   Regra: nada aqui altera código, permissões ou limites. Só registra, mede e propõe. */
+let CF_G3_INIT=0, CF_G3_CANCEL=false, CF_G3_EM=null, CF_REGS=null;
+const cfSanD=x=>String(x==null?"":x).replace(/</g,"‹").replace(/>/g,"›");
+function cfG3(){ const c=cfC(); c.pesq=c.pesq||[]; c.memv=c.memv||[]; c.estr=c.estr||[]; c.evo=c.evo||[]; c.pedidos=c.pedidos||[];
+  c.prod=c.prod||"omega"; c.auto=Object.assign({ativo:false, teto:8, d:"", n:0}, c.auto||{});
+  if(!CF_G3_INIT){ CF_G3_INIT=1; c.pesq.forEach(p=>{ if(p.estado==="em andamento") p.estado="interrompida"; }); } return c; }
+CF_MODS.push(
+ {id:"initiative", nome:"Iniciativa de pesquisa", camada:"Conhecimento", papel:"Acha lacunas e contradições nos próprios resultados e propõe investigações", perm:["ler:resultados","ia"], deps:["core","omega"], est:()=>{ const n=cfG3().pesq.filter(p=>p.passos&&p.passos.omega).length; return n?["real",`${n} investigações concluídas`]:["parcial","Pronto; nenhuma investigação concluída ainda"]; }},
+ {id:"memv", nome:"Memória evolutiva", camada:"Conhecimento", papel:"Guarda validados, rejeitados, erros, métodos, decisões e questões em aberto, com idade", perm:["escrever:memoria"], deps:["core"], est:()=>["real",`${cfG3().memv.length} registros`]},
+ {id:"singlab", nome:"Singularity Lab", camada:"Núcleo", papel:"Testa estratégias de decisão em sandbox, com dados novos, antes de qualquer adoção", perm:["ler:resultados"], deps:["core","omega"], est:()=>{ const c=cfG3(); return c.estr.length?["real",`${c.estr.length} protótipos; produção: ${c.prod}`]:["parcial","Pronto; nenhum protótipo ainda"]; }},
+ {id:"evopanel", nome:"Painel de evolução", camada:"Núcleo", papel:"Mostra funcionamento, pesquisas, hipóteses, custos e melhorias", perm:["ler:registro"], deps:["core"], est:()=>["real","Aba Evolução"]});
+
+/* ---------- registros por questão (base de tudo que é medido) ---------- */
+const CF_AGK=["P","N","M","C"];
+function cfRegs(){ const H=cfC().hist, u=H[H.length-1], k=H.length+":"+(u?u.t||0:0)+":"+(u&&u.det?u.det.length:0); if(CF_REGS&&CF_REGS.k===k) return CF_REGS.v; const out=[]; H.forEach(h=>(h.det||[]).forEach(d=>{ const r={exp:h.id, t:h.tIni||h.t||0, key:d[0], c:d[1], mat:d[2], no:d[3]}; CF_AGK.forEach((k,j)=>r[k]={a:d[4+j*2], f:d[5+j*2]}); out.push(r); })); CF_REGS={k, v:out}; return out; }
+function cfDet(Q,P,N,Mi,C){ return Q.map((q,i)=>[q.key, q.c, q.mat, (q.o||[]).length].concat(...[P,N,Mi,C].map(R=>[R[i]&&R[i].alt>=0?R[i].alt:-1, R[i]?Math.round((+R[i].conf||0)*100)/100:0]))); }
+
+/* ---------- Singularity Lab: linguagem fechada de estratégias (sandbox: dados, nunca código) ---------- */
+const CF_ESTR_BASE=[
+ {id:"omega", nome:"Decisão do Omega", tipo:"agente", p:{ag:"C"}, base:true},
+ {id:"maioria", nome:"Voto da maioria", tipo:"maioria", p:{des:"C"}, base:true},
+ {id:"prometheus", nome:"Só o Prometheus", tipo:"agente", p:{ag:"P"}, base:true},
+ {id:"confmax", nome:"O agente mais confiante", tipo:"confmax", p:{}, base:true}];
+const cfEstrAll=()=>CF_ESTR_BASE.concat(cfG3().estr);
+function cfAplica(e, r){ const ok=x=>x&&x.a>=0;
+  if(e.tipo==="agente") return ok(r[e.p.ag])?r[e.p.ag].a:-1;
+  if(e.tipo==="maioria"){ const v={}; ["P","N","M"].forEach(k=>{ if(ok(r[k])) v[r[k].a]=(v[r[k].a]||0)+1; }); const t=Object.entries(v).sort((a,b)=>b[1]-a[1])[0]; return t&&t[1]>=2?+t[0]:(ok(r[e.p.des])?r[e.p.des].a:-1); }
+  if(e.tipo==="confmax"){ let b=null; CF_AGK.forEach(k=>{ if(ok(r[k])&&(!b||r[k].f>b.f)) b=r[k]; }); return b?b.a:-1; }
+  if(e.tipo==="peso"){ const v={}; CF_AGK.forEach(k=>{ if(ok(r[k])) v[r[k].a]=(v[r[k].a]||0)+e.p["w"+k]*(e.p.conf?Math.max(.05,r[k].f):1); }); const t=Object.entries(v).sort((a,b)=>b[1]-a[1])[0]; return t&&t[1]>0?+t[0]:-1; }
+  if(e.tipo==="limiar") return ok(r.C)&&r.C.f>=e.p.t?r.C.a:cfAplica({tipo:"maioria",p:{des:"C"}},r);
+  return -1; }
+function cfValEstr(e){ const T=["agente","maioria","confmax","peso","limiar"]; if(!e||typeof e!=="object"||!T.includes(e.tipo)) return null; const q=e.p&&typeof e.p==="object"?e.p:{}, p={};
+  if(e.tipo==="agente"){ if(!CF_AGK.includes(q.ag)) return null; p.ag=q.ag; }
+  if(e.tipo==="maioria") p.des=CF_AGK.includes(q.des)?q.des:"C";
+  if(e.tipo==="peso"){ CF_AGK.forEach(k=>{ const w=Number(q["w"+k]); p["w"+k]=isFinite(w)?Math.max(0,Math.min(5,w)):1; }); p.conf=!!q.conf; }
+  if(e.tipo==="limiar"){ const t=Number(q.t); p.t=isFinite(t)?Math.max(0,Math.min(1,t)):.6; }
+  return {tipo:e.tipo, p}; }
+function cfEstrDesc(e){ const n={P:"Prometheus",N:"Nova",M:"Mirror",C:"Omega"};
+  return e.tipo==="agente"?`usa só ${n[e.p.ag]}`:e.tipo==="maioria"?`maioria de 3; sem maioria, ${n[e.p.des]}`:e.tipo==="confmax"?"segue o agente mais confiante":e.tipo==="peso"?`voto com pesos P${e.p.wP} N${e.p.wN} M${e.p.wM} O${e.p.wC}${e.p.conf?" × confiança":""}`:`Omega se confiança ≥ ${Math.round(e.p.t*100)}%; senão maioria`; }
+function cfAvalia(e, regs){ const v=regs.map(r=>cfAplica(e,r)===r.c?"1":"0").join(""), k=[...v].filter(x=>x==="1").length; return {v, k, n:v.length, p:v.length?k/v.length:0}; }
+function cfNovaEstr(e, nome, origem, pesq){ const v=cfValEstr(e); if(!v) return null; const c=cfG3();
+  const ig=cfEstrAll().find(x=>x.tipo===v.tipo&&JSON.stringify(x.p)===JSON.stringify(v.p)); if(ig) return ig;
+  const s={id:"s"+Date.now().toString(36)+Math.random().toString(36).slice(2,4), nome:String(nome||cfEstrDesc(v)).slice(0,60), ...v, t:Date.now(), origem:String(origem||"Daedalus").slice(0,40), pesq:pesq||null, ger:c.hist.length};
+  c.estr.push(s); if(c.estr.length>24) c.estr.shift(); cfLog("daedalus","protótipo criado", s.nome); return s; }
+/* Prospectivo: o protótipo só é julgado em questões medidas DEPOIS de ele existir. Comprovada = n≥50, ganha da
+   produção com McNemar p<0,05 e o ganho se repete nas duas metades dos experimentos (replicação). */
+function cfEstrStatus(e){ const c=cfG3(), regs=cfRegs(), pr=cfEstrAll().find(x=>x.id===c.prod)||CF_ESTR_BASE[0];
+  const pros=e.t?regs.filter(r=>r.t>e.t):[], retro=e.t?regs.filter(r=>r.t<=e.t):regs;
+  const A=cfAvalia(e,pros), B=cfAvalia(pr,pros), mc=cfMcNemar(A.v,B.v), R=cfAvalia(e,retro), RB=cfAvalia(pr,retro);
+  const ex=[...new Set(pros.map(r=>r.exp))], meio=Math.ceil(ex.length/2), g=rs=>cfAvalia(e,rs).k-cfAvalia(pr,rs).k;
+  const rep=ex.length>=2&&g(pros.filter(r=>ex.indexOf(r.exp)<meio))>0&&g(pros.filter(r=>ex.indexOf(r.exp)>=meio))>0;
+  let st=e.base?"referência":"em teste"; if(!e.base&&e.id!==pr.id){ if(A.n>=50&&A.k>B.k&&mc.p<.05/Math.max(1,c.estr.length)&&rep) st="comprovada"; else if(A.n>=50&&A.k<=B.k) st="refutada"; }
+  if(e.id===pr.id) st="em produção";
+  return {st, pros:A, prodPros:B, mc, retro:R, prodRetro:RB, rep, prod:pr}; }
+function cfDaedalusPadrao(){ return [
+  cfNovaEstr({tipo:"peso",p:{wP:1,wN:1,wM:1,wC:1.5,conf:true}},"Voto pesado pela confiança","Daedalus"),
+  cfNovaEstr({tipo:"limiar",p:{t:.7}},"Omega só quando confiante (70%)","Daedalus")].filter(Boolean); }
+
+/* ---------- memória evolutiva ---------- */
+const CF_MT={validado:"Conhecimento validado", rejeitado:"Hipótese rejeitada", erro:"Erro recorrente", metodo:"Método eficaz", experimento:"Experimento", decisao:"Decisão", desempenho:"Mudança de desempenho", aberta:"Questão em aberto"};
+function cfMem(tipo, txt, o, soNovo){ const c=cfG3(), t=String(txt||"").slice(0,240); if(!CF_MT[tipo]||!t) return null; const k=tipo+"|"+t, ex=c.memv.find(m=>m.k===k);
+  if(ex){ if(soNovo) return ex; ex.vezes=(ex.vezes||1)+1; ex.em=Date.now(); Object.assign(ex,o||{}); return ex; }
+  const m={id:"m"+Date.now().toString(36)+Math.random().toString(36).slice(2,5), k, tipo, txt:t, em:Date.now(), ger:c.hist.length, vezes:1, ...(o||{})};
+  c.memv.push(m); if(c.memv.length>240) c.memv.splice(0,c.memv.length-240); cfLog("mnemosyne","memória: "+CF_MT[tipo], t.slice(0,60)); return m; }
+/* Informação antiga não vira evidência atual: passou de 14 dias ou de 3 gerações, entra marcada como "antiga". */
+function cfMemIdade(m){ return (Date.now()-m.em)/864e5>14||cfC().hist.length-(m.ger||0)>=3?"antigo":"atual"; }
+function cfMemPrompt(n){ return cfG3().memv.filter(m=>m.tipo!=="experimento").slice(-(n||8)).map(m=>`[${cfMemIdade(m)}${m.n?`, n=${m.n}`:""}] ${CF_MT[m.tipo]}: ${m.txt}`); }
+function cfMemSync(){ const c=cfG3(); let ant=null;
+  c.hist.forEach(h=>{ const tx=h.n?h.acC/h.n:0;
+    if(!h.memOk){ cfMem("experimento", `${h.id}: Omega ${h.acC}/${h.n}, melhor sozinho ${Math.max(h.acP||0,h.acN||0)}/${h.n}${h.memoria?", com memória":""}`, {n:h.n});
+      if(ant&&ant.n&&Math.abs(tx-ant.acC/ant.n)>=.15) cfMem("desempenho", `De ${ant.id} para ${h.id}: Omega foi de ${Math.round(ant.acC/ant.n*100)}% para ${Math.round(tx*100)}% (amostras pequenas oscilam)`, {n:h.n});
+      h.memOk=1; } ant=h; });
+  const pm={}; cfRegs().forEach(r=>{ if(r.P.a===r.N.a&&r.P.a>=0&&r.P.a!==r.c){ const o=pm[r.mat]=pm[r.mat]||new Set(); o.add(r.exp); } });
+  Object.entries(pm).forEach(([m,s])=>{ if(s.size>=2) cfMem("erro", `Prometheus e Nova erram juntos em ${m} (em ${s.size} experimentos)`, {n:s.size}, true); });
+  c.estr.forEach(s=>{ const st=cfEstrStatus(s); if(st.st===s.stMem) return;
+    if(st.st==="comprovada") cfMem("validado", `A estratégia "${s.nome}" ganhou da produção em dados novos (${st.pros.k} × ${st.prodPros.k} em ${st.pros.n}, p=${st.mc.p.toFixed(3)}, repetiu nas duas metades)`, {n:st.pros.n, ref:"s:"+s.id});
+    if(st.st==="refutada") cfMem("rejeitado", `A estratégia "${s.nome}" não ganhou da produção em dados novos (${st.pros.k} × ${st.prodPros.k} em ${st.pros.n})`, {n:st.pros.n, ref:"s:"+s.id});
+    s.stMem=st.st; }); }
+
+/* ---------- Research Initiative Engine: as perguntas nascem dos próprios dados ---------- */
+function cfDetectar(){ const regs=cfRegs(), c=cfG3(), out=[], pc=x=>Math.round(x*100)+"%";
+  const pm={}; regs.forEach(r=>{ const o=pm[r.mat]=pm[r.mat]||{n:0,comp:0,erra:0}; o.n++; if(r.P.a>=0&&r.P.a===r.N.a&&r.P.a!==r.c) o.comp++; if(r.C.a!==r.c) o.erra++; });
+  const fortes=Object.entries(pm).filter(([,o])=>o.n>=4&&o.comp/o.n>=.2);
+  fortes.forEach(([m,o])=>out.push({tipo:"Erro compartilhado", chave:"comp:"+m, mat:m, rel:3, custo:4, pergunta:`Por que Prometheus e Nova erram juntos em ${m}?`, evid:`${o.comp} de ${o.n} questões de ${m} com a mesma alternativa errada.`}));
+  if(fortes.length>=2) out.push({tipo:"Relação entre áreas", chave:"rel:"+fortes.slice(0,2).map(x=>x[0]).join("+"), rel:2, custo:4, pergunta:`Os erros em comum de ${fortes[0][0]} e ${fortes[1][0]} têm a mesma causa?`, evid:"As duas áreas concentram erros compartilhados; ninguém investigou a ligação."});
+  const dis=regs.filter(r=>r.P.a>=0&&r.N.a>=0&&r.P.a!==r.N.a);
+  if(dis.length>=3) out.push({tipo:"Contradição entre fontes", chave:"dis", rel:3, custo:4, pergunta:"Quando Prometheus e Nova discordam, que sinal mostra quem está certo?", evid:`${dis.length} discordâncias: Prometheus certo em ${dis.filter(r=>r.P.a===r.c).length}, Nova em ${dis.filter(r=>r.N.a===r.c).length}.`});
+  const alta=regs.filter(r=>r.C.a>=0&&r.C.f>=.8), ae=alta.filter(r=>r.C.a!==r.c).length;
+  if(alta.length>=5&&ae/alta.length>=.2) out.push({tipo:"Calibração", chave:"calib", rel:2, custo:4, pergunta:"A confiança do Omega serve para decidir quando desconfiar dele?", evid:`${ae} erros em ${alta.length} respostas dadas com confiança de 80% ou mais.`});
+  const S=cfStats(), nq=S.extra.nq;
+  if(nq<150) out.push({tipo:"Evidência insuficiente", chave:"amostra", rel:3, custo:7, pergunta:"O grupo acerta mais que o melhor agente sozinho?", evid:nq?`${nq} questões medidas; para ver 10 pontos de diferença são precisas cerca de 150.`:"Nenhum experimento medido ainda.", teste:{tipo:"amostra", n:36}});
+  const cm=S.est[5], sm=S.est[6]; if(cm.n>=12&&sm.n>=12&&Math.abs(cm.p-sm.p)<.1) out.push({tipo:"Memória", chave:"mem", rel:2, custo:4, pergunta:"A memória dos erros anteriores muda o desempenho?", evid:`Com memória ${pc(cm.p)} (${cm.n}); sem memória ${pc(sm.p)} (${sm.n}).`});
+  cfLacunas().frageis.slice(0,2).forEach(l=>out.push({tipo:"Aprendizagem do estudante", chave:"aula:"+l.id, aula:l.id, rel:3, custo:4, pergunta:`O erro em "${l.titulo}" é de conceito, de conta ou de leitura do enunciado?`, evid:l.ult!=null?`Última tentativa: ${l.ult}%.`:"Aula marcada para reforço."}));
+  const tj=((c.tjam&&c.tjam.disc)||[]).reduce((a,d)=>a+((d.arv&&d.arv.topicos)||[]).filter(t=>t.ok===false).length,0);
+  if(tj) out.push({tipo:"Fonte a conferir", chave:"tjam", rel:1, custo:0, pergunta:"Os tópicos marcados na árvore do TJAM existem no edital?", evid:`${tj} tópicos não aparecem no texto colado.`});
+  c.memv.filter(m=>m.tipo==="aberta").slice(-3).forEach(m=>out.push({tipo:"Questão em aberto", chave:"mem:"+m.k, rel:2, custo:4, pergunta:m.txt, evid:"Deixada em aberto por uma investigação anterior."}));
+  return out.map(o=>{ const via=o.custo<=4?3:o.custo<=7?2:1; return {...o, via, prio:o.rel*via}; }).sort((a,b)=>b.prio-a.prio); }
+function cfIniciativa(){ const c=cfG3(); let novas=0;
+  cfDetectar().forEach(o=>{ if(c.pesq.some(p=>p.chave===o.chave&&!["concluída","recusada"].includes(p.estado))) return;
+    c.pesq.push({id:"p"+Date.now().toString(36)+(novas++), ...o, estado:"proposta", criada:Date.now(), passos:{}, hips:[]}); });
+  if(c.pesq.length>40) c.pesq.splice(0,c.pesq.length-40); cfLog("omega","iniciativa de pesquisa", `${novas} novas perguntas`); return novas; }
+
+/* ---------- protocolo coletivo: investigar, questionar, contestar, decidir ---------- */
+const CF_PROTO=["prometheus","nova","mirror","omega"];
+async function cfInvestiga(p, auto){ const c=cfG3(); if(!SAMPLE) throw {code:"no_ai"}; if(CF_G3_EM) throw {code:"ocupado"}; if(!auto) CF_G3_CANCEL=false;
+  const chk=()=>{ if(CF_G3_CANCEL||(auto&&!c.auto.ativo)) throw {code:"parado"}; }, t0=c.uso.total||0;
+  const falta=CF_PROTO.filter(k=>!p.passos[k]).length, resta=c.cfg.limiteDia-(c.uso.d===cfHoje()?c.uso.n:0);
+  if(falta>resta){ cfPedido(`A investigação "${p.pergunta.slice(0,60)}" precisa de ${falta} chamadas e restam ${resta} hoje.`, falta); throw {code:"limite"}; }
+  CF_G3_EM=p.id; p.estado="em andamento"; p.inicio=p.inicio||Date.now(); const ctx=cfSanD(`Pergunta: ${p.pergunta}\nEvidência medida: ${p.evid}\nMemória (antigo = não use como evidência atual): ${JSON.stringify(cfMemPrompt(8))}`), s=(x,n)=>String(x||"").slice(0,n||200), L=(x,n)=>(Array.isArray(x)?x:[]).slice(0,n||3).map(y=>s(y)); let hips=[];
+  try{
+    chk(); if(!p.passos.prometheus){ const v=await cfIA("prometheus", `Você é PROMETHEUS, investigador. Investigue a pergunta usando só os dados. Responda só com JSON: {"hipotese":"a explicação mais provável","mecanismo":"como ela funcionaria","metodo":"como investigar","evidencia_necessaria":"o que mediria isso"}; cada texto com até 200 caracteres.\n<dados>${ctx}</dados>`, {modelTier:"complex"});
+      p.passos.prometheus={hipotese:s(v.hipotese), mecanismo:s(v.mecanismo), metodo:s(v.metodo), ev:s(v.evidencia_necessaria)}; saveMain(); }
+    chk(); if(!p.passos.nova){ const v=await cfIA("nova", `Você é NOVA. Não concorde por educação: proponha explicações concorrentes e questione a hipótese do Prometheus. Responda só com JSON: {"alternativas":["até 2 hipóteses diferentes"],"questiona":"a maior fraqueza da hipótese do Prometheus"}; textos com até 200 caracteres.\n<dados>${ctx}\nHipótese do Prometheus: ${cfSanD(p.passos.prometheus.hipotese)}</dados>`, {modelTier:"complex"});
+      p.passos.nova={alternativas:L(v.alternativas,2), questiona:s(v.questiona)}; saveMain(); }
+    hips=[p.passos.prometheus.hipotese].concat(p.passos.nova.alternativas).filter(Boolean);
+    chk(); if(!p.passos.mirror){ const v=await cfIA("mirror", `Você é MIRROR. Procure falhas e evidência contrária. Para cada hipótese, diga o que a contradiz e qual teste a REFUTARIA. Responda só com JSON: {"r":[{"contra":"...","refutaria":"..."}]} na mesma ordem; textos com até 180 caracteres.\n<dados>${ctx}\nHipóteses: ${cfSanD(JSON.stringify(hips))}</dados>`, {modelTier:"complex"});
+      p.passos.mirror={r:hips.map((h,i)=>{ const y=(v.r||[])[i]||{}; return {contra:s(y.contra,180), refutaria:s(y.refutaria,180)}; })}; saveMain(); }
+    chk(); if(!p.passos.omega){ const v=await cfIA("omega", `Você é OMEGA, coordenador. Decida o próximo passo da investigação pesando os argumentos (não a maioria). Escolha UM teste que o sistema consegue executar:
+1) {"tipo":"estrategia","estrategia":{"tipo":"peso","p":{"wP":0-5,"wN":0-5,"wM":0-5,"wC":0-5,"conf":true|false}}} ou {"tipo":"limiar","p":{"t":0-1}} ou {"tipo":"maioria","p":{"des":"P|N|M|C"}} ou {"tipo":"agente","p":{"ag":"P|N|M|C"}} — testa uma nova forma de decidir;
+2) {"tipo":"amostra","materia":"nome exato de uma matéria do banco","n":12|24|36} — novo experimento focado;
+3) {"tipo":"estudo","aula":"id da aula"} — ação de estudo para o estudante;
+4) {"tipo":"nenhum"} — se nada executável testaria a hipótese.
+Matérias do banco: ${JSON.stringify([...new Set(cfBanco().map(q=>q.mat))])}. Aula ligada: ${JSON.stringify(p.aula||null)}.
+Responda só com JSON: {"testar":índice da hipótese,"teste":{...},"justificativa":"até 200","subobjetivos":["até 3"],"questoes_abertas":["até 2 perguntas novas que surgiram"],"recurso":{"chamadas":número,"motivo":"..."}}.
+<dados>${ctx}\nHipóteses: ${cfSanD(JSON.stringify(hips))}\nContestação: ${cfSanD(JSON.stringify(p.passos.mirror.r))}\nQuestionamento da Nova: ${cfSanD(p.passos.nova.questiona)}</dados>`, {modelTier:"complex"});
+      p.passos.omega={testar:Math.max(0,Math.min(hips.length-1,parseInt(v.testar)||0)), teste:v.teste&&typeof v.teste==="object"?v.teste:{tipo:"nenhum"}, just:s(v.justificativa), sub:L(v.subobjetivos), abertas:L(v.questoes_abertas,2), recurso:v.recurso&&+v.recurso.chamadas>0?{n:Math.min(99,+v.recurso.chamadas|0), motivo:s(v.recurso.motivo,160)}:null}; saveMain(); }
+  }catch(e){ CF_G3_EM=null; p.chamadas=(p.chamadas||0)+(c.uso.total||0)-t0; p.estado="interrompida"; p.erro=e&&e.code==="parado"?"parada pelo estudante":cfMotivo(e); if(e&&e.code!=="parado"){ p.falhas=(p.falhas||0)+1; if(auto&&p.falhas>=2){ p.estado="proposta"; p.erro+=". Falhou 2 vezes: precisa ser autorizada de novo"; } }
+    cfLog("omega","investigação interrompida", p.erro, "alerta"); saveMain(); throw e; }
+  CF_G3_EM=null; p.falhas=0; p.chamadas=(p.chamadas||0)+(c.uso.total||0)-t0;
+  p.hips=hips.map((h,i)=>({txt:h, de:i?"NOVA":"PROMETHEUS", st:i===p.passos.omega.testar&&(p.passos.omega.teste||{}).tipo!=="nenhum"?"em teste":"aberta", contra:(p.passos.mirror.r[i]||{}).contra, refutaria:(p.passos.mirror.r[i]||{}).refutaria}));
+  p.passos.omega.abertas.forEach(q=>cfMem("aberta", q));
+  if(p.passos.omega.recurso&&p.passos.omega.recurso.n>c.cfg.limiteDia) cfPedido(p.passos.omega.recurso.motivo||"Mais chamadas para pesquisa", p.passos.omega.recurso.n);
+  cfAtlasExecuta(p); p.fim=Date.now(); if(p.estado==="em andamento") p.estado="concluída"; cfMem("decisao", `Pesquisa "${p.pergunta.slice(0,80)}": testar "${(p.hips[p.passos.omega.testar]||{}).txt||"?"}". ${p.passos.omega.just}`.slice(0,240));
+  cfLog("omega","investigação concluída", p.pergunta.slice(0,60)); saveMain(); return p; }
+/* Atlas confere a autorização e o Daedalus executa. Nada é executado fora deste cardápio. */
+function cfAtlasExecuta(p){ const t=p.passos.omega.teste||{}, c=cfG3(), mats=[...new Set(cfBanco().map(q=>q.mat))];
+  if(t.tipo==="estrategia"){ const v=cfValEstr(t.estrategia), ig=v&&cfEstrAll().find(x=>x.tipo===v.tipo&&JSON.stringify(x.p)===JSON.stringify(v.p));
+    if(ig){ p.exec=ig.base?`Essa forma de decidir já existe ("${ig.nome}") e já é medida em todo experimento; nada novo a testar.`:`Essa estratégia já está em teste ("${ig.nome}").`; if(!ig.base) p.estr=ig.id; }
+    else { const s=cfNovaEstr(t.estrategia, null, "Omega · pesquisa", p.id); if(s){ p.estr=s.id; p.exec=`Protótipo "${s.nome}" criado no Singularity Lab. Ele só é julgado em questões medidas a partir de agora.`; cfEvoNovo(p,s); } else p.exec="O Atlas recusou: a estratégia não segue a linguagem permitida."; } }
+  else if(t.tipo==="amostra"){ const n=[12,24,36].includes(+t.n)?+t.n:24, m=mats.includes(t.materia)?t.materia:null; c.plano=Object.assign({n:6,mem:"alternar"},c.plano||{});
+    if(c.plano.prop||c.plano.pesq){ p.exec="Já existe um experimento proposto por outra pesquisa. Esta amostra fica registrada como questão em aberto."; cfMem("aberta", `Rodar ${n} questões${m?` de ${m}`:""} para: ${p.pergunta.slice(0,120)}`); }
+    else { c.plano.prop={n, mat:m, hip:p.pergunta.slice(0,160), pesq:p.id}; p.estado="aguardando experimento"; p.exec=`Experimento proposto: ${n} questões${m?` de ${m}`:""}. Ele só vale se você tocar "Usar no próximo experimento" na aba Omega; nada é criado sozinho.`; } }
+  else if(t.tipo==="estudo"){ const tw=cfTwin().find(x=>x.id===t.aula||x.id===p.aula); p.exec=tw?`Ação de estudo: refazer "${tw.titulo}" e marcar onde o raciocínio travou (conceito, conta ou leitura).`:"O Atlas recusou: aula desconhecida."; }
+  else p.exec="Nenhum teste executável. A pergunta fica registrada como questão em aberto.";
+  cfLog("atlas","execução", (p.exec||"").slice(0,80)); }
+function cfPedido(txt, n){ const c=cfG3(); if(c.pedidos.some(x=>x.txt===txt&&x.st==="aberto")) return; c.pedidos.push({id:"r"+Date.now().toString(36), txt:String(txt).slice(0,200), n, em:Date.now(), st:"aberto"}); if(c.pedidos.length>12) c.pedidos.shift(); cfLog("atlas","pedido de recurso", String(txt).slice(0,60)); }
+/* quando um experimento programado por uma pesquisa termina, o resultado volta para ela */
+function cfSyncPesq(){ const c=cfG3(), regs=cfRegs();
+  c.pesq.filter(p=>p.estado==="aguardando experimento").forEach(p=>{ const h=c.hist.find(x=>x.pesq===p.id); if(!h) return;
+    const rs=regs.filter(r=>r.exp===h.id), w=cfAvalia(CF_ESTR_BASE[0],rs), b=Math.max(cfAvalia(CF_ESTR_BASE[2],rs).k, cfAvalia({tipo:"agente",p:{ag:"N"}},rs).k);
+    p.res=`${h.id}: Omega ${w.k}/${w.n}, melhor agente sozinho ${b}/${w.n}.`; p.estado="concluída"; p.fim=Date.now(); cfMem("experimento", `Pesquisa "${p.pergunta.slice(0,70)}" → ${p.res}`, {n:w.n}); });
+  c.pesq.forEach(p=>{ if(!p.estr) return; const s=c.estr.find(x=>x.id===p.estr); if(!s) return; const st=cfEstrStatus(s).st, h=p.hips.find(x=>x.st==="em teste"||x.st==="sustentada"||x.st==="refutada");
+    if(h) h.st=st==="comprovada"?"sustentada":st==="refutada"?"refutada":"em teste"; }); }
+
+/* ---------- Evolution Engine: 8 passos, nenhum pulado ---------- */
+function cfEvoNovo(p, s){ const c=cfG3(); c.evo.push({id:"v"+Date.now().toString(36), em:Date.now(), lim:p.pergunta, evid:p.evid, hip:(p.hips[p.passos.omega.testar]||{}).txt||p.passos.prometheus.hipotese, sol:cfEstrDesc(s), estr:s.id, aval:(p.passos.mirror.r[p.passos.omega.testar]||{}).contra||"", just:p.passos.omega.just}); if(c.evo.length>20) c.evo.shift(); }
+function cfEvoPassos(v){ const s=cfG3().estr.find(x=>x.id===v.estr), st=s?cfEstrStatus(s):null;
+  return [["Limitação identificada",v.lim,true],["Hipótese de melhoria",v.hip,true],["Solução proposta",v.sol,true],["Protótipo no sandbox",s?`"${s.nome}" (${s.origem})`:"removido",!!s],
+    ["Teste em dados novos",st?`${st.pros.n} questões medidas depois do protótipo${st.pros.n<50?" (mínimo 50)":""}`:"—",!!st&&st.pros.n>=50],
+    ["Comparação com a versão anterior",st&&st.pros.n?`${st.pros.k} contra ${st.prodPros.k} da forma em uso (${st.prod.nome}); ${cfAcaso(st.mc)}; ${st.rep?"o ganho se repetiu nas duas metades":"ainda sem repetição"}`:"aguardando dados",!!st&&st.pros.n>=50],
+    ["Avaliação independente",v.aval?`Mirror: ${v.aval}`:"sem contestação registrada",!!v.aval],
+    ["Aprendizado registrado",st?(st.st==="comprovada"?"Comprovada e registrada como conhecimento validado":st.st==="refutada"?"Refutada e registrada como hipótese rejeitada":"Ainda em teste: nada foi declarado"):"—",!!st&&["comprovada","refutada"].includes(st.st)]]; }
+
+function cfProdAc(det){ const c=cfG3(), e=cfEstrAll().find(x=>x.id===c.prod)||CF_ESTR_BASE[0]; const rs=(det||[]).map(d=>{ const r={c:d[1]}; CF_AGK.forEach((k,j)=>r[k]={a:d[4+j*2], f:d[5+j*2]}); return r; }); return {prodId:e.id, acProd:cfAvalia(e,rs).k}; }
+/* ---------- autonomia operacional, transparente e limitada ---------- */
+let CF_G3_RODANDO=false;
+async function cfG3Tick(){ const c=cfG3(); if(!c.auto.ativo||CF_G3_RODANDO||!SAMPLE) return; if(c.auto.d!==cfHoje()){ c.auto.d=cfHoje(); c.auto.n=0; }
+  cfMemSync(); cfSyncPesq(); cfIniciativa();
+  const p=c.pesq.filter(x=>x.estado==="autorizada"||x.estado==="interrompida").sort((a,b)=>(b.estado==="interrompida")-(a.estado==="interrompida")||b.prio-a.prio)[0]; if(!p) return saveMain();
+  const falta=CF_PROTO.filter(k=>!p.passos[k]).length; if(c.auto.n+falta>c.auto.teto){ cfPedido(`Teto diário da pesquisa automática (${c.auto.teto}) atingido.`, falta); return saveMain(); }
+  const vai=async()=>{ CF_G3_RODANDO=true; CF_UI.busy="inv:"+p.id; const u0=c.uso.total||0; try{ await cfInvestiga(p, true); cfLog("omega","pesquisa automática", p.pergunta.slice(0,60)); }catch(e){} finally{ c.auto.n+=Math.max(0,(c.uso.total||0)-u0); CF_G3_RODANDO=false; CF_UI.busy=""; saveMain(); if(FLOW&&FLOW.kind==="frontier") cfDraw(); } };
+  if(navigator.locks) return navigator.locks.request("yaad1-cf-ciclo",{ifAvailable:true}, l=>l?vai():null); return vai(); }
+
+/* ---------- universo do conhecimento ---------- */
+function cfUniverso(){ const N=new Map(), E=[], add=(id,tipo,nome)=>{ if(!N.has(id)) N.set(id,{id,tipo,nome:String(nome).slice(0,90)}); return id; }, lig=(a,b,r)=>{ if(N.has(a)&&N.has(b)) E.push([a,b,r]); };
+  Object.keys(DISC).forEach(k=>add("d:"+k,"Disciplina",DISC[k].n)); cfTwin().forEach(l=>{ add("a:"+l.id,"Aula",l.titulo); lig("d:"+l.disc,"a:"+l.id,"contém"); });
+  CF_AG.forEach(a=>add("g:"+a[0],"Agente",a[0])); const c=cfG3();
+  new Set(cfRegs().map(r=>r.mat)).forEach(m=>add("m:"+m,"Matéria do banco",m));
+  c.hist.forEach(h=>{ add("e:"+h.id,"Experimento",h.id); ["P","N","M","C"].forEach((k,j)=>lig(["g:PROMETHEUS","g:NOVA","g:MIRROR","g:OMEGA"][j],"e:"+h.id,"participou")); new Set((h.det||[]).map(d=>d[2])).forEach(m=>lig("e:"+h.id,"m:"+m,"testou")); });
+  c.estr.forEach(s=>{ add("s:"+s.id,"Estratégia",s.nome); lig("g:DAEDALUS","s:"+s.id,"construiu"); });
+  c.pesq.forEach(p=>{ add("p:"+p.id,"Pesquisa",p.pergunta); if(p.mat) lig("p:"+p.id,"m:"+p.mat,"investiga"); if(p.aula) lig("p:"+p.id,"a:"+p.aula,"investiga"); if(p.estr) lig("p:"+p.id,"s:"+p.estr,"gerou");
+    p.hips.forEach((h,i)=>{ const id=add(`h:${p.id}:${i}`,"Hipótese",h.txt); lig("p:"+p.id,id,"formulou"); lig("g:"+h.de,id,"propôs"); }); });
+  c.memv.filter(m=>m.tipo==="validado"||m.tipo==="rejeitado").forEach(m=>{ add("v:"+m.id,m.tipo==="validado"?"Descoberta":"Hipótese rejeitada",m.txt); if(m.ref) lig(m.ref,"v:"+m.id,m.tipo==="validado"?"validou":"refutou"); });
+  if(c.tjam) (c.tjam.disc||[]).filter(d=>d.fonte).forEach(d=>{ add("f:"+d.id,"Fonte",`Edital TJAM · ${d.n}`); });
+  const ligadas=new Set(E.filter(e=>e[0].startsWith("p:")).map(e=>e[1])), fr=new Set(cfLacunas().frageis.map(l=>"a:"+l.id)), mErr=new Set(cfRegs().filter(r=>r.C.a!==r.c).map(r=>"m:"+r.mat));
+  const nao=[...N.values()].filter(n=>(n.tipo==="Matéria do banco"||n.tipo==="Aula")&&!ligadas.has(n.id)&&(n.tipo==="Aula"?fr.has(n.id):mErr.has(n.id)));
+  return {N, E, nao}; }
+
+/* ---------- mapa de capacidades e limitações (Missão 1) ---------- */
+function cfMapa(){ const c=cfG3(), S=cfStats(), nq=S.extra.nq, t=S.testes[2]&&S.testes[2][1], om=S.est[4], best=Math.max(S.est[0].p,S.est[1].p);
+  const conc=cfG3().pesq.filter(p=>p.passos.omega).length, comp=c.estr.filter(s=>["comprovada","em produção"].includes(cfEstrStatus(s).st)).length;
+  return [
+   ["Medir respostas no gabarito","comprovada","Autoteste e auditoria automática: a conta do app bate com a conta direta",""],
+   ["Comunicação autenticada entre agentes","comprovada","Assinaturas válidas e alteração detectada nos testes","Não protege contra quem acessa o aparelho"],
+   ["Persistência entre sessões","comprovada","Dados continuam depois de recarregar a página","Só neste aparelho e navegador"],
+   ["Inteligência coletiva (grupo melhor que o melhor agente)", nq>=150?(om.p>best&&t&&t.p<.05?"comprovada":"não comprovada"):"sem evidência suficiente", nq?`${nq} questões; Omega ${Math.round(om.p*100)}%, melhor agente ${Math.round(best*100)}%`:"Nenhum experimento rodado com a IA real","Os agentes usam o mesmo modelo: erros tendem a coincidir"],
+   ["Memória melhora o desempenho", S.est[5].n>=75&&S.est[6].n>=75?"medida":"sem evidência suficiente", `com ${S.est[5].n} / sem ${S.est[6].n} questões`,"Precisa de muitas questões para separar do acaso"],
+   ["Iniciativa de pesquisa", conc?"funcional":"implementada, nunca usada", `${c.pesq.length} perguntas detectadas, ${conc} investigadas`,"As perguntas dependem de haver dados; sem experimentos, sobra pouco a detectar"],
+   ["Autoaperfeiçoamento (Singularity Lab)", comp?"comprovada":c.estr.length?"em teste":"implementada, nunca usada", `${c.estr.length} protótipos, ${comp} comprovados em dados novos`,"Só melhora a forma de decidir entre agentes; não altera o modelo nem o código"],
+   ["Autonomia operacional","parcial","Fila, retomada, teto próprio e pedidos de recurso","Só roda com o app aberto e o modo automático ligado"],
+   ["Continuidade sem o app aberto","planejada","Arquitetura descrita em GERACAO3.md","Precisa de servidor, chave de API e autorização de custo"],
+   ["Pesquisa em fontes externas","parcial","Busca ao vivo existe só nas Oportunidades","O motor de pesquisa não lê fontes da internet"],
+   ["Percepção de imagens (Argus), física, nano, BCI","planejada","Sem código","Fora do escopo antes do IBGE"]]; }
+const CF_MAPA_COR={"comprovada":"var(--ok)","funcional":"var(--ok)","medida":"var(--ok)","em teste":"var(--a-grad-1)","parcial":"var(--warn)","sem evidência suficiente":"var(--warn)","implementada, nunca usada":"var(--warn)","não comprovada":"var(--bad)","planejada":"var(--faint)"};
+function cfLimites(){ return {dep:["IA da conta do estudante, chamada pelo app (window.claude)","Armazenamento do navegador (localStorage)","App aberto para qualquer execução"],
+  cog:["Os agentes compartilham o mesmo modelo de base: diversidade baixa e erros correlacionados","A IA não vê fontes externas durante a pesquisa","Hipóteses só podem ser testadas pelo cardápio executável (estratégia, amostra, estudo)"],
+  tec:["Limite diário de chamadas","Chamadas em sequência (uma investigação = 4 chamadas)",`Banco finito: ${cfBanco().length} questões; conjuntos independentes se esgotam`],
+  nec:["Servidor e chave de API com teto de gasto, para continuidade","Mais questões com gabarito, para amostras maiores","Um segundo modelo de IA, para diversidade real entre agentes"]}; }
+
+/* ---------- telas ---------- */
+const cfPct=x=>Math.round(x*100)+"%";
+const cfAcaso=t=>t.p<.05?"provavelmente não é acaso":"ainda pode ser acaso";
+const cfCorta=(t,n)=>{ t=String(t||""); if(t.length<=n) return t; const c=t.slice(0,n); return c.slice(0,Math.max(c.lastIndexOf(" "),n-8))+"…"; };
+const cfH=(id,t,sub)=>`<h3 class="tag" id="cf-h-${id}" tabindex="-1">${t}</h3>${sub?`<p class="faint">${sub}</p>`:""}`;
+function cfPesqHTML(){ const c=cfG3(); cfMemSync(); cfSyncPesq();
+  const est={proposta:"aguardando você", autorizada:"autorizada", "em andamento":"em andamento", interrompida:"interrompida: pode retomar", "aguardando experimento":"aguardando experimento", "concluída":"concluída", recusada:"recusada"};
+  const Q=c.pesq.filter(p=>p.estado!=="recusada").sort((a,b)=>(a.estado==="concluída")-(b.estado==="concluída")||b.prio-a.prio).slice(0,10);
+  const card=p=>`<div class="cf-prop"><p><b>${esc(p.pergunta)}</b></p><p class="faint">${esc(p.tipo)} · ${esc(p.evid)}</p><p class="faint">Importância ${["","baixa","média","alta"][p.rel]} · ${p.custo?`custa ${p.custo} usos da IA`:"não usa IA"} · <b>${est[p.estado]||esc(p.estado)}</b></p>
+    ${p.passos.prometheus?`<div class="cf-res">${cfLi([`<b>Prometheus investigou:</b> ${esc(p.passos.prometheus.hipotese)}${p.passos.prometheus.metodo?` <span class="faint">Método: ${esc(p.passos.prometheus.metodo)}</span>`:""}`].concat(p.passos.nova?p.passos.nova.questiona?[`<b>Nova questiona:</b> ${esc(p.passos.nova.questiona)}`]:[]:[]))}</div>`:""}
+    ${p.hips.length?`<h4>Hipóteses concorrentes</h4>${cfLi(p.hips.map(h=>`<b>${esc(h.de)}</b> · ${esc(h.st)}: ${esc(h.txt)}${h.contra?`<br><span class="faint">Mirror, contra: ${esc(h.contra)}. Refutaria: ${esc(h.refutaria||"—")}</span>`:""}`))}`:""}
+    ${p.passos.omega&&p.passos.omega.just?`<p><b>Omega decidiu:</b> ${esc(p.passos.omega.just)}</p>`:""}${p.passos.omega?`${p.passos.omega.sub.length?`<p class="faint">Subobjetivos: ${esc(p.passos.omega.sub.join("; "))}</p>`:""}`:""}${p.exec?`<p><b>Atlas e Daedalus:</b> ${esc(p.exec)}</p>`:""}${p.res?`<p><b>Resultado:</b> ${esc(p.res)}</p>`:""}${p.erro&&p.estado==="interrompida"?`<p class="faint">Parou em: ${esc(p.erro)}. Os passos feitos estão guardados.</p>`:""}
+    <div class="cf-row">${p.estado==="proposta"?`<button class="btn" data-cf="g3-aut" data-id="${esc(p.id)}">Autorizar</button><button class="btn ghost" data-cf="g3-rec" data-id="${esc(p.id)}">Recusar</button>`:""}${["autorizada","interrompida"].includes(p.estado)?`<button class="btn c" data-cf="g3-inv" data-id="${esc(p.id)}" ${SAMPLE&&!CF_UI.busy?"":"disabled"}>${p.estado==="interrompida"?"Retomar":"Investigar"} (${CF_PROTO.filter(k=>!p.passos[k]).length} chamadas)</button>`:""}</div>${CF_UI.busy==="inv:"+p.id?thinking("Prometheus, Nova, Mirror e Omega investigando…"):""}</div>`;
+  const ped=c.pedidos.filter(x=>x.st==="aberto");
+  const U=cfUniverso(), sel=U.N.get(CF_UI.un)||null, viz=sel?U.E.filter(e=>e[0]===sel.id||e[1]===sel.id).slice(0,14):[], tipos={}; U.N.forEach(n=>tipos[n.tipo]=(tipos[n.tipo]||0)+1);
+  const mem=Object.keys(CF_MT).map(t=>[t,c.memv.filter(m=>m.tipo===t)]).filter(([,a])=>a.length);
+  return `<p class="muted">Aqui o Omega acha as próprias perguntas a partir dos resultados medidos. Você autoriza. Os agentes investigam discordando entre si, e só o teste decide.</p>
+  <section class="glass pad cf-sec" aria-labelledby="cf-h-ini">${cfH("ini","Perguntas que o sistema encontrou")}<p>${c.pesq.length?`${c.pesq.filter(p=>p.estado!=="recusada").length} perguntas na fila.`:"Nenhuma pergunta ainda."} As perguntas nascem de erros compartilhados, contradições entre agentes, confiança mal calibrada, evidência insuficiente, aulas frágeis e questões deixadas em aberto.</p>
+    <button class="btn" data-cf="g3-ini">Procurar lacunas agora (sem IA)</button>${cfSemIA()}${Q.map(card).join("")}</section>
+  <section class="glass pad cf-sec" aria-labelledby="cf-h-aut">${cfH("aut","Pesquisa automática")}${c.auto.ativo&&!cfSbGet()?`<p class="note">Atenção: o modo automático do app está desligado, então nada roda agora. <button class="btn ghost" data-cf="tab" data-v="obs">Ir para a aba Visão</button></p>`:""}<p>Pesquisa automática: <b>${c.auto.ativo?"ligada":"desligada"}</b>. ${c.auto.ativo?`Com o modo automático do app ligado, ela investiga uma pesquisa <b>autorizada</b> por vez, retoma as interrompidas e para no teto de ${c.auto.teto} chamadas por dia (hoje: ${c.auto.d===cfHoje()?c.auto.n:0}).`:"Nada roda sozinho."}</p>
+    <div class="cf-row"><button class="btn" data-cf="g3-auto">${c.auto.ativo?"Desligar":"Ligar"} pesquisa automática</button></div><div class="pick" role="group" aria-label="Teto diário da pesquisa automática">${[4,8,16].map(n=>`<button data-cf="g3-teto" data-v="${n}" aria-pressed="${c.auto.teto===n}">${n} por dia</button>`).join("")}</div>
+    <p class="faint">Ela nunca autoriza pesquisas, nunca aumenta limites e nunca altera código. Quando precisa de mais, faz um pedido abaixo; quem decide é você.</p>
+    ${ped.length?`<h4>Pedidos de recurso</h4>${cfLi(ped.map(x=>`${esc(x.txt)} <button class="btn ghost" data-cf="g3-ped" data-id="${esc(x.id)}">Entendi</button>`))}`:""}</section>
+  <section class="glass pad cf-sec" aria-labelledby="cf-h-mem">${cfH("mem","Memória do sistema","Guardada pela Mnemosyne")}${mem.length?mem.map(([t,a])=>`<h4>${CF_MT[t]} (${a.length})</h4>${cfLi(a.slice(-4).reverse().map(m=>`${esc(m.txt)}${cfMemIdade(m)==="antigo"?` <span class="faint">· antigo: reconfira antes de usar</span>`:""}${m.vezes>1?` <span class="faint">· visto ${m.vezes} vezes</span>`:""}`))}`).join(""):"<p>Vazia. Ela se enche sozinha com experimentos, erros recorrentes, decisões e resultados de estratégias.</p>"}
+    <p class="faint">O que tem mais de 14 dias, ou veio de 3 experimentos atrás, entra nas investigações marcado como "antigo", para não ser tratado como prova atual.</p></section>
+  <section class="glass pad cf-sec" aria-labelledby="cf-h-un">${cfH("un","Mapa de ligações do conhecimento")}<p>Liga matérias, aulas, experimentos, agentes, pesquisas, hipóteses e descobertas: ${U.N.size} itens e ${U.E.length} ligações.</p>
+    ${U.nao.length?`<h4>Ainda sem nenhuma pesquisa</h4><div class="pick cf-un" role="group" aria-label="Itens ainda sem pesquisa">${U.nao.slice(0,8).map(n=>`<button data-cf="g3-un" data-id="${esc(n.id)}" aria-pressed="${CF_UI.un===n.id}">${esc(cfCorta(n.nome,40))}</button>`).join("")}</div>`:""}
+    <h4>Comece por</h4><div class="pick cf-un" role="group" aria-label="Pontos de partida">${["g:OMEGA","d:mat"].concat(c.pesq.slice(-2).map(p=>"p:"+p.id)).filter(id=>U.N.has(id)).map(id=>`<button data-cf="g3-un" data-id="${esc(id)}" aria-pressed="${CF_UI.un===id}">${esc(cfCorta(U.N.get(id).nome,40))}</button>`).join("")}</div>
+    ${sel?`<div class="cf-res"><p><b>${esc(sel.tipo)}:</b> ${esc(sel.nome)}</p>${viz.length?cfLi(viz.map(e=>{ const o=U.N.get(e[0]===sel.id?e[1]:e[0]); return `<button class="btn ghost cf-lk" data-cf="g3-un" data-id="${esc(o.id)}">${esc(e[0]===sel.id?e[2]:e[2]+" por")} → ${esc(o.tipo)}: ${esc(cfCorta(o.nome,60))}</button>`; })):"<p>Sem ligações ainda.</p>"}</div>`:"<p class=\"faint\">Toque num item para ver as ligações dele.</p>"}</section>`; }
+function cfEvoHTML(){ const c=cfG3(); cfMemSync(); cfSyncPesq(); const S=cfStats(), mapa=cfMapa(), L=cfLimites(), h=c.hist;
+  const hips=c.pesq.flatMap(p=>p.hips), cnt={}; CF_MODS.forEach(m=>{ const e=cfEstado(m)[0]; cnt[e]=(cnt[e]||0)+1; });
+  const E=cfEstrAll().map(s=>({s, st:cfEstrStatus(s)})), cham=h.reduce((a,r)=>a+(r.chamadas||0),0);
+  const k=[["Módulos funcionando",`${cnt.real||0} de ${CF_MODS.length}`],["Pesquisas iniciadas",c.pesq.filter(p=>p.inicio).length],["Hipóteses formuladas",hips.length],["Hipóteses refutadas",hips.filter(x=>x.st==="refutada").length],["Descobertas reproduzidas",E.filter(x=>!x.s.base&&["comprovada","em produção"].includes(x.st.st)).length],["Registros de aprendizado",c.memv.length],["Custo por experimento",h.length?`${(cham/h.length).toLocaleString("pt-BR",{maximumFractionDigits:1})} usos de IA`:"—"],["Melhorias propostas",(c.propExp||[]).length+c.estr.length],["Melhorias aprovadas",(c.propExp||[]).filter(p=>p.st==="aprovada").length+(c.prod!=="omega"?1:0)]];
+  const u=h[h.length-1], best=Math.max(S.est[0].p,S.est[1].p), resumo=!u?"Ainda não há experimentos. Sem dados, nada pode ser declarado.":`No último experimento, o Omega acertou ${u.acC} de ${u.n}. Somando tudo (${S.extra.nq} questões), o grupo acerta ${cfPct(S.est[4].p)} e o melhor agente sozinho ${cfPct(best)}. ${S.extra.nq<150?"Ainda não dá para dizer se o grupo é melhor.":S.testes[2][1].p<.05?"A diferença provavelmente não é acaso.":"A diferença ainda pode ser acaso."}`;
+  const k4=k.filter(([n])=>["Pesquisas iniciadas","Hipóteses formuladas","Descobertas reproduzidas","Custo por experimento"].includes(n)), kR=k.filter(x=>!k4.includes(x));
+  return `<p class="muted">Nível real de cada capacidade, medido. Interface pronta não conta como capacidade comprovada.</p>
+  <section class="glass pad cf-sec" aria-labelledby="cf-h-pn">${cfH("pn","Painel de evolução")}<p><b>${esc(resumo)}</b></p><div class="cf-cnt">${k4.map(([n,v])=>`<div class="glass cf-k"><b class="mono">${esc(v)}</b><span>${n}</span></div>`).join("")}</div>
+    <details><summary>Mais números</summary>${cfLi(kR.map(([n,v])=>`${n}: <b>${esc(v)}</b>`))}</details>
+    <h4>Desempenho ao longo do tempo</h4>${h.length?cfLi(h.slice(-8).map(r=>`${esc(r.id)} · ${esc(cfHora(r.t||Date.now()))}: Omega ${r.acC}/${r.n}${r.prodId&&r.prodId!=="omega"?`, produção (${esc(r.prodId)}) ${r.acProd}/${r.n}`:""}`)):"<p>Nenhum experimento ainda.</p>"}</section>
+  <section class="glass pad cf-sec" aria-labelledby="cf-h-mapa">${cfH("mapa","O que funciona e o que não")}<details><summary>Ver o mapa de capacidades (${mapa.length} itens)</summary>${cfLi(mapa.map(([n,e,ev,li])=>`<b>${esc(n)}</b> <span class="cf-tag" style="--cf:${CF_MAPA_COR[e]||"var(--faint)"}">${esc(e)}</span><br><span class="faint">${esc(ev)}${li?` · Limite: ${esc(li)}`:""}</span>`))}
+</details><details><summary>Limitações e o que ainda falta</summary><h4>Limites do raciocínio</h4>${cfLi(L.cog.map(esc))}<h4>O que ainda falta</h4>${cfLi(L.nec.map(esc))}<h4>Detalhes técnicos</h4>${cfLi(L.dep.concat(L.tec).map(esc))}</details></section>
+  <section class="glass pad cf-sec" aria-labelledby="cf-h-lab">${cfH("lab","Testes de formas de decidir","Singularity Lab: área de teste isolada")}<p>Cada estratégia é uma forma de escolher a resposta final a partir dos agentes. Um protótipo só é julgado em questões medidas <b>depois</b> que ele foi criado. Assim ninguém escolhe a regra olhando a resposta.</p>
+    <p>Em uso agora: <b>${esc((cfEstrAll().find(x=>x.id===c.prod)||CF_ESTR_BASE[0]).nome)}</b>. Ela decide a resposta final registrada nos próximos experimentos.</p>
+    ${E.map(({s,st})=>`<div class="cf-prop"><p><b>${esc(s.nome)}</b> <span class="cf-tag" style="--cf:${st.st==="comprovada"||st.st==="em produção"?"var(--ok)":st.st==="refutada"?"var(--bad)":st.st==="referência"?"var(--faint)":"var(--a-grad-1)"}">${esc(st.st)}</span></p><p class="faint">${esc(cfEstrDesc(s))}${s.origem?` · criada por ${esc(s.origem)}`:""}</p>
+      <p class="faint">${s.base?`Em todos os dados: ${st.retro.n?`${st.retro.k}/${st.retro.n} (${cfPct(st.retro.p)})`:"sem dados"}`:`Antes de existir (não vale como prova): ${st.retro.n?`${st.retro.k}/${st.retro.n} contra ${st.prodRetro.k} da forma em uso`:"sem dados"} · Depois (o que vale): ${st.pros.n?`${st.pros.k}/${st.pros.n} contra ${st.prodPros.k}; ${cfAcaso(st.mc)}`:"aguardando experimentos novos"}`}</p>
+      ${!s.base&&st.st==="comprovada"&&c.prod!==s.id?`<button class="btn c" data-cf="g3-prod" data-id="${esc(s.id)}">Aprovar e passar a usar</button>`:""}${s.id===c.prod&&s.id!=="omega"?`<button class="btn ghost" data-cf="g3-prod" data-id="omega">Voltar para o Omega</button>`:""}</div>`).join("")}
+    ${c.estr.filter(x=>x.origem==="Daedalus").length>=2?`<p class="faint">As 2 variações padrão do Daedalus já estão em teste.</p>`:`<button class="btn" data-cf="g3-daed">Criar 2 variações padrão para teste (Daedalus)</button>`}<p class="faint">Passar a usar exige um resultado comprovado (pelo menos 50 questões novas, p &lt; 0,05 dividido pelo número de protótipos, para o acaso não fabricar vencedores, e ganho repetido nas duas metades) e a sua aprovação. O código do app nunca muda sozinho.</p></section>
+  <section class="glass pad cf-sec" aria-labelledby="cf-h-ciclo">${cfH("ciclo","Ciclos de evolução")}${c.evo.length?c.evo.slice(-4).reverse().map(v=>`<div class="cf-prop">${cfLi(cfEvoPassos(v).map(([n,t,ok],i)=>`${ok?"✓":"○"} <b>${i+1}. ${n}:</b> ${esc(t||"—")}`))}</div>`).join(""):"<p>Nenhum ciclo ainda. Um ciclo nasce quando uma investigação termina propondo uma estratégia nova.</p>"}<p class="faint">✓ = passo cumprido com evidência; ○ = ainda falta. Uma melhoria só é declarada com os 8 passos cumpridos.</p></section>`; }
+async function cfG3Act(a, ds){ const c=cfG3(), salva=()=>{ saveMain(); CF_UI.keep=true; cfDraw(); }, p=ds.id?c.pesq.find(x=>x.id===ds.id):null;
+  if(a==="g3-ini"){ const n=cfIniciativa(); toast(n?`${n} perguntas novas.`:"Nenhuma lacuna nova nos dados atuais."); return salva(); }
+  if(a==="g3-aut"&&p){ CF_UI.foco=`[data-cf="g3-inv"][data-id="${CSS.escape(p.id)}"]`; toast("Pesquisa autorizada."); p.estado="autorizada"; cfLog("atlas","pesquisa autorizada","pelo estudante"); return salva(); }
+  if(a==="g3-rec"&&p){ CF_UI.foco="#cf-h-ini"; toast("Pesquisa recusada."); p.estado="recusada"; cfLog("atlas","pesquisa recusada","pelo estudante"); return salva(); }
+  if(a==="g3-inv"&&p){ if(CF_G3_EM){ toast("Já há uma investigação rodando."); return; } CF_UI.busy="inv:"+p.id; CF_UI.keep=true; cfDraw(); try{ await cfInvestiga(p); }catch(e){ toast(cfMotivo(e)); } CF_UI.busy=""; return salva(); }
+  if(a==="g3-usaplano"&&c.plano&&c.plano.prop){ const q=c.plano.prop; c.plano.nAnt=c.plano.n; Object.assign(c.plano,{n:q.n, mat:q.mat, hip:q.hip, pesq:q.pesq}); delete c.plano.prop; cfLog("atlas","plano de experimento aceito","pelo estudante"); return salva(); }
+  if(a==="g3-descplano"&&c.plano&&c.plano.prop){ const q=c.plano.prop, pq=c.pesq.find(x=>x.id===q.pesq); if(pq){ pq.estado="concluída"; pq.res="Experimento proposto descartado pelo estudante."; } delete c.plano.prop; cfLog("atlas","plano de experimento descartado","pelo estudante"); return salva(); }
+  if(a==="g3-auto"){ c.auto.ativo=!c.auto.ativo; if(!c.auto.ativo) CF_G3_CANCEL=true; toast(c.auto.ativo?"Pesquisa automática ligada.":"Pesquisa automática desligada."); cfLog("aegis","pesquisa automática "+(c.auto.ativo?"ligada":"desligada"),"pelo estudante"); return salva(); }
+  if(a==="g3-teto"){ if(![4,8,16].includes(+ds.v)) return; c.auto.teto=+ds.v; toast(`Teto: ${ds.v} usos por dia.`); cfLog("aegis","teto da pesquisa automática", ds.v); return salva(); }
+  if(a==="g3-ped"){ CF_UI.foco="#cf-h-aut"; const r=c.pedidos.find(x=>x.id===ds.id); if(r) r.st="visto"; return salva(); }
+  if(a==="g3-un"){ CF_UI.un=ds.id; return salva(); }
+  if(a==="g3-daed"){ const s=cfDaedalusPadrao(); toast(s.length?"Protótipos no sandbox. Eles serão julgados nos próximos experimentos.":"Já existem."); return salva(); }
+  if(a==="g3-prod"){ const s=cfEstrAll().find(x=>x.id===ds.id); if(!s) return; if(s.id!=="omega"&&cfEstrStatus(s).st!=="comprovada"){ toast("Só uma estratégia comprovada pode ir para produção."); return; }
+    const ant=c.prod; c.prod=s.id; cfMem("decisao", `Produção trocada de "${ant}" para "${s.nome}" pelo estudante${s.id==="omega"?"":", com resultado comprovado"}.`); cfLog("atlas","produção alterada", s.nome); return salva(); } }
+</script>
+
 <style>
-.cf{display:grid;gap:16px;min-width:0}.cf p{margin:0}.cf-sec{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;min-width:0}.cf-sec .btn{white-space:normal;text-align:center;height:auto;padding-block:10px}
+.cf{display:grid;gap:16px;min-width:0}.cf p{margin:0}.cf-sec{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;min-width:0}.cf-prop{display:grid;gap:8px;padding:14px;border:1px solid var(--edge);border-radius:var(--r-sm);background:var(--glass);min-width:0}.cf h3.tag{margin:0;justify-self:start}.cf h4{margin:6px 0 0;font-size:15px}.cf details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}.cf-un button{text-align:left}.cf .cf-lk{justify-content:flex-start;text-align:left;width:100%}.cf-sec .btn{white-space:normal;text-align:center;height:auto;padding-block:10px}
 .cf-tag{display:inline-flex;align-items:center;gap:6px;font:500 12px var(--mono);letter-spacing:.04em;padding:3px 9px;border-radius:var(--pill);border:1px solid var(--cf);color:var(--text);white-space:nowrap}
 .cf-tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cf)}
 .cf-cnt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr));gap:8px}.cf-k .cf-tag{white-space:normal;max-width:100%}.cf-k{display:grid;gap:6px;padding:12px;justify-items:start}.cf-k b{font-size:24px;font-weight:500}

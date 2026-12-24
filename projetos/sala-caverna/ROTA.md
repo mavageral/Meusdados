@@ -1543,3 +1543,27 @@ Mais explicação não resolve isso. O que resolve é praticar pouco por dia, co
   - Nenhum experimento com a IA real foi rodado: ela está na conta do estudante, dentro do app.
   - O documento `GERACAO2.md` traz o protocolo: 6 experimentos de 36 questões antes de qualquer conclusão.
 - **Validação dos testes:** bateria completa com 842 de 842 verificações; a auditoria automática passou inteira; sem rolagem lateral em 375 px depois de corrigir a largura das seções.
+
+## 83. Cognitive Frontier, geração 3: condições para o Omega conduzir as próprias investigações (24/12/2026)
+- **Pedido:** autoconhecimento, iniciativa científica, inteligência coletiva com divergência, memória evolutiva, Singularity Lab, autonomia auditável, universo do conhecimento, ciclos de evolução, continuidade e painel.
+- **Construído:** duas abas novas, Pesquisa e Evolução.
+  - **Registro por questão:** a alternativa e a confiança de cada agente.
+  - **Motor de iniciativa:** acha as perguntas nos próprios dados, sem IA.
+  - **Protocolo coletivo:** Prometheus investiga, Nova propõe alternativas, Mirror contesta e diz o que refutaria, Omega escolhe um teste executável, Atlas valida e Daedalus executa. Tem retomada sem repetir chamadas.
+  - **Memória com 8 tipos e idade.**
+  - **Singularity Lab:** estratégias numa linguagem fechada, julgadas só em dados novos, com McNemar corrigido e replicação. Só passam a ser usadas com resultado comprovado e o clique do estudante.
+  - **Ciclos de evolução** em 8 passos.
+  - **Pesquisa automática** com teto próprio e pedidos de recurso.
+  - **Mapa de ligações do conhecimento.**
+  - **Mapa de capacidades e limitações**, calculado a partir dos dados.
+  - **Painel de evolução.**
+- **Validação:**
+  - cenário novo "Cognitive Frontier G3", 80 de 80 nos dois cenários do Cognitive Frontier;
+  - auditoria automática 21 de 21, com dados sintéticos de efeito conhecido: a estratégia melhor foi declarada comprovada e a pior refutada;
+  - bateria completa 878 de 878.
+- **Revisores:**
+  - Segurança: sem pontos graves, 5 médios corrigidos.
+  - Interface: 2 graves corrigidos (foco e cartões sem estilo) e médios corrigidos.
+  - Detalhes em `docs/COGNITIVE_FRONTIER/GERACAO3.md`.
+- **Honestidade:** nenhuma investigação com a IA real foi feita. As capacidades novas estão "implementadas, nunca usadas" até o estudante rodar experimentos.
+- **Próxima missão recomendada:** primeira evidência real, sem construir nada novo.
