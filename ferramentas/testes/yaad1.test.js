@@ -53,6 +53,57 @@ async function abrir(b, w) {
 const semRolagem = async (p, w) => (await p.evaluate(() => document.documentElement.scrollWidth)) <= w;
 
 const CENARIOS = {
+  "Cognitive Frontier: observatório, OMEGA-007 medido no gabarito, assinaturas, Mirror, Cerberus, quântico e Sala TJAM": async (p) => {
+    await p.evaluate(() => {
+      const r6 = (extra) => ({ r: Array.from({ length: 6 }, () => ({ alt: 0, conf: .7, porque: "p" })), ...extra });
+      SAMPLE.json = async (pr) => {
+        if (/CERBERUS · CRIAÇÃO/.test(pr)) return { alt: 0, passos: ["passo"], conf: .8 };
+        if (/CERBERUS · CRÍTICA/.test(pr)) return { problemas: ["conferir a conta"], alt: 1, conf: .6 };
+        if (/examinador adversário de um estudante/.test(pr)) return { sustentada: "não", premissas: ["somar denominadores"], evidencia_fraca: "x", falta: "y", melhor_objecao: "1/2+1/4=3/4", o_que_derrubaria: "z", como_conferir: "desenhe" };
+        if (/PROMETHEUS\. Organize/.test(pr)) return { topicos: [{ t: "Atos administrativos", sub: ["conceito"], pre: [] }, { t: "Teoria inventada XYZW", sub: [], pre: [] }], duvidas: [] };
+        if (/Você é o OMEGA/.test(pr)) return r6({ proposta: "Dar a cada agente uma matéria" });
+        if (/Avalie de forma independente esta geração/.test(pr)) return { melhorias_comprovadas: [], erros: ["e"], limitacoes: ["amostra pequena"], proximas_hipoteses: ["h"], veredito: "ok" };
+        return r6();
+      };
+      openFrontier("obs");
+    });
+    ok(/Visão/.test(await p.textContent(".sh-body .seg")) && (await p.$$(".cf-mod")).length >= 20, "observatório sem os módulos");
+    ok(await p.evaluate(() => { const b = document.querySelector("#shb"); return b.scrollWidth <= b.clientWidth; }), "rolagem lateral no observatório");
+    ok(/Planejado/.test(await p.textContent(".cf")) && /Simulação/.test(await p.textContent(".cf")), "estados honestos ausentes");
+    const auto = await p.evaluate(async () => (await cfAutoteste()).filter(x => !x.ok).map(x => x.n));
+    ok(auto.length === 0, "autoteste falhou: " + auto.join(", "));
+    const r = await p.evaluate(async () => { const x = cfExpNovo(); x.rapido = true; const out = []; for (let i = 0; i < 7; i++) out.push((await cfCiclo(x)).ok); const Q = cfQs(x);
+      const sig = await Promise.all(x.msgs.map(m => cfVerif(x, m))); const adulterada = await cfVerif(x, { ...x.msgs[0], contexto: "mexido" });
+      return { out, estado: x.estado, c7: x.res.c7, esperado: Q.filter(q => q.c === 0).length, n: Q.length, sigOk: sig.every(Boolean), adulterada, prop: (M.core.propExp || []).length, hist: M.core.hist.length, uso: M.core.uso.n }; });
+    ok(r.out.every(Boolean) && r.estado === "concluído", "ciclos do OMEGA-007 não concluíram: " + r.out);
+    ok(r.c7 && r.c7.acC === r.esperado && r.c7.acP === r.esperado && r.n === 6, "métrica não bate com o gabarito");
+    ok(r.sigOk && !r.adulterada, "assinatura das mensagens falhou ou não detectou alteração");
+    ok(r.prop === 1 && r.hist === 1 && r.uso === 7 && r.c7.acV === r.esperado && r.c7.revNova && r.c7.revNova.ver === "ok", "proposta, histórico ou uso de IA não registrados");
+    const lim = await p.evaluate(async () => { M.core.cfg.limiteDia = M.core.uso.n; try { await cfIA("teste", "x"); return "passou"; } catch (e) { return e.code; } });
+    ok(lim === "limite", "limite diário de IA não bloqueou");
+    await p.evaluate(() => { M.core.cfg.limiteDia = 24; CF_UI.tab = "omega"; cfDraw(); }); await p.waitForTimeout(150);
+    ok(/Assinaturas conferidas: \d+ de \d+ mensagens íntegras/.test(await p.textContent("#cf-sigs")), "conferência de assinaturas não aparece");
+    ok(/Revisão independente: Mirror/.test(await p.textContent(".cf")) && /Voto da maioria/.test(await p.textContent(".cf")) && /Emergentes/.test(await p.textContent(".cf")) && /Geração 1/.test(await p.textContent(".cf")), "métricas de emergência ou geração ausentes");
+    await p.evaluate(() => { CF_UI.tab = "labs"; CF_UI.mtxt = "1/2 + 1/4 = 1/3"; cfDraw(); });
+    await p.click('[data-cf="mirror"]'); await p.waitForTimeout(150);
+    ok(/se sustenta\? não/.test(await p.textContent(".cf")), "Mirror sem resultado");
+    await p.click('[data-cf="cerb"]'); await p.waitForTimeout(150);
+    ok(/1\. Criação/.test(await p.textContent(".cf")) && /Verificação/.test(await p.textContent(".cf")), "Cerberus sem as 3 avaliações");
+    await p.click('[data-cf="qpre"][data-v="BELL"]'); await p.waitForTimeout(80);
+    const bars = await p.$$eval(".cf-qbars .cf-bar b", bs => bs.map(b => b.textContent.trim()));
+    ok(bars.join() === "50%,0%,0%,50%", "Bell errado: " + bars.join());
+    await p.evaluate(() => { CF_UI.tab = "tjam"; cfDraw(); }); await p.click('[data-cf="tj-criar"]'); await p.waitForTimeout(80);
+    await p.click('[data-cf="tj-abrir"][data-id="tj6"]'); await p.fill("#cf-tjtxt", "Direito Administrativo: atos administrativos, conceito, requisitos e atributos. Poderes da administração.");
+    await p.click('[data-cf="tj-gerar"]'); await p.waitForTimeout(150);
+    const tj = await p.evaluate(() => M.core.tjam.disc[5]);
+    ok(tj.arv && tj.arv.topicos[0].ok && !tj.arv.topicos[1].ok && tj.fonte.versao === 1, "árvore TJAM sem conferência com o texto");
+    ok(/Conferir no edital/.test(await p.textContent(".cf")), "aviso de tópico não achado ausente");
+    ok(await p.evaluate(() => !frentes().some(f => /TJAM/.test(f.titulo))), "Sala TJAM entrou nas frentes (não devia mexer na agenda)");
+    await p.evaluate(() => { CF_UI.tab = "cmd"; cfDraw(); }); await p.fill("#cf-cmd", "audit system"); await p.click('[data-cf="run"]'); await p.waitForTimeout(200);
+    ok(/testes passaram/.test(await p.textContent(".cf-res")), "comando AUDIT SYSTEM não rodou");
+    await p.fill("#cf-cmd", "DEEP RESEARCH: leis"); await p.click('[data-cf="run"]'); await p.waitForTimeout(100);
+    ok(/Ainda não implementado/.test(await p.textContent(".cf-res")), "comando não implementado fingiu resultado");
+  },
   "Início carrega com o passo de hoje": async (p) => {
     await p.evaluate(() => { TAB = "hoje"; render(); });
     ok(!!(await p.$(".hero")), "tela inicial sem o destino (hero)");

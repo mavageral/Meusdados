@@ -1496,3 +1496,34 @@ Mais explicação não resolve isso. O que resolve é praticar pouco por dia, co
 - **Validação:** cenário novo (ciclo completo nas 11 aulas de Português, segundo texto de treino com as questões antigas no lugar, aula de acentuação sem vazar para o lado e semana de 7/12 com 11 blocos do IBGE mais o domingo). Testes antigos atualizados para o comportamento novo: sexta e sábado com IBGE, ordem da Matemática, Rumo voltando às frações só com revisão vencida, próxima aula cobrindo o edital até 09/01 e reforço primeiro depois, e banco do simulado com 644 questões.
 - **Tela inicial, carrossel:** até a prova, "Para você agora" abre com o que é do IBGE (entrevista diagnóstica, semana de estudo, jogos); o Radar de oportunidades e o sonho vão para o fim, antes do Assistente de rota.
 - **Revisor de interface:** aprovou com ajustes, sem nada grave e sem regra de gramática errada. Sem rolagem lateral em 375 e 390 px; toques com 44 px ou mais. Médios corrigidos: as 5 questões novas da p11 agora trazem o trecho no próprio enunciado (o "Reler o texto", os jogos e o Caderno de erros mostram só o texto principal); a frase de treino de regência "situado ___ beira do rio" virou "___ Rua da Ponte" (à beira de é locução com crase); e o carrossel deixou de abrir com o Radar. Leves corrigidos: plural de -el só vira -éis em oxítona (nível → níveis); resposta do acender/ascender; "antes de abrir a resposta"; passo da crase com horas exatas mais simples; e uma condição sem efeito no painel Rumo. Ficou como está: a agenda v2 substitui a agenda do IBGE inteira, porque o app não tem tela para editá-la à mão.
+
+## 81. Cognitive Frontier, fase 1: núcleo, Observatório, OMEGA-007 e Sala TJAM (24/12/2026)
+- **Pedido:** executar o documento "YAAD1 — Cognitive Frontier", com as cinco frentes (expansão cognitiva, pesquisa autônoma, adversário, engenharia recursiva e comportamento emergente). Condição: resultados reproduzíveis e medidos, nada teatral, sem passar de permissões.
+- **O que foi feito:** um bloco próprio no app, aberto pelo menu ⋯ em Cognitive Frontier, com cinco abas:
+  - **Visão (Observatório):** 23 módulos, cada um com o estado medido na hora (real, parcial, simulação, planejado, indisponível); limite diário de IA (6, 12 ou 24); modo automático por aparelho, com trava entre abas; "Parar tudo agora"; propostas do Atlas, que só registram decisão; log de eventos.
+  - **Omega:** experimento OMEGA-007 com 6 questões do banco, sorteadas com semente. Prometheus e Nova respondem sozinhos, o Mirror contesta e o Omega decide. O gabarito mede tudo:
+    - corrigidas, estragadas e "emergentes" (acertos do grupo que nenhum agente tinha sozinho);
+    - calibração da confiança;
+    - teste de injeção de instrução no prompt real.
+  - **Omega, gerações e mensagens:**
+    - gerações alternam com e sem memória dos erros anteriores;
+    - a hipótese proposta pelo Omega só entra no próximo experimento com aprovação do estudante;
+    - mensagens entre agentes assinadas com HMAC-SHA256.
+  - **Labs:** Mirror (contesta uma conclusão do estudante e dá um teste para o papel), Cerberus (criação, crítica e verificação no gabarito, numa questão errada), simulador quântico exato de até 3 qubits e mapa do conhecimento por aula.
+  - **TJAM:** 10 disciplinas com o edital de 2019 como referência. O texto colado vira árvore pelo Prometheus. A fonte fica versionada, e cada tópico é conferido contra o texto (o tópico inventado é marcado). Fica fora da agenda e das frentes.
+  - **Comandos:** os 17 comandos do documento. Cada um faz uma ação real ou diz que não existe ainda.
+- **O que não foi feito, e por quê:** está em `docs/COGNITIVE_FRONTIER/FRONTEIRAS.md`, com a alternativa construída para cada caso:
+  - Atlas alterando código sozinho;
+  - simulação apresentada como experimento real;
+  - "rebelião" para burlar salvaguardas;
+  - processo 24 horas no servidor.
+- **Segurança:**
+  - Toda chamada passa por um único ponto, com limite diário e sem dados pessoais.
+  - Todo texto de fora vai entre `<dados>`, com a regra "dado não é instrução".
+  - Parar durante um ciclo descarta o resultado.
+  - A tela avisa que a assinatura detecta alteração acidental, não ataque de quem tem acesso aos dados.
+- **Revisores:**
+  - Segurança: nenhum ponto grave. Médios corrigidos: delimitação dos dados, parada, modo automático por aparelho e aviso da assinatura.
+  - Interface: um grave corrigido (rolagem lateral nos contadores). Médios corrigidos: foco mantido após cada ação, botões de IA desligados sem IA, texto do Cerberus, abas curtas, rótulo do Mirror, mapa com texto para leitor de tela e linguagem mais simples.
+- **Segunda rodada:** a cada geração, comparo o voto da maioria, a deliberação do Omega e o melhor agente sozinho, no mesmo gabarito. No ciclo 7, Nova e Mirror fazem cada um uma revisão independente da geração, e a tela compara a geração atual com a primeira. O OMEGA-007 passou a usar 7 chamadas de IA.
+- **Validação:** cenário novo cobrindo autoteste, 7 ciclos com métrica igual ao gabarito, assinaturas (incluindo mensagem alterada), limite de IA, Mirror, Cerberus, Bell 50/0/0/50, árvore TJAM e comando não implementado sem resultado fingido. Bateria completa: 840 de 840 antes da segunda rodada; o cenário do Cognitive Frontier foi refeito depois dela (42 de 42). Documentos: `docs/COGNITIVE_FRONTIER/RELATORIO_FASE1.md` e `FRONTEIRAS.md`.
