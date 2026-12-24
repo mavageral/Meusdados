@@ -1612,3 +1612,12 @@ Mais explicação não resolve isso. O que resolve é praticar pouco por dia, co
 - **Revisores:** um grave de segurança (backup adulterado executava código no Centro) e um grave de texto, corrigidos antes de publicar, junto com os médios.
 - **Testes:** dois cenários novos do núcleo; a bateria pode rodar em partes paralelas com `YAAD1_PARTE=1/3`. Bateria completa: 984 de 984.
 - **Fica para depois:** servidor, segundo modelo de IA e hardware dependem de autorização.
+
+## 87. Plano ajustado: Português do zero e primeiro simulado nesta semana (24/12)
+- **Por que:** o estudante ainda não começou Português e nunca fez um simulado.
+- **Aulas até 18/01** (antes 09/01). A agenda tem, até lá, blocos suficientes para as 44 aulas; os 4 textos de interpretação são curtos e entram junto com outra aula de Português.
+- **Ordem do Português pela banca:** contagem em 30 questões das provas de Recenseador de 2006, 2009 e 2010: texto 13; sentido das palavras, classes, verbos e ortografia 3 cada; pontuação 2; concordância e pronomes 1. A interpretação vem primeiro e volta toda semana. A ordem fica em `ORDEM_POR`, em `embutir-trilha.py`.
+- **Simulados na agenda:** 26 e 27/12 (de partida), 09 e 10/01, 16 e 17/01, 23 e 24/01. São 45 questões no sábado de manhã e 15 no domingo à tarde, no ritmo de 3 minutos por questão. Fé, família e ministério não mudam.
+- **Simulado em dois dias:** ao voltar, abre na primeira questão sem resposta; os blocos da agenda são marcados sozinhos.
+- **Botão do sábado:** "Terminar por hoje" salva e fecha. "Corrigir" só aparece com as 60 respondidas ou no domingo, e avisa antes de entregar uma matéria toda em branco (zerar uma matéria elimina).
+- **Questão que depende de texto:** 5 questões de interpretação apareciam fora da aula sem o texto. Agora ele vai junto no simulado, na correção e no Reforço (campo `tx`, funções `txDe` e `txHTML`). Os agentes do Cognitive Frontier deixam essas 5 de fora das medições.

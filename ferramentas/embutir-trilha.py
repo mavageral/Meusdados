@@ -6,6 +6,9 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PASTA = os.path.join(RAIZ, "projetos/sala-caverna/conteudo/trilha-ibge")
 APP = os.path.join(RAIZ, "projetos/sala-caverna/index.html")
 ORDEM = [("tec", ["tecnicos-1.json", "tecnicos-2.json"]), ("mat", ["matematica.json"]), ("por", ["portugues.json", "portugues-textos.json"])]
+# Português pela frequência em 30 questões das provas de Recenseador (2006, 2009 e 2010): texto 13; sentido das palavras, classes, verbos e
+# ortografia 3 cada; pontuação 2; concordância e pronomes 1. Os textos p12 a p15 ficam espalhados para treinar interpretação toda semana.
+ORDEM_POR = ["p11", "p12", "p10", "p04", "p05", "p13", "p08", "p06", "p02", "p14", "p01", "p03", "p07", "p15", "p09"]
 INI, FIM = "<!-- TRILHA-IBGE:INICIO -->", "<!-- TRILHA-IBGE:FIM -->"
 
 def validar():
@@ -15,6 +18,8 @@ def validar():
         for a in arqs:
             with open(os.path.join(PASTA, a), encoding="utf-8") as f:
                 dados[disc] += json.load(f)
+    if sorted(ORDEM_POR) != sorted(L.get("id", "?") for L in dados["por"]): erros.append("ORDEM_POR não bate com as aulas de Português")
+    else: dados["por"].sort(key=lambda L: ORDEM_POR.index(L["id"]))
     for disc, arq in (("tec", "tecnicos-extra.json"), ("mat", "matematica-extra.json"), ("por", "portugues-extra.json")):
         extra_p = os.path.join(PASTA, arq)
         if not os.path.exists(extra_p): continue

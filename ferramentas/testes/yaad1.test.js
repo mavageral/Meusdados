@@ -54,6 +54,37 @@ async function abrir(b, w) {
 const semRolagem = async (p, w) => (await p.evaluate(() => document.documentElement.scrollWidth)) <= w;
 
 const CENARIOS = {
+  "Plano até a prova: primeiro simulado em 26 e 27/12, Português pela frequência da banca e aulas até 18/01": async (p) => {
+    await p.clock.setFixedTime(new Date(2026, 11, 26, 9, 50));
+    const r = await p.evaluate(async () => { window.__SEM_SEMENTE = false; semearIBGE(); const o = {}, sim = s => blocksOf(fromIso(s)).filter(b => b.sim).map(b => b.a + " " + b.l), S = () => M.simulado.atual, B = Object.fromEntries(bancoIBGE().map(b => [b.key, b]));
+      o.ordem = trilha().por.map(L => L.id).join(); o.prox = proximaLicao("por").id;
+      o.sab = sim("2026-12-26"); o.dom = sim("2026-12-27"); o.normal = [sim("2026-12-24").length, sim("2027-01-02").length, sim("2027-01-31").length]; o.todos = ["2027-01-09", "2027-01-16", "2027-01-23"].every(d => sim(d).length === 2 && sim(iso(addDays(fromIso(d), 1))).length === 1);
+      const fe = d => weekFor(d)[d.getDay()].b.filter(b => ["oracao", "min", "biblia", "saude"].includes(b.c)).map(b => b.l).join(); const d = fromIso("2026-12-26"); o.fe = fe(d) === blocksOf(d).filter(b => ["oracao", "min", "biblia", "saude"].includes(b.c)).map(b => b.l).join();
+      o.acao = proximaAcao({ min: 30 })[0].titulo; const b = blocksOf(d).find(x => x.sim); openBlock("2026-12-26", bkey(b)); o.abriu = FLOW.kind;
+      S().qs.slice(0, 45).forEach(q => { const j = B[q.key].c; [...document.querySelectorAll(`[data-sq="${CSS.escape(q.key)}"]`)].find(x => +x.dataset.j === j).click(); });
+      o.fimHoje = document.querySelector('[data-sh="next"]').textContent.trim(); FLOW.next(); o.fechou = FLOW === null && M.simulado.atual !== null && !(M.simulado.hist || []).length; o.depois = proximaAcao({ min: 30 }).some(c => c.tipo === "simulado");
+      render(); const vaza = [...document.querySelectorAll(".now .chip")].some(x => x.getBoundingClientRect().right > x.closest(".now").getBoundingClientRect().right); o.vaza = vaza;
+      const g = M.simulado.atual.resp; M.simulado.atual.resp = {}; o.curto = proximaAcao({ min: 10 })[0].tipo; M.simulado.atual.resp = g;
+      o.marcou = blocksOf(d).filter(x => x.sim).every(x => (day("2026-12-26").blocks[bkey(x)] || {}).st === "feito"); if (FLOW) closeSheet(); return o; });
+    await p.clock.setFixedTime(new Date(2026, 11, 27, 15, 2));
+    const q = await p.evaluate(async () => { const o = {}, d = fromIso("2026-12-27"), b = blocksOf(d).find(x => x.sim); const g = M.simulado.atual.resp; M.simulado.atual.resp = {}; o.semSab = proximaAcao({ min: 30 })[0].titulo; M.simulado.atual.resp = g; o.comSab = proximaAcao({ min: 30 })[0].titulo; openBlock("2026-12-27", bkey(b)); o.foco = document.activeElement.id; o.txt = document.querySelector("#sm-cont").textContent; FLOW.next(); FLOW.next(); o.res = document.querySelector("#shb").textContent.slice(0, 500); o.dom = !!day("2026-12-27").blocks[bkey(b)]; o.marco = marcosDe(frenteIBGE()).some(m => m.ok && /^Simulado/.test(m.r)); o.pts = M.simulado.hist[0].pts;
+      closeSheet(); o.fim = proximaAcao({ min: 30 }).some(c => c.tipo === "simulado"); o.marcos = rumoIBGE().marcos.map(m => m.d).join(); return o; });
+    ok(r.ordem.startsWith("p11,p12,p10,p04") && r.prox === "p11" && r.ordem.split(",").length === 15, "ordem do Português: " + r.ordem);
+    ok(r.sab.length === 2 && /Simulado: questões 1 a 45/.test(r.sab[0]) && r.dom.length === 1 && /questões 46 a 60/.test(r.dom[0]), "simulado 1 fora da agenda: " + JSON.stringify([r.sab, r.dom]));
+    ok(r.normal.join() === "0,0,0" && r.todos && r.fe, "dias de simulado errados ou fé e família mexidos: " + JSON.stringify(r.normal));
+    ok(/^Simulado de partida/.test(r.acao) && r.abriu === "simulado" && r.marcou, "o dia do simulado não leva a ele: " + JSON.stringify([r.acao, r.abriu, r.marcou]));
+    ok(r.fimHoje === "Terminar por hoje" && r.fechou && !r.depois, "sábado: o botão principal encerra o simulado ou pede as 45 de novo: " + JSON.stringify([r.fimHoje, r.fechou, r.depois]));
+    ok(!r.vaza && r.curto === "simulado", "cartão da agenda cortado ou simulado some com pouco tempo: " + JSON.stringify([r.vaza, r.curto]));
+    ok(/faltam 60 questões/.test(q.semSab) && /Português e resultado/.test(q.comSab), "domingo não olha o que falta: " + JSON.stringify([q.semSab, q.comSab]));
+    ok(q.foco === "smq46" && /45 de 60/.test(q.txt) && /começou em/.test(q.txt), "não voltou para a questão 46: " + JSON.stringify([q.foco, q.txt]));
+    ok(q.pts === 45 && /mais de um dia/.test(q.res) && q.dom && !q.marco && !q.fim, "resultado ou marcação errados: " + JSON.stringify(q));
+    const t = await p.evaluate(() => { const o = {}, dep = bancoIBGE().filter(b => /texto de treino|Dona Lurdes|'sigilosas'/.test(b.p)); o.dep = dep.length; o.com = dep.every(b => /Às cinco da manhã, Dona Lurdes/.test(txDe(b.p))); o.fora = !cfBanco().some(b => txDe(b.p));
+      M.simulado.atual = null; openSimulado(); const S = M.simulado.atual; dep.slice(0, 2).forEach((b, i) => { S.qs[45 + i * 3] = { key: b.key, ord: [0, 1, 2, 3, 4] }; }); S.qs.slice(0, 45).forEach(q => S.resp[q.key] = 0); closeSheet(); openSimulado();
+      const d = [...document.querySelectorAll("#shb .tr-texto")]; o.txt = d.length >= 2 && d[0].open && !d[1].open && d[0].nextElementSibling.querySelector("#smq46") !== null; const y = d[0].getBoundingClientRect().top; o.topo = y >= 40 && y < 140; o.sx = document.documentElement.scrollWidth <= innerWidth; M.simulado.atual = null; closeSheet(); return o; });
+    ok(t.dep === 5 && t.com && t.fora, "questão que depende de texto aparece sem o texto: " + JSON.stringify(t));
+    ok(t.txt && t.topo && t.sx, "o texto não aparece junto da questão no simulado: " + JSON.stringify(t));
+    ok(q.marcos.startsWith("2026-12-27,2027-01-10"), "metas dos simulados: " + q.marcos);
+  },
   "Núcleo de decisão protegido: registro adulterado, vetos do estudante, parada, conta trocada, espera pela nuvem e tela": async (p) => {
     const r = await p.evaluate(async () => {
       const o = {}, esp = ms => new Promise(r => setTimeout(r, ms)), G = cfG3(), cp = x => JSON.parse(JSON.stringify(x)), $c = s => document.querySelector(".cf " + s); G.gov.final = "omega";
@@ -950,7 +981,7 @@ const CENARIOS = {
       openTrilha(); const sb = document.querySelector("#shb"); o.curso = !!sb.querySelector(".rumo"); o.vaza = sb.scrollWidth - sb.clientWidth; closeSheet();
       } catch (er) { o.err = er.message; } return o; });
     ok(!R.err, "o painel Rumo à meta quebrou: " + R.err);
-    ok(R.r50 === "40|mat:6>11,por:6>11,tec:28>28|3|50", "a meta de 50 não foi repartida pela matéria mais barata: " + R.r50);
+    ok(R.r50 === "40|mat:6>11,por:6>11,tec:28>28|4|50", "a meta de 50 não foi repartida pela matéria mais barata: " + R.r50);
     ok(R.r60 === "mat>15,por>15,tec>30", "a meta de 60 (gabaritar) não chegou ao máximo de cada matéria: " + R.r60);
     ok(/Rumo aos 45 pontos/.test(R.txt) && /Faltam 5 pontos para chegar aos 45/.test(R.txt) && /Mais 3 questões certas/.test(R.txt) && /Estudar agora/.test(R.txt) && /60 · gabaritar/.test(R.txt) && /Quanto mirar nos simulados/.test(R.txt), "o texto do painel está incompleto: " + R.txt.slice(0, 200));
     ok(R.btn === "licao:" && R.rev === "rc" && R.est === "licao", "até a prova, a fração só deveria voltar quando a revisão vence; senão, a próxima aula: " + JSON.stringify([R.btn, R.rev, R.est]));
@@ -1272,10 +1303,10 @@ const CENARIOS = {
     ok(c.rv.includes("t02") && c.n === 3 && c.st.step === 1 && c.st.prox === "2026-11-30", "revisão não avançou para 3 dias: " + JSON.stringify(c));
     await p.clock.setFixedTime(new Date(2026, 10, 30, 8, 30));
     const d = await p.evaluate(() => { closeSheet(); const ibge = blocksOf(new Date(2026, 10, 30)).find(b => b.foco); return { prox: proximaLicao("tec").id, passo: passoHoje(frenteIBGE()).topico || "" }; });
-    ok(d.prox === "t01" && /Estabelecimento/.test(d.passo), "até 09/01 a próxima aula deveria cobrir o edital (aula nova antes do reforço): " + JSON.stringify(d));
-    await p.clock.setFixedTime(new Date(2027, 0, 12, 8, 30));
+    ok(d.prox === "t01" && /Estabelecimento/.test(d.passo), "até 18/01 a próxima aula deveria cobrir o edital (aula nova antes do reforço): " + JSON.stringify(d));
+    await p.clock.setFixedTime(new Date(2027, 0, 19, 8, 30));
     const d2 = await p.evaluate(() => ({ prox: proximaLicao("tec").id }));
-    ok(d2.prox === "t03", "depois de 09/01 o reforço deveria vir antes da aula nova: " + JSON.stringify(d2));
+    ok(d2.prox === "t03", "depois de 18/01 o reforço deveria vir antes da aula nova: " + JSON.stringify(d2));
     await p.clock.setFixedTime(new Date(2026, 10, 30, 8, 30));
   },
   "IBGE: simulado completo, chance estatística, plano e regra de não contar duas vezes": async (p) => {
@@ -1285,7 +1316,7 @@ const CENARIOS = {
     const b = await p.evaluate(() => { const S = M.simulado.atual, B = Object.fromEntries(bancoIBGE().map(b => [b.key, b]));
       S.qs.forEach((q, i) => S.resp[q.key] = i % 3 === 0 ? (B[q.key].c + 1) % 5 : B[q.key].c); FLOW.next();
       const h = M.simulado.hist.slice(-1)[0]; return { pts: h.pts, atual: M.simulado.atual, erros: M.erros.filter(e => e.id.startsWith("esim-")).length, marco: marcosDe(frenteIBGE()).find(m => /Simulado completo 1/.test(m.r)).ok, txt: document.querySelector("#shb").textContent }; });
-    ok(b.pts === 40 && b.atual === null && b.erros === 20 && b.marco && /40 de 60/.test(b.txt) && /Passaria do corte/.test(b.txt), "simulado corrigido errado: " + JSON.stringify({ ...b, txt: b.txt.slice(0, 80) }));
+    ok(b.pts === 40 && b.atual === null && b.erros === 20 && !b.marco && /40 de 60/.test(b.txt) && /Passaria do corte/.test(b.txt), "simulado corrigido errado: " + JSON.stringify({ ...b, txt: b.txt.slice(0, 80) }));
     const c = await p.evaluate(() => { closeSheet(); M.metaIBGE = 45; const ch = chanceIBGE(); return { corte: ch.corte, meta: ch.meta, vaga: ch.vaga, esp: ch.esp, html: chanceHTML() }; });
     ok(c.corte > 0.9 && c.meta > 0.05 && c.vaga > 0.3 && c.esp >= 36 && c.esp <= 44 && /Chance de passar/.test(c.html) && /de pegar a vaga/.test(c.html), "chance estatística fora do esperado: " + JSON.stringify({ corte: c.corte, meta: c.meta, esp: c.esp }));
     const cv = await p.evaluate(() => { const f = frenteIBGE(), st = prepSt({ id: f.id }), antes = chanceIBGE().ds[0].cnt;
