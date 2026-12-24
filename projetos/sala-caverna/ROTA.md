@@ -1527,3 +1527,19 @@ Mais explicação não resolve isso. O que resolve é praticar pouco por dia, co
   - Interface: um grave corrigido (rolagem lateral nos contadores). Médios corrigidos: foco mantido após cada ação, botões de IA desligados sem IA, texto do Cerberus, abas curtas, rótulo do Mirror, mapa com texto para leitor de tela e linguagem mais simples.
 - **Segunda rodada:** a cada geração, comparo o voto da maioria, a deliberação do Omega e o melhor agente sozinho, no mesmo gabarito. No ciclo 7, Nova e Mirror fazem cada um uma revisão independente da geração, e a tela compara a geração atual com a primeira. O OMEGA-007 passou a usar 7 chamadas de IA.
 - **Validação:** cenário novo cobrindo autoteste, 7 ciclos com métrica igual ao gabarito, assinaturas (incluindo mensagem alterada), limite de IA, Mirror, Cerberus, Bell 50/0/0/50, árvore TJAM e comando não implementado sem resultado fingido. Bateria completa: 840 de 840 antes da segunda rodada; o cenário do Cognitive Frontier foi refeito depois dela (42 de 42). Documentos: `docs/COGNITIVE_FRONTIER/RELATORIO_FASE1.md` e `FRONTEIRAS.md`.
+
+## 82. Cognitive Frontier, geração 2: o OMEGA-007 vira experimento longitudinal (24/12/2026)
+- **Pedido:** auditar as 23 partes, validar o OMEGA-007 com estatística, procurar capacidades emergentes, criar o motor de evolução, estudar como rodar sem o app aberto e pedir a avaliação de Nova e Mirror.
+- **Auditoria:** a ferramenta nova `ferramentas/auditar-frontier.js` abre o app com IA simulada e testa cada parte. Também confere se os dados continuam depois de recarregar a página. Resultado em `docs/COGNITIVE_FRONTIER/AUDITORIA_AUTOMATICA.md`: todas as verificações passaram e não houve erro na página.
+- **Validação:**
+  - Amostra de 6, 12, 24 ou 36 questões; cada experimento usa questões novas; memória pode alternar ou ficar fixa.
+  - Cada questão fica registrada para cada estratégia. São 7 estratégias, com intervalo de 95% (Wilson) e teste McNemar exato contra o Omega.
+  - A tela mostra também eficiência, consistência, diversidade, erros compartilhados e erros pegos pelo Mirror.
+  - Botão "Rodar tudo agora"; limite diário de 12, 24 ou 48 chamadas.
+- **Motor de evolução:** o Omega preenche uma ficha com problema, evidência, solução, custo, riscos, testes e resultado esperado. Se aprovada, ela vira a hipótese do próximo experimento. Código só muda por uma pessoa.
+- **Avaliação de Nova e Mirror:** cada um recebe os números medidos, separadamente.
+- **Continuidade:** estudo com opções (Vercel Cron ou GitHub Actions, função no servidor, Supabase como banco e fila) e fórmula de orçamento. Nada foi contratado.
+- **Honestidade:**
+  - Nenhum experimento com a IA real foi rodado: ela está na conta do estudante, dentro do app.
+  - O documento `GERACAO2.md` traz o protocolo: 6 experimentos de 36 questões antes de qualquer conclusão.
+- **Validação dos testes:** bateria completa com 842 de 842 verificações; a auditoria automática passou inteira; sem rolagem lateral em 375 px depois de corrigir a largura das seções.
