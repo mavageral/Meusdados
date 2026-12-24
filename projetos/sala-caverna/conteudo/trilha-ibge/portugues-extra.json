@@ -11,7 +11,8 @@
 "ás"
 ],
 "c": 1,
-"e": "Obedecer pede 'a' + artigo 'as' de 'orientações' = às."
+"e": "Obedecer pede 'a' + artigo 'as' de 'orientações' = às.",
+"b": 2
 },
 {
 "nv": 2,
@@ -24,7 +25,8 @@
 "Ela namora com o primo."
 ],
 "c": 1,
-"e": "Assistir (ver) pede 'a': assisti à palestra. As outras, pela regência da norma tradicional: obedeceu ao edital; prefiro trabalhar a estudar; namora o primo."
+"e": "Assistir (ver) pede 'a': assisti à palestra. As outras, pela regência da norma tradicional: obedeceu ao edital; prefiro trabalhar a estudar; namora o primo.",
+"b": 2
 },
 {
 "nv": 2,
@@ -37,7 +39,8 @@
 "Voltou à cidade à noite."
 ],
 "c": 3,
-"e": "Antes de palavra masculina (cavalo) não há crase: 'a cavalo', 'a pé'."
+"e": "Antes de palavra masculina (cavalo) não há crase: 'a cavalo', 'a pé'.",
+"b": 4
 },
 {
 "nv": 2,
@@ -50,7 +53,8 @@
 "do"
 ],
 "c": 0,
-"e": "Favorável pede a preposição 'a': favorável ao censo."
+"e": "Favorável pede a preposição 'a': favorável ao censo.",
+"b": 3
 },
 {
 "nv": 3,
@@ -63,7 +67,8 @@
 "O médico assistiu o produtor ferido."
 ],
 "c": 4,
-"e": "No sentido de ajudar, 'assistir' não pede preposição: assistiu o produtor. Nos outros, significa ver e pede 'a'."
+"e": "No sentido de ajudar, 'assistir' não pede preposição: assistiu o produtor. Nos outros, significa ver e pede 'a'.",
+"b": 2
 },
 {
 "nv": 2,
@@ -76,7 +81,8 @@
 "com a / na"
 ],
 "c": 1,
-"e": "Contrário pede 'a': a + a (venda) = à. Residente pede 'em': em + a (zona) = na."
+"e": "Contrário pede 'a': a + a (venda) = à. Residente pede 'em': em + a (zona) = na.",
+"b": 5
 },
 {
 "nv": 2,
@@ -89,7 +95,8 @@
 "Sou favorável com a proposta."
 ],
 "c": 1,
-"e": "Apto pede 'a' ou 'para'. Residente pede 'em' (na Rua), contrário e alheio pedem 'a', favorável pede 'a'."
+"e": "Apto pede 'a' ou 'para'. Residente pede 'em' (na Rua), contrário e alheio pedem 'a', favorável pede 'a'.",
+"b": 5
 },
 {
 "nv": 2,
@@ -102,7 +109,8 @@
 "Entreguei o mapa a ela."
 ],
 "c": 2,
-"e": "Locução adverbial feminina ('às pressas', 'à noite') leva crase. Não há crase antes de verbo, de 'uma', de pronome pessoal (ela) nem entre palavras repetidas."
+"e": "Locução adverbial feminina ('às pressas', 'à noite') leva crase. Não há crase antes de verbo, de 'uma', de pronome pessoal (ela) nem entre palavras repetidas.",
+"b": 6
 },
 {
 "nv": 3,
@@ -115,7 +123,8 @@
 "Fizemos o trajeto à noite."
 ],
 "c": 1,
-"e": "Antes de pronome possessivo feminino no singular, a crase é facultativa: 'à sua proposta' ou 'a sua proposta'. Nas outras é obrigatória."
+"e": "Antes de pronome possessivo feminino no singular, a crase é facultativa: 'à sua proposta' ou 'a sua proposta'. Nas outras é obrigatória.",
+"b": 6
 },
 {
 "nv": 2,
@@ -128,7 +137,8 @@
 "A decisão implicou em novas regras."
 ],
 "c": 3,
-"e": "Lembrar-se pede 'de'. Prefere-se algo A outra coisa (sem 'do que'); esquece-se algo ou esquece-se DE algo (com 'me'); chega-se A um lugar; implicar (acarretar) não pede 'em'."
+"e": "Lembrar-se pede 'de'. Prefere-se algo A outra coisa (sem 'do que'); esquece-se algo ou esquece-se DE algo (com 'me'); chega-se A um lugar; implicar (acarretar) não pede 'em'.",
+"b": 2
 }
 ],
 "p02": [
@@ -143,7 +153,8 @@
 "Façam"
 ],
 "c": 1,
-"e": "'Fazer' indicando tempo é impessoal e fica no singular: faz dez dias."
+"e": "'Fazer' indicando tempo é impessoal e fica no singular: faz dez dias.",
+"b": 3
 },
 {
 "nv": 2,
@@ -156,7 +167,8 @@
 "seria"
 ],
 "c": 3,
-"e": "Sujeito composto antes do verbo: plural (foram entregues)."
+"e": "Sujeito composto antes do verbo: plural (foram entregues).",
+"b": 2
 },
 {
 "nv": 2,
@@ -169,7 +181,8 @@
 "Elas ficaram meias cansadas."
 ],
 "c": 3,
-"e": "Com artigo ('a entrada'), o adjetivo concorda: proibida. As outras: ela mesma; seguem anexas; meio cansadas."
+"e": "Com artigo ('a entrada'), o adjetivo concorda: proibida. As outras: ela mesma; seguem anexas; meio cansadas.",
+"b": 5
 },
 {
 "nv": 2,
@@ -182,7 +195,8 @@
 "Houveram"
 ],
 "c": 1,
-"e": "'Existir' concorda com o sujeito (muitas dúvidas): existem. 'Haver' com sentido de existir ficaria no singular (havia, houve)."
+"e": "'Existir' concorda com o sujeito (muitas dúvidas): existem. 'Haver' com sentido de existir ficaria no singular (havia, houve).",
+"b": 3
 },
 {
 "nv": 3,
@@ -195,7 +209,8 @@
 "Aluga-se máquinas agrícolas."
 ],
 "c": 2,
-"e": "Verbo transitivo direto + se: o verbo concorda (consertam-se tratores). Os outros: contratam-se; precisa-se de; vendem-se; alugam-se."
+"e": "Verbo transitivo direto + se: o verbo concorda (consertam-se tratores). Os outros: contratam-se; precisa-se de; vendem-se; alugam-se.",
+"b": 4
 }
 ],
 "p03": [
@@ -210,7 +225,8 @@
 "Vossas Excelências"
 ],
 "c": 0,
-"e": "Juízes recebem Excelência. Falando COM a pessoa, usa-se 'Vossa'; 'Sua' é para falar DELA. O verbo fica na 3ª pessoa ('pode')."
+"e": "Juízes recebem Excelência. Falando COM a pessoa, usa-se 'Vossa'; 'Sua' é para falar DELA. O verbo fica na 3ª pessoa ('pode').",
+"b": 7
 },
 {
 "nv": 2,
@@ -223,7 +239,8 @@
 "lhe"
 ],
 "c": 4,
-"e": "Entregar algo A alguém: o complemento de pessoa é indireto, substituído por 'lhe'."
+"e": "Entregar algo A alguém: o complemento de pessoa é indireto, substituído por 'lhe'.",
+"b": 2
 },
 {
 "nv": 2,
@@ -236,7 +253,8 @@
 "Aquele"
 ],
 "c": 0,
-"e": "Para retomar algo que já foi dito, usa-se 'esse'."
+"e": "Para retomar algo que já foi dito, usa-se 'esse'.",
+"b": 3
 },
 {
 "nv": 2,
@@ -249,7 +267,8 @@
 "A reunião onde se falou do censo foi longa."
 ],
 "c": 2,
-"e": "'Onde' indica lugar físico em que se está: a vila onde moro. Com verbo de movimento, 'aonde' (aonde você vai); para tempo ou evento, 'em que'."
+"e": "'Onde' indica lugar físico em que se está: a vila onde moro. Com verbo de movimento, 'aonde' (aonde você vai); para tempo ou evento, 'em que'.",
+"b": 4
 },
 {
 "nv": 3,
@@ -262,7 +281,8 @@
 "Entregar-lhe-ei o mapa amanhã."
 ],
 "c": 4,
-"e": "No futuro do presente, sem palavra que atraia o pronome, usa-se a mesóclise: entregar-lhe-ei."
+"e": "No futuro do presente, sem palavra que atraia o pronome, usa-se a mesóclise: entregar-lhe-ei.",
+"b": 5
 },
 {
 "nv": 2,
@@ -275,7 +295,8 @@
 "Vou com tu ao posto."
 ],
 "c": 1,
-"e": "Depois de preposição sem verbo em seguida, usa-se o oblíquo tônico: 'entre mim e você', 'comigo'. Quando o pronome é sujeito de um verbo, usa-se 'eu': 'para eu fazer', 'para eu preencher'."
+"e": "Depois de preposição sem verbo em seguida, usa-se o oblíquo tônico: 'entre mim e você', 'comigo'. Quando o pronome é sujeito de um verbo, usa-se 'eu': 'para eu fazer', 'para eu preencher'.",
+"b": 1
 },
 {
 "nv": 2,
@@ -288,7 +309,8 @@
 "lhes"
 ],
 "c": 0,
-"e": "Quem encontra, encontra alguém (sem preposição): o complemento é objeto direto, então se usa 'o'. 'Lhe' é para objeto indireto (dar algo A alguém). 'Ele' não pode ser objeto na norma-padrão."
+"e": "Quem encontra, encontra alguém (sem preposição): o complemento é objeto direto, então se usa 'o'. 'Lhe' é para objeto indireto (dar algo A alguém). 'Ele' não pode ser objeto na norma-padrão.",
+"b": 2
 },
 {
 "nv": 3,
@@ -301,7 +323,8 @@
 "cujo"
 ],
 "c": 3,
-"e": "Quem se refere, se refere A algo. A preposição vem antes do relativo: 'a que' (ou 'ao qual'). 'Onde' só serve para lugar; 'cujo' indica posse."
+"e": "Quem se refere, se refere A algo. A preposição vem antes do relativo: 'a que' (ou 'ao qual'). 'Onde' só serve para lugar; 'cujo' indica posse.",
+"b": 4
 },
 {
 "nv": 2,
@@ -314,7 +337,8 @@
 "O recenseador falou com o produtor sobre sua propriedade."
 ],
 "c": 4,
-"e": "'Sua propriedade' pode ser do recenseador ou do produtor: há dois possíveis donos. Para desfazer, diga 'a propriedade dele' ou 'a propriedade do produtor'. Nas outras, só existe um dono possível."
+"e": "'Sua propriedade' pode ser do recenseador ou do produtor: há dois possíveis donos. Para desfazer, diga 'a propriedade dele' ou 'a propriedade do produtor'. Nas outras, só existe um dono possível.",
+"b": 6
 },
 {
 "nv": 2,
@@ -327,7 +351,8 @@
 "Eu não preocupo-me com isso."
 ],
 "c": 2,
-"e": "Conjunção subordinativa (quando), palavras negativas (não, ninguém, jamais) atraem o pronome para antes do verbo: 'quando se aproximou', 'ninguém me avisou'. Na norma-padrão, não se começa frase com pronome oblíquo ('Entregue-me')."
+"e": "Conjunção subordinativa (quando), palavras negativas (não, ninguém, jamais) atraem o pronome para antes do verbo: 'quando se aproximou', 'ninguém me avisou'. Na norma-padrão, não se começa frase com pronome oblíquo ('Entregue-me').",
+"b": 5
 },
 {
 "nv": 1,
@@ -340,7 +365,8 @@
 "Vossa Alteza"
 ],
 "c": 1,
-"e": "Reitor: Vossa Magnificência. Altas autoridades: Vossa Excelência. Papa: Vossa Santidade. Príncipes: Vossa Alteza."
+"e": "Reitor: Vossa Magnificência. Altas autoridades: Vossa Excelência. Papa: Vossa Santidade. Príncipes: Vossa Alteza.",
+"b": 7
 },
 {
 "nv": 2,
@@ -353,7 +379,8 @@
 "Vós estais satisfeito, Excelência, com o resultado?"
 ],
 "c": 1,
-"e": "Com pronome de tratamento, o verbo e os possessivos ficam na 3ª pessoa: 'está', 'seus'. Nunca 'estais' nem 'vosso'."
+"e": "Com pronome de tratamento, o verbo e os possessivos ficam na 3ª pessoa: 'está', 'seus'. Nunca 'estais' nem 'vosso'.",
+"b": 7
 },
 {
 "nv": 2,
@@ -366,7 +393,8 @@
 "pesquisas e educação"
 ],
 "c": 1,
-"e": "Retomando dois termos: 'este' indica o mais próximo (o último citado, INEP) e 'aquele', o mais distante (o primeiro, IBGE)."
+"e": "Retomando dois termos: 'este' indica o mais próximo (o último citado, INEP) e 'aquele', o mais distante (o primeiro, IBGE).",
+"b": 3
 },
 {
 "nv": 2,
@@ -379,7 +407,8 @@
 "Vi ele no posto ontem."
 ],
 "c": 3,
-"e": "Depois de preposição sem verbo, usa-se o oblíquo: 'para mim'. Como complemento de 'deixar', 'mandar' e 'ver', a norma pede o oblíquo: 'deixe-me ver', 'mandaram-me esperar', 'vi-o'. 'Entre mim e ela'."
+"e": "Depois de preposição sem verbo, usa-se o oblíquo: 'para mim'. Como complemento de 'deixar', 'mandar' e 'ver', a norma pede o oblíquo: 'deixe-me ver', 'mandaram-me esperar', 'vi-o'. 'Entre mim e ela'.",
+"b": 1
 },
 {
 "nv": 3,
@@ -392,7 +421,8 @@
 "O ano onde houve o censo foi 2017."
 ],
 "c": 1,
-"e": "Fala-se DE alguém: 'de cujo filho falei'. 'Cujo' não admite artigo depois ('cujo dono'). Obedece-se A algo: 'a que'. Nasce-se EM: 'em que nasci'. 'Onde' é só para lugar: 'o ano em que'."
+"e": "Fala-se DE alguém: 'de cujo filho falei'. 'Cujo' não admite artigo depois ('cujo dono'). Obedece-se A algo: 'a que'. Nasce-se EM: 'em que nasci'. 'Onde' é só para lugar: 'o ano em que'.",
+"b": 4
 }
 ],
 "p04": [
@@ -407,7 +437,8 @@
 "Apenas 'a', 'per' e 'trás'"
 ],
 "c": 0,
-"e": "Todas estão na lista das preposições essenciais da gramática tradicional (Cunha & Cintra; Bechara). 'Per' e 'trás' são de uso antigo ('de per si', 'por trás de'), mas continuam sendo preposições; e 'a' é a preposição mais usada da língua."
+"e": "Todas estão na lista das preposições essenciais da gramática tradicional (Cunha & Cintra; Bechara). 'Per' e 'trás' são de uso antigo ('de per si', 'por trás de'), mas continuam sendo preposições; e 'a' é a preposição mais usada da língua.",
+"b": 1
 },
 {
 "nv": 2,
@@ -420,7 +451,8 @@
 "se"
 ],
 "c": 2,
-"e": "Portanto indica conclusão. Porém opõe; embora concede; porque explica; se condiciona."
+"e": "Portanto indica conclusão. Porém opõe; embora concede; porque explica; se condiciona.",
+"b": 3
 },
 {
 "nv": 2,
@@ -433,7 +465,8 @@
 "tempo"
 ],
 "c": 3,
-"e": "'Se' introduz uma condição para que a visita seja adiada."
+"e": "'Se' introduz uma condição para que a visita seja adiada.",
+"b": 4
 },
 {
 "nv": 2,
@@ -446,7 +479,8 @@
 "Foi PARA casa depois da coleta."
 ],
 "c": 1,
-"e": "'Estreita' caracteriza o substantivo 'estrada': adjetivo. Sol é substantivo; cedo e muito são advérbios; para é preposição."
+"e": "'Estreita' caracteriza o substantivo 'estrada': adjetivo. Sol é substantivo; cedo e muito são advérbios; para é preposição.",
+"b": 1
 },
 {
 "nv": 1,
@@ -459,7 +493,8 @@
 "cidadões / pões"
 ],
 "c": 1,
-"e": "Cidadão faz cidadãos; pão faz pães. Os substantivos em -ão têm plurais diferentes (mãos, pães, leões): na dúvida, lembre de um exemplo conhecido."
+"e": "Cidadão faz cidadãos; pão faz pães. Os substantivos em -ão têm plurais diferentes (mãos, pães, leões): na dúvida, lembre de um exemplo conhecido.",
+"b": 6
 },
 {
 "nv": 2,
@@ -472,7 +507,8 @@
 "A casa era TÃO GRANDE quanto o galpão."
 ],
 "c": 3,
-"e": "Sintético é numa palavra só, com sufixo: facílimo, altíssimo. 'Muito estreita' é superlativo analítico (duas palavras); 'o mais antigo da região' é superlativo relativo; 'maior que' e 'tão grande quanto' são comparativos."
+"e": "Sintético é numa palavra só, com sufixo: facílimo, altíssimo. 'Muito estreita' é superlativo analítico (duas palavras); 'o mais antigo da região' é superlativo relativo; 'maior que' e 'tão grande quanto' são comparativos.",
+"b": 6
 },
 {
 "nv": 1,
@@ -485,7 +521,8 @@
 "pronome"
 ],
 "c": 2,
-"e": "Dobro, triplo e quádruplo indicam multiplicação: são numerais multiplicativos. Cardinal é quantidade (três), ordinal é ordem (terceiro), fracionário é parte (um terço)."
+"e": "Dobro, triplo e quádruplo indicam multiplicação: são numerais multiplicativos. Cardinal é quantidade (três), ordinal é ordem (terceiro), fracionário é parte (um terço).",
+"b": 7
 },
 {
 "nv": 2,
@@ -498,7 +535,8 @@
 "preposição e preposição"
 ],
 "c": 0,
-"e": "'A ficha': o 'a' acompanha o substantivo e o determina, é artigo. 'A ela': quem entrega, entrega algo A alguém, então é preposição. Como 'ela' é pronome, não recebe artigo, e por isso não há crase."
+"e": "'A ficha': o 'a' acompanha o substantivo e o determina, é artigo. 'A ela': quem entrega, entrega algo A alguém, então é preposição. Como 'ela' é pronome, não recebe artigo, e por isso não há crase.",
+"b": 7
 },
 {
 "nv": 2,
@@ -511,7 +549,8 @@
 "o cavalo"
 ],
 "c": 1,
-"e": "Diz-se 'o agente' e 'a agente': é comum de dois gêneros, como estudante e colega. 'A criança' e 'a testemunha' têm um só artigo para homem e mulher; 'o jacaré' precisa de 'macho' ou 'fêmea'; 'cavalo' tem feminino próprio (égua)."
+"e": "Diz-se 'o agente' e 'a agente': é comum de dois gêneros, como estudante e colega. 'A criança' e 'a testemunha' têm um só artigo para homem e mulher; 'o jacaré' precisa de 'macho' ou 'fêmea'; 'cavalo' tem feminino próprio (égua).",
+"b": 6
 },
 {
 "nv": 3,
@@ -524,7 +563,8 @@
 "A terra é o maior bem da família."
 ],
 "c": 4,
-"e": "Com artigo e adjetivo ('o maior bem'), a palavra dá nome a algo: virou substantivo. Nas outras, 'bem' modifica verbo ou expressa reação (advérbio, palavra de realce ou interjeição). A classe depende do uso na frase."
+"e": "Com artigo e adjetivo ('o maior bem'), a palavra dá nome a algo: virou substantivo. Nas outras, 'bem' modifica verbo ou expressa reação (advérbio, palavra de realce ou interjeição). A classe depende do uso na frase.",
+"b": 2
 },
 {
 "nv": 1,
@@ -537,7 +577,8 @@
 "modo, lugar, intensidade e tempo"
 ],
 "c": 0,
-"e": "Ontem: tempo. Aqui: lugar. Muito: intensidade (reforça 'cedo'). Cedo: tempo."
+"e": "Ontem: tempo. Aqui: lugar. Muito: intensidade (reforça 'cedo'). Cedo: tempo.",
+"b": 8
 },
 {
 "nv": 2,
@@ -550,7 +591,8 @@
 "Chegou DE MANHÃ."
 ],
 "c": 1,
-"e": "'Às pressas' indica o modo como respondeu. 'À noite' e 'de manhã' indicam tempo; 'perto daqui', lugar; 'de vez em quando', frequência (tempo)."
+"e": "'Às pressas' indica o modo como respondeu. 'À noite' e 'de manhã' indicam tempo; 'perto daqui', lugar; 'de vez em quando', frequência (tempo).",
+"b": 8
 },
 {
 "nv": 2,
@@ -563,7 +605,8 @@
 "O sítio é o mais produtivo da região."
 ],
 "c": 2,
-"e": "'Mais ... que' compara dois seres: comparativo de superioridade. 'Tão ... quanto' é igualdade; 'menos ... que', inferioridade; 'produtivíssimo' e 'o mais ... da região' são superlativos."
+"e": "'Mais ... que' compara dois seres: comparativo de superioridade. 'Tão ... quanto' é igualdade; 'menos ... que', inferioridade; 'produtivíssimo' e 'o mais ... da região' são superlativos.",
+"b": 6
 },
 {
 "nv": 3,
@@ -576,7 +619,8 @@
 "intensidade"
 ],
 "c": 2,
-"e": "O diminutivo nem sempre indica tamanho. Junto de 'chato', mostra desvalorização, desprezo (sentido pejorativo). Em 'meu filhinho', mostraria carinho."
+"e": "O diminutivo nem sempre indica tamanho. Junto de 'chato', mostra desvalorização, desprezo (sentido pejorativo). Em 'meu filhinho', mostraria carinho.",
+"b": 6
 },
 {
 "nv": 1,
@@ -589,7 +633,8 @@
 "adjetivo"
 ],
 "c": 1,
-"e": "Expressa espanto, de forma isolada e com exclamação: é interjeição. Em 'nossa casa', seria pronome possessivo. A classe depende do uso."
+"e": "Expressa espanto, de forma isolada e com exclamação: é interjeição. Em 'nossa casa', seria pronome possessivo. A classe depende do uso.",
+"b": 1
 }
 ],
 "p05": [
@@ -604,7 +649,8 @@
 "Talvez ele preencha o questionário amanhã."
 ],
 "c": 2,
-"e": "'Preencha' dá uma orientação: é imperativo. 'Preencheu' é indicativo; 'preenchesse' e 'talvez preencha' são subjuntivo; 'preenchendo' é gerúndio (forma nominal)."
+"e": "'Preencha' dá uma orientação: é imperativo. 'Preencheu' é indicativo; 'preenchesse' e 'talvez preencha' são subjuntivo; 'preenchendo' é gerúndio (forma nominal).",
+"b": 6
 },
 {
 "nv": 2,
@@ -617,7 +663,8 @@
 "viria"
 ],
 "c": 0,
-"e": "Futuro do subjuntivo de 'vir': quando ele vier. 'Vir' seria do verbo 'ver' (quando ele vir)."
+"e": "Futuro do subjuntivo de 'vir': quando ele vier. 'Vir' seria do verbo 'ver' (quando ele vir).",
+"b": 2
 },
 {
 "nv": 2,
@@ -630,7 +677,8 @@
 "intervindo"
 ],
 "c": 3,
-"e": "'Intervir' segue 'vir': ele veio → ele interveio."
+"e": "'Intervir' segue 'vir': ele veio → ele interveio.",
+"b": 2
 },
 {
 "nv": 2,
@@ -643,7 +691,8 @@
 "Os produtores foram plantados pelo milho."
 ],
 "c": 0,
-"e": "'Plantaram' (pretérito perfeito) → 'foi plantado' (mesmo tempo), com o agente 'pelos produtores'."
+"e": "'Plantaram' (pretérito perfeito) → 'foi plantado' (mesmo tempo), com o agente 'pelos produtores'.",
+"b": 4
 },
 {
 "nv": 3,
@@ -656,7 +705,8 @@
 "O produtor colheu o milho."
 ],
 "c": 3,
-"e": "Na reflexiva, o sujeito pratica e sofre a ação: ele cortou a si mesmo."
+"e": "Na reflexiva, o sujeito pratica e sofre a ação: ele cortou a si mesmo.",
+"b": 3
 },
 {
 "nv": 2,
@@ -669,7 +719,8 @@
 "manteve"
 ],
 "c": 1,
-"e": "Manter segue o verbo ter: se ela tiver → se ela mantiver (futuro do subjuntivo). 'Se manter' é erro comum; 'mantesse' não existe (o certo seria 'mantivesse')."
+"e": "Manter segue o verbo ter: se ela tiver → se ela mantiver (futuro do subjuntivo). 'Se manter' é erro comum; 'mantesse' não existe (o certo seria 'mantivesse').",
+"b": 2
 },
 {
 "nv": 2,
@@ -682,7 +733,8 @@
 "Se eu tiver tempo, revisasse a aula."
 ],
 "c": 3,
-"e": "Os pares que combinam: 'se tivesse' + 'revisaria' (hipótese) e 'se tiver' + 'revisarei' (possibilidade futura). Misturar os pares quebra a correlação."
+"e": "Os pares que combinam: 'se tivesse' + 'revisaria' (hipótese) e 'se tiver' + 'revisarei' (possibilidade futura). Misturar os pares quebra a correlação.",
+"b": 5
 },
 {
 "nv": 2,
@@ -695,7 +747,8 @@
 "O questionário foi escrevido a lápis."
 ],
 "c": 0,
-"e": "Trazer → trazido; abrir → aberto; fazer → feito; escrever → escrito. 'Trago' é presente do verbo (eu trago), não particípio."
+"e": "Trazer → trazido; abrir → aberto; fazer → feito; escrever → escrito. 'Trago' é presente do verbo (eu trago), não particípio.",
+"b": 6
 },
 {
 "nv": 2,
@@ -708,7 +761,8 @@
 "Não respondendo a lápis."
 ],
 "c": 2,
-"e": "O imperativo negativo vem do presente do subjuntivo. Para 'você': 'não responda'. 'Não respondas' é a forma de 'tu'; 'não responde' mistura as pessoas."
+"e": "O imperativo negativo vem do presente do subjuntivo. Para 'você': 'não responda'. 'Não respondas' é a forma de 'tu'; 'não responde' mistura as pessoas.",
+"b": 6
 },
 {
 "nv": 3,
@@ -721,7 +775,8 @@
 "Consertam-se cercas e porteiras."
 ],
 "c": 4,
-"e": "Na voz passiva sintética (verbo + se, sem preposição), o verbo concorda com o sujeito: 'cercas e porteiras são consertadas' → 'consertam-se'. Com preposição ('precisar de'), o 'se' indetermina o sujeito e o verbo fica no singular: 'precisa-se de recenseadores'."
+"e": "Na voz passiva sintética (verbo + se, sem preposição), o verbo concorda com o sujeito: 'cercas e porteiras são consertadas' → 'consertam-se'. Com preposição ('precisar de'), o 'se' indetermina o sujeito e o verbo fica no singular: 'precisa-se de recenseadores'.",
+"b": 3
 },
 {
 "nv": 2,
@@ -734,7 +789,8 @@
 "hipótese"
 ],
 "c": 1,
-"e": "O imperfeito ('era', 'ia') mostra hábito ou ação em andamento no passado, sem fim definido. A ação concluída num momento exato é do pretérito perfeito ('fui ontem')."
+"e": "O imperfeito ('era', 'ia') mostra hábito ou ação em andamento no passado, sem fim definido. A ação concluída num momento exato é do pretérito perfeito ('fui ontem').",
+"b": 7
 },
 {
 "nv": 2,
@@ -747,7 +803,8 @@
 "O produtor plantaria milho."
 ],
 "c": 3,
-"e": "'Plantou' (pretérito perfeito) é ação terminada, com momento definido (2025). 'Plantava' é hábito no passado; 'planta', presente; 'plantará', futuro; 'plantaria', hipótese."
+"e": "'Plantou' (pretérito perfeito) é ação terminada, com momento definido (2025). 'Plantava' é hábito no passado; 'planta', presente; 'plantará', futuro; 'plantaria', hipótese.",
+"b": 7
 },
 {
 "nv": 3,
@@ -760,7 +817,8 @@
 "saiu"
 ],
 "c": 2,
-"e": "'Saíra' é pretérito mais-que-perfeito: um passado anterior a outro passado. Equivale a 'tinha saído' (ou 'havia saído')."
+"e": "'Saíra' é pretérito mais-que-perfeito: um passado anterior a outro passado. Equivale a 'tinha saído' (ou 'havia saído').",
+"b": 7
 },
 {
 "nv": 2,
@@ -773,7 +831,8 @@
 "Amanhã vou estar conferindo o setor."
 ],
 "c": 2,
-"e": "'Saiu levando' mostra duas ações simultâneas: uso correto. 'Vou estar + gerúndio' é o gerundismo, vício de linguagem: diga 'enviarei', 'vou mandar'."
+"e": "'Saiu levando' mostra duas ações simultâneas: uso correto. 'Vou estar + gerúndio' é o gerundismo, vício de linguagem: diga 'enviarei', 'vou mandar'.",
+"b": 6
 },
 {
 "nv": 1,
@@ -786,7 +845,8 @@
 "fez, fazem, fazemos"
 ],
 "c": 1,
-"e": "Formas nominais: infinitivo (fazer), gerúndio (fazendo) e particípio (feito). As outras são formas conjugadas."
+"e": "Formas nominais: infinitivo (fazer), gerúndio (fazendo) e particípio (feito). As outras são formas conjugadas.",
+"b": 6
 }
 ],
 "p06": [
@@ -801,7 +861,8 @@
 "oração adversativa"
 ],
 "c": 1,
-"e": "'A capital do país' explica 'Brasília': é um aposto, que fica entre vírgulas."
+"e": "'A capital do país' explica 'Brasília': é um aposto, que fica entre vírgulas.",
+"b": 2
 },
 {
 "nv": 2,
@@ -814,7 +875,8 @@
 "Joana a supervisora chegou cedo."
 ],
 "c": 2,
-"e": "Adjunto adverbial deslocado para o início pode ser separado por vírgula. As outras separam sujeito e verbo, quebram o complemento ou deixam o aposto sem vírgulas."
+"e": "Adjunto adverbial deslocado para o início pode ser separado por vírgula. As outras separam sujeito e verbo, quebram o complemento ou deixam o aposto sem vírgulas.",
+"b": 2
 },
 {
 "nv": 2,
@@ -827,7 +889,8 @@
 "Estudei muito, mas errei a questão."
 ],
 "c": 4,
-"e": "Usa-se vírgula antes da conjunção adversativa 'mas'."
+"e": "Usa-se vírgula antes da conjunção adversativa 'mas'.",
+"b": 2
 },
 {
 "nv": 2,
@@ -840,7 +903,8 @@
 "Nenhuma"
 ],
 "c": 2,
-"e": "Cada verbo forma uma oração: chegou, cumprimentou e começou. São três orações: é um período composto."
+"e": "Cada verbo forma uma oração: chegou, cumprimentou e começou. São três orações: é um período composto.",
+"b": 5
 },
 {
 "nv": 3,
@@ -853,7 +917,8 @@
 "está perguntando pelo mapa"
 ],
 "c": 3,
-"e": "Com a vírgula, 'Não' responde a algo anterior e 'quero o mapa' é afirmação. Sem vírgula, 'Não quero o mapa' seria recusa."
+"e": "Com a vírgula, 'Não' responde a algo anterior e 'quero o mapa' é afirmação. Sem vírgula, 'Não quero o mapa' seria recusa.",
+"b": 2
 },
 {
 "nv": 2,
@@ -866,7 +931,8 @@
 "o fim do período"
 ],
 "c": 0,
-"e": "No diálogo, o travessão introduz a fala de um personagem. Os dois-pontos antes anunciam essa fala."
+"e": "No diálogo, o travessão introduz a fala de um personagem. Os dois-pontos antes anunciam essa fala.",
+"b": 6
 },
 {
 "nv": 2,
@@ -879,7 +945,8 @@
 "um erro de digitação"
 ],
 "c": 3,
-"e": "Aspas marcam citação literal (as palavras exatas de outro texto). Também podem marcar ironia, gíria ou palavra estrangeira."
+"e": "Aspas marcam citação literal (as palavras exatas de outro texto). Também podem marcar ironia, gíria ou palavra estrangeira.",
+"b": 6
 },
 {
 "nv": 2,
@@ -892,7 +959,8 @@
 "A coleta; foi concluída ontem."
 ],
 "c": 1,
-"e": "O ponto e vírgula separa partes que já têm vírgula ou orações equilibradas. Nas outras, ele separa sujeito e verbo ou verbo e complemento, o que nunca se faz."
+"e": "O ponto e vírgula separa partes que já têm vírgula ou orações equilibradas. Nas outras, ele separa sujeito e verbo ou verbo e complemento, o que nunca se faz.",
+"b": 6
 },
 {
 "nv": 2,
@@ -905,7 +973,8 @@
 "a interrupção ou a hesitação de quem fala"
 ],
 "c": 4,
-"e": "Reticências marcam pensamento interrompido, hesitação ou suspense."
+"e": "Reticências marcam pensamento interrompido, hesitação ou suspense.",
+"b": 6
 },
 {
 "nv": 2,
@@ -918,7 +987,8 @@
 "Espero que você venha."
 ],
 "c": 2,
-"e": "Período simples tem um só verbo (uma oração): 'responderam'. As outras têm dois verbos cada, ou seja, são períodos compostos."
+"e": "Período simples tem um só verbo (uma oração): 'responderam'. As outras têm dois verbos cada, ou seja, são períodos compostos.",
+"b": 5
 }
 ],
 "p07": [
@@ -933,7 +1003,8 @@
 "Por exemplo"
 ],
 "c": 1,
-"e": "'Além disso' acrescenta uma informação."
+"e": "'Além disso' acrescenta uma informação.",
+"b": 4
 },
 {
 "nv": 2,
@@ -946,7 +1017,8 @@
 "I, III, II"
 ],
 "c": 3,
-"e": "Os marcadores de sequência indicam: primeiro (II), em seguida (I), por fim (III)."
+"e": "Os marcadores de sequência indicam: primeiro (II), em seguida (I), por fim (III).",
+"b": 3
 },
 {
 "nv": 2,
@@ -959,7 +1031,8 @@
 "os vizinhos"
 ],
 "c": 0,
-"e": "'Eles' (masculino plural) retoma 'os produtores', que são os que responderam."
+"e": "'Eles' (masculino plural) retoma 'os produtores', que são os que responderam.",
+"b": 2
 },
 {
 "nv": 2,
@@ -972,7 +1045,8 @@
 "logo"
 ],
 "c": 2,
-"e": "A estrada alagada é a causa do atraso: porque."
+"e": "A estrada alagada é a causa do atraso: porque.",
+"b": 2
 },
 {
 "nv": 3,
@@ -985,7 +1059,8 @@
 "os dados de cada produtor não são divulgados de forma individual"
 ],
 "c": 4,
-"e": "A consequência coerente do sigilo é não divulgar os dados individuais."
+"e": "A consequência coerente do sigilo é não divulgar os dados individuais.",
+"b": 4
 }
 ],
 "p08": [
@@ -1000,7 +1075,8 @@
 "mais que"
 ],
 "c": 1,
-"e": "'Mas' indica oposição (= porém). 'Mais' indica quantidade."
+"e": "'Mas' indica oposição (= porém). 'Mais' indica quantidade.",
+"b": 5
 },
 {
 "nv": 2,
@@ -1013,7 +1089,8 @@
 "Em onde"
 ],
 "c": 0,
-"e": "Com verbo de movimento (ir), usa-se 'aonde' (a + onde)."
+"e": "Com verbo de movimento (ir), usa-se 'aonde' (a + onde).",
+"b": 5
 },
 {
 "nv": 2,
@@ -1026,7 +1103,8 @@
 "infra-estrutura"
 ],
 "c": 2,
-"e": "Prefixo terminado em vogal + mesma vogal pede hífen: micro-ondas. Os outros ficam juntos: antissocial (dobra o s), autoescola e infraestrutura (vogais diferentes)."
+"e": "Prefixo terminado em vogal + mesma vogal pede hífen: micro-ondas. Os outros ficam juntos: antissocial (dobra o s), autoescola e infraestrutura (vogais diferentes).",
+"b": 6
 },
 {
 "nv": 2,
@@ -1039,7 +1117,8 @@
 "sesão"
 ],
 "c": 3,
-"e": "Sessão é reunião, encontro com duração. Seção (ou secção) é divisão; cessão é o ato de ceder."
+"e": "Sessão é reunião, encontro com duração. Seção (ou secção) é divisão; cessão é o ato de ceder.",
+"b": 5
 },
 {
 "nv": 3,
@@ -1052,7 +1131,8 @@
 "rapidez"
 ],
 "c": 4,
-"e": "Substantivos abstratos derivados de adjetivos usam -ez ou -eza: rapidez, beleza."
+"e": "Substantivos abstratos derivados de adjetivos usam -ez ou -eza: rapidez, beleza.",
+"b": 4
 },
 {
 "nv": 2,
@@ -1065,7 +1145,8 @@
 "antissocial, contra-regra, autoescola"
 ],
 "c": 1,
-"e": "Prefixo em vogal + r ou s: dobra a letra e junta (antissocial, contrarregra). Vogais diferentes: junta (autoescola)."
+"e": "Prefixo em vogal + r ou s: dobra a letra e junta (antissocial, contrarregra). Vogais diferentes: junta (autoescola).",
+"b": 6
 },
 {
 "nv": 2,
@@ -1078,7 +1159,8 @@
 "sub-solo"
 ],
 "c": 2,
-"e": "Ex- e vice- sempre levam hífen (ex-diretor, vice-presidente). Antes de h, há hífen: anti-higiênico. Supermercado e subsolo se escrevem juntos."
+"e": "Ex- e vice- sempre levam hífen (ex-diretor, vice-presidente). Antes de h, há hífen: anti-higiênico. Supermercado e subsolo se escrevem juntos.",
+"b": 6
 },
 {
 "nv": 2,
@@ -1091,7 +1173,8 @@
 "portuguesa, gentileza, analizar"
 ],
 "c": 0,
-"e": "-esa para origem e títulos femininos (portuguesa, princesa); -eza para substantivos que vêm de adjetivos (gentil → gentileza). Analisar vem de análise, com s."
+"e": "-esa para origem e títulos femininos (portuguesa, princesa); -eza para substantivos que vêm de adjetivos (gentil → gentileza). Analisar vem de análise, com s.",
+"b": 4
 },
 {
 "nv": 2,
@@ -1104,7 +1187,8 @@
 "enxada, caixa, enxente"
 ],
 "c": 3,
-"e": "Depois de 'en' usa-se x (enxada, enxame), exceto em 'encher' e derivados (enchente). Depois de ditongo, x: caixa, peixe, baixo."
+"e": "Depois de 'en' usa-se x (enxada, enxame), exceto em 'encher' e derivados (enchente). Depois de ditongo, x: caixa, peixe, baixo.",
+"b": 4
 },
 {
 "nv": 3,
@@ -1117,7 +1201,8 @@
 "porque / porque"
 ],
 "c": 1,
-"e": "'Por que' separado no meio da frase, com sentido de 'por qual motivo'. 'O porquê', com artigo, é substantivo: junto e com acento."
+"e": "'Por que' separado no meio da frase, com sentido de 'por qual motivo'. 'O porquê', com artigo, é substantivo: junto e com acento.",
+"b": 2
 }
 ],
 "p09": [
@@ -1132,7 +1217,8 @@
 "água"
 ],
 "c": 0,
-"e": "Café e sofá são oxítonas terminadas em 'e' e 'a', que são acentuadas."
+"e": "Café e sofá são oxítonas terminadas em 'e' e 'a', que são acentuadas.",
+"b": 2
 },
 {
 "nv": 2,
@@ -1145,7 +1231,8 @@
 "chapéu"
 ],
 "c": 1,
-"e": "Fácil e útil são paroxítonas terminadas em 'l'."
+"e": "Fácil e útil são paroxítonas terminadas em 'l'.",
+"b": 2
 },
 {
 "nv": 2,
@@ -1158,7 +1245,8 @@
 "tẽem"
 ],
 "c": 2,
-"e": "Plural de 'ter' na 3ª pessoa: eles têm (com acento circunflexo)."
+"e": "Plural de 'ter' na 3ª pessoa: eles têm (com acento circunflexo).",
+"b": 4
 },
 {
 "nv": 2,
@@ -1171,7 +1259,8 @@
 "vêem"
 ],
 "c": 3,
-"e": "O Acordo retirou o acento de voo, enjoo, leem, veem e creem."
+"e": "O Acordo retirou o acento de voo, enjoo, leem, veem e creem.",
+"b": 4
 },
 {
 "nv": 3,
@@ -1184,7 +1273,8 @@
 "pôr / por"
 ],
 "c": 4,
-"e": "Pôr (verbo) tem acento diferencial; por (preposição) não tem."
+"e": "Pôr (verbo) tem acento diferencial; por (preposição) não tem.",
+"b": 4
 }
 ],
 "p10": [
@@ -1199,7 +1289,8 @@
 "cargo"
 ],
 "c": 1,
-"e": "Remuneração é o pagamento recebido pelo trabalho."
+"e": "Remuneração é o pagamento recebido pelo trabalho.",
+"b": 1
 },
 {
 "nv": 2,
@@ -1212,7 +1303,8 @@
 "coladas"
 ],
 "c": 2,
-"e": "Contíguas = encostadas, vizinhas. O contrário é separadas."
+"e": "Contíguas = encostadas, vizinhas. O contrário é separadas.",
+"b": 1
 },
 {
 "nv": 2,
@@ -1225,7 +1317,8 @@
 "comprimente"
 ],
 "c": 0,
-"e": "Comprimento é medida. Cumprimento é saudação ou ato de cumprir."
+"e": "Comprimento é medida. Cumprimento é saudação ou ato de cumprir.",
+"b": 3
 },
 {
 "nv": 2,
@@ -1238,7 +1331,8 @@
 "eminência"
 ],
 "c": 3,
-"e": "Iminente = prestes a acontecer. Eminente = importante, ilustre."
+"e": "Iminente = prestes a acontecer. Eminente = importante, ilustre.",
+"b": 3
 },
 {
 "nv": 3,
@@ -1251,7 +1345,8 @@
 "O produtor tem um coração de ouro."
 ],
 "c": 4,
-"e": "'Coração de ouro' significa bondade: sentido figurado. Nas outras, ouro é o metal."
+"e": "'Coração de ouro' significa bondade: sentido figurado. Nas outras, ouro é o metal.",
+"b": 4
 },
 {
 "nv": 2,
@@ -1264,7 +1359,8 @@
 "A notícia caiu como uma BOMBA."
 ],
 "c": 2,
-"e": "Na estrada, 'pedra' é a pedra de verdade: sentido literal (denotativo). Nas outras, as palavras estão em sentido figurado (conotativo)."
+"e": "Na estrada, 'pedra' é a pedra de verdade: sentido literal (denotativo). Nas outras, as palavras estão em sentido figurado (conotativo).",
+"b": 4
 },
 {
 "nv": 2,
@@ -1277,7 +1373,8 @@
 "literal, significando secou de propósito"
 ],
 "c": 1,
-"e": "A seca não pune ninguém de verdade: é linguagem figurada (personificação), com o sentido de prejudicar muito."
+"e": "A seca não pune ninguém de verdade: é linguagem figurada (personificação), com o sentido de prejudicar muito.",
+"b": 5
 },
 {
 "nv": 2,
@@ -1290,7 +1387,8 @@
 "esqueceu"
 ],
 "c": 3,
-"e": "Ratificar é confirmar. Não confunda com retificar, que é corrigir (parônimos)."
+"e": "Ratificar é confirmar. Não confunda com retificar, que é corrigir (parônimos).",
+"b": 3
 },
 {
 "nv": 2,
@@ -1303,7 +1401,8 @@
 "movimentada"
 ],
 "c": 2,
-"e": "Precário é o que está em más condições, sem segurança ou estabilidade. Teste a troca na frase: 'a estrada estava em más condições'."
+"e": "Precário é o que está em más condições, sem segurança ou estabilidade. Teste a troca na frase: 'a estrada estava em más condições'.",
+"b": 1
 },
 {
 "nv": 3,
@@ -1316,7 +1415,8 @@
 "O banco liberou o empréstimo."
 ],
 "c": 0,
-"e": "A mesma palavra tem vários sentidos (polissemia); o contexto decide. Só na varanda 'banco' é o assento."
+"e": "A mesma palavra tem vários sentidos (polissemia); o contexto decide. Só na varanda 'banco' é o assento.",
+"b": 5
 }
 ],
 "p11": [
@@ -1331,7 +1431,8 @@
 "de ninguém"
 ],
 "c": 1,
-"e": "A frase limita a desconfiança a quem chega de carro novo. 'De todo mundo' extrapola: elimina essa restrição e generaliza a desconfiança."
+"e": "A frase limita a desconfiança a quem chega de carro novo. 'De todo mundo' extrapola: elimina essa restrição e generaliza a desconfiança.",
+"b": 3
 },
 {
 "nv": 2,
@@ -1344,7 +1445,8 @@
 "adiou as visitas para outro dia"
 ],
 "c": 1,
-"e": "'Apesar de' indica que o obstáculo existiu, mas não impediu a ação."
+"e": "'Apesar de' indica que o obstáculo existiu, mas não impediu a ação.",
+"b": 4
 },
 {
 "nv": 2,
@@ -1357,7 +1459,8 @@
 "o setor foi abandonado"
 ],
 "c": 2,
-"e": "O texto afirma as duas coisas: visitou todos, mas não entrevistou todos."
+"e": "O texto afirma as duas coisas: visitou todos, mas não entrevistou todos.",
+"b": 1
 },
 {
 "nv": 2,
@@ -1370,7 +1473,8 @@
 "impedem a abertura de postos de saúde"
 ],
 "c": 1,
-"e": "A frase diz que os dados ajudam a decidir: são base para decisões públicas, sem substituir quem decide."
+"e": "A frase diz que os dados ajudam a decidir: são base para decisões públicas, sem substituir quem decide.",
+"b": 1
 },
 {
 "nv": 3,
@@ -1383,7 +1487,8 @@
 "A região tem cultivo de mandioca."
 ],
 "c": 2,
-"e": "'Muitos' não é 'todos'. Afirmar que todos plantam vai além do que a frase diz."
+"e": "'Muitos' não é 'todos'. Afirmar que todos plantam vai além do que a frase diz.",
+"b": 3
 },
 {
 "nv": 1,
@@ -1396,7 +1501,8 @@
 "poético"
 ],
 "c": 2,
-"e": "Verbos no imperativo e passos em sequência caracterizam o tipo injuntivo (instrucional), típico de manuais e receitas."
+"e": "Verbos no imperativo e passos em sequência caracterizam o tipo injuntivo (instrucional), típico de manuais e receitas.",
+"b": 7
 },
 {
 "nv": 2,
@@ -1409,7 +1515,8 @@
 "expositivo"
 ],
 "c": 3,
-"e": "Dissertativo-argumentativo: apresenta uma tese e a sustenta com argumentos. O expositivo explica um assunto sem defender opinião."
+"e": "Dissertativo-argumentativo: apresenta uma tese e a sustenta com argumentos. O expositivo explica um assunto sem defender opinião.",
+"b": 7
 },
 {
 "nv": 2,
@@ -1422,7 +1529,8 @@
 "o poema"
 ],
 "c": 1,
-"e": "A notícia informa um fato recente com objetividade. A crônica parte do cotidiano com tom pessoal; o artigo de opinião defende uma tese."
+"e": "A notícia informa um fato recente com objetividade. A crônica parte do cotidiano com tom pessoal; o artigo de opinião defende uma tese.",
+"b": 7
 },
 {
 "nv": 2,
@@ -1435,7 +1543,8 @@
 "à conversa"
 ],
 "c": 0,
-"e": "Quem recebeu os mapas? Os recenseadores. 'Lhes' retoma 'os recenseadores' (entregou os mapas A eles)."
+"e": "Quem recebeu os mapas? Os recenseadores. 'Lhes' retoma 'os recenseadores' (entregou os mapas A eles).",
+"b": 4
 },
 {
 "nv": 3,
@@ -1448,7 +1557,8 @@
 "O planejamento de estradas pode usar o censo."
 ],
 "c": 1,
-"e": "'Apenas escolas' reduz o que o texto diz (escolas, postos e estradas). Desconfie de 'apenas', 'só', 'sempre' e 'nunca'."
+"e": "'Apenas escolas' reduz o que o texto diz (escolas, postos e estradas). Desconfie de 'apenas', 'só', 'sempre' e 'nunca'.",
+"b": 3
 },
 {
 "nv": 1,
@@ -1461,7 +1571,8 @@
 "o posto fechou em março"
 ],
 "c": 3,
-"e": "'Mesmo assim' marca oposição: o médico vem, mas quem mora nos sítios distantes ainda perde o dia."
+"e": "'Mesmo assim' marca oposição: o médico vem, mas quem mora nos sítios distantes ainda perde o dia.",
+"b": 8
 },
 {
 "nv": 2,
@@ -1474,7 +1585,8 @@
 "a fila é causada pela falta de enfermeiras"
 ],
 "c": 1,
-"e": "Ela liga a fila à estrada ruim. 'Apenas de mais médicos' contradiz: ela diz que a solução 'não é só mais médicos'."
+"e": "Ela liga a fila à estrada ruim. 'Apenas de mais médicos' contradiz: ela diz que a solução 'não é só mais médicos'.",
+"b": 8
 },
 {
 "nv": 2,
@@ -1487,7 +1599,8 @@
 "Todos os moradores da cidade perdem o dia inteiro no posto."
 ],
 "c": 4,
-"e": "A frase fala só de quem mora nos sítios mais distantes, não de todos os moradores."
+"e": "A frase fala só de quem mora nos sítios mais distantes, não de todos os moradores.",
+"b": 3
 },
 {
 "nv": 1,
@@ -1500,7 +1613,8 @@
 "uma condição para ser atendido"
 ],
 "c": 2,
-"e": "'porque o ônibus só passa de manhã...' explica o motivo (causa) de perder o dia."
+"e": "'porque o ônibus só passa de manhã...' explica o motivo (causa) de perder o dia.",
+"b": 4
 },
 {
 "nv": 2,
@@ -1513,7 +1627,8 @@
 "uma descrição do posto"
 ],
 "c": 0,
-"e": "'Se ... fosse ... existiria': é uma condição imaginada (hipótese), não um fato."
+"e": "'Se ... fosse ... existiria': é uma condição imaginada (hipótese), não um fato.",
+"b": 4
 }
 ]
 }

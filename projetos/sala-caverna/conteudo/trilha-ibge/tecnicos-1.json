@@ -103,7 +103,8 @@
 "de a produção não se destinar apenas ao lazer ou passatempo dos moradores"
 ],
 "c": 1,
-"e": "A definição vale para qualquer tamanho, forma jurídica, localização (rural ou urbana) e valor da produção. Já estar no território nacional e ter produção para venda ou subsistência (e não só para lazer) são condições exigidas."
+"e": "A definição vale para qualquer tamanho, forma jurídica, localização (rural ou urbana) e valor da produção. Já estar no território nacional e ter produção para venda ou subsistência (e não só para lazer) são condições exigidas.",
+"b": 1
 },
 {
 "nv": 1,
@@ -116,7 +117,8 @@
 "café"
 ],
 "c": 4,
-"e": "Lavoura permanente é plantada uma vez e produz por muitos anos, como café, laranja e uva. Milho, feijão, soja e arroz são temporárias."
+"e": "Lavoura permanente é plantada uma vez e produz por muitos anos, como café, laranja e uva. Milho, feijão, soja e arroz são temporárias.",
+"b": 4
 },
 {
 "nv": 2,
@@ -129,7 +131,8 @@
 "há estabelecimento agropecuário, por estar em propriedade rural"
 ],
 "c": 0,
-"e": "Produção só para lazer, passatempo ou deleite não é recenseável. Estar em propriedade rural não basta: nem toda propriedade rural é estabelecimento agropecuário."
+"e": "Produção só para lazer, passatempo ou deleite não é recenseável. Estar em propriedade rural não basta: nem toda propriedade rural é estabelecimento agropecuário.",
+"b": 5
 },
 {
 "nv": 2,
@@ -142,7 +145,8 @@
 "Área de coleta de açaí nativo para venda"
 ],
 "c": 3,
-"e": "Hotéis-fazenda e locais de lazer estão na lista de locais excluídos automaticamente. Os demais têm produção ou exploração para venda."
+"e": "Hotéis-fazenda e locais de lazer estão na lista de locais excluídos automaticamente. Os demais têm produção ou exploração para venda.",
+"b": 7
 },
 {
 "nv": 3,
@@ -155,7 +159,8 @@
 "pela consulta ao cadastro da prefeitura"
 ],
 "c": 3,
-"e": "A apostila é clara: o Recenseador sempre pergunta, e a classificação é feita pelo questionário de abordagem inicial, não por decisão direta de quem observa."
+"e": "A apostila é clara: o Recenseador sempre pergunta, e a classificação é feita pelo questionário de abordagem inicial, não por decisão direta de quem observa.",
+"b": 6
 }
 ]
 },
@@ -231,7 +236,8 @@
 "o ponto mais próximo da estrada principal"
 ],
 "c": 0,
-"e": "Sede é o local da administração dos trabalhos, desde que fique dentro da área do estabelecimento. Muitas vezes é a casa do produtor."
+"e": "Sede é o local da administração dos trabalhos, desde que fique dentro da área do estabelecimento. Muitas vezes é a casa do produtor.",
+"b": 1
 },
 {
 "nv": 2,
@@ -244,7 +250,8 @@
 "no setor indicado pelo produtor, à escolha dele"
 ],
 "c": 2,
-"e": "Quando há sede, ela decide: recenseia-se no setor da sede. A maior parte das terras só é critério quando não existe sede."
+"e": "Quando há sede, ela decide: recenseia-se no setor da sede. A maior parte das terras só é critério quando não existe sede.",
+"b": 2
 },
 {
 "nv": 2,
@@ -257,7 +264,8 @@
 "no setor onde mora o produtor, fora do estabelecimento"
 ],
 "c": 3,
-"e": "Sem sede, o critério é o setor com a maior parte das terras: o setor Y."
+"e": "Sem sede, o critério é o setor com a maior parte das terras: o setor Y.",
+"b": 2
 },
 {
 "nv": 2,
@@ -270,7 +278,8 @@
 "um caso de exploração comunitária"
 ],
 "c": 1,
-"e": "A apostila diz que elementos como rios, estradas ou ferrovias cortando as terras não caracterizam descontinuidade."
+"e": "A apostila diz que elementos como rios, estradas ou ferrovias cortando as terras não caracterizam descontinuidade.",
+"b": 4
 },
 {
 "nv": 3,
@@ -283,7 +292,8 @@
 "um único estabelecimento com área total de 20 ha"
 ],
 "c": 4,
-"e": "Formas de posse diferentes (própria e arrendada) não separam o estabelecimento. Área total: 15,5 + 4,5 = 20 ha."
+"e": "Formas de posse diferentes (própria e arrendada) não separam o estabelecimento. Área total: 15,5 + 4,5 = 20 ha.",
+"b": 6
 }
 ]
 },
@@ -359,7 +369,8 @@
 "o arrendamento de terra mediante pagamento"
 ],
 "c": 3,
-"e": "Litígio é disputa ou questão judicial. Sucessão é a transmissão após a morte; partilha é a divisão de bens; comodato é o empréstimo sem pagamento."
+"e": "Litígio é disputa ou questão judicial. Sucessão é a transmissão após a morte; partilha é a divisão de bens; comodato é o empréstimo sem pagamento.",
+"b": 2
 },
 {
 "nv": 2,
@@ -372,7 +383,8 @@
 "nenhuma pessoa: o estabelecimento não é recenseado até a decisão judicial"
 ],
 "c": 1,
-"e": "Havendo disputa judicial, o produtor é quem, na data de referência, era o responsável econômico pela exploração."
+"e": "Havendo disputa judicial, o produtor é quem, na data de referência, era o responsável econômico pela exploração.",
+"b": 2
 },
 {
 "nv": 2,
@@ -385,7 +397,8 @@
 "encaminhar o caso à Defesa Civil antes de registrar"
 ],
 "c": 2,
-"e": "Estabelecimentos sem produção por razões climáticas devem ser recenseados, com o motivo anotado em Observações do DMC."
+"e": "Estabelecimentos sem produção por razões climáticas devem ser recenseados, com o motivo anotado em Observações do DMC.",
+"b": 3
 },
 {
 "nv": 2,
@@ -398,7 +411,8 @@
 "um questionário para cada família"
 ],
 "c": 4,
-"e": "Na produção individual, a coleta considera a forma individualizada de exploração: um questionário por família. Na produção coletiva, um só."
+"e": "Na produção individual, a coleta considera a forma individualizada de exploração: um questionário por família. Na produção coletiva, um só.",
+"b": 4
 },
 {
 "nv": 3,
@@ -411,7 +425,8 @@
 "é recenseado como indústria, por outra pesquisa do IBGE, junto com os animais"
 ],
 "c": 0,
-"e": "O boitel só é estabelecimento se tiver animais próprios ou outra atividade. Os animais de terceiros entram nos estabelecimentos dos proprietários."
+"e": "O boitel só é estabelecimento se tiver animais próprios ou outra atividade. Os animais de terceiros entram nos estabelecimentos dos proprietários.",
+"b": 6
 }
 ]
 },
@@ -506,7 +521,8 @@
 "calendário agrícola"
 ],
 "c": 1,
-"e": "Período de referência é o intervalo; data de referência é o momento específico."
+"e": "Período de referência é o intervalo; data de referência é o momento específico.",
+"b": 1
 },
 {
 "nv": 1,
@@ -519,7 +535,8 @@
 "o morador de apartamento que cria gatos"
 ],
 "c": 2,
-"e": "O produtor de mel com colmeias em matas ou em áreas de outros estabelecimentos é o primeiro exemplo de produtor sem área."
+"e": "O produtor de mel com colmeias em matas ou em áreas de outros estabelecimentos é o primeiro exemplo de produtor sem área.",
+"b": 4
 },
 {
 "nv": 2,
@@ -532,7 +549,8 @@
 "coletar as informações daquela produção com o Sr. Jorge, assinalando o item de produtor sem área"
 ],
 "c": 4,
-"e": "Exatamente o caso da apostila: coleta-se com o Sr. Jorge e marca-se, em quadro específico, o item de produtor sem área."
+"e": "Exatamente o caso da apostila: coleta-se com o Sr. Jorge e marca-se, em quadro específico, o item de produtor sem área.",
+"b": 5
 },
 {
 "nv": 2,
@@ -545,7 +563,8 @@
 "é dono da terra com escritura"
 ],
 "c": 0,
-"e": "Comodato é o uso de terra emprestada, sem pagamento (nota 2 da p. 57)."
+"e": "Comodato é o uso de terra emprestada, sem pagamento (nota 2 da p. 57).",
+"b": 4
 },
 {
 "nv": 3,
@@ -558,7 +577,8 @@
 "só é recenseado se tiver vendido toda a produção"
 ],
 "c": 2,
-"e": "Quem produziu no período de referência mas não ocupava mais a área na data de referência é produtor sem área e responde ao questionário."
+"e": "Quem produziu no período de referência mas não ocupava mais a área na data de referência é produtor sem área e responde ao questionário.",
+"b": 4
 }
 ]
 },
@@ -641,7 +661,8 @@
 "registrar a identidade que lhe parecer mais adequada"
 ],
 "c": 1,
-"e": "O pertencimento é autodeclaratório e pode haver multiplicidade de identidades. Registra-se a declaração do informante."
+"e": "O pertencimento é autodeclaratório e pode haver multiplicidade de identidades. Registra-se a declaração do informante.",
+"b": 2
 },
 {
 "nv": 2,
@@ -654,7 +675,8 @@
 "dispensam perguntas específicas na entrevista"
 ],
 "c": 2,
-"e": "AIOs são recortes independentes dos setores, podem ser menores ou maiores que um setor, chegam a cobrir um município, e trazem perguntas específicas automáticas no DMC."
+"e": "AIOs são recortes independentes dos setores, podem ser menores ou maiores que um setor, chegam a cobrir um município, e trazem perguntas específicas automáticas no DMC.",
+"b": 5
 },
 {
 "nv": 2,
@@ -667,7 +689,8 @@
 "agrupamentos identificados pelo IBGE"
 ],
 "c": 4,
-"e": "Os agrupamentos são identificados pelo IBGE. Terras Indígenas e Territórios Quilombolas delimitados são os reconhecidos pelo Estado."
+"e": "Os agrupamentos são identificados pelo IBGE. Terras Indígenas e Territórios Quilombolas delimitados são os reconhecidos pelo Estado.",
+"b": 4
 },
 {
 "nv": 2,
@@ -680,7 +703,8 @@
 "no regulamento interno do Posto censitário"
 ],
 "c": 0,
-"e": "A apostila cita a Convenção nº 169 da OIT como base da consulta prévia e da negociação do acesso."
+"e": "A apostila cita a Convenção nº 169 da OIT como base da consulta prévia e da negociação do acesso.",
+"b": 6
 },
 {
 "nv": 3,
@@ -693,7 +717,8 @@
 "um questionário em papel deixado para preenchimento posterior"
 ],
 "c": 2,
-"e": "A apostila informa que o Recenseador muitas vezes precisa estar acompanhado de guia institucional e/ou guia-intérprete, indicado com apoio da FUNAI e da SESAI."
+"e": "A apostila informa que o Recenseador muitas vezes precisa estar acompanhado de guia institucional e/ou guia-intérprete, indicado com apoio da FUNAI e da SESAI.",
+"b": 7
 }
 ]
 },
@@ -766,7 +791,8 @@
 "perímetro"
 ],
 "c": 2,
-"e": "A situação classifica entre urbano e rural. O tipo trata de características específicas do território."
+"e": "A situação classifica entre urbano e rural. O tipo trata de características específicas do território.",
+"b": 1
 },
 {
 "nv": 2,
@@ -779,7 +805,8 @@
 "5 ou mais famílias indígenas"
 ],
 "c": 0,
-"e": "O número dos agrupamentos indígena e quilombola é 15 ou mais indivíduos, em moradias contíguas e com vínculos."
+"e": "O número dos agrupamentos indígena e quilombola é 15 ou mais indivíduos, em moradias contíguas e com vínculos.",
+"b": 5
 },
 {
 "nv": 2,
@@ -792,7 +819,8 @@
 "agrovila"
 ],
 "c": 3,
-"e": "Núcleo urbano: separado da cidade por menos de 1 km ou, superando essa distância, com características urbanas (loteamentos, conjuntos, condomínios)."
+"e": "Núcleo urbano: separado da cidade por menos de 1 km ou, superando essa distância, com características urbanas (loteamentos, conjuntos, condomínios).",
+"b": 3
 },
 {
 "nv": 2,
@@ -805,7 +833,8 @@
 "baixa quantidade ou ausência de domicílios"
 ],
 "c": 1,
-"e": "Agrovila: mais de 50 domicílios associados a Projetos de Assentamento, com concentração de estabelecimentos agropecuários."
+"e": "Agrovila: mais de 50 domicílios associados a Projetos de Assentamento, com concentração de estabelecimentos agropecuários.",
+"b": 5
 },
 {
 "nv": 3,
@@ -818,7 +847,8 @@
 "geralmente exigem pré-abordagem com informante ou responsável e só são visitados se tiverem produção agropecuária, florestal ou aquícola"
 ],
 "c": 4,
-"e": "A apostila diz que os tipos exigem, em geral, pré-abordagem específica e só são visitados no Censo Agro se houver produção."
+"e": "A apostila diz que os tipos exigem, em geral, pré-abordagem específica e só são visitados no Censo Agro se houver produção.",
+"b": 4
 }
 ]
 },
@@ -896,7 +926,8 @@
 "5 m"
 ],
 "c": 1,
-"e": "1 cm × 50.000 = 50.000 cm = 500 m."
+"e": "1 cm × 50.000 = 50.000 cm = 500 m.",
+"b": 3
 },
 {
 "nv": 2,
@@ -909,7 +940,8 @@
 "15 m"
 ],
 "c": 2,
-"e": "3 × 50.000 = 150.000 cm = 1.500 m = 1,5 km (exemplo da própria apostila)."
+"e": "3 × 50.000 = 150.000 cm = 1.500 m = 1,5 km (exemplo da própria apostila).",
+"b": 3
 },
 {
 "nv": 2,
@@ -922,7 +954,8 @@
 "3,2 km"
 ],
 "c": 1,
-"e": "8 × 25.000 = 200.000 cm = 2.000 m = 2 km."
+"e": "8 × 25.000 = 200.000 cm = 2.000 m = 2 km.",
+"b": 3
 },
 {
 "nv": 1,
@@ -935,7 +968,8 @@
 "consultar o Mapa Municipal Estatístico"
 ],
 "c": 0,
-"e": "Regra destacada na p. 24: nunca interprete um símbolo sem antes consultar a legenda."
+"e": "Regra destacada na p. 24: nunca interprete um símbolo sem antes consultar a legenda.",
+"b": 2
 },
 {
 "nv": 3,
@@ -948,7 +982,8 @@
 "visitá-la e, se for o caso, registrá-la no DMC"
 ],
 "c": 4,
-"e": "Unidades identificadas pela imagem ou em campo e ausentes da lista devem ser visitadas e devidamente registradas no DMC."
+"e": "Unidades identificadas pela imagem ou em campo e ausentes da lista devem ser visitadas e devidamente registradas no DMC.",
+"b": 5
 }
 ]
 }

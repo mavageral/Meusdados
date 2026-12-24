@@ -212,7 +212,8 @@
 "Ontem assisti o jogo na televisão."
 ],
 "c": 1,
-"e": "Aspirar, no sentido de desejar, pede 'a': aspiram AO cargo. As outras deveriam ser: prefiro estudar de manhã a estudar à noite; chegou ao posto; obedecer ao supervisor; assisti ao jogo."
+"e": "Aspirar, no sentido de desejar, pede 'a': aspiram AO cargo. As outras deveriam ser: prefiro estudar de manhã a estudar à noite; chegou ao posto; obedecer ao supervisor; assisti ao jogo.",
+"b": 2
 },
 {
 "nv": 2,
@@ -225,7 +226,8 @@
 "Chegamos à comunidade às 8 horas."
 ],
 "c": 4,
-"e": "Chegar pede 'a' e 'comunidade' é feminina: à. Horas: às 8 horas. Não há crase antes de palavra masculina (pé), de pronome pessoal (ele), de verbo (chover) e de plural precedido de 'a' sozinho."
+"e": "Chegar pede 'a' e 'comunidade' é feminina: à. Horas: às 8 horas. Não há crase antes de palavra masculina (pé), de pronome pessoal (ele), de verbo (chover) e de plural precedido de 'a' sozinho.",
+"b": 4
 },
 {
 "nv": 2,
@@ -238,7 +240,8 @@
 "de que a"
 ],
 "c": 2,
-"e": "Preferir algo a outra coisa. A preposição 'a' + o artigo 'a' de 'criação' = à."
+"e": "Preferir algo a outra coisa. A preposição 'a' + o artigo 'a' de 'criação' = à.",
+"b": 2
 },
 {
 "nv": 2,
@@ -251,7 +254,8 @@
 "por"
 ],
 "c": 1,
-"e": "Acessível pede a preposição 'a'."
+"e": "Acessível pede a preposição 'a'.",
+"b": 3
 },
 {
 "nv": 3,
@@ -264,7 +268,8 @@
 "Prefiro o mapa do que o GPS."
 ],
 "c": 1,
-"e": "Pagar: a pessoa vem com 'a' (pagou ao funcionário). Pela regência da norma tradicional, cobrada pela banca: esqueci o horário (ou esqueci-me do), namora o vizinho, chegou ao posto, prefiro o mapa ao GPS."
+"e": "Pagar: a pessoa vem com 'a' (pagou ao funcionário). Pela regência da norma tradicional, cobrada pela banca: esqueci o horário (ou esqueci-me do), namora o vizinho, chegou ao posto, prefiro o mapa ao GPS.",
+"b": 2
 }
 ]
 },
@@ -470,7 +475,8 @@
 "Hão de haver"
 ],
 "c": 3,
-"e": "Haver no sentido de existir é impessoal: 'Havia'. Com existir, seria 'Existiam'."
+"e": "Haver no sentido de existir é impessoal: 'Havia'. Com existir, seria 'Existiam'.",
+"b": 3
 },
 {
 "nv": 2,
@@ -483,7 +489,8 @@
 "Chegou os questionários novos ontem."
 ],
 "c": 0,
-"e": "Fazer indicando tempo é impessoal: 'Faz três meses'. As demais: precisa-se de; alugam-se casas; chegaram os questionários."
+"e": "Fazer indicando tempo é impessoal: 'Faz três meses'. As demais: precisa-se de; alugam-se casas; chegaram os questionários.",
+"b": 3
 },
 {
 "nv": 2,
@@ -496,7 +503,8 @@
 "meios / meias"
 ],
 "c": 2,
-"e": "'Meio' preocupada = um pouco preocupada (advérbio, não varia). 'Meia' xícara = metade (numeral, concorda com xícara)."
+"e": "'Meio' preocupada = um pouco preocupada (advérbio, não varia). 'Meia' xícara = metade (numeral, concorda com xícara).",
+"b": 5
 },
 {
 "nv": 2,
@@ -509,7 +517,8 @@
 "obrigação"
 ],
 "c": 2,
-"e": "'Obrigado' concorda com quem agradece: várias mulheres dizem 'obrigadas'."
+"e": "'Obrigado' concorda com quem agradece: várias mulheres dizem 'obrigadas'.",
+"b": 5
 },
 {
 "nv": 3,
@@ -522,7 +531,8 @@
 "O recenseador e o supervisor chegou cedo."
 ],
 "c": 1,
-"e": "Registrar é transitivo direto: com 'se' é voz passiva e concorda com 'estabelecimentos'. As outras: vendem-se terrenos; houve problemas; faltaram dez questionários; chegaram cedo."
+"e": "Registrar é transitivo direto: com 'se' é voz passiva e concorda com 'estabelecimentos'. As outras: vendem-se terrenos; houve problemas; faltaram dez questionários; chegaram cedo.",
+"b": 4
 }
 ]
 },
@@ -747,7 +757,8 @@
 "si"
 ],
 "c": 1,
-"e": "O pronome é sujeito de 'conferir' (eu confiro): para eu conferir."
+"e": "O pronome é sujeito de 'conferir' (eu confiro): para eu conferir.",
+"b": 1
 },
 {
 "nv": 2,
@@ -760,7 +771,8 @@
 "onde as"
 ],
 "c": 2,
-"e": "'Cujo' indica posse, concorda com 'terras' e não admite artigo depois."
+"e": "'Cujo' indica posse, concorda com 'terras' e não admite artigo depois.",
+"b": 4
 },
 {
 "nv": 2,
@@ -773,7 +785,8 @@
 "Diria-me o endereço, se soubesse."
 ],
 "c": 0,
-"e": "'Não' atrai o pronome (próclise). Não se inicia frase com oblíquo; 'ninguém' também atrai; no futuro do pretérito, mesóclise: dir-me-ia."
+"e": "'Não' atrai o pronome (próclise). Não se inicia frase com oblíquo; 'ninguém' também atrai; no futuro do pretérito, mesóclise: dir-me-ia.",
+"b": 5
 },
 {
 "nv": 2,
@@ -786,7 +799,8 @@
 "Esta"
 ],
 "c": 4,
-"e": "Perto de quem fala ('que tenho em mãos'): esta."
+"e": "Perto de quem fala ('que tenho em mãos'): esta.",
+"b": 3
 },
 {
 "nv": 3,
@@ -799,7 +813,8 @@
 "A emoção apertava-lhe o peito."
 ],
 "c": 3,
-"e": "Em 'Faltava-lhe coragem', 'lhe' é objeto indireto (faltava a ele). Nos outros, equivale a 'seus cabelos', 'suas mãos', 'seu rosto', 'seu peito'."
+"e": "Em 'Faltava-lhe coragem', 'lhe' é objeto indireto (faltava a ele). Nos outros, equivale a 'seus cabelos', 'suas mãos', 'seu rosto', 'seu peito'.",
+"b": 6
 }
 ]
 },
@@ -1043,7 +1058,8 @@
 "logo"
 ],
 "c": 2,
-"e": "'Mas' é adversativa (oposição), como 'porém'. 'Portanto' e 'logo' concluem; 'pois' e 'porque' explicam."
+"e": "'Mas' é adversativa (oposição), como 'porém'. 'Portanto' e 'logo' concluem; 'pois' e 'porque' explicam.",
+"b": 5
 },
 {
 "nv": 1,
@@ -1056,7 +1072,8 @@
 "conjunção"
 ],
 "c": 1,
-"e": "'Cedo' indica a circunstância de tempo em que ele chegou: advérbio."
+"e": "'Cedo' indica a circunstância de tempo em que ele chegou: advérbio.",
+"b": 8
 },
 {
 "nv": 2,
@@ -1069,7 +1086,8 @@
 "Visitou TODA a área do setor."
 ],
 "c": 4,
-"e": "'Toda' é pronome indefinido. As outras (de, para, sem, até) são preposições."
+"e": "'Toda' é pronome indefinido. As outras (de, para, sem, até) são preposições.",
+"b": 2
 },
 {
 "nv": 2,
@@ -1082,7 +1100,8 @@
 "conclusão"
 ],
 "c": 3,
-"e": "Embora = ainda que, apesar de: concessão."
+"e": "Embora = ainda que, apesar de: concessão.",
+"b": 4
 },
 {
 "nv": 3,
@@ -1095,7 +1114,8 @@
 "pronomes"
 ],
 "c": 0,
-"e": "Precedida do artigo 'o', a palavra 'andar' funciona como substantivo."
+"e": "Precedida do artigo 'o', a palavra 'andar' funciona como substantivo.",
+"b": 2
 }
 ]
 },
@@ -1320,7 +1340,8 @@
 "veria"
 ],
 "c": 1,
-"e": "Futuro do subjuntivo de 'ver' é 'vir' (quando eu vir, se ele vir). 'Vier' é do verbo 'vir'."
+"e": "Futuro do subjuntivo de 'ver' é 'vir' (quando eu vir, se ele vir). 'Vier' é do verbo 'vir'.",
+"b": 2
 },
 {
 "nv": 2,
@@ -1333,7 +1354,8 @@
 "clareia"
 ],
 "c": 3,
-"e": "Presente do subjuntivo: que ele clareie. Verbos em -ear ganham 'i' nas formas rizotônicas."
+"e": "Presente do subjuntivo: que ele clareie. Verbos em -ear ganham 'i' nas formas rizotônicas.",
+"b": 2
 },
 {
 "nv": 2,
@@ -1346,7 +1368,8 @@
 "Os estabelecimentos são visitados pelo recenseador."
 ],
 "c": 1,
-"e": "'Visitará' está no futuro do presente; o 'ser' também vai ao futuro: serão visitados."
+"e": "'Visitará' está no futuro do presente; o 'ser' também vai ao futuro: serão visitados.",
+"b": 4
 },
 {
 "nv": 2,
@@ -1359,7 +1382,8 @@
 "trouxe"
 ],
 "c": 4,
-"e": "Pretérito perfeito de 'trazer': eu trouxe, ele trouxe."
+"e": "Pretérito perfeito de 'trazer': eu trouxe, ele trouxe.",
+"b": 1
 },
 {
 "nv": 3,
@@ -1372,7 +1396,8 @@
 "O feijão foi colhido ontem."
 ],
 "c": 2,
-"e": "'Colher' é transitivo direto: com 'se', forma a passiva sintética, concordando com '40 sacas'. A primeira tem sujeito indeterminado; a segunda é reflexiva; a quarta é ativa; a última é passiva analítica."
+"e": "'Colher' é transitivo direto: com 'se', forma a passiva sintética, concordando com '40 sacas'. A primeira tem sujeito indeterminado; a segunda é reflexiva; a quarta é ativa; a última é passiva analítica.",
+"b": 3
 }
 ]
 },
@@ -1592,7 +1617,8 @@
 "O supervisor explicou, as regras da coleta."
 ],
 "c": 1,
-"e": "Não se separa sujeito do verbo nem verbo do complemento. Só a segunda respeita isso."
+"e": "Não se separa sujeito do verbo nem verbo do complemento. Só a segunda respeita isso.",
+"b": 1
 },
 {
 "nv": 2,
@@ -1605,7 +1631,8 @@
 "Estudei bastante, mas não entendi o assunto."
 ],
 "c": 2,
-"e": "Vocativo é o chamamento: 'Dona Maria'. Nas outras, há aposto, adjunto deslocado, enumeração e oração adversativa."
+"e": "Vocativo é o chamamento: 'Dona Maria'. Nas outras, há aposto, adjunto deslocado, enumeração e oração adversativa.",
+"b": 2
 },
 {
 "nv": 2,
@@ -1618,7 +1645,8 @@
 "ponto de exclamação"
 ],
 "c": 1,
-"e": "Os dois-pontos anunciam a enumeração."
+"e": "Os dois-pontos anunciam a enumeração.",
+"b": 4
 },
 {
 "nv": 2,
@@ -1631,7 +1659,8 @@
 "Brasília, 31 de janeiro de 2027."
 ],
 "c": 3,
-"e": "A vírgula depois de 'motorista' separa o sujeito composto do verbo 'chegaram': erro."
+"e": "A vírgula depois de 'motorista' separa o sujeito composto do verbo 'chegaram': erro.",
+"b": 1
 },
 {
 "nv": 3,
@@ -1644,7 +1673,8 @@
 "o pagamento foi feito em parcelas"
 ],
 "c": 0,
-"e": "Entre vírgulas, a oração é explicativa: generaliza (todos venderam). Sem vírgulas, seria restritiva (só os que venderam)."
+"e": "Entre vírgulas, a oração é explicativa: generaliza (todos venderam). Sem vírgulas, seria restritiva (só os que venderam).",
+"b": 3
 }
 ]
 },
@@ -1817,7 +1847,8 @@
 "por exemplo"
 ],
 "c": 2,
-"e": "As ideias se opõem (difícil x concluída no prazo): no entanto."
+"e": "As ideias se opõem (difícil x concluída no prazo): no entanto.",
+"b": 4
 },
 {
 "nv": 2,
@@ -1830,7 +1861,8 @@
 "III, II, I"
 ],
 "c": 1,
-"e": "II apresenta o tema; III dá o exemplo; I conclui com 'Por isso'."
+"e": "II apresenta o tema; III dá o exemplo; I conclui com 'Por isso'.",
+"b": 3
 },
 {
 "nv": 2,
@@ -1843,7 +1875,8 @@
 "o candidato"
 ],
 "c": 0,
-"e": "'Ela' retoma 'a apostila', o termo feminino singular da frase anterior que traz os conceitos."
+"e": "'Ela' retoma 'a apostila', o termo feminino singular da frase anterior que traz os conceitos.",
+"b": 2
 },
 {
 "nv": 2,
@@ -1856,7 +1889,8 @@
 "enquanto"
 ],
 "c": 3,
-"e": "A segunda parte é consequência da primeira: conclusão (por isso)."
+"e": "A segunda parte é consequência da primeira: conclusão (por isso).",
+"b": 4
 },
 {
 "nv": 3,
@@ -1869,7 +1903,8 @@
 "Assim, o mapa e o descritivo continuam indispensáveis no trabalho de campo."
 ],
 "c": 4,
-"e": "O parágrafo mostra limites do GPS; a conclusão coerente é a importância do mapa e do descritivo."
+"e": "O parágrafo mostra limites do GPS; a conclusão coerente é a importância do mapa e do descritivo.",
+"b": 1
 }
 ]
 },
@@ -2129,7 +2164,8 @@
 "mais / mal"
 ],
 "c": 2,
-"e": "Tempo mau (oposto de bom); dormiu mal (oposto de bem)."
+"e": "Tempo mau (oposto de bom); dormiu mal (oposto de bem).",
+"b": 1
 },
 {
 "nv": 2,
@@ -2142,7 +2178,8 @@
 "Pôr que"
 ],
 "c": 3,
-"e": "Pergunta no início da frase: por que (separado e sem acento)."
+"e": "Pergunta no início da frase: por que (separado e sem acento).",
+"b": 2
 },
 {
 "nv": 2,
@@ -2155,7 +2192,8 @@
 "a / a"
 ],
 "c": 1,
-"e": "Tempo passado: há. Tempo futuro: daqui a."
+"e": "Tempo passado: há. Tempo futuro: daqui a.",
+"b": 3
 },
 {
 "nv": 2,
@@ -2168,7 +2206,8 @@
 "asterístico"
 ],
 "c": 0,
-"e": "Grafias corretas: beneficente, exceção, privilégio, mortadela, asterisco."
+"e": "Grafias corretas: beneficente, exceção, privilégio, mortadela, asterisco.",
+"b": 4
 },
 {
 "nv": 3,
@@ -2181,7 +2220,8 @@
 "viajam / viajem"
 ],
 "c": 2,
-"e": "Verbo viajar no subjuntivo: que eles viajem (com j). Substantivo: a viagem (com g)."
+"e": "Verbo viajar no subjuntivo: que eles viajem (com j). Substantivo: a viagem (com g).",
+"b": 4
 }
 ]
 },
@@ -2324,7 +2364,8 @@
 "papéis"
 ],
 "c": 1,
-"e": "'Lâmpada' e 'estatística' são proparoxítonas, e todas as proparoxítonas são acentuadas."
+"e": "'Lâmpada' e 'estatística' são proparoxítonas, e todas as proparoxítonas são acentuadas.",
+"b": 2
 },
 {
 "nv": 2,
@@ -2337,7 +2378,8 @@
 "lêem"
 ],
 "c": 3,
-"e": "O Acordo retirou o acento de ideia, voo, heroico, leem. 'Assembleia' está correta, sem acento."
+"e": "O Acordo retirou o acento de ideia, voo, heroico, leem. 'Assembleia' está correta, sem acento.",
+"b": 3
 },
 {
 "nv": 2,
@@ -2350,7 +2392,8 @@
 "fácil"
 ],
 "c": 0,
-"e": "'Saída' e 'baú' têm i/u tônico em hiato, sozinho na sílaba."
+"e": "'Saída' e 'baú' têm i/u tônico em hiato, sozinho na sílaba.",
+"b": 3
 },
 {
 "nv": 2,
@@ -2363,7 +2406,8 @@
 "pôdia"
 ],
 "c": 1,
-"e": "Passado (pretérito perfeito): pôde, com acento diferencial em relação a 'pode' (presente)."
+"e": "Passado (pretérito perfeito): pôde, com acento diferencial em relação a 'pode' (presente).",
+"b": 4
 },
 {
 "nv": 3,
@@ -2376,7 +2420,8 @@
 "rúim, saída, baú"
 ],
 "c": 0,
-"e": "Fácil (paroxítona em l), júri (em i), órfão (em ão). Erros nas outras: item, caju, heroico, ruim não têm acento."
+"e": "Fácil (paroxítona em l), júri (em i), órfão (em ão). Erros nas outras: item, caju, heroico, ruim não têm acento.",
+"b": 2
 }
 ]
 },
@@ -2551,7 +2596,8 @@
 "sensu / censo"
 ],
 "c": 1,
-"e": "Censo é a contagem do IBGE; senso é juízo, discernimento (bom senso)."
+"e": "Censo é a contagem do IBGE; senso é juízo, discernimento (bom senso).",
+"b": 2
 },
 {
 "nv": 1,
@@ -2564,7 +2610,8 @@
 "fraco"
 ],
 "c": 2,
-"e": "Escasso = pouco, raro. O contrário é abundante."
+"e": "Escasso = pouco, raro. O contrário é abundante.",
+"b": 1
 },
 {
 "nv": 2,
@@ -2577,7 +2624,8 @@
 "apressar"
 ],
 "c": 1,
-"e": "Zelar por = cuidar de, proteger."
+"e": "Zelar por = cuidar de, proteger.",
+"b": 1
 },
 {
 "nv": 2,
@@ -2590,7 +2638,8 @@
 "retificasse"
 ],
 "c": 4,
-"e": "Retificar = corrigir. Ratificar = confirmar."
+"e": "Retificar = corrigir. Ratificar = confirmar.",
+"b": 3
 },
 {
 "nv": 3,
@@ -2603,7 +2652,8 @@
 "É preciso ASCENDER a luz do posto."
 ],
 "c": 2,
-"e": "Seção = divisão, departamento. Nas outras: sela, concerto, cassado e acender."
+"e": "Seção = divisão, departamento. Nas outras: sela, concerto, cassado e acender.",
+"b": 2
 }
 ]
 },
@@ -2863,7 +2913,8 @@
 "pagar o recenseador pela entrevista"
 ],
 "c": 1,
-"e": "'Com o dinheiro, compra o que a horta não dá: sal, óleo, café.' Ela também guarda leite para os netos, por isso a primeira está errada."
+"e": "'Com o dinheiro, compra o que a horta não dá: sal, óleo, café.' Ela também guarda leite para os netos, por isso a primeira está errada.",
+"b": 5
 },
 {
 "nv": 2,
@@ -2876,7 +2927,8 @@
 "à pressa para chegar à cooperativa"
 ],
 "c": 2,
-"e": "Ela diz: 'Mais um que vem perguntar e some', o que mostra experiências anteriores desse tipo."
+"e": "Ela diz: 'Mais um que vem perguntar e some', o que mostra experiências anteriores desse tipo.",
+"b": 5
 },
 {
 "nv": 2,
@@ -2889,7 +2941,8 @@
 "à cooperativa, que é a dona das vacas"
 ],
 "c": 3,
-"e": "Ela separa uma parte para os netos (consumo) e vende o restante (venda). Para o Censo Agro, isso é um estabelecimento agropecuário."
+"e": "Ela separa uma parte para os netos (consumo) e vende o restante (venda). Para o Censo Agro, isso é um estabelecimento agropecuário.",
+"b": 5
 },
 {
 "nv": 2,
@@ -2902,7 +2955,8 @@
 "gravadas em áudio"
 ],
 "c": 0,
-"e": "Sigiloso = mantido em sigilo, em segredo. É a base da confiança no trabalho do recenseador."
+"e": "Sigiloso = mantido em sigilo, em segredo. É a base da confiança no trabalho do recenseador.",
+"b": 5
 },
 {
 "nv": 3,
@@ -2915,7 +2969,8 @@
 "desejo de que os resultados da pesquisa retornem a ela e à comunidade"
 ],
 "c": 4,
-"e": "Ela quer saber o resultado: espera que a pesquisa traga retorno. A desconfiança diminuiu, já que respondeu a tudo."
+"e": "Ela quer saber o resultado: espera que a pesquisa traga retorno. A desconfiança diminuiu, já que respondeu a tudo.",
+"b": 5
 }
 ]
 }
