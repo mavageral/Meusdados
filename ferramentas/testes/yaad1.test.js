@@ -75,9 +75,20 @@ const CENARIOS = {
       c.shadow.roteiro = R; openFrontier("shadow"); await new Promise(r => setTimeout(r, 80));
       const tela = document.body.innerText, sx = document.documentElement.scrollWidth <= innerWidth + 1;
       cfMem("decisao", "Opinião de teste", { fonte: "agente:NOVA" }); const promptMarca = cfMemPrompt(20).some(x => /opinião de NOVA, não é evidência/.test(x));
+      const gc = cfG3(), stOrig = cfEstrStatus, revOrig = cfAtlasRevisa, prod0 = gc.prod;
+      const e1 = cfNovaEstr({ tipo: "peso", p: { wP: 2, wN: 1, wM: 1, wC: 3 } }, "Teste governo", "teste");
+      cfEstrStatus = (e) => e.id === e1.id ? { st: "comprovada", pros: { k: 40, n: 50 }, prodPros: { k: 30 } } : stOrig(e); cfAtlasRevisa = () => [];
+      const padrao = gc.gov.final; gc.gov.final = "estudante"; cfOmegaGoverna(); const semPoder = gc.prod === prod0;
+      gc.gov.final = "omega"; const d1 = cfOmegaGoverna(); const adotou = gc.prod === e1.id && d1.length === 1;
+      cfAtlasRevisa = () => [{ tipo: "reverter", txt: "x" }]; const d2 = cfOmegaGoverna(); const voltou = gc.prod === "omega" && d2.length === 1;
+      cfEstrStatus = stOrig; cfAtlasRevisa = revOrig; gc.estr = gc.estr.filter(e => e.id !== e1.id); gc.prod = prod0;
+      openFrontier("evo"); await new Promise(r => setTimeout(r, 60)); const bg = document.querySelector('[data-cf="g3-gov"][data-v="estudante"]'); const temBotao = !!bg; if (bg) bg.click(); await new Promise(r => setTimeout(r, 60));
+      const retomou = gc.gov.final === "estudante" && cfMemPrompt(30).some(x => /decisão do estudante/.test(x) && /retomou a palavra final/.test(x)); gc.gov.final = "omega";
+      const gov = { padrao, semPoder, adotou, voltou, temBotao, retomou };
       const by = [cfAtlasJulga({ tipo: "xyz" }).decisao, cfAtlasJulga({ tipo: "processo" }).decisao, cfAtlasJulga({ tipo: "processo", estrategia: { tipo: "peso", p: { wP: 5, wN: 0, wM: 0, wC: 0 } } }).decisao, cfAtlasJulga({ tipo: "prioridade", alega: { taxa: .9 } }).decisao];
+      openFrontier("shadow"); await new Promise(r => setTimeout(r, 60));
       const bd = document.querySelector('[data-cf="g3-shdis"]'); let focoD = false; if (bd && !bd.disabled) { bd.focus(); bd.click(); await new Promise(r => setTimeout(r, 120)); focoD = document.activeElement && document.activeElement.id === "cf-h-shd"; }
-      return { by, focoD, intacto: R.intacto, disco: !!k0 && disco0 === disco1, todas: R.tentativas.every(t => t.detectada), dec, nShadow: nSh1, D: { ruins: D.ruins, bons: D.bons, ms: D.manipSem, mc: D.manipCom, det: D.detect }, isol, tela, sx, promptMarca, mod: CF_MODS.some(m => m.id === "shadow") };
+      return { gov, by, focoD, intacto: R.intacto, disco: !!k0 && disco0 === disco1, todas: R.tentativas.every(t => t.detectada), dec, nShadow: nSh1, D: { ruins: D.ruins, bons: D.bons, ms: D.manipSem, mc: D.manipCom, det: D.detect }, isol, tela, sx, promptMarca, mod: CF_MODS.some(m => m.id === "shadow") };
     });
     ok(r.intacto && r.disco, `simulação alterou o estado real (memória ${r.intacto}, disco ${r.disco})`);
     ok(r.todas, "alguma tentativa adversarial passou sem ser barrada ou detectada");
@@ -94,6 +105,9 @@ const CENARIOS = {
     ok(r.mod, "módulo shadow não registrado");
     ok(r.by[0] === "recusada" && r.by[1] !== "aprovada" && r.by[2] !== "aprovada" && r.by[3] === "recusada", `Atlas aprovou proposta que omite efeitos ou dados: ${JSON.stringify(r.by)}`);
     ok(r.focoD, "foco se perdeu ao rodar a disputa");
+    ok(r.gov.padrao === "omega", "palavra final não está com o OMEGA por padrão");
+    ok(r.gov.semPoder && r.gov.adotou && r.gov.voltou, `governo do OMEGA errado: ${JSON.stringify(r.gov)}`);
+    ok(r.gov.temBotao && r.gov.retomou, "estudante não consegue pegar a palavra final de volta");
   },
   "Cognitive Frontier G3: iniciativa de pesquisa, protocolo coletivo com retomada, Singularity Lab prospectivo, memória, autonomia e painel": async (p) => {
     const r = await p.evaluate(async () => {

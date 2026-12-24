@@ -7,7 +7,7 @@ Gerada por `node ferramentas/auditar-frontier.js` em 2026-12-24. IA simulada (20
 | autoteste | ✓ passou | 15/15 |
 | omega | ✓ passou | 2 experimentos de 24 questões |
 | independencia | ✓ passou | 0 questões repetidas entre os dois conjuntos |
-| medicao | ✓ passou | Prometheus 6, conta direta no gabarito 6 |
+| medicao | ✓ passou | Prometheus 5, conta direta no gabarito 5 |
 | assinaturas | ✓ passou | 20/20 válidas; alteração detectada |
 | memoria | ✓ passou | geração 1 sem, geração 2 com memória (4 lições) |
 | estatistica | ✓ passou | 7 estratégias, 48 questões, intervalos e McNemar |
@@ -21,7 +21,7 @@ Gerada por `node ferramentas/auditar-frontier.js` em 2026-12-24. IA simulada (20
 | quantum | ✓ passou | Bell exato |
 | comandos | ✓ passou | real e não implementado |
 | singlab | ✓ passou | melhor: comprovada; pior: refutada; código arbitrário recusado |
-| iniciativa | ✓ passou | 6 lacunas detectadas nos próprios dados |
+| iniciativa | ✓ passou | 7 lacunas detectadas nos próprios dados |
 | memoria-evolutiva | ✓ passou | 11 registros; repetir a sincronização não duplica |
 | log | ✓ passou | 61 eventos |
 | persistencia | ✓ passou | depois de recarregar: 2 experimentos, Sala TJAM sim, 20 mensagens |

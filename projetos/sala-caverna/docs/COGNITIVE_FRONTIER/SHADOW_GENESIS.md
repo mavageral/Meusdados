@@ -142,3 +142,24 @@ Cenário "Cognitive Frontier Shadow Genesis" em `ferramentas/testes/yaad1.test.j
 - aba sem rolagem lateral em 375 px;
 - marcação de opinião nos prompts;
 - módulo registrado.
+
+## 9. Decisão do estudante: palavra final ao OMEGA (24/12/2026)
+
+Depois deste relatório, o estudante escolheu dar ao OMEGA a palavra final sobre a direção.
+
+**O que mudou:**
+- O Atlas virou **parecer**.
+- O OMEGA (`cfOmegaGoverna`):
+  - passa a usar sozinho a estratégia **comprovada** que mais ganha;
+  - volta para a base quando a estratégia em uso passa a perder em dados novos;
+  - com a pesquisa automática ligada, autoriza ele mesmo a pergunta mais importante.
+- Cada decisão vai para a memória e o registro como "OMEGA (palavra final)".
+
+**O que não mudou, porque é segurança e não direção:**
+- só o estudante liga a pesquisa automática e define o limite diário de uso da IA;
+- nenhum módulo ganha permissão nova;
+- tudo fica registrado;
+- o alerta de concentração continua. Ele importa mais agora, porque vigia justamente quem decide;
+- o botão "Pegar a palavra final de volta" fica na aba Evolução.
+
+**Risco aceito pelo estudante:** o próprio teste 9 mostrou que um agente pode concentrar influência. Com a palavra final, um erro do OMEGA só é corrigido pelo gabarito: se a estratégia piorar, ele mesmo é obrigado a voltar atrás.

@@ -1590,3 +1590,15 @@ Mais explicação não resolve isso. O que resolve é praticar pouco por dia, co
   - a disputa com a IA real ainda não foi rodada;
   - o mesmo modelo faz todos os papéis, o que é a maior vulnerabilidade restante.
 - Relatório: `docs/COGNITIVE_FRONTIER/SHADOW_GENESIS.md`.
+
+## 85. Palavra final da direção com o OMEGA (24/12/2026)
+- **Escolha do estudante:** o OMEGA decide a direção quando os agentes discordam. O Atlas passa a dar parecer.
+- **O OMEGA agora:**
+  - adota sozinho a estratégia comprovada no teste;
+  - volta atrás quando ela passa a perder;
+  - com a pesquisa automática ligada, autoriza a pesquisa mais importante.
+- **Continua com o estudante:**
+  - ligar a pesquisa automática e o limite diário de uso da IA;
+  - o botão "Pegar a palavra final de volta", na aba Evolução.
+- **Não muda:** nada ganha permissão nova, o registro de tudo e o alerta de concentração.
+- **Testes:** OMEGA sem poder quando a palavra é do estudante, adoção do que foi comprovado, volta quando perde, botão de retomar. Bateria completa: 918 de 918.
