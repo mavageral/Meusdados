@@ -11,7 +11,8 @@
 "a horta de alface"
 ],
 "c": 0,
-"e": "Aquicultura é a criação de peixes, camarões, moluscos, jacarés e rãs."
+"e": "Aquicultura é a criação de peixes, camarões, moluscos, jacarés e rãs.",
+"b": 4
 },
 {
 "nv": 2,
@@ -24,7 +25,8 @@
 "o plantio de árvores para celulose"
 ],
 "c": 1,
-"e": "Hidroponia é cultivar plantas sem solo; as raízes recebem uma solução nutritiva balanceada (p. 56)."
+"e": "Hidroponia é cultivar plantas sem solo; as raízes recebem uma solução nutritiva balanceada (p. 56).",
+"b": 4
 },
 {
 "nv": 2,
@@ -37,7 +39,8 @@
 "é estabelecimento, desde que venda mais de 100 kg por mês"
 ],
 "c": 3,
-"e": "O pesque-pague só é estabelecimento quando há criação e engorda; se apenas compra peixes criados, não é considerado (p. 56)."
+"e": "O pesque-pague só é estabelecimento quando há criação e engorda; se apenas compra peixes criados, não é considerado (p. 56).",
+"b": 7
 },
 {
 "nv": 2,
@@ -50,7 +53,8 @@
 "deve ser recenseada como produção de subsistência"
 ],
 "c": 2,
-"e": "A criação de pássaros, cães e gatos não é considerada atividade agropecuária, florestal ou aquícola (p. 54)."
+"e": "A criação de pássaros, cães e gatos não é considerada atividade agropecuária, florestal ou aquícola (p. 54).",
+"b": 7
 },
 {
 "nv": 3,
@@ -63,7 +67,8 @@
 "destinada somente à exportação"
 ],
 "c": 2,
-"e": "Produção de subsistência atende às necessidades vitais do produtor e da família; eventualmente parte é vendida ou trocada (p. 53)."
+"e": "Produção de subsistência atende às necessidades vitais do produtor e da família; eventualmente parte é vendida ou trocada (p. 53).",
+"b": 5
 },
 {
 "nv": 2,
@@ -76,7 +81,8 @@
 "empregados / máquinas"
 ],
 "c": 3,
-"e": "É a frase da apostila (p. 51): produção e/ou exploração, total ou parcial. Lojas, escolas, igrejas e domicílios não fazem parte da coleta."
+"e": "É a frase da apostila (p. 51): produção e/ou exploração, total ou parcial. Lojas, escolas, igrejas e domicílios não fazem parte da coleta.",
+"b": 1
 },
 {
 "nv": 2,
@@ -89,7 +95,8 @@
 "I, II, III e IV"
 ],
 "c": 1,
-"e": "I, II e III estão nas p. 55 e 56. IV é falsa: abelhas estão em 'criação de animais'. Aquicultura é peixes, camarões, moluscos, jacarés e rãs."
+"e": "I, II e III estão nas p. 55 e 56. IV é falsa: abelhas estão em 'criação de animais'. Aquicultura é peixes, camarões, moluscos, jacarés e rãs.",
+"b": 4
 },
 {
 "nv": 3,
@@ -102,7 +109,8 @@
 "V, V, F, V"
 ],
 "c": 4,
-"e": "A figura da p. 55 lista os locais excluídos: hortos, postos zootécnicos e estações experimentais; hotéis-fazenda; conventos e igrejas; hospitais, asilos e orfanatos; escolas profissionalizantes e patronatos; prisões e reformatórios. O sítio que vende o excedente é estabelecimento agropecuário."
+"e": "A figura da p. 55 lista os locais excluídos: hortos, postos zootécnicos e estações experimentais; hotéis-fazenda; conventos e igrejas; hospitais, asilos e orfanatos; escolas profissionalizantes e patronatos; prisões e reformatórios. O sítio que vende o excedente é estabelecimento agropecuário.",
+"b": 7
 },
 {
 "nv": 2,
@@ -115,7 +123,8 @@
 "somente o que conseguir observar de fora da cerca"
 ],
 "c": 2,
-"e": "Na p. 53: depois de caracterizar o estabelecimento, registram-se todos os efetivos de animais, todas as culturas (temporárias e permanentes), todos os produtos coletados e extraídos e tudo mais que for produzido, para venda ou subsistência."
+"e": "Na p. 53: depois de caracterizar o estabelecimento, registram-se todos os efetivos de animais, todas as culturas (temporárias e permanentes), todos os produtos coletados e extraídos e tudo mais que for produzido, para venda ou subsistência.",
+"b": 6
 },
 {
 "nv": 2,
@@ -128,7 +137,8 @@
 "I, II e III"
 ],
 "c": 1,
-"e": "I e II estão na p. 53. III é falsa: a apostila admite venda ou troca eventual de parte da produção, e o estabelecimento é recenseado tanto para venda quanto para subsistência."
+"e": "I e II estão na p. 53. III é falsa: a apostila admite venda ou troca eventual de parte da produção, e o estabelecimento é recenseado tanto para venda quanto para subsistência.",
+"b": 5
 }
 ],
 "t02": [
@@ -143,7 +153,8 @@
 "o produtor escolhe onde quer ser recenseado"
 ],
 "c": 1,
-"e": "Áreas totalmente em municípios distintos são estabelecimentos diferentes, com cuidado para não duplicar dados e contato com o supervisor (p. 62)."
+"e": "Áreas totalmente em municípios distintos são estabelecimentos diferentes, com cuidado para não duplicar dados e contato com o supervisor (p. 62).",
+"b": 5
 },
 {
 "nv": 2,
@@ -156,7 +167,8 @@
 "estar subordinadas a uma única administração"
 ],
 "c": 3,
-"e": "As quatro condições são: mesmo município, mesmos recursos técnicos, mesmos recursos humanos e administração única. Não se exige o mesmo setor."
+"e": "As quatro condições são: mesmo município, mesmos recursos técnicos, mesmos recursos humanos e administração única. Não se exige o mesmo setor.",
+"b": 3
 },
 {
 "nv": 2,
@@ -169,7 +181,8 @@
 "5 ha"
 ],
 "c": 3,
-"e": "Atendidas as quatro condições, é um único estabelecimento: 20 + 25 + 10 + 5 + 15 = 75 ha (p. 64)."
+"e": "Atendidas as quatro condições, é um único estabelecimento: 20 + 25 + 10 + 5 + 15 = 75 ha (p. 64).",
+"b": 6
 },
 {
 "nv": 1,
@@ -182,7 +195,8 @@
 "no município escolhido pelo supervisor"
 ],
 "c": 2,
-"e": "No caso de setores de municípios distintos, toda a produção é computada no município onde estiver a sede (p. 61)."
+"e": "No caso de setores de municípios distintos, toda a produção é computada no município onde estiver a sede (p. 61).",
+"b": 2
 },
 {
 "nv": 3,
@@ -195,7 +209,8 @@
 "dois estabelecimentos, pois falta a condição de usar os mesmos recursos humanos"
 ],
 "c": 4,
-"e": "As quatro condições precisam ser atendidas ao mesmo tempo. Sem o mesmo pessoal, cada área é um estabelecimento."
+"e": "As quatro condições precisam ser atendidas ao mesmo tempo. Sem o mesmo pessoal, cada área é um estabelecimento.",
+"b": 3
 },
 {
 "nv": 2,
@@ -208,7 +223,8 @@
 "entrada / maior número de animais"
 ],
 "c": 0,
-"e": "Regra da p. 61: vale o setor da sede; sem sede, o setor com a maior parte das terras."
+"e": "Regra da p. 61: vale o setor da sede; sem sede, o setor com a maior parte das terras.",
+"b": 2
 },
 {
 "nv": 2,
@@ -221,7 +237,8 @@
 "apenas I e IV"
 ],
 "c": 3,
-"e": "A apostila exige as quatro condições simultaneamente (p. 61). Se qualquer uma falhar, a área é outro estabelecimento (p. 62)."
+"e": "A apostila exige as quatro condições simultaneamente (p. 61). Se qualquer uma falhar, a área é outro estabelecimento (p. 62).",
+"b": 3
 },
 {
 "nv": 3,
@@ -234,7 +251,8 @@
 "F, V, F, F"
 ],
 "c": 1,
-"e": "A 1ª é falsa: rios, estradas e ferrovias NÃO caracterizam descontinuidade (p. 62). As outras estão nas p. 61 a 63."
+"e": "A 1ª é falsa: rios, estradas e ferrovias NÃO caracterizam descontinuidade (p. 62). As outras estão nas p. 61 a 63.",
+"b": 4
 },
 {
 "nv": 2,
@@ -247,7 +265,8 @@
 "na área do estabelecimento"
 ],
 "c": 4,
-"e": "Definição da p. 61. Em muitos casos, a sede é a própria residência do produtor."
+"e": "Definição da p. 61. Em muitos casos, a sede é a própria residência do produtor.",
+"b": 1
 },
 {
 "nv": 2,
@@ -260,7 +279,8 @@
 "o município com o maior número de estabelecimentos"
 ],
 "c": 1,
-"e": "Situação 2 da p. 62: analisa-se cada área pela sede ou, sem sede, pela maior parte das terras."
+"e": "Situação 2 da p. 62: analisa-se cada área pela sede ou, sem sede, pela maior parte das terras.",
+"b": 5
 }
 ],
 "t03": [
@@ -275,7 +295,8 @@
 "venda da propriedade a terceiros"
 ],
 "c": 0,
-"e": "Sucessão é a transmissão de direitos, obrigações e bens após a morte; partilha é divisão; litígio é disputa judicial (p. 64 e 65)."
+"e": "Sucessão é a transmissão de direitos, obrigações e bens após a morte; partilha é divisão; litígio é disputa judicial (p. 64 e 65).",
+"b": 2
 },
 {
 "nv": 2,
@@ -288,7 +309,8 @@
 "recenseia-se como exploração comunitária"
 ],
 "c": 1,
-"e": "Quando cada herdeiro ocupa uma parte do terreno, cada parte é um estabelecimento diferente (p. 65)."
+"e": "Quando cada herdeiro ocupa uma parte do terreno, cada parte é um estabelecimento diferente (p. 65).",
+"b": 2
 },
 {
 "nv": 2,
@@ -301,7 +323,8 @@
 "cartório de registro de imóveis"
 ],
 "c": 2,
-"e": "Com consenso, é um único estabelecimento e as informações cabem ao inventariante, ao seu representante legal ou ao condômino responsável (p. 65)."
+"e": "Com consenso, é um único estabelecimento e as informações cabem ao inventariante, ao seu representante legal ou ao condômino responsável (p. 65).",
+"b": 2
 },
 {
 "nv": 2,
@@ -314,7 +337,8 @@
 "somente as vendas de açúcar"
 ],
 "c": 1,
-"e": "Em estabelecimentos de indústrias, investiga-se só a parte agropecuária; os dados industriais são coletados por outras pesquisas do IBGE (p. 59)."
+"e": "Em estabelecimentos de indústrias, investiga-se só a parte agropecuária; os dados industriais são coletados por outras pesquisas do IBGE (p. 59).",
+"b": 5
 },
 {
 "nv": 2,
@@ -327,7 +351,8 @@
 "um questionário por hectare"
 ],
 "c": 3,
-"e": "Na produção coletiva, preenche-se apenas um questionário; na produção individual, um por família (p. 66)."
+"e": "Na produção coletiva, preenche-se apenas um questionário; na produção individual, um por família (p. 66).",
+"b": 4
 },
 {
 "nv": 2,
@@ -340,7 +365,8 @@
 "I, II e III"
 ],
 "c": 2,
-"e": "I e II estão na p. 60. III é falsa: um mesmo produtor que explora áreas de diferentes proprietários (aluguel, parceria, comodato) pode formar um único estabelecimento."
+"e": "I e II estão na p. 60. III é falsa: um mesmo produtor que explora áreas de diferentes proprietários (aluguel, parceria, comodato) pode formar um único estabelecimento.",
+"b": 1
 },
 {
 "nv": 3,
@@ -353,7 +379,8 @@
 "V, V, F, F"
 ],
 "c": 3,
-"e": "As três primeiras devem ser recenseadas, com o motivo da falta de produção no campo Observações (p. 65 e 66). O sítio de lazer não é estabelecimento agropecuário (p. 60)."
+"e": "As três primeiras devem ser recenseadas, com o motivo da falta de produção no campo Observações (p. 65 e 66). O sítio de lazer não é estabelecimento agropecuário (p. 60).",
+"b": 3
 },
 {
 "nv": 1,
@@ -366,7 +393,8 @@
 "Arrendamento"
 ],
 "c": 2,
-"e": "Partilha é a divisão de bens (p. 65). Sucessão é a transmissão de bens após a morte; litígio é disputa judicial."
+"e": "Partilha é a divisão de bens (p. 65). Sucessão é a transmissão de bens após a morte; litígio é disputa judicial.",
+"b": 2
 },
 {
 "nv": 2,
@@ -379,7 +407,8 @@
 "I, II e III"
 ],
 "c": 4,
-"e": "As três estão na p. 59."
+"e": "As três estão na p. 59.",
+"b": 5
 },
 {
 "nv": 2,
@@ -392,7 +421,8 @@
 "o supervisor decide juntar as áreas"
 ],
 "c": 0,
-"e": "Na p. 60: o que une as áreas é o mesmo produtor explorando-as como uma só unidade de produção."
+"e": "Na p. 60: o que une as áreas é o mesmo produtor explorando-as como uma só unidade de produção.",
+"b": 1
 }
 ],
 "t04": [
@@ -407,7 +437,8 @@
 "o prazo de entrega do questionário"
 ],
 "c": 1,
-"e": "Data de referência é um momento específico; período de referência é o intervalo considerado (p. 51)."
+"e": "Data de referência é um momento específico; período de referência é o intervalo considerado (p. 51).",
+"b": 1
 },
 {
 "nv": 2,
@@ -420,7 +451,8 @@
 "recenseado como indústria"
 ],
 "c": 1,
-"e": "O extrativista que coleta babaçu, castanha-do-brasil, látex ou lenha em matas é exemplo de produtor sem área (p. 57)."
+"e": "O extrativista que coleta babaçu, castanha-do-brasil, látex ou lenha em matas é exemplo de produtor sem área (p. 57).",
+"b": 4
 },
 {
 "nv": 2,
@@ -433,7 +465,8 @@
 "deve ser encaminhado à prefeitura"
 ],
 "c": 3,
-"e": "O criador de animais em beira de estradas é exemplo de produtor sem área (p. 57)."
+"e": "O criador de animais em beira de estradas é exemplo de produtor sem área (p. 57).",
+"b": 4
 },
 {
 "nv": 2,
@@ -446,7 +479,8 @@
 "apenas a produção vendida"
 ],
 "c": 2,
-"e": "Considera-se a situação na data de referência e o que aconteceu durante todo o período de referência (p. 51)."
+"e": "Considera-se a situação na data de referência e o que aconteceu durante todo o período de referência (p. 51).",
+"b": 1
 },
 {
 "nv": 3,
@@ -459,7 +493,8 @@
 "têm a atividade registrada e o questionário aplicado, mesmo sem área própria"
 ],
 "c": 4,
-"e": "Quando ocorre o caso de produtor sem área, registra-se a atividade e aplica-se o questionário (p. 57)."
+"e": "Quando ocorre o caso de produtor sem área, registra-se a atividade e aplica-se o questionário (p. 57).",
+"b": 3
 },
 {
 "nv": 2,
@@ -472,7 +507,8 @@
 "prazo final / prazo inicial"
 ],
 "c": 3,
-"e": "Definições da p. 51: data = momento específico; período = intervalo de tempo."
+"e": "Definições da p. 51: data = momento específico; período = intervalo de tempo.",
+"b": 1
 },
 {
 "nv": 2,
@@ -485,7 +521,8 @@
 "I, II, III e IV"
 ],
 "c": 1,
-"e": "I, II e III estão na p. 57. A horta só de lazer não é atividade recenseável (p. 52)."
+"e": "I, II e III estão na p. 57. A horta só de lazer não é atividade recenseável (p. 52).",
+"b": 4
 },
 {
 "nv": 3,
@@ -498,7 +535,8 @@
 "V, F, V, F"
 ],
 "c": 2,
-"e": "Registra-se a atividade E aplica-se o questionário (p. 57). O caso do Sr. Jorge está na p. 58. Quem produziu em terra própria, arrendada ou em comodato e saiu antes da data de referência também é produtor sem área."
+"e": "Registra-se a atividade E aplica-se o questionário (p. 57). O caso do Sr. Jorge está na p. 58. Quem produziu em terra própria, arrendada ou em comodato e saiu antes da data de referência também é produtor sem área.",
+"b": 3
 },
 {
 "nv": 2,
@@ -511,7 +549,8 @@
 "atividades eventuais que dependem da melhor época para ocorrer"
 ],
 "c": 4,
-"e": "Na p. 57: 'Estas são atividades eventuais que dependem da melhor época para ocorrer.'"
+"e": "Na p. 57: 'Estas são atividades eventuais que dependem da melhor época para ocorrer.'",
+"b": 6
 },
 {
 "nv": 2,
@@ -524,7 +563,8 @@
 "nenhum, pois houve venda"
 ],
 "c": 1,
-"e": "As informações consideram a situação existente na DATA de referência (p. 51): havia 30 bois."
+"e": "As informações consideram a situação existente na DATA de referência (p. 51): havia 30 bois.",
+"b": 1
 }
 ],
 "t05": [
@@ -539,7 +579,8 @@
 "servidores públicos"
 ],
 "c": 0,
-"e": "Entre os extrativistas citados como PCTs estão as quebradeiras de coco-babaçu, os raizeiros e as andirobeiras (p. 39)."
+"e": "Entre os extrativistas citados como PCTs estão as quebradeiras de coco-babaçu, os raizeiros e as andirobeiras (p. 39).",
+"b": 1
 },
 {
 "nv": 2,
@@ -552,7 +593,8 @@
 "o supervisor faz a coleta sozinho"
 ],
 "c": 1,
-"e": "A AIO é carregada automaticamente no mapa do setor e as entrevistas trazem perguntas específicas no DMC (p. 41)."
+"e": "A AIO é carregada automaticamente no mapa do setor e as entrevistas trazem perguntas específicas no DMC (p. 41).",
+"b": 5
 },
 {
 "nv": 2,
@@ -565,7 +607,8 @@
 "são definidas pelo produtor de cada estabelecimento"
 ],
 "c": 2,
-"e": "O acesso é previamente negociado com lideranças, associações e órgãos parceiros, como assegura a Convenção 169 da OIT (p. 41 e 42)."
+"e": "O acesso é previamente negociado com lideranças, associações e órgãos parceiros, como assegura a Convenção 169 da OIT (p. 41 e 42).",
+"b": 6
 },
 {
 "nv": 2,
@@ -578,7 +621,8 @@
 "estruturas não setorizadas"
 ],
 "c": 3,
-"e": "Territórios reconhecidos pelo Estado: Terras Indígenas e Territórios Quilombolas delimitados, Unidades de Conservação e parte dos Projetos de Assentamento (p. 40)."
+"e": "Territórios reconhecidos pelo Estado: Terras Indígenas e Territórios Quilombolas delimitados, Unidades de Conservação e parte dos Projetos de Assentamento (p. 40).",
+"b": 4
 },
 {
 "nv": 3,
@@ -591,7 +635,8 @@
 "67,1%"
 ],
 "c": 4,
-"e": "Apenas 67,1% falam português no domicílio, por isso muitas vezes é preciso guia institucional e/ou guia-intérprete (p. 42)."
+"e": "Apenas 67,1% falam português no domicílio, por isso muitas vezes é preciso guia institucional e/ou guia-intérprete (p. 42).",
+"b": 7
 },
 {
 "nv": 2,
@@ -604,7 +649,8 @@
 "I, II e III"
 ],
 "c": 4,
-"e": "As três fazem parte da definição da p. 39."
+"e": "As três fazem parte da definição da p. 39.",
+"b": 1
 },
 {
 "nv": 3,
@@ -617,7 +663,8 @@
 "V, V, F, F"
 ],
 "c": 2,
-"e": "Registra-se o que o informante declara, sem questionamentos, julgamentos ou correções (p. 40). AIOs não seguem a setorização (p. 41)."
+"e": "Registra-se o que o informante declara, sem questionamentos, julgamentos ou correções (p. 40). AIOs não seguem a setorização (p. 41).",
+"b": 2
 },
 {
 "nv": 2,
@@ -630,7 +677,8 @@
 "reservas particulares / fazendas"
 ],
 "c": 3,
-"e": "Tabela da p. 40."
+"e": "Tabela da p. 40.",
+"b": 4
 },
 {
 "nv": 2,
@@ -643,7 +691,8 @@
 "I, II, III e IV"
 ],
 "c": 1,
-"e": "Caiçaras, vazanteiros e retireiros estão na lista das p. 39 e 40. Cooperativa é forma de organização econômica, não povo tradicional."
+"e": "Caiçaras, vazanteiros e retireiros estão na lista das p. 39 e 40. Cooperativa é forma de organização econômica, não povo tradicional.",
+"b": 1
 },
 {
 "nv": 2,
@@ -656,7 +705,8 @@
 "ACR / ACS"
 ],
 "c": 0,
-"e": "Fundação Nacional dos Povos Indígenas (FUNAI) e Secretaria Especial de Saúde Indígena (SESAI), p. 42."
+"e": "Fundação Nacional dos Povos Indígenas (FUNAI) e Secretaria Especial de Saúde Indígena (SESAI), p. 42.",
+"b": 7
 }
 ],
 "t06": [
@@ -671,7 +721,8 @@
 "mais de 5 km"
 ],
 "c": 0,
-"e": "Aglomerado rural: domicílios normalmente a não mais de 50 m entre si e separados da franja das cidades por mais de 1 km (p. 36)."
+"e": "Aglomerado rural: domicílios normalmente a não mais de 50 m entre si e separados da franja das cidades por mais de 1 km (p. 36).",
+"b": 2
 },
 {
 "nv": 2,
@@ -684,7 +735,8 @@
 "mais de 50 domicílios"
 ],
 "c": 1,
-"e": "Unidade prisional: mais de 50 presos permanentes (p. 37)."
+"e": "Unidade prisional: mais de 50 presos permanentes (p. 37).",
+"b": 5
 },
 {
 "nv": 2,
@@ -697,7 +749,8 @@
 "alojamento"
 ],
 "c": 2,
-"e": "ILPI (Instituição de Longa Permanência para Idosos) substituiu asilo; IACA substituiu orfanato (p. 38)."
+"e": "ILPI (Instituição de Longa Permanência para Idosos) substituiu asilo; IACA substituiu orfanato (p. 38).",
+"b": 6
 },
 {
 "nv": 2,
@@ -710,7 +763,8 @@
 "são áreas de aquicultura obrigatória"
 ],
 "c": 1,
-"e": "Massa d'água: grandes porções de água que, embora não sejam áreas de coleta, podem interferir na operação (p. 36)."
+"e": "Massa d'água: grandes porções de água que, embora não sejam áreas de coleta, podem interferir na operação (p. 36).",
+"b": 3
 },
 {
 "nv": 2,
@@ -723,7 +777,8 @@
 "áreas rurais de ocupação dispersa, aglomerados rurais e áreas urbanas de baixa densidade de edificações"
 ],
 "c": 4,
-"e": "São esses três os mais trabalhados; em algumas realidades pode haver estabelecimentos também em áreas urbanas de alta densidade (p. 35)."
+"e": "São esses três os mais trabalhados; em algumas realidades pode haver estabelecimentos também em áreas urbanas de alta densidade (p. 35).",
+"b": 1
 },
 {
 "nv": 2,
@@ -736,7 +791,8 @@
 "I, II e III"
 ],
 "c": 4,
-"e": "As três estão nas p. 35 e 36."
+"e": "As três estão nas p. 35 e 36.",
+"b": 1
 },
 {
 "nv": 2,
@@ -749,7 +805,8 @@
 "50 m / 10 km"
 ],
 "c": 2,
-"e": "Quadro da p. 36: até 50 m entre domicílios e mais de 1 km da franja das cidades (exceto núcleos urbanos)."
+"e": "Quadro da p. 36: até 50 m entre domicílios e mais de 1 km da franja das cidades (exceto núcleos urbanos).",
+"b": 2
 },
 {
 "nv": 3,
@@ -762,7 +819,8 @@
 "V, V, F, F"
 ],
 "c": 3,
-"e": "Alojamento/acampamento exige no mínimo 50 habitantes residindo há mais de um ano (p. 37). As outras estão nas p. 37 e 38."
+"e": "Alojamento/acampamento exige no mínimo 50 habitantes residindo há mais de um ano (p. 37). As outras estão nas p. 37 e 38.",
+"b": 4
 },
 {
 "nv": 1,
@@ -775,7 +833,8 @@
 "Agrovila"
 ],
 "c": 1,
-"e": "Na p. 38: asilo → ILPI; orfanato → IACA."
+"e": "Na p. 38: asilo → ILPI; orfanato → IACA.",
+"b": 6
 },
 {
 "nv": 2,
@@ -788,7 +847,8 @@
 "massa d'água"
 ],
 "c": 3,
-"e": "Quadro da p. 36. Esses setores urbanos de baixa densidade estão entre os mais trabalhados no Censo Agro (p. 35)."
+"e": "Quadro da p. 36. Esses setores urbanos de baixa densidade estão entre os mais trabalhados no Censo Agro (p. 35).",
+"b": 3
 }
 ],
 "t07": [
@@ -803,7 +863,8 @@
 "5 km"
 ],
 "c": 2,
-"e": "5 × 50.000 = 250.000 cm = 2.500 m = 2,5 km."
+"e": "5 × 50.000 = 250.000 cm = 2.500 m = 2,5 km.",
+"b": 3
 },
 {
 "nv": 2,
@@ -816,7 +877,8 @@
 "legenda"
 ],
 "c": 0,
-"e": "A apostila usa a rotatória como exemplo de forma característica (p. 26)."
+"e": "A apostila usa a rotatória como exemplo de forma característica (p. 26).",
+"b": 5
 },
 {
 "nv": 1,
@@ -829,7 +891,8 @@
 "tons de laranja"
 ],
 "c": 1,
-"e": "Pastagem em tons de verde; telhados em vermelho, laranja, cinza ou branco (p. 27)."
+"e": "Pastagem em tons de verde; telhados em vermelho, laranja, cinza ou branco (p. 27).",
+"b": 5
 },
 {
 "nv": 2,
@@ -842,7 +905,8 @@
 "escala gráfica"
 ],
 "c": 4,
-"e": "É o uso rápido da escala gráfica para estimar distâncias em metros (p. 25)."
+"e": "É o uso rápido da escala gráfica para estimar distâncias em metros (p. 25).",
+"b": 4
 },
 {
 "nv": 3,
@@ -855,7 +919,8 @@
 "define a data de referência"
 ],
 "c": 2,
-"e": "A escala ajuda a calcular distâncias e planejar o deslocamento, principalmente a pé (p. 26)."
+"e": "A escala ajuda a calcular distâncias e planejar o deslocamento, principalmente a pé (p. 26).",
+"b": 4
 },
 {
 "nv": 2,
@@ -868,7 +933,8 @@
 "V, V, F, V"
 ],
 "c": 4,
-"e": "Telhados aparecem em vermelho, laranja, cinza ou branco; pastagem, em tons de verde (p. 26 e 27)."
+"e": "Telhados aparecem em vermelho, laranja, cinza ou branco; pastagem, em tons de verde (p. 26 e 27).",
+"b": 5
 },
 {
 "nv": 1,
@@ -881,7 +947,8 @@
 "descritivo"
 ],
 "c": 1,
-"e": "Definição de legenda (p. 23). Nunca interprete um símbolo sem consultá-la (p. 24)."
+"e": "Definição de legenda (p. 23). Nunca interprete um símbolo sem consultá-la (p. 24).",
+"b": 2
 },
 {
 "nv": 2,
@@ -894,7 +961,8 @@
 "I, II e III"
 ],
 "c": 2,
-"e": "I e II estão na p. 23. III é falsa: confiar só no GPS ou deixar o mapa em papel é erro (p. 50)."
+"e": "I e II estão na p. 23. III é falsa: confiar só no GPS ou deixar o mapa em papel é erro (p. 50).",
+"b": 1
 },
 {
 "nv": 2,
@@ -907,7 +975,8 @@
 "0,35 km"
 ],
 "c": 1,
-"e": "7 × 50.000 = 350.000 cm = 3.500 m = 3,5 km. Mesmo raciocínio do exemplo da p. 25."
+"e": "7 × 50.000 = 350.000 cm = 3.500 m = 3,5 km. Mesmo raciocínio do exemplo da p. 25.",
+"b": 3
 },
 {
 "nv": 1,
@@ -920,7 +989,8 @@
 "a lista prévia de endereços"
 ],
 "c": 0,
-"e": "Definição da p. 26. Compará-la com o que se vê no campo ajuda na orientação."
+"e": "Definição da p. 26. Compará-la com o que se vê no campo ajuda na orientação.",
+"b": 5
 }
 ],
 "t08": [
@@ -935,7 +1005,8 @@
 "seis partes"
 ],
 "c": 3,
-"e": "São cinco partes: ponto inicial e final; perímetro; setores a excluir; estruturas não setorizadas; acessibilidade e observações (p. 28)."
+"e": "São cinco partes: ponto inicial e final; perímetro; setores a excluir; estruturas não setorizadas; acessibilidade e observações (p. 28).",
+"b": 1
 },
 {
 "nv": 2,
@@ -948,7 +1019,8 @@
 "visitados somente pelo supervisor"
 ],
 "c": 0,
-"e": "Estruturas territoriais não setorizadas são recenseadas normalmente no setor, com atenção ao acesso e à abordagem (p. 31)."
+"e": "Estruturas territoriais não setorizadas são recenseadas normalmente no setor, com atenção ao acesso e à abordagem (p. 31).",
+"b": 7
 },
 {
 "nv": 2,
@@ -961,7 +1033,8 @@
 "setores a serem excluídos"
 ],
 "c": 3,
-"e": "Os setores rurais são frequentemente limitados por corpos hídricos (p. 29)."
+"e": "Os setores rurais são frequentemente limitados por corpos hídricos (p. 29).",
+"b": 3
 },
 {
 "nv": 2,
@@ -974,7 +1047,8 @@
 "deve redesenhá-lo no DMC no primeiro dia"
 ],
 "c": 3,
-"e": "O Recenseador não pode alterar o perímetro do setor em hipótese alguma (p. 30)."
+"e": "O Recenseador não pode alterar o perímetro do setor em hipótese alguma (p. 30).",
+"b": 4
 },
 {
 "nv": 3,
@@ -987,7 +1061,8 @@
 "massa d'água"
 ],
 "c": 0,
-"e": "Linhas secas podem representar uma distância fixa a partir de um elemento visível no terreno, como a faixa de 10 km ao norte de um rio (p. 29)."
+"e": "Linhas secas podem representar uma distância fixa a partir de um elemento visível no terreno, como a faixa de 10 km ao norte de um rio (p. 29).",
+"b": 3
 },
 {
 "nv": 2,
@@ -1000,7 +1075,8 @@
 "V, F, V, F"
 ],
 "c": 0,
-"e": "Estradas valem asfaltadas ou não; linhas secas NÃO estão materializadas no terreno (p. 29)."
+"e": "Estradas valem asfaltadas ou não; linhas secas NÃO estão materializadas no terreno (p. 29).",
+"b": 3
 },
 {
 "nv": 2,
@@ -1013,7 +1089,8 @@
 "I, II, III e IV"
 ],
 "c": 1,
-"e": "As cinco partes (p. 28 a 31): ponto inicial e final; perímetro; setores a serem excluídos; estruturas territoriais não setorizadas; acessibilidade e observações. Lista de produtores não é uma delas."
+"e": "As cinco partes (p. 28 a 31): ponto inicial e final; perímetro; setores a serem excluídos; estruturas territoriais não setorizadas; acessibilidade e observações. Lista de produtores não é uma delas.",
+"b": 1
 },
 {
 "nv": 2,
@@ -1026,7 +1103,8 @@
 "exclua / duplique"
 ],
 "c": 3,
-"e": "Frase da p. 30. Lembre: o Recenseador não pode alterar o perímetro em hipótese alguma."
+"e": "Frase da p. 30. Lembre: o Recenseador não pode alterar o perímetro em hipótese alguma.",
+"b": 4
 },
 {
 "nv": 2,
@@ -1039,7 +1117,8 @@
 "juntar os dois setores no DMC"
 ],
 "c": 2,
-"e": "Na p. 30: setores contidos no seu perímetro e listados como excluídos não são de sua responsabilidade."
+"e": "Na p. 30: setores contidos no seu perímetro e listados como excluídos não são de sua responsabilidade.",
+"b": 5
 },
 {
 "nv": 2,
@@ -1052,7 +1131,8 @@
 "I, II e III"
 ],
 "c": 4,
-"e": "As três estão na p. 31."
+"e": "As três estão na p. 31.",
+"b": 6
 }
 ],
 "t09": [
@@ -1067,7 +1147,8 @@
 "o nome do logradouro"
 ],
 "c": 1,
-"e": "As coordenadas são obtidas por receptor de satélites, como o GPS integrado ao DMC (p. 48)."
+"e": "As coordenadas são obtidas por receptor de satélites, como o GPS integrado ao DMC (p. 48).",
+"b": 1
 },
 {
 "nv": 2,
@@ -1080,7 +1161,8 @@
 "temperatura"
 ],
 "c": 2,
-"e": "Longitude é o afastamento, em graus, do meridiano de Greenwich; latitude parte do Equador (p. 48)."
+"e": "Longitude é o afastamento, em graus, do meridiano de Greenwich; latitude parte do Equador (p. 48).",
+"b": 3
 },
 {
 "nv": 2,
@@ -1093,7 +1175,8 @@
 "sobre o meridiano de Greenwich"
 ],
 "c": 3,
-"e": "Latitude negativa indica sul; positiva, norte do Equador."
+"e": "Latitude negativa indica sul; positiva, norte do Equador.",
+"b": 4
 },
 {
 "nv": 2,
@@ -1106,7 +1189,8 @@
 "o crachá"
 ],
 "c": 0,
-"e": "Com o par de coordenadas, pode-se ver ou planejar a rota no computador do Posto Censitário (p. 49)."
+"e": "Com o par de coordenadas, pode-se ver ou planejar a rota no computador do Posto Censitário (p. 49).",
+"b": 5
 },
 {
 "nv": 3,
@@ -1119,7 +1203,8 @@
 "é onde fica o maior plantio"
 ],
 "c": 3,
-"e": "Como componente do endereço, a coordenada deve representar o ponto de acesso à unidade (p. 49)."
+"e": "Como componente do endereço, a coordenada deve representar o ponto de acesso à unidade (p. 49).",
+"b": 5
 },
 {
 "nv": 1,
@@ -1132,7 +1217,8 @@
 "360° / Norte ou Sul / 180°"
 ],
 "c": 1,
-"e": "Quadro da p. 48: latitude, a partir do Equador, de 0° a 90°, Norte ou Sul; longitude, a partir de Greenwich, de 0° a 180°, Leste ou Oeste."
+"e": "Quadro da p. 48: latitude, a partir do Equador, de 0° a 90°, Norte ou Sul; longitude, a partir de Greenwich, de 0° a 180°, Leste ou Oeste.",
+"b": 2
 },
 {
 "nv": 3,
@@ -1145,7 +1231,8 @@
 "V, F, V, V"
 ],
 "c": 3,
-"e": "Longitude negativa é a OESTE de Greenwich (p. 49). Nas áreas rurais, a captura é manual, com o Recenseador posicionado no local correto (p. 49)."
+"e": "Longitude negativa é a OESTE de Greenwich (p. 49). Nas áreas rurais, a captura é manual, com o Recenseador posicionado no local correto (p. 49).",
+"b": 4
 },
 {
 "nv": 2,
@@ -1158,7 +1245,8 @@
 "I, II e III"
 ],
 "c": 2,
-"e": "I e II estão na p. 49. III é falsa: deixar o mapa em papel é erro (p. 50)."
+"e": "I e II estão na p. 49. III é falsa: deixar o mapa em papel é erro (p. 50).",
+"b": 7
 },
 {
 "nv": 2,
@@ -1171,7 +1259,8 @@
 "na entrada da edificação que representa a sede"
 ],
 "c": 4,
-"e": "As coordenadas representam o ponto de acesso à unidade; o local ideal é a entrada da edificação da sede, caso haja (p. 49)."
+"e": "As coordenadas representam o ponto de acesso à unidade; o local ideal é a entrada da edificação da sede, caso haja (p. 49).",
+"b": 5
 },
 {
 "nv": 1,
@@ -1184,7 +1273,8 @@
 "CNEFE"
 ],
 "c": 1,
-"e": "Na p. 48: o Sistema de Coordenadas Geográficas localiza pontos por dois valores, latitude e longitude."
+"e": "Na p. 48: o Sistema de Coordenadas Geográficas localiza pontos por dois valores, latitude e longitude.",
+"b": 1
 }
 ],
 "t10": [
@@ -1199,7 +1289,8 @@
 "Cesgranrio, com seis dígitos"
 ],
 "c": 0,
-"e": "CEP: cadastro de áreas de endereçamento mantido pelos Correios, com oito dígitos (p. 45)."
+"e": "CEP: cadastro de áreas de endereçamento mantido pelos Correios, com oito dígitos (p. 45).",
+"b": 3
 },
 {
 "nv": 2,
@@ -1212,7 +1303,8 @@
 "o tipo de produção"
 ],
 "c": 2,
-"e": "Localidade é o nome do local ou região do endereço; na área rural, povoados, lugarejos, assentamentos, comunidades quilombolas etc. (p. 44)."
+"e": "Localidade é o nome do local ou região do endereço; na área rural, povoados, lugarejos, assentamentos, comunidades quilombolas etc. (p. 44).",
+"b": 3
 },
 {
 "nv": 2,
@@ -1225,7 +1317,8 @@
 "o número do setor"
 ],
 "c": 3,
-"e": "Sem nome oficial, usa-se prioritariamente o nome localmente reconhecido (p. 44)."
+"e": "Sem nome oficial, usa-se prioritariamente o nome localmente reconhecido (p. 44).",
+"b": 2
 },
 {
 "nv": 2,
@@ -1238,7 +1331,8 @@
 "latitude"
 ],
 "c": 0,
-"e": "Exemplos de complemento: lote, gleba, casa, frente, fundos, sobrado, sala, andar (p. 46)."
+"e": "Exemplos de complemento: lote, gleba, casa, frente, fundos, sobrado, sala, andar (p. 46).",
+"b": 4
 },
 {
 "nv": 3,
@@ -1251,7 +1345,8 @@
 "CEP"
 ],
 "c": 3,
-"e": "É ponto de referência: descreve um ponto fixo e visível com expressão de posição ('em frente a') (p. 47)."
+"e": "É ponto de referência: descreve um ponto fixo e visível com expressão de posição ('em frente a') (p. 47).",
+"b": 5
 },
 {
 "nv": 2,
@@ -1264,7 +1359,8 @@
 "I, II, III e IV"
 ],
 "c": 3,
-"e": "Componentes (p. 43): logradouro, localidade, CEP, número e modificador, complemento, ponto de referência e coordenadas. Identificar pessoas no endereço fere o sigilo (p. 47)."
+"e": "Componentes (p. 43): logradouro, localidade, CEP, número e modificador, complemento, ponto de referência e coordenadas. Identificar pessoas no endereço fere o sigilo (p. 47).",
+"b": 1
 },
 {
 "nv": 2,
@@ -1277,7 +1373,8 @@
 "V, V, F, V"
 ],
 "c": 0,
-"e": "Sem nome oficial, usa-se o nome localmente reconhecido; e não se abrevia: 'Rodovia BR 101' (p. 44)."
+"e": "Sem nome oficial, usa-se o nome localmente reconhecido; e não se abrevia: 'Rodovia BR 101' (p. 44).",
+"b": 2
 },
 {
 "nv": 1,
@@ -1290,7 +1387,8 @@
 "dez dígitos"
 ],
 "c": 2,
-"e": "Na p. 45: o CEP, mantido pelos Correios (ECT), tem oito dígitos."
+"e": "Na p. 45: o CEP, mantido pelos Correios (ECT), tem oito dígitos.",
+"b": 3
 },
 {
 "nv": 2,
@@ -1303,7 +1401,8 @@
 "é alfanumérico, associado ao número, e serve para diferenciar posições com a mesma numeração ou acrescentar informação"
 ],
 "c": 4,
-"e": "Definição da p. 46. Exemplo: 'Rodovia BR-101, 6 Km': '6' é o número e 'Km' é o modificador (p. 47)."
+"e": "Definição da p. 46. Exemplo: 'Rodovia BR-101, 6 Km': '6' é o número e 'Km' é o modificador (p. 47).",
+"b": 4
 },
 {
 "nv": 2,
@@ -1316,7 +1415,8 @@
 "substitui o logradouro"
 ],
 "c": 1,
-"e": "Nas p. 46 e 47: pontos fixos e estáveis ('ao lado da igreja'); obrigatório só quando não há número ou complemento; nunca identificar pessoas."
+"e": "Nas p. 46 e 47: pontos fixos e estáveis ('ao lado da igreja'); obrigatório só quando não há número ou complemento; nunca identificar pessoas.",
+"b": 5
 }
 ],
 "t11": [
@@ -1331,7 +1431,8 @@
 "o geocódigo de todos os setores do estado"
 ],
 "c": 1,
-"e": "Em seu verso, o mapa do setor traz a descrição dos limites (p. 20)."
+"e": "Em seu verso, o mapa do setor traz a descrição dos limites (p. 20).",
+"b": 2
 },
 {
 "nv": 2,
@@ -1344,7 +1445,8 @@
 "como planta da prefeitura"
 ],
 "c": 1,
-"e": "É uma imagem de satélite com a área do setor e o entorno, e os limites destacados em cor adequada (p. 21)."
+"e": "É uma imagem de satélite com a área do setor e o entorno, e os limites destacados em cor adequada (p. 21).",
+"b": 4
 },
 {
 "nv": 2,
@@ -1357,7 +1459,8 @@
 "só em caso de recusa do informante"
 ],
 "c": 2,
-"e": "O Manual reúne conceitos, procedimentos e sistemas e serve no treinamento e como consulta em campo (p. 22)."
+"e": "O Manual reúne conceitos, procedimentos e sistemas e serve no treinamento e como consulta em campo (p. 22).",
+"b": 6
 },
 {
 "nv": 2,
@@ -1370,7 +1473,8 @@
 "registrá-lo no setor vizinho"
 ],
 "c": 1,
-"e": "O Recenseador visita todos os estabelecimentos do setor, mesmo fora da lista, e inclui os novos (p. 21)."
+"e": "O Recenseador visita todos os estabelecimentos do setor, mesmo fora da lista, e inclui os novos (p. 21).",
+"b": 5
 },
 {
 "nv": 2,
@@ -1383,7 +1487,8 @@
 "renda dos vizinhos do estabelecimento"
 ],
 "c": 4,
-"e": "Os quesitos citados são de identificação, localização, produtor, produção, área e uso das terras. Renda de vizinhos não é quesito."
+"e": "Os quesitos citados são de identificação, localização, produtor, produção, área e uso das terras. Renda de vizinhos não é quesito.",
+"b": 6
 },
 {
 "nv": 2,
@@ -1396,7 +1501,8 @@
 "I, II, III e IV"
 ],
 "c": 2,
-"e": "O DMC traz o mapa digital, a lista de endereços e os questionários (p. 21). O MME fica fixado no posto de coleta (p. 20)."
+"e": "O DMC traz o mapa digital, a lista de endereços e os questionários (p. 21). O MME fica fixado no posto de coleta (p. 20).",
+"b": 4
 },
 {
 "nv": 2,
@@ -1409,7 +1515,8 @@
 "V, V, V, V"
 ],
 "c": 3,
-"e": "As três primeiras estão na p. 20. O descritivo continua necessário para confirmar o perímetro do setor."
+"e": "As três primeiras estão na p. 20. O descritivo continua necessário para confirmar o perímetro do setor.",
+"b": 3
 },
 {
 "nv": 1,
@@ -1422,7 +1529,8 @@
 "Descritivo do setor"
 ],
 "c": 4,
-"e": "Definição da p. 20."
+"e": "Definição da p. 20.",
+"b": 2
 },
 {
 "nv": 2,
@@ -1435,7 +1543,8 @@
 "do Centro Estadual de Qualidade"
 ],
 "c": 1,
-"e": "Nota da p. 20."
+"e": "Nota da p. 20.",
+"b": 1
 },
 {
 "nv": 2,
@@ -1448,7 +1557,8 @@
 "registrar a coordenada do posto"
 ],
 "c": 0,
-"e": "Atualização da lista (p. 21): confirmar os que existem, incluir os novos e excluir os não encontrados em campo."
+"e": "Atualização da lista (p. 21): confirmar os que existem, incluir os novos e excluir os não encontrados em campo.",
+"b": 5
 }
 ],
 "t12": [
@@ -1463,7 +1573,8 @@
 "realizar a coleta regular"
 ],
 "c": 2,
-"e": "O ACI presta apoio de tecnologia da informação ao AOR (p. 15)."
+"e": "O ACI presta apoio de tecnologia da informação ao AOR (p. 15).",
+"b": 4
 },
 {
 "nv": 2,
@@ -1476,7 +1587,8 @@
 "gerir o posto censitário"
 ],
 "c": 0,
-"e": "O ACA apoia as atividades administrativas do AOR (p. 15)."
+"e": "O ACA apoia as atividades administrativas do AOR (p. 15).",
+"b": 4
 },
 {
 "nv": 2,
@@ -1489,7 +1601,8 @@
 "ao Ministério da Agricultura"
 ],
 "c": 3,
-"e": "O CEQ é vinculado às SES e monitora a qualidade em nível estadual (p. 13)."
+"e": "O CEQ é vinculado às SES e monitora a qualidade em nível estadual (p. 13).",
+"b": 2
 },
 {
 "nv": 1,
@@ -1502,7 +1615,8 @@
 "100 mil temporários"
 ],
 "c": 2,
-"e": "A apostila fala em cerca de 36 mil profissionais temporários (p. 11). Segundo o edital nº 03/2026, são 27.279 vagas só para Recenseador."
+"e": "A apostila fala em cerca de 36 mil profissionais temporários (p. 11). Segundo o edital nº 03/2026, são 27.279 vagas só para Recenseador.",
+"b": 1
 },
 {
 "nv": 2,
@@ -1515,7 +1629,8 @@
 "contratar os Recenseadores"
 ],
 "c": 1,
-"e": "O ACQ supervisiona a qualidade e orienta ACS e Recenseadores na correção de erros ou em reforço de treinamento (p. 15)."
+"e": "O ACQ supervisiona a qualidade e orienta ACS e Recenseadores na correção de erros ou em reforço de treinamento (p. 15).",
+"b": 4
 },
 {
 "nv": 2,
@@ -1528,7 +1643,8 @@
 "I, II e III"
 ],
 "c": 1,
-"e": "I e II estão na apostila (p. 11 e 12). III está errada: o posto censitário faz parte da estrutura TEMPORÁRIA, criado temporariamente para dar suporte à operação (p. 13 e 19)."
+"e": "I e II estão na apostila (p. 11 e 12). III está errada: o posto censitário faz parte da estrutura TEMPORÁRIA, criado temporariamente para dar suporte à operação (p. 13 e 19).",
+"b": 1
 },
 {
 "nv": 2,
@@ -1541,7 +1657,8 @@
 "uma Superintendência Estadual / analistas nacionais"
 ],
 "c": 0,
-"e": "Segundo a apostila (p. 13), os postos atendem a um município ou a um conjunto de municípios e são a base operacional para a equipe de supervisão e os Recenseadores."
+"e": "Segundo a apostila (p. 13), os postos atendem a um município ou a um conjunto de municípios e são a base operacional para a equipe de supervisão e os Recenseadores.",
+"b": 3
 },
 {
 "nv": 3,
@@ -1554,7 +1671,8 @@
 "F, F, V, V"
 ],
 "c": 3,
-"e": "1ª, 2ª e 4ª estão na apostila (p. 17). A 3ª é falsa: quem gerencia o trabalho dos ACS é o Agente Censitário Regional (ACR), no posto (p. 16)."
+"e": "1ª, 2ª e 4ª estão na apostila (p. 17). A 3ª é falsa: quem gerencia o trabalho dos ACS é o Agente Censitário Regional (ACR), no posto (p. 16).",
+"b": 4
 },
 {
 "nv": 2,
@@ -1567,7 +1685,8 @@
 "I, II, III e IV"
 ],
 "c": 2,
-"e": "I, II e IV são atribuições do Recenseador (p. 18). Analisar relatórios e indicadores operacionais é atribuição do ACR (p. 16)."
+"e": "I, II e IV são atribuições do Recenseador (p. 18). Analisar relatórios e indicadores operacionais é atribuição do ACR (p. 16).",
+"b": 7
 },
 {
 "nv": 2,
@@ -1580,7 +1699,8 @@
 "superior / Agentes Censitários de Qualidade (ACQ)"
 ],
 "c": 4,
-"e": "Na apostila (p. 15), o Analista Censitário Estadual tem nível superior, supervisiona a qualidade dos dados na Unidade da Federação e coordena os Agentes Censitários de Qualidade (ACQ)."
+"e": "Na apostila (p. 15), o Analista Censitário Estadual tem nível superior, supervisiona a qualidade dos dados na Unidade da Federação e coordena os Agentes Censitários de Qualidade (ACQ).",
+"b": 4
 },
 {
 "nv": 1,
@@ -1593,7 +1713,8 @@
 "Superintendência do DF / Prefeituras"
 ],
 "c": 3,
-"e": "Definição da p. 12."
+"e": "Definição da p. 12.",
+"b": 1
 },
 {
 "nv": 2,
@@ -1606,7 +1727,8 @@
 "I, II, III e IV"
 ],
 "c": 1,
-"e": "I, II e III estão nas p. 12 e 13. IV é falsa: o CEQ atua em nível ESTADUAL; o nível nacional é do CNQ."
+"e": "I, II e III estão nas p. 12 e 13. IV é falsa: o CEQ atua em nível ESTADUAL; o nível nacional é do CNQ.",
+"b": 2
 },
 {
 "nv": 3,
@@ -1619,7 +1741,8 @@
 "V, V, V, F"
 ],
 "c": 4,
-"e": "Na p. 16: o ACR é subordinado ao AOR e gerencia o trabalho dos ACS, e não o contrário."
+"e": "Na p. 16: o ACR é subordinado ao AOR e gerencia o trabalho dos ACS, e não o contrário.",
+"b": 6
 },
 {
 "nv": 2,
@@ -1632,7 +1755,8 @@
 "o Recenseador"
 ],
 "c": 0,
-"e": "A equipe do posto (p. 13) tem AOR, ACA, ACI, ACR, ACS e Recenseador. O Analista Censitário Estadual atua no CEQ (p. 15)."
+"e": "A equipe do posto (p. 13) tem AOR, ACA, ACI, ACR, ACS e Recenseador. O Analista Censitário Estadual atua no CEQ (p. 15).",
+"b": 3
 },
 {
 "nv": 2,
@@ -1645,7 +1769,8 @@
 "ministrar treinamentos / apoiar nas demais tarefas administrativas"
 ],
 "c": 4,
-"e": "Frase final do quadro de funções, p. 15."
+"e": "Frase final do quadro de funções, p. 15.",
+"b": 8
 }
 ],
 "t13": [
@@ -1660,7 +1785,8 @@
 "566"
 ],
 "c": 2,
-"e": "10.744 distritos; 5.569 municípios; 645 subdistritos (p. 33)."
+"e": "10.744 distritos; 5.569 municípios; 645 subdistritos (p. 33).",
+"b": 2
 },
 {
 "nv": 2,
@@ -1673,7 +1799,8 @@
 "somente no sistema do posto"
 ],
 "c": 1,
-"e": "Além de constar no título e rodapé dos mapas, aparece no canto superior direito do Descritivo do Setor (p. 34)."
+"e": "Além de constar no título e rodapé dos mapas, aparece no canto superior direito do Descritivo do Setor (p. 34).",
+"b": 4
 },
 {
 "nv": 2,
@@ -1686,7 +1813,8 @@
 "latitude, longitude e altitude"
 ],
 "c": 3,
-"e": "Estado, município, distrito, subdistrito e setor (p. 34)."
+"e": "Estado, município, distrito, subdistrito e setor (p. 34).",
+"b": 4
 },
 {
 "nv": 2,
@@ -1699,7 +1827,8 @@
 "Distrito Federal"
 ],
 "c": 0,
-"e": "A figura mostra 26 estados, 1 Distrito Federal e 1 distrito estadual (Fernando de Noronha) (p. 33)."
+"e": "A figura mostra 26 estados, 1 Distrito Federal e 1 distrito estadual (Fernando de Noronha) (p. 33).",
+"b": 1
 },
 {
 "nv": 3,
@@ -1712,7 +1841,8 @@
 "em municípios com distrito único"
 ],
 "c": 2,
-"e": "Os limites do setor delimitam a área de coleta; não se registra nada fora da área designada (p. 33)."
+"e": "Os limites do setor delimitam a área de coleta; não se registra nada fora da área designada (p. 33).",
+"b": 3
 },
 {
 "nv": 2,
@@ -1725,7 +1855,8 @@
 "I, II e III"
 ],
 "c": 2,
-"e": "I e III estão na p. 32. II é falsa: os distritos não têm autonomia, pois estão subordinados ao governo municipal."
+"e": "I e III estão na p. 32. II é falsa: os distritos não têm autonomia, pois estão subordinados ao governo municipal.",
+"b": 2
 },
 {
 "nv": 2,
@@ -1738,7 +1869,8 @@
 "o subdistrito / o município"
 ],
 "c": 1,
-"e": "Tabela da p. 34: estado 51, município 04104, distrito 05, subdistrito 00, setor 0016."
+"e": "Tabela da p. 34: estado 51, município 04104, distrito 05, subdistrito 00, setor 0016.",
+"b": 4
 },
 {
 "nv": 3,
@@ -1751,7 +1883,8 @@
 "V, V, F, F"
 ],
 "c": 0,
-"e": "A maioria dos municípios NÃO possui subdistritos (p. 33). As outras estão nas p. 32 e 33."
+"e": "A maioria dos municípios NÃO possui subdistritos (p. 33). As outras estão nas p. 32 e 33.",
+"b": 2
 },
 {
 "nv": 2,
@@ -1764,7 +1897,8 @@
 "a extensão territorial e o número de estabelecimentos, que influenciam a carga de trabalho, respeitando a divisão político-administrativa"
 ],
 "c": 4,
-"e": "Na p. 33: os setores têm dimensões adequadas ao trabalho e respeitam a divisão político-administrativa."
+"e": "Na p. 33: os setores têm dimensões adequadas ao trabalho e respeitam a divisão político-administrativa.",
+"b": 3
 },
 {
 "nv": 1,
@@ -1777,7 +1911,8 @@
 "áreas definidas pelo IBGE só para pesquisa"
 ],
 "c": 3,
-"e": "Definição da p. 32."
+"e": "Definição da p. 32.",
+"b": 1
 }
 ],
 "t14": [
@@ -1792,7 +1927,8 @@
 "1975"
 ],
 "c": 1,
-"e": "Primeiro Censo Agropecuário: 1920. O IBGE foi fundado em 1936."
+"e": "Primeiro Censo Agropecuário: 1920. O IBGE foi fundado em 1936.",
+"b": 5
 },
 {
 "nv": 2,
@@ -1805,7 +1941,8 @@
 "teve coleta só em áreas urbanas"
 ],
 "c": 2,
-"e": "Em 1990 não foi possível a execução; foi realizado somente em 1996 (p. 8)."
+"e": "Em 1990 não foi possível a execução; foi realizado somente em 1996 (p. 8).",
+"b": 5
 },
 {
 "nv": 2,
@@ -1818,7 +1955,8 @@
 "OMC"
 ],
 "c": 3,
-"e": "A FAO (Organização das Nações Unidas para Alimentação e Agricultura) (p. 10)."
+"e": "A FAO (Organização das Nações Unidas para Alimentação e Agricultura) (p. 10).",
+"b": 7
 },
 {
 "nv": 2,
@@ -1831,7 +1969,8 @@
 "definir o preço mínimo dos produtos"
 ],
 "c": 0,
-"e": "Um dos objetivos é estruturar um cadastro de estabelecimentos para pesquisas amostrais (p. 9)."
+"e": "Um dos objetivos é estruturar um cadastro de estabelecimentos para pesquisas amostrais (p. 9).",
+"b": 6
 },
 {
 "nv": 2,
@@ -1844,7 +1983,8 @@
 "organizar as eleições"
 ],
 "c": 2,
-"e": "Missão: retratar o Brasil com informações necessárias ao conhecimento de sua realidade e ao exercício da cidadania (p. 4)."
+"e": "Missão: retratar o Brasil com informações necessárias ao conhecimento de sua realidade e ao exercício da cidadania (p. 4).",
+"b": 1
 },
 {
 "nv": 2,
@@ -1857,7 +1997,8 @@
 "I, II e III"
 ],
 "c": 4,
-"e": "As três estão na apostila (p. 8). Lembre também: o primeiro foi em 1920, e o de 1990 não pôde ser feito, sendo realizado só em 1996."
+"e": "As três estão na apostila (p. 8). Lembre também: o primeiro foi em 1920, e o de 1990 não pôde ser feito, sendo realizado só em 1996.",
+"b": 5
 },
 {
 "nv": 1,
@@ -1870,7 +2011,8 @@
 "Hortícola"
 ],
 "c": 2,
-"e": "É a definição de aquícola (p. 7). Agropecuário: agricultura e pecuária. Florestal: cultivo, manejo ou exploração de florestas e matas, inclusive o extrativismo florestal."
+"e": "É a definição de aquícola (p. 7). Agropecuário: agricultura e pecuária. Florestal: cultivo, manejo ou exploração de florestas e matas, inclusive o extrativismo florestal.",
+"b": 4
 },
 {
 "nv": 2,
@@ -1883,7 +2025,8 @@
 "bairros"
 ],
 "c": 0,
-"e": "Abrangência (p. 10): resultados referidos ao nível dos Municípios, com agregações por Unidades de Conservação, Terras Indígenas, Territórios Quilombolas, Biomas e Projetos de Assentamentos."
+"e": "Abrangência (p. 10): resultados referidos ao nível dos Municípios, com agregações por Unidades de Conservação, Terras Indígenas, Territórios Quilombolas, Biomas e Projetos de Assentamentos.",
+"b": 7
 },
 {
 "nv": 3,
@@ -1896,7 +2039,8 @@
 "V, V, V, V"
 ],
 "c": 3,
-"e": "As três primeiras estão na apostila (p. 9). A última é falsa: o cadastro serve justamente para IMPLEMENTAR pesquisas amostrais."
+"e": "As três primeiras estão na apostila (p. 9). A última é falsa: o cadastro serve justamente para IMPLEMENTAR pesquisas amostrais.",
+"b": 6
 },
 {
 "nv": 2,
@@ -1909,7 +2053,8 @@
 "I, II e III"
 ],
 "c": 2,
-"e": "I e II estão na apostila (p. 6), com o planejamento de uma distribuição mais equilibrada dos recursos públicos. III é falsa: o censo produz estatísticas e as informações são confidenciais, não servem para fiscalizar ninguém."
+"e": "I e II estão na apostila (p. 6), com o planejamento de uma distribuição mais equilibrada dos recursos públicos. III é falsa: o censo produz estatísticas e as informações são confidenciais, não servem para fiscalizar ninguém.",
+"b": 2
 },
 {
 "nv": 1,
@@ -1922,7 +2067,8 @@
 "FAO"
 ],
 "c": 0,
-"e": "Na p. 5: as unidades da rede nacional são vinculadas à Presidência do Instituto. São 26 SES nas capitais e 1 no Distrito Federal."
+"e": "Na p. 5: as unidades da rede nacional são vinculadas à Presidência do Instituto. São 26 SES nas capitais e 1 no Distrito Federal.",
+"b": 1
 },
 {
 "nv": 2,
@@ -1935,7 +2081,8 @@
 "I, II e III"
 ],
 "c": 2,
-"e": "I e II estão na p. 7. III é falsa: o ciclo de vida se dá total OU PARCIALMENTE em meio aquático."
+"e": "I e II estão na p. 7. III é falsa: o ciclo de vida se dá total OU PARCIALMENTE em meio aquático.",
+"b": 4
 },
 {
 "nv": 3,
@@ -1948,7 +2095,8 @@
 "F, F, V, V"
 ],
 "c": 3,
-"e": "Na p. 6: estabelecimento na área rural OU urbana também é recenseado. As outras três estão na mesma página."
+"e": "Na p. 6: estabelecimento na área rural OU urbana também é recenseado. As outras três estão na mesma página.",
+"b": 4
 },
 {
 "nv": 2,
@@ -1961,7 +2109,8 @@
 "I, II, III e IV"
 ],
 "c": 1,
-"e": "I, II e III estão na p. 10. Bairros não aparecem na lista; os resultados são referidos ao nível dos municípios."
+"e": "I, II e III estão na p. 10. Bairros não aparecem na lista; os resultados são referidos ao nível dos municípios.",
+"b": 7
 },
 {
 "nv": 2,
@@ -1974,7 +2123,8 @@
 "melhorar a qualidade de vida e fortalecer o exercício da cidadania dos agricultores familiares"
 ],
 "c": 4,
-"e": "Quadro da p. 10: o Pronaf amplia a capacidade produtiva, gera empregos e aumenta a renda dos agricultores familiares."
+"e": "Quadro da p. 10: o Pronaf amplia a capacidade produtiva, gera empregos e aumenta a renda dos agricultores familiares.",
+"b": 7
 }
 ]
 }

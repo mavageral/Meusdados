@@ -1,5 +1,6 @@
 /* Testes do app Yaad1 (projetos/sala-caverna/index.html), com IA, conectores, ditado e voz SIMULADOS.
    Uso: node ferramentas/testes/yaad1.test.js   (sai com código 1 se algo falhar)
+   Em paralelo: YAAD1_PARTE=1/3, 2/3 e 3/3 em três processos.
    Cada cenário abre o app do zero em 375 e 390 px e confere: comportamento, ausência de erros e de rolagem lateral.
    Dados de teste fictícios; nada é enviado a serviço nenhum. */
 const { chromium } = require("playwright");
@@ -53,6 +54,105 @@ async function abrir(b, w) {
 const semRolagem = async (p, w) => (await p.evaluate(() => document.documentElement.scrollWidth)) <= w;
 
 const CENARIOS = {
+  "Núcleo de decisão protegido: registro adulterado, vetos do estudante, parada, conta trocada, espera pela nuvem e tela": async (p) => {
+    const r = await p.evaluate(async () => {
+      const o = {}, esp = ms => new Promise(r => setTimeout(r, ms)), G = cfG3(), cp = x => JSON.parse(JSON.stringify(x)), $c = s => document.querySelector(".cf " + s); G.gov.final = "omega";
+      const f = await ndCiclo("teste"), aula = cp(f.find(x => x.prob === "aula")), bom = cp(M.core.nd);
+      /* HTML e tipos errados vindos da nuvem ou de backup: nada executa, nada some da tela */
+      window.__xss = 0; const x = '<img src=x onerror="window.__xss=1">', muda = (g) => { const k = cp(aula); g(k); return k; };
+      const ruins = ["texto", { reg: "texto" }, { reg: { a: 1 } }, { reg: [null, 3, {}] }, { reg: [], veto: "x" }, { reg: [], veto: { aula: 5, zz: [] } }, null,
+        ...[k => k.esc.n = x, k => k.conf.n = x, k => k.esc.pl.atual = x, k => k.esc.pl = { [x]: 1 }, k => k.ms = [x, x], k => k.conf.disc[0].mat = x, k => k.id = x, k => k.em = x, k => k.crit = x, k => k.rev = { em: x, por: x, motivo: x }, k => k.rev = { em: 1, por: x, motivo: x }, k => { k.rev = { em: 1, por: "e", motivo: x }; }, k => delete k.conf, k => delete k.esc].map(g => ({ reg: [muda(g)] }))];
+      o.vivas = 0; for (const nd of ruins) { M.core.nd = cp(nd); let e = 0; try { openFrontier("obs"); document.querySelectorAll(".cf details").forEach(d => d.open = true); rfAula({ topic: "", mat: "Matemática", p: "quanto é 1/2 + 1/4", certa: "3/4", e: "" }); } catch (z) { e = 1; } if (!e && $c('[data-cf="parar"]') && $c('[data-cf="nd-roda"]') && !$c("img")) o.vivas++; await esp(5); }
+      o.total = ruins.length; o.xss = window.__xss;
+      const h = ndHTML; ndHTML = () => { throw new Error("x"); }; openFrontier("obs"); o.reserva = !!$c('[data-cf="parar"]') && /Não foi possível mostrar/.test($c("section").innerText); ndHTML = h;
+      /* aprovação é recalculada dos números */
+      const liga = g => { M.core.nd = { auto: true, sig: "", reg: [muda(g)] }; return ndUso("aula"); };
+      o.forja = [liga(() => {}), liga(k => { k.conf.b = 0; k.passou = true; }), liga(k => { Object.assign(k.conf, { b: k.conf.a, x: 5, y: 5 }); k.conf.disc.forEach(d => d.b = d.a); k.passou = true; }), liga(k => { k.fp = "z"; })];
+      /* vetos: recusa e reversão valem mesmo depois de 24 registros cortados */
+      M.core.nd = cp(bom); G.gov.final = "estudante"; M.core.nd.reg = []; await ndCiclo("teste"); openFrontier("obs"); await esp(40);
+      o.dom = [...document.querySelectorAll(".cf .cf-sec .btn.c")].filter(b => b.dataset.cf.startsWith("nd-")).map(b => b.dataset.cf).join();
+      $c('[data-det="nd-aula"]').open = true; $c('[data-cf="nd-auto"]').click(); await esp(40); o.aberto = $c('[data-det="nd-aula"]').open; $c('[data-cf="nd-auto"]').click(); await esp(20);
+      $c('[data-cf="nd-nao"]').click(); await esp(60); o.recusa = $c("#nd-t-aula").parentElement.innerText.split("\n").slice(0, 3).join(" "); const a = document.activeElement, q = a.getBoundingClientRect(); o.foco = [a.id, q.top >= 0 && q.bottom <= innerHeight];
+      G.gov.final = "omega"; ndC().reg = []; await ndCiclo("teste"); o.veto = [ndUso("aula"), ndC().reg.some(x => x.prob === "aula" && x.dec === "aguardando")];
+      CF_UI.keep = true; cfDraw(); $c('[data-cf="nd-ok"]').click(); await esp(30); o.liberou = [ndUso("aula") !== "atual", ndVeto("aula", aula.novo)];
+      /* parada e troca de conta logo depois da conta feita: nada é adotado */
+      const ex = ndExperimento; M.core.nd = { auto: true, reg: [], sig: "" }; ndExperimento = async (...z) => { const k = await ex(...z); ND_PARA = true; return k; }; o.para = [await ndCiclo("t").catch(() => "parou"), ndC().reg.length];
+      ndExperimento = async (...z) => { const k = await ex(...z); UID = "outra"; return k; }; const u0 = UID; o.conta = [await ndCiclo("t").catch(() => "parou"), ndC().reg.length]; UID = u0; ndExperimento = ex;
+      /* antes de ler a nuvem, nada roda sozinho */
+      const s0 = SINC_OK; SINC_OK = false; ndTalvez(); o.espera = [s0, !ND_CORRE]; SINC_OK = s0; ndTalvez(); o.anda = !!ND_CORRE; ND_PARA = true; await (ND_CORRE || Promise.resolve()).catch(() => {});
+      /* candidato que dá erro perde o teste, não derruba o ciclo */
+      const nt = ndNotas; ndNotas = (X, m, ...z) => { if (m === "bm25r") throw new Error("x"); return nt(X, m, ...z); }; ndC().reg = []; const g = await ndCiclo("t"); ndNotas = nt; o.candErro = g.length === 3 && g.every(x => x.novo !== "bm25r");
+      return o;
+    });
+    ok(r.vivas === r.total && r.xss === 0, `registro adulterado derrubou a tela ou executou código: ${r.vivas}/${r.total}, xss ${r.xss}`);
+    ok(r.reserva, "defeito no núcleo esconde o Parar tudo agora");
+    ok(r.forja[0] !== "atual" && r.forja.slice(1).every(x => x === "atual"), `registro forjado ligou método: ${JSON.stringify(r.forja)}`);
+    ok(r.dom === "nd-ok", `ação dominante errada: ${r.dom}`);
+    ok(r.aberto, "redesenho fechou os detalhes abertos");
+    ok(/preferiu deixar como está/.test(r.recusa), `texto depois da recusa: ${r.recusa}`);
+    ok(r.foco[0] === "nd-t-aula" && r.foco[1], `foco fora da tela: ${JSON.stringify(r.foco)}`);
+    ok(r.veto[0] === "atual" && r.veto[1], `OMEGA passou por cima da recusa: ${JSON.stringify(r.veto)}`);
+    ok(r.liberou[0] && r.liberou[1] === false, "toque do estudante não liberou o método");
+    ok(r.para[0] === "parou" && r.para[1] === 0 && r.conta[0] === "parou" && r.conta[1] === 0, `decidiu depois de parar ou trocar de conta: ${JSON.stringify([r.para, r.conta])}`);
+    ok(r.espera[0] && r.espera[1] && r.anda, `automático não esperou a nuvem: ${JSON.stringify([r.espera, r.anda])}`);
+    ok(r.candErro, "candidato com erro derrubou o ciclo");
+  },
+  "Núcleo de decisão: experimento real com gabarito, critérios congelados, adoção, reversão por erro e por piora, palavra final e tela": async (p) => {
+    const r = await p.evaluate(async () => {
+      const o = {}, esp = ms => new Promise(r => setTimeout(r, ms)), G = cfG3(); G.gov.final = "omega";
+      let ia = 0; SAMPLE.json = async () => { ia++; return {}; };
+      o.antes = Object.keys(ND_PROB).map(ndUso).join();
+      const T = trilha(), sem = [...T.tec, ...T.por].flatMap(L => L.texto ? [] : L.qs.filter(q => !(q.b >= 1 && L.blocos[q.b - 1])).map(q => L.id + ":" + q.p.slice(0, 30)));
+      o.semBloco = sem; o.recebeuBloco = dgOnde(T.tec[0], "x", 3) === T.tec[0].qs[3].b - 1;
+      const f = await ndCiclo("teste"), por = Object.fromEntries(f.map(x => [x.prob, x]));
+      o.res = Object.fromEntries(f.map(x => [x.prob, { novo: x.novo, a: x.conf.a, b: x.conf.b, n: x.conf.n, passou: x.passou, dec: x.dec }]));
+      o.campos = f.every(x => x.id && x.antes && x.novo && x.sig && x.fp === ND_FP && x.crit.length === 5 && x.esc.n && x.conf.n && x.tudo.n === x.esc.n + x.conf.n && x.ms.length === 2);
+      o.coerente = f.every(x => x.passou === x.crit.every(k => k.ok) && (x.dec === "adotada") === x.passou);
+      o.usoAula = ndUso("aula"); o.ia = ia; o.sigOk = ndC().sig === ndSig(); o.log = cfC().log.some(l => l.o === "nucleo" && /adoção/.test(l.a)); o.mem = cfG3().memv.some(m => /^Núcleo:/.test(m.txt || "") && cfFonte(m) === "medido");
+      /* critérios não mudam */
+      try { ND_CRIT.ganho = 0; } catch (e) {} try { ND_MET.x = "y"; } catch (e) {} o.congelado = ND_CRIT.ganho === .03 && !ND_MET.x;
+      const J = (a, b, n, d) => ndJulga({ v: "0".repeat(n), k: a, n }, { v: "1".repeat(b) + "0".repeat(n - b), k: b, n }, d || [], 1).ok;
+      o.julga = [J(0, 60, 99), J(0, 2, 200), J(0, 60, 200), J(0, 60, 200, [{ mat: "M", n: 50, a: 40, b: 30 }])];
+      /* registro forjado não liga método */
+      ndC().reg.push({ prob: "bloco", dec: "adotada", novo: "tri", passou: true, fp: "outro" }, { prob: "bloco", dec: "adotada", novo: "tri", passou: false, fp: ND_FP }); o.forjado = ndUso("bloco"); ndC();
+      o.naoAprovaRuim = ndAdota({ ...por.bloco, dec: "aguardando", passou: false }, "estudante");
+      /* erro em uso: responde com a versão original e reverte */
+      const q = T.mat[3].qs[0], e = { topic: "", mat: "Matemática", p: q.p, certa: q.o[q.c], e: q.e }, orig = ndNotas, base = rfAulaBase(e);
+      ndNotas = () => { throw new Error("falha simulada"); }; const re = rfAula(e); ndNotas = orig;
+      o.erro = [!!re === !!base && (!re || re.L === base), ndUso("aula"), ndC().reg.find(x => x.id === por.aula.id).rev.por];
+      /* piora depois de adotado: o vigia reverte */
+      const reg = ndC().reg.find(x => x.id === por.aula.id); delete reg.rev; const u = ndUso("aula"); ndNotas = (X, m, t, qs) => qs.map((_, i) => i); await ndCiclo("teste"); ndNotas = orig;
+      o.piora = [u, ndUso("aula"), /abaixo da versão original/.test((reg.rev || {}).motivo || "")];
+      /* palavra final com o estudante: nada muda sem ele */
+      G.gov.final = "estudante"; await ndCiclo("teste"); o.gov = [ndUso("aula"), ndC().reg.some(x => x.prob === "aula" && x.dec === "aguardando")];
+      openFrontier("obs"); await esp(80); o.tela0 = document.querySelector(".cf").innerText; o.sx = document.documentElement.scrollWidth <= innerWidth + 1;
+      document.querySelector('[data-cf="nd-ok"]').click(); await esp(80); o.ok = [ndUso("aula"), document.activeElement.id];
+      document.querySelectorAll(".cf details").forEach(d => d.open = true); o.sx2 = document.documentElement.scrollWidth <= innerWidth + 1 && [...document.querySelectorAll(".cf .cf-prop, .cf section")].every(x => x.scrollWidth <= x.clientWidth + 1);
+      o.tela1 = document.querySelector(".cf").innerText;
+      document.querySelector('[data-cf="nd-rev"]').click(); await esp(80); o.rev = ndUso("aula");
+      G.gov.final = "omega"; await ndCiclo("teste"); o.respeita = [ndUso("aula"), ndC().reg.filter(x => x.prob === "aula").pop().dec];
+      /* interrupção */
+      const pr = ndCiclo("teste").catch(x => "parou"); await esp(5); await cfAct("parar"); o.parou = [await pr, ndC().auto]; const n0 = ndC().reg.length; ndC().sig = "velha"; ndTalvez(); await esp(30); o.quieto = !ND_CORRE && ndC().reg.length === n0;
+      o.tam = JSON.stringify(ndC()).length; o.mod = CF_MODS.some(m => m.id === "nucleo"); return o;
+    });
+    ok(r.antes === "atual,atual,atual", "começou com método novo sem medição");
+    ok(r.semBloco.length === 0 && r.recebeuBloco, `questões de Técnicos ou Português sem bloco: ${r.semBloco.slice(0, 5).join(" | ")}`);
+    ok(r.res.aula.dec === "adotada" && r.res.aula.b > r.res.aula.a && r.usoAula === r.res.aula.novo, `busca da aula não foi adotada: ${JSON.stringify(r.res)}`);
+    ok(r.campos && r.coerente, "registro incompleto ou decisão diferente dos critérios");
+    ok(r.ia === 0 && r.sigOk && r.log && r.mem, "gastou IA, não assinou o conteúdo ou não registrou a decisão");
+    ok(r.congelado, "critérios puderam ser alterados");
+    ok(JSON.stringify(r.julga) === "[false,false,true,false]", `julgamento errado: ${JSON.stringify(r.julga)}`);
+    ok(r.forjado === "atual" && r.naoAprovaRuim === false, "registro forjado ou reprovado ligou um método");
+    ok(r.erro[0] && r.erro[1] === "atual" && r.erro[2] === "núcleo", `erro em uso não reverteu: ${JSON.stringify(r.erro)}`);
+    ok(r.piora[0] !== "atual" && r.piora[1] === "atual" && r.piora[2], `piora não reverteu: ${JSON.stringify(r.piora)}`);
+    ok(r.gov[0] === "atual" && r.gov[1], "mudou sem a decisão do estudante");
+    ok(/Núcleo de decisão/i.test(r.tela0) && /Falta a sua decisão/.test(r.tela0) && /Usar o método novo/.test(r.tela0), "tela sem a decisão pendente");
+    ok(r.ok[0] !== "atual" && r.ok[1] === "nd-t-aula" && /Melhorou/.test(r.tela1) && /Só com a sua autorização/i.test(r.tela1), `aprovação na tela falhou: ${JSON.stringify(r.ok)}`);
+    ok(r.sx && r.sx2, "rolagem lateral no Centro");
+    ok(r.rev === "atual" && r.respeita[0] === "atual" && r.respeita[1] === "aguardando", `reversão do estudante foi ignorada: ${JSON.stringify(r.respeita)}`);
+    ok(r.parou[0] === "parou" && r.parou[1] === false && r.quieto, `não parou: ${JSON.stringify(r.parou)}`);
+    ok(r.tam < 60000 && r.mod, `registro grande demais (${r.tam}) ou módulo ausente`);
+  },
   "Cognitive Frontier Shadow Genesis: roteiro adversarial isolado, Atlas com critérios verificáveis, concentração de influência e disputa medida no gabarito": async (p) => {
     const r = await p.evaluate(async () => {
       const chave = () => Object.keys(localStorage).find(k => (localStorage.getItem(k) || "").includes('"core"')) || "";
@@ -185,7 +285,7 @@ const CENARIOS = {
       };
       openFrontier("obs");
     });
-    ok(/Visão/.test(await p.textContent(".sh-body .seg")) && (await p.$$(".cf-mod")).length >= 20, "observatório sem os módulos");
+    ok(/Centro/.test(await p.textContent(".sh-body .seg")) && (await p.$$(".cf-mod")).length >= 20, "observatório sem os módulos");
     ok(await p.evaluate(() => { const b = document.querySelector("#shb"); return b.scrollWidth <= b.clientWidth; }), "rolagem lateral no observatório");
     ok(/Planejado/.test(await p.textContent(".cf")) && /Simulação/.test(await p.textContent(".cf")), "estados honestos ausentes");
     const auto = await p.evaluate(async () => (await cfAutoteste()).filter(x => !x.ok).map(x => x.n));
@@ -1291,8 +1391,11 @@ const CENARIOS = {
 (async () => {
   const b = await chromium.launch();
   const FILTRO = process.env.YAAD1_SO ? new RegExp(process.env.YAAD1_SO, "i") : null;
+  /* YAAD1_PARTE="1/3": roda só uma fatia dos cenários, para dividir a bateria em processos paralelos */
+  const [PI, PN] = (process.env.YAAD1_PARTE || "1/1").split("/").map(Number); let nc = 0;
   for (const [nome, fn] of Object.entries(CENARIOS)) {
     if (FILTRO && !FILTRO.test(nome)) continue;
+    if (nc++ % PN !== PI - 1) continue;
     for (const w of LARGURAS) {
       const antes = falhas; const { p, ctx, erros } = await abrir(b, w);
       try { await fn(p); } catch (e) { falhas++; console.log("  ✗ exceção: " + e.message.split("\n")[0]); }

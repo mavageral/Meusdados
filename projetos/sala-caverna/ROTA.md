@@ -1602,3 +1602,13 @@ Mais explicação não resolve isso. O que resolve é praticar pouco por dia, co
   - o botão "Pegar a palavra final de volta", na aba Evolução.
 - **Não muda:** nada ganha permissão nova, o registro de tudo e o alerta de concentração.
 - **Testes:** OMEGA sem poder quando a palavra é do estudante, adoção do que foi comprovado, volta quando perde, botão de retomar. Bateria completa: 918 de 918.
+
+## 86. OMEGA PLENO: o app passa a escolher métodos pela medida (24/12)
+- **Regra antes do resultado:** protocolo escrito primeiro (`docs/COGNITIVE_FRONTIER/OMEGA_PLENO_PROTOCOLO.md`), relatório em `OMEGA_PLENO.md`.
+- **Conteúdo:** 402 questões de Técnicos e Português agora apontam o bloco exato da aula que explica a resposta (campo `b`). A aula 12 ganhou o Analista Censitário Estadual, que era cobrado sem ter sido ensinado.
+- **Núcleo de decisão** (prefixo `nd`): metade das questões escolhe o método, metade confirma. Critérios congelados. Adota, vigia e volta atrás sozinho; tudo fica no registro.
+- **Adotado:** achar a aula de uma questão de fora, 71,7% → 83,8% em 315 questões. **Recusados:** bloco (75,1% → 77,9%) e página da apostila (92,1% → 98,2%), por falta de prova pelos critérios fixados antes.
+- **Tela:** a aba Visão virou Centro, com o núcleo no topo. Sem painel duplicado.
+- **Revisores:** um grave de segurança (backup adulterado executava código no Centro) e um grave de texto, corrigidos antes de publicar, junto com os médios.
+- **Testes:** dois cenários novos do núcleo; a bateria pode rodar em partes paralelas com `YAAD1_PARTE=1/3`. Bateria completa: 984 de 984.
+- **Fica para depois:** servidor, segundo modelo de IA e hardware dependem de autorização.

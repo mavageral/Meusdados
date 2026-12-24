@@ -71,7 +71,8 @@
 "escalas gráficas"
 ],
 "c": 1,
-"e": "Linhas secas são retas imaginárias que definem um limite sem existir fisicamente no terreno."
+"e": "Linhas secas são retas imaginárias que definem um limite sem existir fisicamente no terreno.",
+"b": 3
 },
 {
 "nv": 2,
@@ -84,7 +85,8 @@
 "deve pedir ao produtor que escolha o ponto de partida"
 ],
 "c": 2,
-"e": "Pode adotar outro ponto mais acessível, desde que comunique o Supervisor, que avalia e orienta o percurso."
+"e": "Pode adotar outro ponto mais acessível, desde que comunique o Supervisor, que avalia e orienta o percurso.",
+"b": 2
 },
 {
 "nv": 2,
@@ -97,7 +99,8 @@
 "aglomerados rurais que devem ser recenseados com atenção especial"
 ],
 "c": 0,
-"e": "São setores dentro do seu perímetro, como um setor urbano em área rural, em que você não coleta. Os aglomerados não setorizados, ao contrário, são recenseados."
+"e": "São setores dentro do seu perímetro, como um setor urbano em área rural, em que você não coleta. Os aglomerados não setorizados, ao contrário, são recenseados.",
+"b": 5
 },
 {
 "nv": 2,
@@ -110,7 +113,8 @@
 "comunicar imediatamente a supervisão, sem alterar o perímetro"
 ],
 "c": 4,
-"e": "Inconsistências no limite devem ser comunicadas imediatamente à supervisão, e o Recenseador não pode alterar o perímetro em hipótese alguma."
+"e": "Inconsistências no limite devem ser comunicadas imediatamente à supervisão, e o Recenseador não pode alterar o perímetro em hipótese alguma.",
+"b": 4
 },
 {
 "nv": 3,
@@ -123,7 +127,8 @@
 "a coleta será feita por telefone"
 ],
 "c": 1,
-"e": "Acesso fluvial indica possível uso de embarcação, maior tempo de deslocamento e planejamento logístico prévio com a supervisão."
+"e": "Acesso fluvial indica possível uso de embarcação, maior tempo de deslocamento e planejamento logístico prévio com a supervisão.",
+"b": 6
 }
 ]
 },
@@ -200,7 +205,8 @@
 "do nível do mar até o ponto"
 ],
 "c": 1,
-"e": "Latitude: a partir do Equador, de 0° a 90°, Norte ou Sul. Longitude: a partir de Greenwich, de 0° a 180°."
+"e": "Latitude: a partir do Equador, de 0° a 90°, Norte ou Sul. Longitude: a partir de Greenwich, de 0° a 180°.",
+"b": 2
 },
 {
 "nv": 1,
@@ -213,7 +219,8 @@
 "-90° a 90°, apenas no hemisfério Norte"
 ],
 "c": 3,
-"e": "Longitude vai de 0° a 180°, Leste ou Oeste de Greenwich."
+"e": "Longitude vai de 0° a 180°, Leste ou Oeste de Greenwich.",
+"b": 3
 },
 {
 "nv": 2,
@@ -226,7 +233,8 @@
 "ao sul do Equador e a oeste de Greenwich"
 ],
 "c": 4,
-"e": "Latitude negativa indica Sul; longitude negativa indica Oeste (exemplo da p. 49)."
+"e": "Latitude negativa indica Sul; longitude negativa indica Oeste (exemplo da p. 49).",
+"b": 4
 },
 {
 "nv": 2,
@@ -239,7 +247,8 @@
 "no ponto mais alto do terreno, para melhor sinal"
 ],
 "c": 0,
-"e": "A captura é manual. A coordenada deve representar o ponto de acesso; o ideal é a entrada da edificação que representa a sede."
+"e": "A captura é manual. A coordenada deve representar o ponto de acesso; o ideal é a entrada da edificação que representa a sede.",
+"b": 5
 },
 {
 "nv": 3,
@@ -252,7 +261,8 @@
 "as coordenadas só valem se capturadas pelo supervisor"
 ],
 "c": 2,
-"e": "A apostila alerta: confiar exclusivamente no GPS ou deixar de usar o mapa em papel são erros a evitar."
+"e": "A apostila alerta: confiar exclusivamente no GPS ou deixar de usar o mapa em papel são erros a evitar.",
+"b": 6
 }
 ]
 },
@@ -329,7 +339,8 @@
 "ponto de referência"
 ],
 "c": 2,
-"e": "Essa é a definição de logradouro, que pode ser estrada, rodovia, travessa, acesso ou até um rio."
+"e": "Essa é a definição de logradouro, que pode ser estrada, rodovia, travessa, acesso ou até um rio.",
+"b": 2
 },
 {
 "nv": 2,
@@ -342,7 +353,8 @@
 "número de telefone do produtor"
 ],
 "c": 0,
-"e": "O complemento diferencia unidades com a mesma posição no logradouro. Nome de pessoa nunca pode ser usado."
+"e": "O complemento diferencia unidades com a mesma posição no logradouro. Nome de pessoa nunca pode ser usado.",
+"b": 4
 },
 {
 "nv": 2,
@@ -355,7 +367,8 @@
 "o logradouro for uma rodovia federal"
 ],
 "c": 1,
-"e": "É obrigatório quando não há número ou complemento que localize a unidade, situação comum em área rural."
+"e": "É obrigatório quando não há número ou complemento que localize a unidade, situação comum em área rural.",
+"b": 5
 },
 {
 "nv": 2,
@@ -368,7 +381,8 @@
 "está incorreto, pois não é permitido identificar pessoas nos componentes do endereço"
 ],
 "c": 4,
-"e": "Identificar pessoas no endereço fere o sigilo estatístico. 'Ao lado da escola' sozinho seria aceitável."
+"e": "Identificar pessoas no endereço fere o sigilo estatístico. 'Ao lado da escola' sozinho seria aceitável.",
+"b": 6
 },
 {
 "nv": 3,
@@ -381,7 +395,8 @@
 "modificador e complemento"
 ],
 "c": 2,
-"e": "'6' é o número e 'Km' é o modificador (alfanumérico, acrescenta informação ao número). 'Rua interna A, Casa 2' é o complemento."
+"e": "'6' é o número e 'Km' é o modificador (alfanumérico, acrescenta informação ao número). 'Rua interna A, Casa 2' é o complemento.",
+"b": 4
 }
 ]
 },
@@ -456,7 +471,8 @@
 "crachá de identificação"
 ],
 "c": 2,
-"e": "O MME fica no posto e é usado para planejar a chegada ao setor."
+"e": "O MME fica no posto e é usado para planejar a chegada ao setor.",
+"b": 3
 },
 {
 "nv": 1,
@@ -469,7 +485,8 @@
 "um formulário impresso"
 ],
 "c": 0,
-"e": "O DMC é um tablet; nele estão o mapa digital, a lista de endereços e os questionários."
+"e": "O DMC é um tablet; nele estão o mapa digital, a lista de endereços e os questionários.",
+"b": 4
 },
 {
 "nv": 2,
@@ -482,7 +499,8 @@
 "contém apenas os estabelecimentos que já responderam"
 ],
 "c": 1,
-"e": "Vem de pesquisas anteriores e de registros administrativos, por isso é prévia; deve ser atualizada em campo."
+"e": "Vem de pesquisas anteriores e de registros administrativos, por isso é prévia; deve ser atualizada em campo.",
+"b": 5
 },
 {
 "nv": 2,
@@ -495,7 +513,8 @@
 "confirmar os que continuam existindo, incluir os novos e excluir os não encontrados em campo"
 ],
 "c": 4,
-"e": "A atualização tem três ações: confirmar, incluir e excluir, a partir do que for verificado em campo."
+"e": "A atualização tem três ações: confirmar, incluir e excluir, a partir do que for verificado em campo.",
+"b": 5
 },
 {
 "nv": 3,
@@ -508,7 +527,8 @@
 "só existe em áreas urbanas"
 ],
 "c": 1,
-"e": "O setor é a menor área geográfica definida pelo IBGE e a unidade de coleta; observar os limites e percorrê-lo todo é responsabilidade do Recenseador, com o ACS."
+"e": "O setor é a menor área geográfica definida pelo IBGE e a unidade de coleta; observar os limites e percorrê-lo todo é responsabilidade do Recenseador, com o ACS.",
+"b": 1
 }
 ]
 },
@@ -534,7 +554,7 @@
 },
 {
 "t": "Quem faz o quê",
-"txt": "AOR (Assistente Operacional Regional): gere o posto. ACA (Agente Censitário Administrativo): apoia as atividades administrativas do AOR. ACI (Agente Censitário de Informática): apoio de tecnologia ao AOR. ACR (Agente Censitário Regional): coordena as atividades censitárias do posto, é subordinado ao AOR e gerencia os ACS. ACS (Agente Censitário Supervisor): supervisiona e treina os Recenseadores; é o elo entre quem coleta e quem gerencia. ACQ (Agente Censitário de Qualidade): supervisiona a qualidade e orienta ACS e Recenseadores na correção de erros. (p. 14 a 17)"
+"txt": "AOR (Assistente Operacional Regional): gere o posto. ACA (Agente Censitário Administrativo): apoia as atividades administrativas do AOR. ACI (Agente Censitário de Informática): apoio de tecnologia ao AOR. ACR (Agente Censitário Regional): coordena as atividades censitárias do posto, é subordinado ao AOR e gerencia os ACS. ACS (Agente Censitário Supervisor): supervisiona e treina os Recenseadores; é o elo entre quem coleta e quem gerencia. ACQ (Agente Censitário de Qualidade): supervisiona a qualidade e orienta ACS e Recenseadores na correção de erros. Analista Censitário Estadual: servidor com nível superior; supervisiona a qualidade dos dados no estado e coordena os ACQ. (p. 14 a 17)"
 },
 {
 "t": "Atenção: as definições curtas da página 15",
@@ -595,7 +615,8 @@
 "Analista Censitário Nacional"
 ],
 "c": 3,
-"e": "O Recenseador trabalha sob supervisão do ACS e é a ele que se reporta em dúvidas e dificuldades."
+"e": "O Recenseador trabalha sob supervisão do ACS e é a ele que se reporta em dúvidas e dificuldades.",
+"b": 7
 },
 {
 "nv": 2,
@@ -608,7 +629,8 @@
 "ao Ministério da Agricultura"
 ],
 "c": 0,
-"e": "O CNQ é vinculado à Sede. O CEQ é que é vinculado às Superintendências Estaduais."
+"e": "O CNQ é vinculado à Sede. O CEQ é que é vinculado às Superintendências Estaduais.",
+"b": 2
 },
 {
 "nv": 2,
@@ -621,7 +643,8 @@
 "Recenseador"
 ],
 "c": 2,
-"e": "O Agente Censitário Regional (ACR) é subordinado ao AOR e gerencia os ACS."
+"e": "O Agente Censitário Regional (ACR) é subordinado ao AOR e gerencia os ACS.",
+"b": 4
 },
 {
 "nv": 2,
@@ -634,7 +657,8 @@
 "gerir o posto censitário e garantir a observância das instruções administrativas"
 ],
 "c": 4,
-"e": "Gerir o posto é atribuição do AOR. As demais estão entre as atribuições do Recenseador."
+"e": "Gerir o posto é atribuição do AOR. As demais estão entre as atribuições do Recenseador.",
+"b": 7
 },
 {
 "nv": 3,
@@ -647,7 +671,8 @@
 "refazer todos os questionários do setor"
 ],
 "c": 1,
-"e": "A apostila diz que, se a supervisão indicar necessidade de corrigir dado coletado, o Recenseador deverá retornar a campo."
+"e": "A apostila diz que, se a supervisão indicar necessidade de corrigir dado coletado, o Recenseador deverá retornar a campo.",
+"b": 3
 }
 ]
 },
@@ -709,7 +734,8 @@
 "645"
 ],
 "c": 1,
-"e": "A apostila informa 5.569 municípios. 10.744 são distritos e 645, subdistritos."
+"e": "A apostila informa 5.569 municípios. 10.744 são distritos e 645, subdistritos.",
+"b": 1
 },
 {
 "nv": 1,
@@ -722,7 +748,8 @@
 "correspondem aos setores censitários"
 ],
 "c": 2,
-"e": "Distritos dividem os municípios, são criados por lei municipal e são subordinados ao governo municipal."
+"e": "Distritos dividem os municípios, são criados por lei municipal e são subordinados ao governo municipal.",
+"b": 2
 },
 {
 "nv": 2,
@@ -735,7 +762,8 @@
 "distrito"
 ],
 "c": 4,
-"e": "Ordem: estado (51), município (04104), distrito (05), subdistrito (00), setor (0016)."
+"e": "Ordem: estado (51), município (04104), distrito (05), subdistrito (00), setor (0016).",
+"b": 4
 },
 {
 "nv": 2,
@@ -748,7 +776,8 @@
 "portaria do Ministério do Planejamento"
 ],
 "c": 0,
-"e": "Municípios: lei estadual. Distritos: legislação municipal."
+"e": "Municípios: lei estadual. Distritos: legislação municipal.",
+"b": 1
 },
 {
 "nv": 3,
@@ -761,7 +790,8 @@
 "são áreas indígenas delimitadas"
 ],
 "c": 2,
-"e": "Subdistritos (cerca de 645) existem geralmente nas grandes cidades; a maior parte dos municípios não tem."
+"e": "Subdistritos (cerca de 645) existem geralmente nas grandes cidades; a maior parte dos municípios não tem.",
+"b": 2
 }
 ]
 },
@@ -842,7 +872,8 @@
 "1975"
 ],
 "c": 2,
-"e": "O IBGE foi fundado em 1936. O primeiro Censo Agropecuário é de 1920, antes do IBGE."
+"e": "O IBGE foi fundado em 1936. O primeiro Censo Agropecuário é de 1920, antes do IBGE.",
+"b": 1
 },
 {
 "nv": 1,
@@ -855,7 +886,8 @@
 "usar apenas registros administrativos"
 ],
 "c": 0,
-"e": "Censo coleta dados de todo o universo investigado; no Censo Agro, todos os estabelecimentos agropecuários."
+"e": "Censo coleta dados de todo o universo investigado; no Censo Agro, todos os estabelecimentos agropecuários.",
+"b": 3
 },
 {
 "nv": 2,
@@ -868,7 +900,8 @@
 "2028, com referência aos dados de 2027"
 ],
 "c": 3,
-"e": "A apostila (p. 9) diz: coleta em 2027, tendo como referência os dados do ano de 2026."
+"e": "A apostila (p. 9) diz: coleta em 2027, tendo como referência os dados do ano de 2026.",
+"b": 6
 },
 {
 "nv": 2,
@@ -881,7 +914,8 @@
 "uma única sede, sem unidades estaduais"
 ],
 "c": 1,
-"e": "São 27 Superintendências Estaduais (26 nas capitais e 1 no DF) e 566 Agências municipais."
+"e": "São 27 Superintendências Estaduais (26 nas capitais e 1 no DF) e 566 Agências municipais.",
+"b": 1
 },
 {
 "nv": 3,
@@ -894,7 +928,8 @@
 "Programa Nacional de Alimentação Escolar"
 ],
 "c": 3,
-"e": "A apostila cita o Pronaf como exemplo de política pública avaliada com os dados do Censo Agro."
+"e": "A apostila cita o Pronaf como exemplo de política pública avaliada com os dados do Censo Agro.",
+"b": 7
 }
 ]
 }
