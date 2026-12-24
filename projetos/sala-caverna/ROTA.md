@@ -1610,5 +1610,5 @@ Mais explicação não resolve isso. O que resolve é praticar pouco por dia, co
 - **Adotado:** achar a aula de uma questão de fora, 71,7% → 83,8% em 315 questões. **Recusados:** bloco (75,1% → 77,9%) e página da apostila (92,1% → 98,2%), por falta de prova pelos critérios fixados antes.
 - **Tela:** a aba Visão virou Centro, com o núcleo no topo. Sem painel duplicado.
 - **Revisores:** um grave de segurança (backup adulterado executava código no Centro) e um grave de texto, corrigidos antes de publicar, junto com os médios.
-- **Testes:** dois cenários novos do núcleo; a bateria pode rodar em partes paralelas com `YAAD1_PARTE=1/3`.
+- **Testes:** dois cenários novos do núcleo; a bateria pode rodar em partes paralelas com `YAAD1_PARTE=1/3`. Bateria completa: 984 de 984.
 - **Fica para depois:** servidor, segundo modelo de IA e hardware dependem de autorização.
