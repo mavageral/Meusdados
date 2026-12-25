@@ -1621,3 +1621,8 @@ Mais explicação não resolve isso. O que resolve é praticar pouco por dia, co
 - **Simulado em dois dias:** ao voltar, abre na primeira questão sem resposta; os blocos da agenda são marcados sozinhos.
 - **Botão do sábado:** "Terminar por hoje" salva e fecha. "Corrigir" só aparece com as 60 respondidas ou no domingo, e avisa antes de entregar uma matéria toda em branco (zerar uma matéria elimina).
 - **Questão que depende de texto:** 5 questões de interpretação apareciam fora da aula sem o texto. Agora ele vai junto no simulado, na correção e no Reforço (campo `tx`, funções `txDe` e `txHTML`). Os agentes do Cognitive Frontier deixam essas 5 de fora das medições.
+
+## 88. Teste de interpretação com o texto na tela (25/12)
+- **Falha:** as 5 questões da primeira tentativa da aula de interpretação (p11) são sobre o texto de treino, mas o teste não mostrava o texto. Voltar para reler apagava as respostas.
+- **Correção:** o teste mostra o texto aberto antes da primeira questão que depende dele e "Reler o texto" nas outras. No resultado, as erradas também trazem o texto.
+- **Site:** o login de `yaad1.vercel.app` não funciona enquanto o banco (Supabase) estiver pausado. Até reativar, usar só o app.
