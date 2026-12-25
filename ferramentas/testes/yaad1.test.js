@@ -83,6 +83,10 @@ const CENARIOS = {
       const d = [...document.querySelectorAll("#shb .tr-texto")]; o.txt = d.length >= 2 && d[0].open && !d[1].open && d[0].nextElementSibling.querySelector("#smq46") !== null; const y = d[0].getBoundingClientRect().top; o.topo = y >= 40 && y < 140; o.sx = document.documentElement.scrollWidth <= innerWidth; M.simulado.atual = null; closeSheet(); return o; });
     ok(t.dep === 5 && t.com && t.fora, "questão que depende de texto aparece sem o texto: " + JSON.stringify(t));
     ok(t.txt && t.topo && t.sx, "o texto não aparece junto da questão no simulado: " + JSON.stringify(t));
+    const li = await p.evaluate(() => { const o = {}, g = JSON.stringify(M.trilha || {}); openLicao("p11"); FLOW.next(); const d = [...document.querySelectorAll("#shb .tr-texto")]; o.n = d.length; o.ab = d.filter(x => x.open).length; o.txt = /Às cinco da manhã, Dona Lurdes/.test(d[0] ? d[0].textContent : ""); o.antes = !!d[0] && d[0].nextElementSibling.classList.contains("tr-q");
+      FLOW.ordem.forEach((x, i) => { FLOW.resp[x.i] = i ? licao("p11").qs[x.i].c : (licao("p11").qs[x.i].c + 1) % 5; }); FLOW.next(); o.res = document.querySelectorAll("#shb .cad-it .tr-texto").length; closeSheet();
+      openLicao("t01"); FLOW.next(); o.outra = document.querySelectorAll("#shb .tr-texto").length; closeSheet(); M.trilha = JSON.parse(g); return o; });
+    ok(li.n === 5 && li.ab === 1 && li.txt && li.antes && li.res === 1 && li.outra === 0, "teste da aula de interpretação sem o texto: " + JSON.stringify(li));
     ok(q.marcos.startsWith("2026-12-27,2027-01-10"), "metas dos simulados: " + q.marcos);
   },
   "Núcleo de decisão protegido: registro adulterado, vetos do estudante, parada, conta trocada, espera pela nuvem e tela": async (p) => {
