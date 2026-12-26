@@ -121,6 +121,11 @@ const CENARIOS = {
     const e = await p.evaluate(() => { const o = {}, hj = rtHj(); day(hj).meus = [{ id: "z1", t: "Vídeo de crase", onde: "yt", a: "", link: "https://exemplo.org/v" }]; render(); rtComecar("m|z1", hj); o.l = !!SH.querySelector('a[target="_blank"][rel="noopener noreferrer"]'); $("#vv-0").value = "a + a"; FLOW.next(); const m = DAYS[hj].meus[0]; o.m = m.st + m.viv.t[0]; o.sw = document.documentElement.scrollWidth <= innerWidth; return o; });
     ok(e.l && e.m === "feitoa + a" && e.sw, "a tarefa própria não abriu ou não concluiu: " + JSON.stringify(e));
   },
+  "Trilha: simulado remarcado de 26/12 aparece às 17h30, abre e marca os dois blocos no fim": async (p) => {
+    await p.clock.setFixedTime(new Date(2026, 11, 26, 17, 35));
+    const a = await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); TAB = "hoje"; PAINEL = false; M.simulado = { hist: [] }; render(); const o = { h: $("#rt .rt-h").textContent, q: $("#rt .rt-q").textContent, n: rtItens(rtHj()).filter(x => x.blk.sim).length }; document.querySelector('#rt [data-act="rt-ir"]').click(); o.k = FLOW.kind; const S = M.simulado.atual; S.qs.slice(0, 44).forEach(q => S.resp[q.key] = 0); [...document.querySelectorAll("#shb [data-sq]")].find(z => z.dataset.sq === S.qs[44].key).click(); closeSheet(); o.f = rtItens(rtHj()).filter(x => x.blk.sim).map(x => x.st).join(); return o; });
+    ok(/até 18h00/.test(a.h) && /Simulado/.test(a.q) && a.n === 1 && a.k === "simulado" && a.f === "feito,feito", "o simulado remarcado não funcionou: " + JSON.stringify(a));
+  },
   "Trilha do dia: zoom, bolinha, passos do bloco e videoaula com conferência": async (p) => {
     await p.clock.setFixedTime(new Date(2026, 11, 28, 10, 5));
     const v = await p.evaluate(() => { const ids = Object.keys(DISC).flatMap(k => trilha()[k]).map(L => L.id); return { falta: ids.filter(i => !VIDEOS[i]), ruim: Object.entries(VIDEOS).filter(([k, x]) => !ids.includes(k) || !/^[\w-]{11}$/.test(x[0]) || !(x[1] >= 5 && x[1] <= 30) || !x[2]).map(x => x[0]) }; });
