@@ -1692,3 +1692,11 @@ Mais explicação não resolve isso. O que resolve é praticar pouco por dia, co
 ## §93 Site preso em "Abrindo o Yaad1…" (26/12/2026)
 
 O banco do site estava pausado. Com um login salvo no aparelho, a biblioteca de login esperava sem fim. Agora, se o banco não responde em 8 segundos, aparece um aviso com "Tentar de novo" e o caminho para o Yaad1 no Claude. Erro de rede no login não culpa mais a senha. O progresso do site e o do Claude são separados.
+
+## §94 Tocar no passo abre a tarefa (26/12/2026)
+
+Pedido do estudante: a bolinha só marcava, não abria nada. Agora tocar em qualquer passo, na trilha ou na Semana, abre a atividade.
+
+- **Estudo:** a aula, as questões, a revisão ou o simulado abrem direto e o passo se marca sozinho no fim. "Já fiz" fica como link pequeno, para o que foi feito fora do app.
+- **Vida (oração, leitura, treino, família, igreja, tarefa própria):** uma folha curta pergunta como foi (`openViver`, perguntas em `vivPerg`). "Concluir" marca, dá os pontos e mostra o próximo passo. Escrever é opcional. O texto fica em `blocks[k].viv` e não entra nos pedidos à IA. O rascunho fica no aparelho até concluir.
+- **Passo feito:** mostra o que foi escrito, ou permite abrir de novo, e tem "Desmarcar", que devolve os pontos. Simulado marcado sem terminar avisa quantas questões faltam.
