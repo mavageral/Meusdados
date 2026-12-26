@@ -202,6 +202,26 @@ const CENARIOS = {
     ok(r.decl === "5/false" && r.ver, "conquista de 5 dias saiu só com estudo declarado: " + JSON.stringify(r));
     ok(!r.rr && r.n === r.esp && r.n > 60 && r.uid && r.hora && !r.passou, "calendário sem os blocos reais do IBGE: " + JSON.stringify(r));
   },
+  "Trilha até a prova: paradas com as datas da agenda, começo claro e volta ao passo de agora": async (p, w) => {
+    await p.clock.setFixedTime(new Date(2026, 11, 25, 22, 30));
+    const a = await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); TAB = "hoje"; PAINEL = false; render(); document.querySelector('#bs [data-act="rota-prova"]').click(); const R = trParadas(), li = [...document.querySelectorAll(".rota li")];
+      const o = { n: li.length, t: li.map(x => x.querySelector("b").textContent), aqui: document.querySelector('.rota [aria-current="step"]').textContent, dt: R.v.map(x => x.a + "/" + x.b) };
+      o.agenda = R.v.filter(x => x.tp === "sem").every(x => x.bl.every(z => blocksOf(fromIso(z.s)).some(b => b.a === z.a && b.foco === "ibge2027" && b.l === "IBGE: " + DISC[z.k].n)));
+      const ids = R.v.flatMap(x => (x.bl || []).map(z => z.L && z.L.id).filter(Boolean)); o.rep = ids.length - new Set(ids).size; o.soma = ids.length + R.sobra.reduce((n, x) => n + x.n, 0); o.tarde = R.v.flatMap(x => x.bl || []).some(z => z.L && z.s > PLANO_IBGE.aulasAte);
+      o.cabe = $("#shb").scrollWidth <= $("#shb").clientWidth + 1 && li.every(x => x.querySelector(".rota-t").scrollHeight <= 124); return o; });
+    ok(a.n === 10 && a.t[0] === "Simulado de partida" && a.t[9] === "Prova do IBGE" && /Comece por aqui/.test(a.aqui) && /Simulado de partida/.test(a.aqui), "a trilha não começa no simulado de partida: " + JSON.stringify(a));
+    ok(a.agenda && !a.rep && a.soma === 44 && !a.tarde && a.dt.every((x, i) => !i || a.dt[i - 1].slice(11) < x.slice(0, 10)), "a trilha não bate com a agenda: " + JSON.stringify(a)); ok(a.cabe, "trilha com texto cortado ou rolagem lateral");
+    await p.click('[data-rota-i="1"]'); const d = await p.textContent("#shb"); ok(/Segunda, 28\/12/.test(d) && await p.evaluate(() => document.querySelectorAll(".rota-d details[open]").length === 1) && /Compreensão e interpretação de textos/.test(d), "a parada não mostra as aulas dos dias: " + d.slice(0, 200));
+    await p.click('[data-sh="back"]'); ok(await p.evaluate(() => document.activeElement.dataset.rotaI === "1"), "voltar da parada perdeu o lugar");
+    await p.click('[data-rota-i="2"]'); await p.keyboard.press("Escape"); ok(await p.evaluate(() => !SH.hidden && !!document.querySelector(".rota")), "Esc na parada fechou a trilha inteira");
+    ok(/Ver a parada 1/.test(await p.textContent('[data-sh="next"]')), "o botão da trilha não leva à parada atual"); await p.click('[data-sh="next"]'); ok(/Questões 1 a 45/.test(await p.textContent("#shb")), "a parada atual não abriu");
+    await p.click('[data-sh="next"]'); ok(await p.evaluate(() => SH.hidden && !!$("#rt .rt-q")), "a trilha não leva ao roteiro de hoje");
+    await p.clock.setFixedTime(new Date(2026, 11, 26, 8, 0)); ok(await p.evaluate(() => { openTrilhaRota(); const x = document.querySelector('.rota [aria-current="step"]').textContent; closeSheet(); return /Comece por aqui/.test(x); }), "no dia de começar, a trilha não diz por onde");
+    await p.clock.setFixedTime(new Date(2026, 11, 29, 10, 0)); ok(await p.evaluate(() => { openTrilhaRota(); const o = !document.querySelector(".rota .r2.ok") && /Não feito/.test(document.querySelector(".rota li").textContent); closeSheet(); return o; }), "parada não feita aparece como feita");
+    await p.clock.setFixedTime(new Date(2026, 11, 29, 10, 0));
+    const b = await p.evaluate(() => { M.simulado = { hist: [{ d: "2026-12-27" }] }; openTrilhaRota(); const o = { ok: document.querySelector(".rota li").className, aqui: document.querySelector('.rota [aria-current="step"]').textContent }; closeSheet(); PAINEL = true; render(); o.ag = !!document.querySelector('.h-top [data-act="rota-prova"]'); return o; });
+    ok(/ok/.test(b.ok) && /Você está aqui/.test(b.aqui) && /semana 1/.test(b.aqui) && b.ag, "a trilha não andou com o tempo: " + JSON.stringify(b));
+  },
   "Roteiro: dados quebrados de backup não derrubam a tela, e projeto de outra pessoa também tem roteiro": async (p) => {
     await p.clock.setFixedTime(new Date(2026, 11, 28, 10, 5));
     const r = await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); const o = {}, hj = iso(today()); window.__x = 0;
