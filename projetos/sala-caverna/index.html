@@ -316,7 +316,7 @@ button.j-hoje{cursor:pointer}button.j-hoje:hover{border-color:var(--text)}
 /* roteiro do dia e bússola (25/12/2026) */
 .hero.baixo{min-height:0;gap:18px}.hero.baixo .hero-txt{gap:6px}.hero.baixo h1{font-size:clamp(28px,8.2vw,48px)}.hero.baixo p{font-size:15px;line-height:1.4}
 @media (min-width:680px){.hero.baixo{min-height:300px}}
-@media (max-height:760px) and (max-width:679px){.hero.baixo{gap:8px}.hero.baixo .hero-txt{gap:3px}.hero.baixo h1{font-size:24px}.hero.baixo p{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rt-ag{gap:8px;padding:14px}.rt-q{font-size:24px}.rt-q.m{font-size:21px}.rt-q.g{font-size:19px}.rt-ag>p{order:1}.rt-ag>.rt-lk{order:2}.rt-lx{display:none}.rt-ag>.bar{display:none}.rt-fb{padding:6px 10px}}
+@media (max-height:760px) and (max-width:679px){.hero.baixo{gap:8px}.hero.baixo .hero-txt{gap:3px}.hero.baixo h1{font-size:24px}.hero.baixo p{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rt-ag{gap:8px;padding:14px}.rt-q{font-size:24px}.rt-q.m{font-size:21px}.rt-q.g{font-size:19px}.rt-lx{display:none}.rt-ag>.bar{display:none}.rt-fb{padding:6px 10px}}
 .rt{margin-top:-78px;position:relative;z-index:2;display:grid;gap:10px;padding:12px 14px 14px;border-radius:26px;background:color-mix(in srgb,var(--bg-2) 92%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid var(--edge-2);box-shadow:0 18px 50px color-mix(in srgb,var(--bg) 70%,transparent)}
 .rt>*{min-width:0}.ct .passo-big,.passo-big~.rt,.ct~.rt{margin-top:0}.ct.pri .passo-big{margin-top:-78px}
 .rt .link,.rt summary{min-height:44px;display:inline-flex;align-items:center;font-size:14px;justify-self:start}
@@ -349,6 +349,30 @@ button.j-hoje{cursor:pointer}button.j-hoje:hover{border-color:var(--text)}
 .rt-tx time{width:46px;flex:none;font:500 13px/1.25 var(--mono);color:var(--muted)}.rt-tx time small{display:block;font-size:12px;font-weight:400;color:var(--faint)}.rt-tx time .rt-xp{font:500 12px/1.25 var(--mono);letter-spacing:-.04em;color:var(--ok)}
 .rt-tx .grow{display:grid;gap:1px}.rt-tx b{font-weight:500;font-size:15px;line-height:1.3;overflow-wrap:anywhere}.rt-tx .grow small{font-size:13px;line-height:1.35;color:var(--muted);overflow-wrap:anywhere}
 .rt-dia li.ok b{color:var(--muted)}
+/* a trilha do dia: cada passo é uma bolinha na estrada. A reta e a curva saem de cada linha, então a altura do texto pode variar */
+.inicio .hero+.rt.trd{margin-top:-84px;padding:0;border:0;background:none;box-shadow:none;border-radius:0;-webkit-backdrop-filter:none;backdrop-filter:none;gap:12px}
+@media (min-width:680px){.inicio .hero+.rt.trd{margin-top:0}}
+.trd-d{font-weight:300;font-size:clamp(28px,8vw,40px);line-height:1.05;letter-spacing:-.03em}
+.trd-z{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:4px;padding:4px;border-radius:18px;background:var(--glass);border:1px solid var(--edge)}.trd-z>*{min-height:44px;display:grid;place-items:center;border:0;border-radius:14px;background:none;color:var(--muted);font:inherit;font-size:14px;text-align:center}.trd-z>span{background:var(--glass-2);color:var(--text);font-weight:500}
+.tri{--x0:15%;--x1:85%;list-style:none;margin:0 auto;padding:0;width:100%;max-width:520px}
+.tri li{position:relative;padding:24px 0 22px 33%;min-height:118px}.tri li.dir{padding:24px 33% 22px 0}
+.tri .tr-r{position:absolute;z-index:0;top:44px;bottom:36px;left:var(--x0);width:28px;margin-left:-14px;background:var(--rd)}.tri li.dir .tr-r{left:var(--x1)}
+.tri li{--rd:color-mix(in srgb,var(--text) 12%,var(--bg))}.tri li.ok{--rd:color-mix(in srgb,var(--ok) 34%,var(--bg-2))}
+.tri .tr-c{position:absolute;z-index:0;left:0;bottom:-44px;width:100%;height:80px;overflow:visible;pointer-events:none}.tri .tr-c path{fill:none;stroke:var(--rd);stroke-width:28;vector-effect:non-scaling-stroke}.tri .tr-c .t{stroke:var(--faint);stroke-width:2;stroke-dasharray:7 9}
+.tri .tr-r::after{content:"";position:absolute;inset:0 13px;background:repeating-linear-gradient(var(--faint) 0 7px,transparent 7px 16px)}
+.tri .rt-ck{position:absolute;z-index:2;top:16px;left:var(--x0);width:56px;min-height:56px;margin-left:-28px}.tri li.dir .rt-ck{left:var(--x1)}
+.tri .rt-ck i{width:46px;height:46px;font:600 16px var(--mono);font-style:normal;color:var(--text);background:var(--bg);border:2px solid var(--muted)}.tri .rt-ck .icon{width:20px;height:20px;opacity:1}
+.tri li.ok .rt-ck i{background:var(--ok);border-color:var(--ok);color:var(--on-ok)}.tri li.nao .rt-ck i{border-style:dashed;color:var(--muted)}.tri li.novo .rt-ck i{animation:rtpula .6s var(--spring)}
+.tri .rt-tx{position:relative;z-index:1;display:grid;gap:2px;padding:0;min-height:48px;align-content:center}.tri .rt-tx b{font-size:16px}.tri .rt-tx small{font-size:13px;line-height:1.35;color:var(--muted)}.tri .rt-tx .rt-xp{color:var(--ok)}.tri li.ok .rt-tx b,.tri li.pas .rt-tx b{color:var(--muted);font-weight:400}
+.tri .rt-ag{position:static;overflow:visible;padding:0;border:0;border-radius:0;background:none;gap:8px}.tri .rt-ag>:not(.rt-ck){position:relative;z-index:1}.tri .rt-ag.novo{animation:none}.tri .rt-ag.novo>:not(.rt-ck){animation:rtentra .5s var(--ease)}.tri .rt-ag.novo>.rt-ck i{animation:rtpula .6s var(--spring)}
+.rt-ab{padding:0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-align:left;min-height:44px}
+@media (max-height:700px) and (max-width:679px){.tri .rt-ag>p,.tri .rt-ag>.et{order:1}.tri .rt-ag>.rt-lk{order:2}}
+.trd>.rt-cab{align-items:center;min-height:44px}.trd>.rt-cab .link{white-space:nowrap}.tri .rt-ag>.bar{display:none}.tri li.aqui{padding-bottom:40px}.tri li.aqui .rt-ck{top:8px;width:76px;margin-left:-38px;gap:4px;color:var(--text);font-size:13px;font-weight:500;line-height:1.2}.tri li.aqui .rt-ck i{width:64px;height:64px;font-size:22px;background:var(--c);border-color:var(--c);color:var(--on-light);box-shadow:0 0 0 7px color-mix(in srgb,var(--c) 26%,transparent)}.tri li.aqui .rt-ck span{padding:2px 10px;margin-top:6px;border-radius:12px;background:var(--bg);border:1px solid var(--edge-2)}
+.tri li.aqui .rt-q{font-size:clamp(21px,5.8vw,27px);line-height:1.14;font-weight:400;letter-spacing:-.02em}.tri li.aqui .rt-q.m,.tri li.aqui .rt-q.g{font-size:clamp(18px,4.9vw,23px);line-height:1.2}.tri li.aqui p{font-size:14px;margin:0}.tri .rt-lk{column-gap:14px}
+.et{list-style:none;margin:2px 0 0;padding:0;display:grid}.et li,.tri li .et li{padding:0;min-height:0;display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center}.et button{min-height:48px;border:0;background:none;color:inherit;font:inherit;text-align:left;padding:0}.et .et-c i{width:26px;height:26px;border-radius:50%;border:2px solid var(--muted);display:grid;place-items:center;font:600 13px var(--mono);font-style:normal}.et .icon{width:15px;height:15px}.et li.ok .et-c i{background:var(--ok);border-color:var(--ok);color:var(--on-ok)}.et li.ja .et-c i{border-color:var(--c-2)}.et .et-t{display:grid;gap:1px;line-height:1.3;font-size:14px}.et .et-t small{font-size:13px;color:var(--muted)}.et li.ok .et-t{color:var(--muted)}
+.ds{display:grid;gap:12px}.ds p{line-height:1.5}.ds-m{display:grid}.ds-m button{display:grid;gap:7px;min-height:60px;padding:9px 0;border:0;border-bottom:1px solid var(--edge);background:none;color:inherit;font:inherit;text-align:left}.ds-m .row{justify-content:space-between;gap:10px}.ds-m b{font-weight:500}.ds-m small{color:var(--muted);font-size:13px}
+.ds-t{display:grid;gap:10px;min-height:64px;padding:14px 16px;border-radius:20px;border:1px solid var(--edge-2);background:var(--glass);color:inherit;font:inherit;text-align:left}.ds-p{display:flex;align-items:center}.ds-p i{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid var(--muted)}.ds-p i.ok{background:var(--ok);border-color:var(--ok)}.ds-p i.aqui{background:var(--c);border-color:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 26%,transparent)}.ds-p s{flex:1;height:2px;background:var(--edge-2)}
+.vd-r{margin:0;padding-left:20px;display:grid;gap:8px;line-height:1.5}
 .ws{display:grid;gap:8px;margin-top:10px}.ws ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .ws button{width:100%;min-height:52px;display:flex;align-items:center;gap:12px;padding:8px 12px 8px 8px;border-radius:14px;border:1px solid var(--edge);background:var(--glass);color:var(--text);text-align:left;font:inherit;font-size:14px;line-height:1.35}
 .ws button.hj{border-color:color-mix(in srgb,var(--ok) 55%,transparent)}.ws button[aria-pressed="true"]{background:var(--glass-2)}
@@ -1634,7 +1658,7 @@ const LEVEL = () => Math.floor(XP()/250)+1;
 let TAB="hoje", SELDAY=null, EVOTAB="panorama";
 function render(){
   const novo=NOVO(), carregando=OWNER===null&&!!window.claude&&M.donoCache!==true;
-  document.querySelector(".tabbar").hidden=novo||carregando; const cb=$("#cbtn"); if(cb) cb.hidden=novo||carregando;
+  document.querySelector(".tabbar").hidden=novo||carregando; const cb=$("#cbtn"); if(cb) cb.hidden=novo||carregando||(innerWidth<345&&TAB==="hoje"&&!PAINEL); /* em tela muito estreita ele cobriria o botão da trilha */
   if(carregando){ $("#app").innerHTML=`<div style="min-height:60vh;display:grid;place-items:center">${thinking("Abrindo o Yaad1…")}</div>`; return; }
   if(novo){ $("#app").innerHTML=vBemVindo(); return; }
   const v = {hoje:vHoje, estudar:vEstudar, evolucao:vEvolucao, diario:vDiario}[TAB]();
@@ -6283,14 +6307,15 @@ function openTrilha(foco){
     ${rumoHTML()}
     ${planoHTML()}
     <details class="glass pad"><summary style="cursor:pointer;font-weight:500;min-height:44px;display:flex;align-items:center">Como o curso funciona</summary><ol style="margin:8px 0 0;padding-left:18px;display:grid;gap:6px;line-height:1.5"><li>Revisão do que venceu hoje.</li><li>Aula nova: por que cai, explicação do zero, exemplos, pegadinhas e resumo.</li><li>Teste de 5 questões no estilo da banca, com 5 alternativas.</li><li>Correção comentada. Com 4 acertos ou mais (80%), a aula é aprovada; com menos, os erros vão para o Reforço e você refaz.</li><li>Aprovada, ela volta para revisão em 1, 3, 7, 15 e 30 dias. Depois de passar nas de 1, 3 e 7 dias, fica dominada.</li></ol></details>
-    ${Object.keys(DISC).map(d=>{ const r=trResumo(d); return `<section style="display:grid;gap:8px" aria-label="${esc(DISC[d].n)}"><div class="row" style="justify-content:space-between;gap:8px;align-items:baseline"><h3 style="margin:0;font-weight:500;font-size:18px">${esc(DISC[d].n)}</h3><span class="mono muted" style="font-size:12px">${r.dominado} de ${r.tot} dominadas</span></div>${trilhaBarHTML(d)}
+    ${Object.keys(DISC).map(d=>{ const r=trResumo(d); return `<section data-dsc="${d}" style="display:grid;gap:8px" aria-label="${esc(DISC[d].n)}"><div class="row" style="justify-content:space-between;gap:8px;align-items:baseline"><h3 style="margin:0;font-weight:500;font-size:18px">${esc(DISC[d].n)}</h3><span class="mono muted" style="font-size:12px">${r.dominado} de ${r.tot} dominadas</span></div>${trilhaBarHTML(d)}
       <div class="list">${(T[d]||[]).map((L,i)=>{ const e=trEstado(L.id), [en,ec]=TR_EST[e]; return `<button class="item" data-tl="${L.id}"><span class="mono muted" style="font-size:12px;min-width:22px">${i+1}</span><span class="grow"><b style="font-weight:500">${esc(L.titulo)}</b><small>${en} · ${esc(nivTxt(L.nivel))}</small></span>${e!=="nao"?`<span class="tr-dot" style="background:${ec}" aria-hidden="true"></span>`:""}</button>`; }).join("")}</div></section>`; }).join("")}
     ${chanceHTML()}
     ${estrategiaHTML()}
     <div class="row wrap" style="gap:8px"><button class="btn" style="min-height:48px" data-tr="simulado">${M.simulado&&M.simulado.atual?"Continuar o simulado completo":"Simulado completo (60 questões)"}</button><button class="btn" style="min-height:48px" data-tr="reforco">Reforço${(()=>{ const n=reforcoN(); return n?` (${n})`:""; })()}</button><button class="btn" style="min-height:48px" data-tr="apostila">Apostila oficial</button><button class="btn" style="min-height:48px" data-tr="treino">Treino de questões</button><button class="btn" style="min-height:48px" data-tr="frases">Frases da apostila${(()=>{ const n=frasesHoje().fila.length; return n?` (${n} para hoje)`:""; })()}</button>${f?`<button class="btn" style="min-height:48px" data-tr="provas">Provas reais de Recenseador</button>`:""}</div>`});
   SH.querySelectorAll("[data-tl],[data-fraca]").forEach(b=>b.onclick=()=>openLicao(b.dataset.tl||b.dataset.fraca));
   SH.querySelectorAll("[data-tr]").forEach(b=>b.onclick=()=>{ const t=b.dataset.tr; if(t==="reforco") return openReforco(()=>openTrilha()); if(t==="provas") return openProvasLista(); if(t==="frases") return openFrases(()=>openTrilha()); if(t==="simulado") return openSimulado(); if(t==="apostila") return openApostila({voltar:()=>openTrilha(), rotuloVoltar:"Voltar para o curso"}); closeSheetSoft(); TAB="hoje"; PAINEL=false; PREP_ABERTO=true; PREP_FOCO=true; render(); const al=alvoPrep(); if(!prepSt(al).pool.length) gerarPrep(al); setTimeout(()=>{ const el=document.querySelector(".prep"); if(el){ el.scrollIntoView({block:"start"}); const q=el.querySelector(".pp-p")||el; q.tabIndex=-1; q.focus({preventScroll:true}); } },80); });
-  if(foco){ const el=SH.querySelector(`[data-tl="${foco}"]`); if(el) el.focus(); }
+  if(DISC[foco]){ const el=SH.querySelector(`[data-dsc="${foco}"]`); if(el){ el.tabIndex=-1; el.scrollIntoView({block:"start"}); el.focus({preventScroll:true}); } }
+  else if(foco){ const el=SH.querySelector(`[data-tl="${foco}"]`); if(el) el.focus(); }
 }
 /* Tutor da aula: bolinha que abre meia tela para tirar dúvidas. Responde só com a aula e a apostila oficial;
    se não estiver ali, pesquisa (quando há busca) ou diz que não sabe. Sem IA, mostra os trechos da apostila. */
@@ -7812,7 +7837,7 @@ function rtVe(fk){ const e=RT_FB&&document.querySelector(".rt-fb"); if(!e) retur
 const rtRev=()=>frenteIBGE()?revisoesTrilha():[];
 function rtRevisar(){ const rv=rtRev(); if(rv.length) return openLicao(rv[0].id,{rev:true}); if(dueReviews().length) return openReviews(); const c=rotaCandidatos().find(x=>x.tipo==="jogo"); if(c) return openJogo(c.id); toast("Nada vencido hoje. Se reviu por conta própria, toque em Fiz."); }
 function rtComecar(k, dstr){ if(!k) return; const id=k.slice(2);
-  if(k[0]==="b"){ if(dstr>rtHj()) return toast(`Este passo é de ${rtDiaTxt(dstr)}. Por enquanto, siga o roteiro de hoje.`); return openBlock(dstr,id); } if(k[0]==="m") return openRtTarefa(id,dstr);
+  if(k[0]==="b"){ if(dstr>rtHj()) return toast(`Este passo é de ${rtDiaTxt(dstr)}. Por enquanto, siga o roteiro de hoje.`); const e=(((DAYS[dstr]||{}).blocks||{})[id]||{}).st?null:rtEtapaJa(dstr,id); return e?rtEtapaIr(id,e.id):openBlock(dstr,id); } if(k[0]==="m") return openRtTarefa(id,dstr);
   const S=rtRot(), p=S&&S.s.find(x=>x.id===id); if(!p) return;
   if(p.tipo==="aula") openLicao(p.ref); else if(p.tipo==="revisao") openLicao(p.ref,{rev:true}); else if(p.tipo==="jogo") openJogo(p.ref); else if(p.tipo==="frases") openFrases(); else if(p.tipo==="simulado") openSimulado();
   else if(p.tipo==="reforco") openReforco(); else if(p.tipo==="rev") openReviews(); else if(p.tipo==="livre") openStudy({mat:p.ref, livre:true}); else if(p.bk) openBlock(rtHj(),p.bk); }
@@ -7829,6 +7854,36 @@ function rtAuto(ev){ const hj=rtHj(), D=day(hj), R=rtRot(); let k="";
 function rtConfirma(id, k){ const hj=rtHj(), b=k&&k[0]==="b"?findBlock(hj,k.slice(2)):null; RT_FB=null; openLicao(id, b?{dstr:hj,b}:{}); if(FLOW&&FLOW.kind==="licao"&&FLOW.tela==="aula") FLOW.next(); }
 function rtEncerra(){ const S=rtRot(); if(!S) return; const n=S.s.filter(p=>p.st==="feito").length; S.fim=true; saveDay(rtHj()); RT_FB=null; toast(n?`Roteiro encerrado com ${n} ${n===1?"passo feito":"passos feitos"}.`:"Roteiro encerrado."); rtPinta("q"); }
 function rtAjusta(){ if(rtReplaneja(true)){ saveDay(rtHj()); toast("Horários ajustados a partir de agora."); } RT_FB=null; rtPinta("q"); }
+/* ---------- videoaulas e passos dentro do bloco de estudo ----------
+   Uma videoaula por aula (26/12/2026): [id no YouTube, minutos, canal]. Escolhidas por tema, canal e duração; links conferidos no dia. */
+const VIDEOS={"t01":["UXmbga7_jxg",16,"Jeck Ferraz - Concursos Públicos"],"t02":["Nm_A8-rI9pM",15,"Professor Carlos Pereira"],"t03":["CTZd2to-pLA",11,"Dani Águia Estudos"],"t04":["DDRniz3zQyA",23,"Jeck Ferraz - Concursos Públicos"],"t05":["0R7Da2f1U0M",7,"Dani Águia Estudos"],"t06":["trjLnYP5WSc",21,"Jeck Ferraz - Concursos Públicos"],"t07":["pHs6ymjQoVA",8,"Direito com Pupilo"],"t08":["4bCAc_kXLnA",7,"Direito com Pupilo"],"t09":["oDouTDx2-dY",11,"Geobrasil"],"t10":["7Pl287332lY",23,"Jeck Ferraz - Concursos Públicos"],"t11":["YpqeV2xAEes",24,"Jeck Ferraz - Concursos Públicos"],"t12":["E9ocGAaP1aA",17,"Jeck Ferraz - Concursos Públicos"],"t13":["DFwU63hLYkU",8,"Dani Águia Estudos"],"t14":["mxUOvZUO6sU",15,"Leis e regimentos BR"],"m01a":["edHgKxke1WM",8,"Matemática no Papel"],"m01b":["kR1_vTZHANI",17,"Gis com Giz"],"m01c":["Odyly-7S6xg",18,"Gis com Giz"],"m01d":["ZU-DAqtVkmI",21,"Gis com Giz"],"m01e":["Ij8Wa5WbhG4",19,"Dicasdemat Sandro Curió"],"m04":["evXrGaI6SVc",20,"Dicasdemat Sandro Curió"],"m05":["H5It7WL5WMA",17,"Gis com Giz"],"m06":["azedx0uou64",9,"Dicasdemat Sandro Curió"],"m10":["dXgC_XvG1Mw",17,"Exatas Direto ao Ponto"],"m02":["FeEE5sJaUdM",21,"Gis com Giz"],"m03":["La_EvMyv1lQ",15,"Gis com Giz"],"m08":["1MTDiXEJMk8",14,"O Estudante"],"m07":["Ol3qVpMauIg",15,"Praticando Matemática com Maicon Meneguci"],"m09":["dArATPsuLjM",22,"Gis com Giz"],"m11":["SrAjhOycwUY",18,"Professor Ricardo Marcílio"],"p11":["_KZgzS7vm_4",16,"Português com Francisca"],"p12":["QiREYb_sIvo",19,"Professor Daniel Lima - Português"],"p10":["MavYAYVFG1Y",13,"Nota Dez Play"],"p04":["K_T57gXZvug",13,"Professor Noslen"],"p05":["imQwvMrJ-Wg",16,"Português com Letícia"],"p13":["fUk63C5KNOA",20,"Professora Pamba"],"p08":["6heXZRkhIPI",17,"Português sem Enrolação - Professora Lis"],"p06":["0Q6tIli7oJg",20,"Português com Letícia"],"p02":["RgChoEg6enk",24,"Pablo Jamilk"],"p14":["B1G9kflTRLc",13,"Professor Tonny Ronnier"],"p01":["bOwq8PFHuKU",26,"Português com Letícia"],"p03":["l_WxqVvmyGo",16,"Professor Noslen"],"p07":["9KfnQ_uosuc",16,"Português sem Enrolação - Professora Lis"],"p15":["IRe1duamo0M",11,"Professor Noslen"],"p09":["Ytw1SjnqEJ8",12,"Português sem Enrolação - Professora Lis"]};
+const vdVisto=id=>!!((M.vids||{})[id]||{}).ok;
+function vdSalva(id,o){ M.vids=M.vids||{}; M.vids[id]={...(M.vids[id]||{}), ...o, d:iso(today())}; saveMain(); }
+/* bloco do IBGE de hoje, passo a passo: revisar, videoaula, aula com questões. Sem aula nova, erros e prova real. */
+function rtEtapas(dstr,k){ const I=frenteIBGE(), b=I&&dstr===rtHj()?findBlock(dstr,k):null; if(!b||b.sim||b.foco!==I.id) return null; const P=(((DAYS[dstr]||{}).pas)||{})[k]||{}, d=discDe(b.fm)||discPrioritaria(), rv=revisoesTrilha().filter(L=>!d||L.disc===d), L=d?proximaLicao(d):null, E=[];
+  if(rv.length||P.rv) E.push({id:"rev", t:"Revisar", s:"3 questões", ok:!!P.rev||!rv.length, ref:rv[0]&&rv[0].id});
+  if(L){ const V=VIDEOS[L.id]; if(V) E.push({id:"video", t:"Videoaula", s:`${V[1]} min no YouTube`, ok:vdVisto(L.id), ref:L.id}); E.push({id:"aula", t:"Aula no Yaad1", s:"com 5 questões", ok:!!P.aula, ref:L.id}); }
+  else { if(reforcoN()||P.erros) E.push({id:"erros", t:"Refazer o que errou", s:"no Reforço", ok:!!P.erros}); E.push({id:"prova", t:"Questões de prova real", s:"provas do IBGE", ok:!!P.prova}); }
+  return E; }
+const rtEtapaJa=(dstr,k)=>(rtEtapas(dstr,k)||[]).find(e=>!e.ok)||null;
+function rtEtapaSet(dstr,k,o){ const D=day(dstr); D.pas=D.pas||{}; D.pas[k]={...(D.pas[k]||{}), ...o}; saveDay(dstr); }
+function rtEtapaFiz(k,id){ const hj=rtHj(), e=(rtEtapas(hj,k)||[]).find(x=>x.id===id); if(!e) return;
+  if(id==="video") vdSalva(e.ref,{ok:!e.ok}); else rtEtapaSet(hj,k,id==="rev"?{rv:1,rev:!e.ok}:{[id]:!e.ok}); rtFala(`${e.t}: ${e.ok?"desmarcado":"feito"}.`);
+  const E=rtEtapas(hj,k)||[]; if(!e.ok && E.length && E.every(x=>x.ok)) return rtFiz("b|"+k,hj); rtPinta("e-"+id); }
+function rtEtapaIr(k,id){ const hj=rtHj(), b=findBlock(hj,k), e=(rtEtapas(hj,k)||[]).find(x=>x.id===id); if(!e||!b) return;
+  if(id==="rev"){ if(!e.ref) return toast("Revisão de hoje feita."); rtEtapaSet(hj,k,{rv:1}); return openLicao(e.ref,{rev:true,dstr:hj,b}); }
+  if(id==="video") return openVideo(e.ref,{dstr:hj,b}); if(id==="aula") return openLicao(e.ref,{dstr:hj,b}); if(id==="erros") return openReforco(); openProvasLista(); }
+/* assistir, escrever de cabeça, conferir com o resumo e ir para as questões */
+function openVideo(id,ctx){ const L=licao(id), V=VIDEOS[id]; if(!L||!V) return openLicao(id,ctx); const g=(M.vids||{})[id]||{};
+  const F=FLOW={kind:"video", at:0, txt:g.txt||"", back:()=>{ if(F.at){ F.at=0; draw(); } }, next:()=>{ if(F.at) return openLicao(id,ctx||{}); if(F.txt.trim().length<15){ toast("Escreva pelo menos uma frase com o que você entendeu."); const t=$("#vd-t"); if(t) t.focus(); return; } vdSalva(id,{ok:true,txt:F.txt.trim().slice(0,1500)}); rtFala("Videoaula feita."); F.at=1; draw(); }};
+  const draw=()=>{ sheetHTML({title:"Videoaula", steps:2, at:F.at, next:F.at?"Ir para a aula":"Conferir", body:F.at?`<h2 class="q" tabindex="-1">Confira o que faltou<small>Compare o seu texto com o resumo da aula. O que você não lembrou é o que precisa ler com mais atenção.</small></h2>
+      <div class="note"><small class="muted">Você escreveu</small><p style="margin:4px 0 0;white-space:pre-line">${esc(F.txt.trim())}</p></div><h3 class="title-m">O que a aula cobra</h3><ul class="vd-r">${(L.resumo||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`
+    :`<h2 class="q" tabindex="-1">${esc(L.titulo)}<small>Uma videoaula só, de ${V[1]} minutos. Canal: ${esc(V[2])}.</small></h2>
+      <a class="btn primary" style="min-height:54px;text-decoration:none" href="https://www.youtube.com/watch?v=${V[0]}" target="_blank" rel="noopener noreferrer">Assistir no YouTube<span class="sr"> (abre em outra aba)</span></a>
+      <label class="field"><span>Depois de assistir, sem voltar ao vídeo: o que você entendeu?</span><textarea class="inp" id="vd-t" rows="5" maxlength="1500" placeholder="Com as suas palavras">${esc(F.txt)}</textarea></label>
+      <p class="muted" style="margin:0;font-size:14px;line-height:1.5">Só assistir engana: parece que aprendeu. Escrever de cabeça mostra o que ficou. Se o vídeo disser algo diferente da aula, siga a aula.</p>`});
+    const t=$("#vd-t"); if(t) t.oninput=()=>{ F.txt=t.value; }; const h=SH.querySelector("h2.q"); if(h) h.focus({preventScroll:true}); };
+  openSheet(`radial-gradient(120% 60% at 100% 0%,color-mix(in srgb,${DISC[L.disc].c} 26%,transparent),transparent 60%),var(--bg)`); draw(); }
 /* ---------- tela: passo de agora, lista do dia e retorno ---------- */
 /* o que fazer em cada passo: título, orientação, onde, botão de abrir e o porquê */
 function rtDica(x, dstr){ const b=x.blk, p=x.ps, I=frenteIBGE();
@@ -7838,7 +7893,7 @@ function rtDica(x, dstr){ const b=x.blk, p=x.ps, I=frenteIBGE();
   if(b.sim){ const sd=simDoDia(dstr), sf=simFalta(), ini=!!(M.simulado&&M.simulado.atual); return {t:b.l, sup:sd?sd.nome:"Simulado", d:sd&&sd.parte?`Português. No fim, toque em Corrigir.${sf.p1&&ini?` Do sábado, faltam ${sf.p1}.`:""}`:`Técnicos e Matemática, com papel ao lado e sem consultar nada. Uns 3 minutos por questão.${ini&&sf.p1<45&&sf.p1?` Faltam ${sf.p1}.`:""}`, ir:ini?"Continuar":"Abrir o simulado", pq:sd&&sd.n===0?"O primeiro simulado mede de onde você parte. É normal errar muito.":"O simulado mostra se o plano está dando resultado e manda os erros para o Reforço."}; }
   if(b.foco && I && b.foco===I.id){ const d=discDe(b.fm)||discPrioritaria(), rv=revisoesTrilha().filter(L=>!d||L.disc===d), L=d?proximaLicao(d):null, nm=d?DISC[d].n:"IBGE", pq=d?`${nm} vale ${DISC[d].peso} das 60 questões da prova.${L?` Esta é a próxima aula do seu plano nessa matéria.`:""}`:"";
     if(rv.length) return {t:rv[0].titulo, sup:`Revisão · ${nm}`, d:`3 questões para não esquecer.${L?" Depois vem a próxima aula.":""}`, ir:"Fazer a revisão", pq:"Revisar no dia certo é o que fixa. Leva uns 5 minutos."};
-    if(L) return {t:L.titulo, sup:nm, d:"Leia uma vez, faça a parte do papel e responda 5 questões.", ir:trEstado(L.id)==="nao"?"Começar a aula":"Continuar a aula", pq};
+    if(L) return {t:L.titulo, sup:nm, d:"Leia uma vez, faça a parte do papel e responda 5 questões.", ir:dstr===rtHj()&&VIDEOS[L.id]&&!vdVisto(L.id)?"Assistir à videoaula":trEstado(L.id)==="nao"?"Começar a aula":"Continuar a aula", pq};
     return {t:b.l, sup:nm, d:"As aulas desta matéria estão em dia. Treine com o jogo ou as frases.", ir:"Abrir o curso", pq}; }
   if(x.kd==="final") return {t:"Fechar o dia", sup:"Revisão integral · 2 minutos", d:"Veja o que foi feito, diga o que ficou e deixe amanhã pronto.", ir:"Fechar o dia"};
   if(x.kd==="revisao") return {t:b.l, sup:AREAS[b.c].n, d:rtRev().length||dueReviews().length?"Tem revisão vencida hoje. Responda sem consultar.":b.s||"Reveja sem consultar o que estudou nos últimos dias.", ir:rtRev().length||dueReviews().length||I?"Revisar agora":""};
@@ -7847,19 +7902,21 @@ function rtDica(x, dstr){ const b=x.blk, p=x.ps, I=frenteIBGE();
   return {t:b.l, sup:AREAS[b.c].n, d:b.s||""}; }
 function rtQuando(x){ if(!x.a) return "A qualquer hora"; const nm=nowMin(), a=toMin(x.a), b=toMin(x.b), faixa=`${fmtH(x.a)} às ${fmtH(x.b)}`;
   return nm<a?(a-nm<60?`Às ${fmtH(x.a)} · começa em ${a-nm} min`:`Às ${fmtH(x.a)} · daqui a ${rtDur(a-nm)}`):nm<b?`Agora · até ${fmtH(x.b)} · faltam ${rtDur(b-nm)}`:`Era das ${faixa}`; }
-function rtPassoHTML(x, dstr){ if(!x) return rtFimHTML(dstr); const D=rtDica(x,dstr), nm=nowMin(), a=x.a?toMin(x.a):0, b=x.b?toMin(x.b):0, vai=x.a&&nm>=a&&nm<b?Math.round((nm-a)/Math.max(1,b-a)*100):null, k=esc(x.k), final=x.kd==="final", so=!D.ir&&!D.link;
+function rtPassoHTML(x, dstr, num){ const D=rtDica(x,dstr), nm=nowMin(), a=x.a?toMin(x.a):0, b=x.b?toMin(x.b):0, vai=x.a&&nm>=a&&nm<b?Math.round((nm-a)/Math.max(1,b-a)*100):null, k=esc(x.k), final=x.kd==="final", E=x.tp==="b"?rtEtapas(dstr,x.k.slice(2)):null, ja=E&&E.find(e=>!e.ok);
   const nao=final||x.kd==="pausa"||x.kd==="fecho"?"":`<button type="button" class="link" data-act="rt-nao" data-k="${k}" data-fk="nao">${x.tp==="m"?"Passar para amanhã":x.tp==="s"?"Pular este passo":"Não deu para fazer"}</button>`;
   return `<div class="rt-ag${RT_FB&&!RT_FB.vista?" novo":""}" style="--g1:${g1(x.cor)};--g2:${g2(x.cor)}">
+    ${final?`<button type="button" class="rt-ck" data-act="rt-ir" data-k="${k}" tabindex="-1" aria-hidden="true"><i><svg class="icon"><use href="#i-arrow"/></svg></i></button>`:`<button type="button" class="rt-ck" data-act="rt-fiz" data-k="${k}" data-fk="fz" aria-label="Fiz: ${esc(x.t)}"><i aria-hidden="true">${num}</i><span>Fiz</span></button>`}
     <span class="rt-h">${esc(rtQuando(x))}</span>${vai!=null?`<span class="bar" aria-hidden="true"><i style="width:${vai}%"></i></span>`:""}
-    ${D.sup?`<span class="tag">${esc(D.sup)}</span>`:""}<h3 class="rt-q${D.t.length>70?" g":D.t.length>42?" m":""}" tabindex="-1" data-fk="q">${esc(D.t)}</h3>${D.d?`<p>${esc(D.d)}</p>`:""}${D.onde?`<span class="chip sm rt-on">${esc(D.onde)}</span>`:""}
-    <div class="rt-bt">${D.link?`<a class="btn primary" href="${esc(D.link)}" target="_blank" rel="noopener noreferrer" data-fk="ir">Abrir o link<span class="sr"> (abre em outra aba)</span></a>`:D.ir?`<button type="button" class="btn primary" data-act="rt-ir" data-k="${k}" data-fk="ir">${esc(D.ir)}</button>`:""}${final?"":`<button type="button" class="btn${so?" primary":""} rt-fz" data-act="rt-fiz" data-k="${k}" data-fk="fz"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>${x.kd==="pausa"?"Pausa feita":"Fiz"}</button>`}</div>
+    ${D.sup?`<span class="tag">${esc(D.sup)}</span>`:""}<h3 class="rt-q${D.t.length>70?" g":D.t.length>42?" m":""}" tabindex="-1" data-fk="q">${D.ir?`<button type="button" class="rt-ab" data-act="rt-ir" data-k="${k}">${esc(D.t)}</button>`:esc(D.t)}</h3>${D.d&&!E?`<p>${esc(D.d)}</p>`:""}${D.onde?`<span class="chip sm rt-on">${esc(D.onde)}</span>`:""}
+    ${D.link||D.ir?`<div class="rt-bt">`:""}${D.link?`<a class="btn primary" href="${esc(D.link)}" target="_blank" rel="noopener noreferrer" data-fk="ir">Abrir o link<span class="sr"> (abre em outra aba)</span></a>`:D.ir?`<button type="button" class="btn primary" data-act="rt-ir" data-k="${k}" data-fk="ir">${esc(D.ir)}</button>`:""}${D.link||D.ir?"</div>":""}
+    ${E&&E.length>1?`<ol class="et" aria-label="Passos deste bloco">${E.map((e,i)=>`<li class="${e.ok?"ok":e===ja?"ja":""}"><button type="button" class="et-c" data-act="rt-et" data-k="${esc(x.k.slice(2))}" data-e="${e.id}" data-fk="e-${e.id}" aria-pressed="${e.ok}" aria-label="Fiz: ${esc(e.t)}"><i aria-hidden="true">${e.ok?`<svg class="icon"><use href="#i-check"/></svg>`:i+1}</i></button><button type="button" class="et-t" data-act="rt-et-ir" data-k="${esc(x.k.slice(2))}" data-e="${e.id}">${esc(e.t)}<small>${esc(e.s)}</small></button></li>`).join("")}</ol>`:""}
     ${nao||D.pq?`<div class="rt-lk">${nao}${D.pq?`<details data-dt="pq"><summary data-fk="pq">Por que isto?</summary><p>${esc(D.pq)}</p></details>`:""}</div>`:""}</div>`; }
 function rtFimHTML(dstr){ const c=rtConta(rtItens(dstr)), am=iso(addDays(today(),1)), A=rtItens(am), px=A.find(x=>x.kd==="estudo")||A.find(x=>x.kd!=="final"), fechado=!!((DAYS[dstr]||{}).final&&DAYS[dstr].final.closed);
   return `<div class="rt-ag rt-fim" style="--g1:var(--ok);--g2:var(--a-op-2)"><span class="medal on" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span><h3 class="rt-q" tabindex="-1" data-fk="q">${fechado?"Dia fechado":"Roteiro de hoje no fim"}</h3><p>${c.ok} de ${c.tot} ${c.tot===1?"passo marcado":"passos marcados"} hoje. ${esc(rtNivelTxt())}</p>${px?`<p>Amanhã, às ${fmtH(px.a||"07:00")}: <b>${esc(px.t)}</b>.</p>`:""}</div>`; }
 const rtNivelTxt=()=>`Nível ${LEVEL()}. Faltam ${LEVEL()*250-XP()} pontos para o nível ${LEVEL()+1}.`;
 function rtFbHTML(){ const f=RT_FB; if(!f || (f.vista&&Date.now()-f.ts>240000)) return ""; const novo=!f.vista; if(novo) setTimeout(()=>{ if(!f.vista){ f.vista=true; f.ts=Date.now(); } },400);
   return `<div class="rt-fb${novo?" novo":""}${f.grande?" gd":""}"><span class="rt-fi" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span><div class="grow"><b>${esc(f.tit||f.t)}${f.xp?` <span class="rt-xp">+${f.xp} pontos</span>`:""}</b>${f.msg||f.grande?`<small>${esc(f.msg)}${f.grande?" "+esc(rtNivelTxt()):""}</small>`:""}
-    ${f.conf?`<button type="button" class="link" data-act="rt-conf" data-id="${esc(f.conf)}" data-k="${esc(f.k||"")}" data-fk="conf">Confirmar com 5 questões</button>`:""}${f.mais&&licao(f.mais)?`<button type="button" class="link" data-act="rt-mais" data-id="${esc(f.mais)}" data-fk="mais">Ainda dá tempo: ${esc(licao(f.mais).titulo)}</button>`:""}</div>
+    ${f.conf?`<button type="button" class="link" data-act="rt-conf" data-id="${esc(f.conf)}" data-k="${esc(f.k||"")}" data-fk="conf">Confirmar com 5 questões</button>`:""}${f.mais&&licao(f.mais)?`<button type="button" class="link" data-act="rt-mais" data-id="${esc(f.mais)}" data-fk="mais">Ainda dá tempo: ${esc(licao(f.mais).titulo)}</button><button type="button" class="link" data-act="rt-treino" data-fk="tre">${reforcoN()?"Ou refazer o que errou":"Ou jogar com o que já estudou"}</button>`:""}</div>
     ${f.k?`<button type="button" class="link" data-act="rt-fiz" data-k="${esc(f.k)}" data-d="${esc(f.dstr)}" data-fk="desf" aria-label="Desfazer: ${esc(f.t)}">Desfazer</button>`:""}</div>`; }
 /* uma linha do dia: bolinha para marcar e texto para abrir */
 function rtLinha(x, o){ const hj=rtHj(), nm=nowMin(), fut=o.dstr>hj, feito=x.st==="feito", nao=x.st==="nao"||x.st==="pulou", passou=!x.st&&x.b&&(o.dstr<hj||(!fut&&toMin(x.b)<=nm)), k=esc(x.k), final=x.kd==="final", d=esc(o.dstr);
@@ -7869,10 +7926,21 @@ function rtLinha(x, o){ const hj=rtHj(), nm=nowMin(), fut=o.dstr>hj, feito=x.st=
   return `<li class="${feito?"ok":nao?"nao":passou?"pas":""}${final?" fecha":""}${o.atual?" aqui":""}${RT_FB&&!RT_FB.vista&&RT_FB.k===x.k?" novo":""}" style="--g1:${g1(x.cor)}"${o.atual?' aria-current="step"':""}>
     ${fut||o.so||(final&&!feito&&o.dstr<hj)?`<span class="rt-ck so" aria-hidden="true"><i></i></span>`:final?`<button type="button" class="rt-ck" data-act="rt-abrir" data-k="${k}" data-d="${d}" tabindex="-1" aria-hidden="true"><i><svg class="icon"><use href="#i-${feito?"check":"arrow"}"/></svg></i></button>`:`<button type="button" class="rt-ck" data-act="rt-fiz" data-k="${k}" data-d="${d}" data-fk="c-${k}" aria-pressed="${feito}" aria-label="Fiz: ${esc(x.t)}${x.a?", "+fmtH(x.a):""}"><i><svg class="icon" aria-hidden="true"><use href="#i-${nao?"x":"check"}"/></svg></i></button>`}
     ${abre&&!o.so?`<button type="button" class="rt-tx" data-act="rt-abrir" data-k="${k}" data-d="${d}" data-fk="t-${k}">${tx}</button>`:`<div class="rt-tx">${tx}</div>`}</li>`; }
+/* a trilha do dia: bolinha marca, texto abre; o passo de agora vem maior, com o que fazer */
+function rtSubTx(x,dstr){ const fe=x.st==="feito", D=!fe&&!x.st&&x.kd==="estudo"&&x.blk&&x.blk.foco?rtDica(x,dstr):null; return fe?(x.r&&x.r.score!=null?`Acertou ${Math.round(x.r.score*100)}%`:x.ver?"Confirmado no app":"Feito"):x.st?(x.st==="pulou"?"Pulado":`Não deu: ${(x.r&&x.r.motivo)||"sem motivo"}`):D&&D.t!==x.t?D.t:x.tp==="m"&&x.meu.onde?rtOnde(x.meu.onde):x.tp==="s"&&DISC[x.ps.disc]?DISC[x.ps.disc].n:""; }
+function rtParada(x,o){ const at=o.at&&o.at.k===x.k, i=o.i, nm=nowMin(), fe=x.st==="feito", nao=x.st==="nao"||x.st==="pulou", pas=!x.st&&x.b&&toMin(x.b)<=nm, k=esc(x.k), final=x.kd==="final", d=esc(o.dstr), dir=i%2===1;
+  const num=o.n; const pts=fe?+((x.r||x.meu||x.ps||{}).xp||0):0, abre=!(x.tp==="s"&&(["pausa","fecho","papel"].includes(x.kd)||x.st)), sub=rtSubTx(x,o.dstr);
+  const via=o.fim?"":`<span class="tr-r" aria-hidden="true"></span><svg class="tr-c" viewBox="0 0 100 80" preserveAspectRatio="none" aria-hidden="true">${["","t"].map(c=>`<path class="${c}" d="${dir?"M85 0C85 44 15 36 15 80":"M15 0C15 44 85 36 85 80"}"/>`).join("")}</svg>`;
+  if(at) return `<li class="aqui${dir?" dir":""}" aria-current="step">${via}${rtPassoHTML(x,o.dstr,num)}</li>`;
+  const tx=`<small class="mono">${x.a?`${fmtH(x.a)}${x.b?` às ${fmtH(x.b)}`:""}`:"A qualquer hora"}${pts?` <span class="rt-xp">+${pts} pts</span>`:""}</small><b>${esc(x.t)}</b>${sub?`<small>${esc(sub)}</small>`:""}`;
+  return `<li class="${fe?"ok":nao?"nao":pas?"pas":""}${final?" fecha":""}${dir?" dir":""}${RT_FB&&!RT_FB.vista&&RT_FB.k===x.k?" novo":""}">${via}
+    ${final?`<button type="button" class="rt-ck" data-act="rt-abrir" data-k="${k}" data-d="${d}" tabindex="-1" aria-hidden="true"><i><svg class="icon"><use href="#i-${fe?"check":"arrow"}"/></svg></i></button>`:`<button type="button" class="rt-ck" data-act="rt-fiz" data-k="${k}" data-d="${d}" data-fk="c-${k}" aria-pressed="${fe}" aria-label="Fiz: ${esc(x.t)}${x.a?", "+fmtH(x.a):""}"><i aria-hidden="true">${fe||nao?`<svg class="icon"><use href="#i-${nao?"x":"check"}"/></svg>`:num}</i></button>`}
+    ${abre?`<button type="button" class="rt-tx" data-act="rt-abrir" data-k="${k}" data-d="${d}" data-fk="t-${k}">${tx}</button>`:`<div class="rt-tx">${tx}</div>`}</li>`; }
+function rtTrilhaHTML(L,V,dstr,at,rot){ const i0=L.length-V.length; return `<ol class="tri" aria-label="${esc(rot)}">${V.map((x,j)=>rtParada(x,{dstr, at, i:i0+j, n:L.slice(0,i0+j+1).filter(z=>z.kd!=="final").length, fim:j===V.length-1})).join("")}</ol>`; }
 const rtSegs=v=>`<span class="hoje-seg" aria-hidden="true">${v.map(x=>`<i class="${x.st==="feito"?"on":x.st?"nao":""}"></i>`).join("")}</span>`;
 function rtListaHTML(L, dstr, at, rot, tag){ return `<ol class="rt-dia" aria-label="${esc(rot)}">${L.map(x=>rtLinha(x,{dstr, tag, atual:!!(at&&at.k===x.k)})).join("")}</ol>`; }
-/* na tela Hoje a lista abre curta: o passo anterior, o de agora e os próximos. "Dia inteiro" lembra a escolha */
-function rtCorta(L, at){ if(M.rtTudo||L.length<=6) return L; const i=at?L.findIndex(x=>x.k===at.k):-1, ini=Math.max(0,Math.min((i<0?L.length:i)-1, L.length-5)); return L.slice(ini, ini+5); }
+/* na tela Hoje a trilha abre no passo de agora e vai até o fim do dia. "Ver os N de antes" lembra a escolha */
+function rtCorta(L, at){ const i=at?L.findIndex(x=>x.k===at.k):L.length-1; return M.rtTudo||i<1?L:L.slice(i); }
 const rtFalta=(L,dstr)=>L.some(x=>!x.st&&x.kd!=="final"&&x.kd!=="pausa"&&x.b&&(dstr<rtHj()||(dstr===rtHj()&&toMin(x.b)<=nowMin())));
 /* faixa do alvo: onde está hoje e aonde quer chegar, sempre no alto do roteiro */
 const RT_BL=`<span class="rt-bl">Bússola<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>`;
@@ -7886,27 +7954,32 @@ function rtLembraHTML(at){ const n=diasParado(), u=rtUltimo(), mar=marchaAtual()
   if(n!=null && n>=3){ const est=!!at&&(["estudo","revisao"].includes(at.kd)||(at.tp==="s"&&RT_ESTUDO.includes(at.kd)));
     return `<p class="rt-lem">${u?`Você parou em <b>${esc(rtCurto(u.t)||"um estudo")}</b> (${esc(dataCurta(u.d))}, há ${-diasAte(u.d)} dias).`:`<b>Faz ${n} dias sem estudo registrado aqui.</b>`} <span class="rt-lx">${frenteIBGE()?"Nada se perdeu: o plano já foi refeito.":"Nada se perdeu: é só retomar daqui."}</span>${est?" Hoje basta o passo abaixo.":""}</p>${est?"":`<button type="button" class="link rt-lt" data-act="rt-tempo" data-fk="lt">Tem um tempo agora? Monte o roteiro</button>`}`; }
   if(u) return `<p class="rt-lem um"><span>Você parou em</span> <b>${esc(u.t||"um estudo")}</b> <span>· ${esc(rtDiaTxt(u.d))}${u.score!=null?` · ${Math.round(u.score*100)}%`:""}</span></p>`;
-  return mar==="avancar"?`<p class="rt-lem">Um passo por vez. Faça o de agora, toque em <b>Fiz</b> e o próximo aparece.</p>`:""; }
+  return mar==="avancar"&&at&&at.kd!=="final"?`<p class="rt-lem rt-lx">Um passo por vez. Fez? Toque na bolinha e a próxima acende.</p>`:""; }
 const RT_TOQUE=`<p class="rt-lem">Já fez algum? Toque no círculo dele.</p>`;
 function roteiroHTML(){ const dstr=rtHj(), ses=rtSes(dstr), dia=rtItens(dstr), L=ses?ses.s.map(rtPassoItem):dia, at=rtAgora(dstr), c=rtConta(L), cd=rtConta(dia), mar=marchaAtual(), atraso=ses&&at&&at.b&&nowMin()-toMin(at.b)>10;
-  const fb=rtFbHTML();
-  return `<section class="rt" id="rt" aria-label="Roteiro de hoje">${rtFaixaHTML()}
-    <div class="rt-cab"><h2>${ses?`Roteiro até ${fmtH(ses.ate)}`:"Roteiro de hoje"}</h2><span class="mono" aria-label="${c.ok} de ${c.tot} feitos">${c.ok} de ${c.tot}</span></div>
-    ${c.tot?rtSegs(c.v):""}${mar!=="avancar"?`<p class="rt-lem">Ritmo <b>${esc(MARCHAS[mar].n)}</b>: ${esc(MARCHAS[mar].d)}.</p>`:""}
-    ${fb||rtLembraHTML(at)}${L.length?rtPassoHTML(at,dstr):""}
+  const fb=rtFbHTML(), V=ses?L:rtCorta(L,at), h=L.length-V.length, d=today();
+  return `<section class="rt trd" id="rt" aria-label="Trilha de hoje"><div class="rt-cab"><p class="trd-d">${DIAS_N[d.getDay()]}, ${d.getDate()}</p><span class="mono" aria-label="${c.ok} de ${c.tot} feitos">${c.ok} de ${c.tot}</span></div>
+    <div class="trd-z" role="group" aria-label="Ver de perto ou de longe"><span aria-current="true">Hoje</span><button type="button" data-act="painel">Semana</button>${frenteIBGE()?`<button type="button" data-act="rota-prova">Até a prova</button>`:`<button type="button" data-act="bussola">Bússola</button>`}</div>
+    <div class="rt-cab"><h2>${ses?`Trilha até ${fmtH(ses.ate)}`:"Trilha de hoje"}</h2>${!ses&&(h||(M.rtTudo&&L.length>1))?`<button type="button" class="link" data-act="rt-tudo" data-fk="tudo" aria-expanded="${!!M.rtTudo}">${M.rtTudo?"Esconder os de antes":h===1?"Ver o de antes":`Ver os ${h} de antes`}</button>`:""}</div>
+    ${mar!=="avancar"?`<p class="rt-lem">Ritmo <b>${esc(MARCHAS[mar].n)}</b>: ${esc(MARCHAS[mar].d)}.</p>`:""}
+    ${fb||rtLembraHTML(at)}${L.length&&!at?rtFimHTML(dstr):""}
     ${atraso?`<button type="button" class="link" data-act="rt-ajusta" data-fk="aj">Passou do horário? Ajustar a partir de agora</button>`:""}
-    ${ses?"":`<div class="rt-cab rt-c2"><h3>Seu dia</h3><button type="button" class="btn sm" data-act="rt-tempo" data-fk="tl">Tenho um tempo livre</button></div>`}
-    ${!ses&&rtFalta(rtCorta(L,at),dstr)?RT_TOQUE:""}
-    ${L.length?rtListaHTML(ses?L:rtCorta(L,at),dstr,at,ses?"Passos do roteiro":"Seu dia"):`<p class="rt-lem">Nada na agenda de hoje. Diga quanto tempo você tem ou acrescente uma tarefa.</p>`}
+    ${L.length?rtTrilhaHTML(L,V,dstr,at,ses?"Passos do roteiro":"Seu dia"):`<p class="rt-lem">Nada na agenda de hoje. Diga quanto tempo você tem ou acrescente uma tarefa.</p>`}
     ${ses?`<details data-dt="dia"><summary data-fk="sdia">O resto do seu dia · ${cd.ok} de ${cd.tot} feitos</summary>${rtListaHTML(dia,dstr,null,"Seu dia")}</details><button type="button" class="link" data-act="rt-fim" data-fk="fim">Encerrar este roteiro</button>`:""}
-    <div class="rt-at">${!ses&&L.length>6?`<button type="button" class="btn sm" data-act="rt-tudo" data-fk="tudo" aria-expanded="${!!M.rtTudo}">${M.rtTudo?"Ver menos":"Dia inteiro"}</button>`:""}<button type="button" class="btn sm" data-act="painel">Semana</button><button type="button" class="btn sm" data-act="rt-tarefa" data-fk="nt">Nova tarefa</button></div></section>`; }
+    <div class="rt-at">${ses?"":`<button type="button" class="btn sm" data-act="rt-tempo" data-fk="tl">Tenho um tempo livre</button>`}<button type="button" class="btn sm" data-act="rt-tarefa" data-fk="nt">Nova tarefa</button></div></section>`; }
+/* como está o desempenho e em que ponto do caminho: logo abaixo da trilha do dia */
+function desempHTML(){ const R=frenteIBGE()?rumoIBGE():null; if(!R||R.dias==null||R.dias<0) return `<section class="ds" id="ds" aria-label="Seu alvo">${rtFaixaHTML()}</section>`; const a=Math.min(R.hoje,60), T=trParadas(), x=T.v[T.at];
+  return `<section class="ds" id="ds" aria-label="Como você está na prova"><h2 class="title-m">Como você está na prova</h2>
+    ${ibgeMedida()?termometroHTML(true):`<p style="margin:0">Se a prova fosse hoje, você acertaria cerca de <b>${a} das 60 questões</b>, quase tudo no chute. O corte é 18 e a sua meta é ${R.meta}.</p>`}
+    <div class="ds-m">${R.ord.map(o=>{ const t=trResumo(o.d), tot=(trilha()[o.d]||[]).length, n=t.revisao+t.dominado; return `<button type="button" data-act="curso" data-foco="${o.d}"><span class="row"><b>${esc(DISC[o.d].n)}</b><small>cerca de ${o.cur} de ${DISC[o.d].peso}</small></span><span class="rumo-b" aria-hidden="true"><i style="width:${Math.round(o.cur/DISC[o.d].peso*100)}%"></i><em style="left:${Math.round(o.alvo/DISC[o.d].peso*100)}%"></em></span><small>${n} de ${tot} aulas aprovadas</small></button>`; }).join("")}</div>
+    <button type="button" class="btn" style="min-height:48px" data-act="curso">Ver as matérias e as aulas</button>
+    <button type="button" class="ds-t" data-act="rota-prova"><span><small class="muted">Até a prova: parada ${T.at+1} de ${T.v.length}</small><br><b style="font-weight:500">${esc(x.t)}</b> <small class="muted">${esc(x.dt)}</small></span><span class="ds-p" aria-hidden="true">${T.v.map((y,i)=>`${i?"<s></s>":""}<i class="${y.st}"></i>`).join("")}</span></button></section>`; }
 /* redesenha só o roteiro e a bússola, sem perder rolagem, foco nem o que estava aberto */
 function rtPinta(fk){ const y=window.scrollY, r=$("#rt"), abertos=[...document.querySelectorAll("#rt details[data-dt][open]")].map(d=>d.dataset.dt);
-  if(r){ r.outerHTML=roteiroHTML(); const foco=document.activeElement, b=$("#bs"); if(b && !b.contains(foco)) b.outerHTML=bussolaHTML(); const c=$("#ct"); if(c && !c.contains(foco)) c.outerHTML=rtExtraHTML(); abertos.forEach(k=>{ const d=document.querySelector(`#rt details[data-dt="${k}"]`); if(d) d.open=true; }); } else render();
+  if(r){ r.outerHTML=roteiroHTML(); const foco=document.activeElement, b=$("#bs"); if(b && !b.contains(foco)) b.outerHTML=bussolaHTML(); const ds=$("#ds"); if(ds && !ds.contains(foco)) ds.outerHTML=desempHTML(); const c=$("#ct"); if(c && !c.contains(foco)) c.outerHTML=rtExtraHTML(); abertos.forEach(k=>{ const d=document.querySelector(`#rt details[data-dt="${k}"]`); if(d) d.open=true; }); } else render();
   window.scrollTo({top:y}); if(fk){ const e=document.querySelector(`[data-fk="${CSS.escape(fk)}"]`)||document.querySelector('[data-fk="q"]'); if(e) e.focus({preventScroll:true}); } }
-/* o cartão "Continuar estudando" vira tempo extra: some quando o próprio roteiro já está no estudo do IBGE */
-function rtExtraHTML(){ if(!frenteIBGE()) return ""; const at=rtAgora(rtHj()), c=proximaAcao({min:tempoDisp()}).filter(x=>!x.dia)[0], estudo=at&&((at.blk&&at.blk.foco)||(at.tp==="s"&&at.kd!=="fixo"));
-  return estudo&&!(c&&c.tipo==="urgente")?`<div id="ct" hidden></div>`:`<div id="ct" class="ct">${continuarHTML().replace("btn primary pb-go",(c&&c.tipo==="urgente")||!at?"btn primary pb-go":"btn pb-go")}</div>`; }
+/* com a trilha do dia na tela, o cartão "Continuar estudando" só aparece se houver prazo do edital */
+function rtExtraHTML(){ if(!frenteIBGE()) return ""; const c=proximaAcao({min:tempoDisp()}).filter(x=>!x.dia)[0]; return c&&c.tipo==="urgente"?`<div id="ct" class="ct">${continuarHTML()}</div>`:`<div id="ct" hidden></div>`; }
 
 /* ---------- "Tenho um tempo livre": até que horas? ---------- */
 function openRtTempo(ate0){ const hj=rtHj(), nm0=nowMin(), base=Math.ceil(nm0/5)*5, R=day(hj).blocks, ops=[];
@@ -7922,7 +7995,7 @@ function openRtTempo(ate0){ const hj=rtHj(), nm0=nowMin(), base=Math.ceil(nm0/5)
     ${ops.length?`<div class="rt-ops" role="group" aria-label="Até que horas">${ops.map(x=>`<button type="button" data-ate="${esc(x.v)}" aria-pressed="${x.v===F.ate}"><b>${esc(x.n)}</b><small>${esc(x.s)}</small></button>`).join("")}</div>`:`<p class="note">Já é tarde. Descanse: o roteiro de amanhã está pronto.</p>`}
     <label class="field"><span>Outro horário</span><input class="inp" type="time" id="rt-ate" value="${esc(F.ate)}"></label><section id="rt-prev" aria-label="Prévia do roteiro" aria-live="polite" style="display:grid;gap:8px">${previa()}</section>`});
   SH.querySelectorAll("[data-ate]").forEach(b=>b.onclick=()=>{ F.ate=b.dataset.ate; $("#rt-ate").value=F.ate; pinta(); }); $("#rt-ate").oninput=e=>{ F.ate=rtHOk(e.target.value)?e.target.value:""; pinta(); }; }
-function rtMostra(){ const r=$("#rt"); if(!r) return; const cab=r.querySelector(".rt-cab")||r; cab.style.scrollMarginTop="16px"; cab.scrollIntoView({block:"start"}); const q=r.querySelector(".rt-q"); if(q) q.focus({preventScroll:true}); }
+function rtMostra(){ const r=$("#rt"); if(!r) return; const h=r.querySelector("h2"), cab=(h&&h.parentNode)||r; cab.style.scrollMarginTop="16px"; cab.scrollIntoView({block:"start"}); const q=r.querySelector(".rt-q"); if(q) q.focus({preventScroll:true}); }
 
 /* ---------- tarefa da própria pessoa (YouTube, apostila, papel…) ---------- */
 function openRtTarefa(id, dstr){ dstr=isoOk(dstr)?dstr:rtHj(); const hj=rtHj(), am=iso(addDays(today(),1)), x=id?rtMeus(dstr).find(z=>z.id===id):null; let dia=x?dstr:(dstr>hj?dstr:hj), onde=x?x.onde:"yt";
@@ -7953,7 +8026,7 @@ function bussolaHTML(){ const u=rtUltimo(), S=rtSemana(), T=rtTrava(), sq=seqEst
       ${l("i-flame","Onde está travando",fr?`${esc(fr.L.titulo)}: ${fr.ok} de ${fr.n} certas`:T.ms&&T.ms[0]?`${esc(T.ms[0].n)}: ${T.ms[0].l.n} blocos aprovados`:T.er?`${T.er} ${T.er===1?"erro para refazer":"erros para refazer"}`:"Sem dados ainda. O simulado vai mostrar")}
       ${l("i-target","Nesta semana",[mm, S.meta!=null&&S.meta?`${S.aulas} de ${S.meta} aulas`:"", !mm&&!S.meta?`${S.feitos} ${S.feitos===1?"dia":"dias"} de estudo`:""].filter(Boolean).map(esc).join(" · "))}</ul>
     <div class="row wrap" style="gap:6px 12px"><span class="semana" aria-hidden="true">${sem.map(d=>`<i class="${d.on?"on":""}${d.hoje?" hj":""}"></i>`).join("")}</span><small class="muted" style="font-size:13px">${S.feitos} de 7 dias com estudo</small></div>
-    <button type="button" class="btn" style="min-height:48px" data-act="bussola">Relembrar o plano em 1 minuto</button>${frenteIBGE()?`<button type="button" class="btn" style="min-height:48px" data-act="rota-prova">Ver a trilha até a prova</button>`:""}</section>`; }
+    <button type="button" class="btn" style="min-height:48px" data-act="bussola">Relembrar o plano em 1 minuto</button></section>`; }
 /* calendário até a prova: seis semanas de um olhar */
 function bsCalHTML(){ const t=today(), ini=addDays(t,-((t.getDay()+6)%7)), fim=fromIso(PLANO_IBGE.prova), hj=iso(t), sims=IBGE_SIMS.flat(); let c=""; for(let d=ini; d<=fim; d=addDays(d,1)){ const s=iso(d), pr=s===PLANO_IBGE.prova, si=sims.includes(s);
     c+=`<i class="${pr?"pr":si?"si":""}${rtDiaEstudo(s)?" ok":""}${s===hj?" hj":""}${s<hj?" pas":""}">${d.getDate()}</i>`; }
@@ -8068,20 +8141,20 @@ function vInicio(){
     <section class="hero ${rtTem?"baixo ":""}${foto?"":"cena-"+cena}" ${foto?`style="background-image:url('${foto}')"`:""} aria-label="Seu destino">
       <div class="hero-top"><button class="wallet-mini" data-act="menu" aria-label="Menu: ${esc(P().nome)}">${avatarHTML(34)}<span>${esc(P().nome)}</span><span aria-hidden="true">${DOTS}</span></button>
         <button class="x hero-x" data-act="destino-foto" aria-label="${foto?"Trocar a sua foto":"Pôr uma foto sua de fundo"}"><svg class="icon"><use href="#i-cam"/></svg></button></div>
-      <div class="hero-txt"><span class="eyebrow">${hi}${nome?", "+esc(nome):""}${rtTem?` · ${DIAS_N[today().getDay()].toLowerCase()}, ${dataCurta(rtHj())}`:""}</span>
+      <div class="hero-txt"><span class="eyebrow">${hi}${nome?", "+esc(nome):""}</span>
         <h1>${f?`<button class="d-lk" data-act="frente" data-id="${esc(f.id)}">${esc(titulo)}<span class="sr"> · abrir</span></button>`:esc(titulo)}</h1>
         <p>${esc(linha)}</p>${f&&f.modelo==="ibge2027"?"":jornadaHTML(f)}</div>
     </section>
-    ${rtTem?roteiroHTML()+bussolaHTML()+(ibge?rtExtraHTML():`<div class="ct">${passo.replace("btn primary pb-go","btn pb-go")}</div>`)
-      :`<div class="ct pri">${ibge?continuarHTML():passo}</div>`+roteiroHTML()+bussolaHTML()}
-    ${junta?`${nucleo}${ibgeMedida()?termometroHTML(true):""}
-    <details class="mais-pl" id="mais-pl"${M.maisPlano||PREP_ABERTO?" open":""}><summary><span class="grow"><b>Mais do seu plano</b><small>Etapas até a prova, metas, preparação, jogos e conquistas</small></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></summary><div class="mp-c">${caminhoIBGEHTML()}${missaoHTML()}${prepHTML()}${praVoce}</div></details>`
+    ${rtTem?roteiroHTML()+(ibge?rtExtraHTML():"")+desempHTML()+bussolaHTML()+(ibge?"":`<div class="ct">${passo.replace("btn primary pb-go","btn pb-go")}</div>`)
+      :`<div class="ct pri">${ibge?continuarHTML():passo}</div>`+roteiroHTML()+desempHTML()+bussolaHTML()}
+    ${junta?`${nucleo}
+    <details class="mais-pl" id="mais-pl"${M.maisPlano||PREP_ABERTO?" open":""}><summary><span class="grow"><b>Mais do seu plano</b><small>Metas, preparação, jogos e conquistas</small></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></summary><div class="mp-c">${caminhoIBGEHTML()}${missaoHTML()}${prepHTML()}${praVoce}</div></details>`
       :`${caminhoIBGEHTML()}
     ${nucleo}
     ${prepHTML()}
     ${caminhoF}
     ${praVoce}`}
-    <button class="btn" style="min-height:48px" data-act="painel">Abrir a agenda da semana</button>
+    ${rtTem?"":`<button class="btn" style="min-height:48px" data-act="painel">Abrir a agenda da semana</button>`}
   </div>`;
 }
 /* ====================================================================
@@ -8528,7 +8601,7 @@ document.addEventListener("click", e => {
   else if(act==="hall-aula") entrarAula();
   else if(act==="prova-real") openProvaReal(a.dataset.id);
   else if(act==="provas-lista") openProvasLista();
-  else if(act==="curso") openTrilha();
+  else if(act==="curso") openTrilha(a.dataset.foco);
   else if(act==="tempo"){ M.tempoDisp=+a.dataset.v; ROTA_PULADAS=[]; saveMain(); render(); const b=document.querySelector(`[data-act="tempo"][data-v="${a.dataset.v}"]`); if(b) b.focus(); const c=proximaAcao()[0]; if(c) toast(`Com ${a.dataset.v==="30"?"30 minutos ou mais":a.dataset.v+" minutos"}: ${c.titulo}`); }
   else if(act==="rota-outra"){ const k=a.dataset.k; ROTA_PULADAS.push(k); rotaLog(k.split(":")[0], k.split(":")[1], "outra"); saveMain(); render(); const b=document.querySelector(".pb-go"); if(b) b.focus(); const c=proximaAcao()[0]; if(c) toast("Nova sugestão: "+c.titulo); }
   else if(act==="jogo") openJogo(a.dataset.id);
@@ -8563,6 +8636,9 @@ document.addEventListener("click", e => {
   else if(act==="panorama-ai") panoramaAI(a);
   else if(act==="pausas"){ M.showPausas=!M.showPausas; saveMain(); render(); }
   else if(act==="rt-fiz") rtFiz(a.dataset.k, dstr, a);
+  else if(act==="rt-treino"){ RT_FB=null; if(reforcoN()) openReforco(); else { const c=rotaCandidatos().find(x=>x.tipo==="jogo"); c?openJogo(c.id):openProvasLista(); } }
+  else if(act==="rt-et") rtEtapaFiz(a.dataset.k, a.dataset.e);
+  else if(act==="rt-et-ir") rtEtapaIr(a.dataset.k, a.dataset.e);
   else if(act==="rt-ir") rtComecar(a.dataset.k, iso(today()));
   else if(act==="rt-tudo"){ const y0=a.getBoundingClientRect().top; M.rtTudo=!M.rtTudo; saveMain(); rtPinta("tudo"); if(!M.rtTudo) rtFica("tudo", y0); }
   else if(act==="rt-abrir") rtComecar(a.dataset.k, dstr);
