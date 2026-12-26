@@ -129,6 +129,9 @@ h1,h2,h3,p{margin:0}
 .tabbar button[aria-current="page"]{background:var(--glass-2);color:var(--text)}
 #app{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 150px)}
 .cbtn{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 92px);z-index:41;border:1px solid var(--edge-2);width:44px;height:44px;margin:0;border-radius:50%;background:var(--glass-2);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--muted);font:600 16px/1 var(--font);opacity:.85;box-shadow:none}
+/* no celular ele fica ao lado do menu, no vão da direita: por cima da página cobria o "Fiz" */
+@media (min-width:345px) and (max-width:679px){.cbtn{right:clamp(2px,calc((100vw - 263px)/4 - 22px),24px);bottom:calc(env(safe-area-inset-bottom,0px) + 24px)}}
+@media (max-width:374px){.tabbar{gap:2px;padding:5px}.tabbar button{padding:0 8px}}@media (min-width:345px) and (max-width:374px){.cbtn{right:calc((100vw - 248px)/4 - 22px)}}
 .cbtn:hover,.cbtn:focus-visible{opacity:1;color:var(--c)}
 .cbtn[hidden]{display:none}
 
@@ -272,7 +275,7 @@ button.j-hoje{cursor:pointer}button.j-hoje:hover{border-color:var(--text)}
 .rc-l{display:grid;gap:2px;padding-bottom:8px;border-bottom:1px solid var(--edge)}.rc-l:last-child{border-bottom:0;padding-bottom:0}
 .rc-l>span:first-child{font-size:13px;color:var(--muted)}
 .rc-v{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.rc-v s{color:var(--faint)}.rc-v .icon{width:14px;height:14px}.rc-v b{font-weight:500}
-.inicio{display:grid;gap:22px;max-width:640px;margin:0 auto;width:100%;animation:in .45s var(--ease)}
+.inicio{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;max-width:640px;margin:0 auto;width:100%;animation:in .45s var(--ease)}
 .hero{position:relative;display:grid;align-content:space-between;gap:24px;min-height:min(66vh,580px);padding:calc(env(safe-area-inset-top,0px) + 14px) max(16px,env(safe-area-inset-right,0px)) 84px max(16px,env(safe-area-inset-left,0px));margin:calc(-14px - env(safe-area-inset-top,0px)) calc(-1*max(16px,env(safe-area-inset-right,0px))) 0 calc(-1*max(16px,env(safe-area-inset-left,0px)));background-size:cover;background-position:center 35%;overflow:hidden}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 55%,transparent) 0%,transparent 26%,transparent 40%,color-mix(in srgb,var(--bg) 82%,transparent) 78%,var(--bg) 100%);pointer-events:none}
 .hero>*{position:relative;z-index:1}
@@ -317,7 +320,7 @@ button.j-hoje{cursor:pointer}button.j-hoje:hover{border-color:var(--text)}
 .rt{margin-top:-78px;position:relative;z-index:2;display:grid;gap:10px;padding:12px 14px 14px;border-radius:26px;background:color-mix(in srgb,var(--bg-2) 92%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid var(--edge-2);box-shadow:0 18px 50px color-mix(in srgb,var(--bg) 70%,transparent)}
 .rt>*{min-width:0}.ct .passo-big,.passo-big~.rt,.ct~.rt{margin-top:0}.ct.pri .passo-big{margin-top:-78px}
 .rt .link,.rt summary{min-height:44px;display:inline-flex;align-items:center;font-size:14px;justify-self:start}
-.rt-bs{display:grid;gap:8px;min-height:44px;padding:4px 2px 8px;border:0;background:none;text-align:left;font-size:13px;color:var(--muted)}.rt-bs .row{justify-content:space-between}.rt-bs b{color:var(--text);font-weight:600}.rt-bs .rumo-b{height:8px}
+.rt-bs{display:grid;gap:8px;min-height:44px;padding:4px 2px 8px;border:0;background:none;text-align:left;font-size:13px;color:var(--muted)}.rt-bs .row{justify-content:space-between}.rt-bs b{color:var(--text);font-weight:600}.rt-bs .row{gap:8px;flex-wrap:nowrap}.rt-bs .row>span{white-space:nowrap}@media (max-width:344px){.rt-bs .row{flex-wrap:wrap}.rt-at{flex-wrap:wrap}}.rt-bl{display:inline-flex;align-items:center;gap:3px;color:var(--text);font-weight:500}.rt-bl .icon{width:14px;height:14px}.rt-bs .rumo-b{height:8px}
 .rt-cab{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.rt-cab h2{font-weight:500;font-size:20px;line-height:1.2}.rt-cab .mono{font-size:14px;color:var(--muted);white-space:nowrap}
 .rt .hoje-seg i{transition:background .4s var(--ease)}.rt .hoje-seg i.nao{background:var(--faint)}
 .rt-lem{font-size:14px;line-height:1.5;color:var(--muted)}.rt-lem b{color:var(--text);font-weight:500}.rt-lem.um{display:flex;gap:5px;white-space:nowrap}.rt-lem.um span{flex:none}.rt-lem.um b{min-width:0;overflow:hidden;text-overflow:ellipsis}
@@ -340,20 +343,23 @@ button.j-hoje{cursor:pointer}button.j-hoje:hover{border-color:var(--text)}
 .rt-ck{position:relative;z-index:1;width:46px;min-height:52px;padding:0;border:0;background:none;display:grid;place-items:center;color:var(--on-ok)}
 .rt-ck i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:2px solid color-mix(in srgb,var(--g1) 80%,transparent);background:var(--bg-2)}.rt-ck .icon{width:16px;height:16px;opacity:0}
 .rt-dia li.ok .rt-ck i{background:var(--ok);border-color:var(--ok)}.rt-dia li.ok .rt-ck .icon,.rt-dia li.nao .rt-ck .icon{opacity:1}.rt-dia li.nao .rt-ck i{border-color:var(--faint);color:var(--muted)}
+.rt-ck.so i{width:10px;height:10px;border:0;background:color-mix(in srgb,var(--g1) 85%,transparent)}.rt-dia li.fecha .rt-ck:not(.so) i{border-color:var(--edge-2);color:var(--text)}.rt-dia li.fecha .rt-ck .icon{opacity:1}.rt-dia li.fecha.ok .rt-ck i{border-color:var(--ok);color:var(--on-ok)}
 .rt-dia li.novo .rt-ck i{animation:rtpula .6s var(--spring)}
 .rt-tx{display:flex;gap:10px;align-items:center;min-height:52px;width:100%;padding:6px 10px 6px 2px;border:0;background:none;text-align:left;color:inherit}
-.rt-tx time{width:46px;flex:none;font:500 13px/1.25 var(--mono);color:var(--muted)}.rt-tx time small{display:block;font-size:12px;font-weight:400;color:var(--faint)}
+.rt-tx time{width:46px;flex:none;font:500 13px/1.25 var(--mono);color:var(--muted)}.rt-tx time small{display:block;font-size:12px;font-weight:400;color:var(--faint)}.rt-tx time .rt-xp{font:500 12px/1.25 var(--mono);letter-spacing:-.04em;color:var(--ok)}
 .rt-tx .grow{display:grid;gap:1px}.rt-tx b{font-weight:500;font-size:15px;line-height:1.3;overflow-wrap:anywhere}.rt-tx .grow small{font-size:13px;line-height:1.35;color:var(--muted);overflow-wrap:anywhere}
 .rt-dia li.ok b{color:var(--muted)}
 .ws{display:grid;gap:8px;margin-top:10px}.ws ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .ws button{width:100%;min-height:52px;display:flex;align-items:center;gap:12px;padding:8px 12px 8px 8px;border-radius:14px;border:1px solid var(--edge);background:var(--glass);color:var(--text);text-align:left;font:inherit;font-size:14px;line-height:1.35}
 .ws button.hj{border-color:color-mix(in srgb,var(--ok) 55%,transparent)}.ws button[aria-pressed="true"]{background:var(--glass-2)}
-.ws-d{flex:none;width:44px;display:grid;justify-items:center;gap:1px}.ws-d small{font:500 11px var(--mono);letter-spacing:.06em;color:var(--muted)}.ws-d b{font-weight:500;font-size:17px;line-height:1.1}
+.ws-d{flex:none;width:44px;display:grid;justify-items:center;gap:1px}.ws-d small{font:500 12px var(--mono);letter-spacing:.06em;color:var(--muted)}.ws-d b{font-weight:500;font-size:17px;line-height:1.1}
 .ws-b{display:block}.ws-b .mono{font-size:12px;color:var(--muted);margin-right:4px}.ws-n{flex:none;font-size:12px;color:var(--muted)}.ws button.ok .ws-n{color:var(--ok)}
-.rt-c2{align-items:center;margin-top:6px}.rt-c2 h3{font-weight:500;font-size:17px}.rt-c2 .btn,.rt-nt{min-height:44px;justify-self:start}
+.rt-c2{align-items:center;margin-top:6px}.rt-c2 h3{font-weight:500;font-size:17px}.rt-c2 .btn,.rt-at .btn{min-height:44px}.rt-at{display:flex;gap:8px}.rt-at .btn{flex:1 1 0;padding-inline:8px;white-space:nowrap}
+.rt-fb .link{min-height:44px;display:inline-flex;align-items:center}
 .rt-ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.rt-ops button{display:grid;gap:2px;min-height:72px;padding:12px 14px;border-radius:18px;border:1px solid var(--edge-2);background:var(--glass);text-align:left}.rt-ops b{font-weight:400;font-size:22px;letter-spacing:-.02em}.rt-ops small{color:var(--muted);font-size:13px;line-height:1.3}
 .rt-ops [aria-pressed=true]{background:var(--text);color:var(--on-light);border-color:transparent}.rt-ops [aria-pressed=true] small{color:inherit;opacity:.8}
-.bs{display:grid;gap:12px}.bs-l,.bs-ck,.bs-pq{list-style:none;margin:0;padding:0;display:grid;gap:10px}.bs-l li,.bs-ck li{display:flex;gap:12px;align-items:flex-start}.bs-l .icon{color:var(--c-2);margin-top:2px}.bs-l small,.bs-ck small{display:block;color:var(--muted);font-size:13px}.bs-l b,.bs-ck b{font-weight:500;font-size:15px;line-height:1.35}.bs-pq{gap:6px;line-height:1.5}.bs-pq b{font-weight:500}
+.mais-pl>summary{list-style:none;display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 18px;border-radius:22px;border:1px solid var(--edge);background:var(--glass);cursor:pointer}.mais-pl>summary::-webkit-details-marker{display:none}.mais-pl>summary .grow{display:grid;gap:2px}.mais-pl>summary b{font-weight:500;font-size:17px}.mais-pl>summary small{color:var(--muted);font-size:13px;line-height:1.35}.mais-pl>summary .icon{transition:transform .2s var(--ease)}.mais-pl[open]>summary .icon{transform:rotate(90deg)}.mp-c{display:grid;gap:22px;margin-top:22px}.mp-c>*{min-width:0}
+.bs{display:grid;gap:12px}.bs>.btn{white-space:normal}.bs-l,.bs-ck,.bs-pq{list-style:none;margin:0;padding:0;display:grid;gap:10px}.bs-l li,.bs-ck li{display:flex;gap:12px;align-items:flex-start}.bs-l .icon{color:var(--c-2);margin-top:2px}.bs-l small,.bs-ck small{display:block;color:var(--muted);font-size:13px}.bs-l b,.bs-ck b{font-weight:500;font-size:15px;line-height:1.35}.bs-pq{gap:12px}.bs-pq li{display:grid;gap:5px}.bs-pq .row{justify-content:space-between;gap:8px;align-items:baseline}.bs-pq b{font-weight:500}.bs-pq .mono{font-size:13px;color:var(--muted);white-space:nowrap}.bs-pq small{color:var(--muted);font-size:13px;line-height:1.4}.bs-pq .rumo-b{height:8px}
 .bs-ck i{width:28px;height:28px;flex:none;border-radius:50%;border:2px solid var(--edge-2);display:grid;place-items:center;color:var(--on-ok)}.bs-ck .icon{width:16px;height:16px;opacity:0}.bs-ck li.ok i{background:var(--ok);border-color:var(--ok)}.bs-ck li.ok .icon{opacity:1}
 .bs-n{display:flex;align-items:flex-end;gap:12px}.bs-n b{font:300 clamp(72px,22vw,112px)/.85 var(--font);letter-spacing:-.05em}.bs-n span{color:var(--muted);max-width:16ch;line-height:1.35}
 .bs-cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center}.bs-cal b{font:500 12px var(--mono);color:var(--muted)}.bs-cal i{font-style:normal;aspect-ratio:1;max-height:52px;width:100%;display:grid;place-items:center;border-radius:12px;background:var(--glass);font-size:15px}
@@ -610,7 +616,6 @@ a.item{text-decoration:none;color:inherit}
 .apt-tubo em{position:absolute;top:0;bottom:0;width:1px;background:var(--edge-2)}
 .apt-leg{position:relative;height:14px}
 .apt-leg span{position:absolute;transform:translateX(-50%);font:500 10px var(--mono);color:var(--muted);white-space:nowrap}
-.apt-leg span:last-child{transform:translateX(-80%)}
 .tr-bar{display:flex;height:8px;border-radius:99px;overflow:hidden;background:var(--glass)}
 .tr-bar i{display:block;height:100%}
 .tr-dot{width:10px;height:10px;border-radius:50%;flex:none}
@@ -1290,7 +1295,7 @@ const g1 = a => `var(--a-${a}-1)`, g2 = a => `var(--a-${a}-2)`;
 /* Agenda semanal (Agenda Caverna) */
 const M_ = (a,b,l,c,s) => ({a,b,l,c,s:s||""});
 const manha4 = [M_("04:00","06:30","Oração da manhã","oracao","Sem redes sociais"), M_("06:30","07:00","Higiene e café","pausa")];
-const manha5 = [M_("05:30","06:40","Oração da manhã","oracao","Dormiu após o culto: 5h30"), M_("06:40","07:00","Higiene e café","pausa")];
+const manha5 = [M_("05:30","06:40","Oração da manhã","oracao","Se dormiu depois do culto, acorde às 5h30"), M_("06:40","07:00","Higiene e café","pausa")];
 const BIB = M_("07:00","08:00","Bíblia e teologia","biblia","Livro, capítulo e aplicação"), ACAD = M_("08:00","09:00","Academia","saude"), BAN = M_("09:00","09:45","Banho e lanche","pausa");
 const NOITE = (r,o) => [M_(r[0],r[1],"Revisão integral do dia","rev","Finalizar o dia"), M_(o[0],o[1],"Oração antes de dormir","oracao")];
 let WEEK = {
@@ -1672,26 +1677,14 @@ function carteiraHTML(){
 function vHoje(){ return (PAINEL||SELDAY) ? vPainel() : vInicio(); }
 function vPainel(){
   const t = today(), sel = SELDAY ? fromIso(SELDAY) : t, isToday = iso(sel)===iso(t);
-  const di = dayIdx(t)+1, ph = phaseOf(t), W = weekFor(sel)[sel.getDay()], bs = blocksOf(sel), rec = day(iso(sel)).blocks, nm = nowMin();
-  let cur = isToday ? bs.find(b => nm>=toMin(b.a) && nm<toMin(b.b)) : null;
-  let nxt = isToday ? bs.find(b => toMin(b.a)>nm) : bs[0];
-  const pendNow = isToday ? bs.find(b => toMin(b.b)<=nm && !rec[bkey(b)] && !["final","simples","pausa"].includes(kindOf(b))) : null;
+  const di = dayIdx(t)+1, ph = phaseOf(t), W = weekFor(sel)[sel.getDay()], bs = blocksOf(sel), nm = nowMin();
+  const cur = isToday ? bs.find(b => nm>=toMin(b.a) && nm<toMin(b.b)) : null;
 
   // semana
   const monday = addDays(t, -((t.getDay()+6)%7));
   let strip = "";
   for(let i=0;i<7;i++){ const d=addDays(monday,i), s=iso(d), st=dayStats(s);
     strip += `<button data-act="selday" data-d="${s}" aria-pressed="${s===iso(sel)}"><small>${WD[d.getDay()]}</small><b>${d.getDate()}</b>${st.closed?'<span class="dot"></span>':''}</button>`; }
-
-  const hero = cur || nxt || bs[bs.length-1];
-  const hk = kindOf(hero), hr = rec[bkey(hero)], heroDone = hr && hr.st==="feito";
-  const elapsed = cur ? Math.min(100, Math.round((nm-toMin(cur.a))/(toMin(cur.b)-toMin(cur.a))*100)) : 0;
-  const left = cur ? toMin(cur.b)-nm : toMin(hero.a)-nm;
-  const heroAct = heroDone ? `<span class="chip" style="background:var(--ok);color:var(--on-ok);border:0"><svg class="icon" style="width:14px;height:14px"><use href="#i-check"/></svg>Feito</span>`
-     : hk==="estudo"||hk==="biblia" ? `<button class="btn primary" data-act="bloco" data-k="${esc(bkey(hero))}">${hero.sim?"Abrir o simulado":"Começar a estudar"} <svg class="icon"><use href="#i-arrow"/></svg></button>`
-     : hk==="final" ? `<button class="btn primary" data-act="finalizar">Finalizar o dia <svg class="icon"><use href="#i-arrow"/></svg></button>`
-     : hk==="revisao" ? `<button class="btn primary" data-act="bloco" data-k="${esc(bkey(hero))}">Fazer revisões</button>`
-     : `<button class="btn primary" data-act="ok" data-k="${esc(bkey(hero))}"><svg class="icon"><use href="#i-check"/></svg>OK, feito</button>`;
 
   const due = dueReviews().length, stk = streak();
   const frase = FRASES[(di + 3) % FRASES.length];
@@ -1702,48 +1695,32 @@ function vPainel(){
 
   return `<div class="view">
     <button class="btn ghost" style="min-height:44px;justify-self:start" data-act="inicio"><svg class="icon"><use href="#i-back"/></svg>Voltar para o início</button>
-    ${carteiraHTML()}
     <div class="hoje-grid">
      <div class="h-top" style="display:grid;gap:18px">
       <section class="hello">
-        <div class="eyebrow">Agenda da semana</div>
-        <div class="dayline"><h1 class="title-xl">${sel.getDate()} de ${MES[sel.getMonth()]}</h1></div>
-        <div class="row wrap" style="gap:8px">
+        <div class="eyebrow">${esc(dataCurta(iso(monday)))} a ${esc(dataCurta(iso(addDays(monday,6))))}</div>
+        <div class="dayline"><h1 class="title-xl">Agenda da semana</h1></div>
+        ${dayIdx(t)<0||ph?`<div class="row wrap" style="gap:8px">
           ${dayIdx(t)<0?`<span class="chip"><i style="color:var(--c)"></i>Começa em ${START.getDate()}/${START.getMonth()+1}</span>`:""}
           ${ph?`<span class="chip">${esc(ph.n)}</span>`:""}
-          <span class="chip">${esc(W.n)} · acordar ${fmtH(W.w)}</span>
-        </div>
+        </div>`:""}
       </section>
-      <div class="weekstrip" role="group" aria-label="Dias da semana">${strip}</div>
-      ${!isToday?`<p class="note">Você está vendo ${esc(W.n)}, ${sel.getDate()}/${sel.getMonth()+1}. <button class="link" data-act="selday" data-d="${iso(t)}">Voltar para hoje</button></p>`:""}
-     </div>
-     <div class="h-mid" style="display:grid;gap:18px">
-      <section class="now" style="--g1:${g1(hero.c)};--g2:${g2(hero.c)}" aria-label="Agora">
-        <div class="row" style="justify-content:space-between;position:relative">
-          <span class="eyebrow" style="color:rgb(255 255 255 / .8)">${cur?"Agora":"Próximo"} · ${esc(AREAS[hero.c].n)}</span>
-          <span class="mono" style="font-size:13px;color:#fff;background:rgb(0 0 0 / .45);padding:4px 10px;border-radius:99px">${fmtH(hero.a)}–${fmtH(hero.b)}</span>
-        </div>
-        <div style="display:grid;gap:10px;position:relative">
-          <h2 class="label">${esc(hero.l)}</h2>
-          ${hero.s?`<p style="color:rgb(255 255 255 / .78)">${esc(hero.s)}</p>`:""}
-          ${cur?`<div class="bar" aria-label="${elapsed}% do bloco"><i style="width:${elapsed}%"></i></div><span class="mono" style="font-size:12px;color:rgb(255 255 255 / .75)">faltam ${left} min</span>`:(isToday&&left>0?`<span class="mono" style="font-size:12px;color:rgb(255 255 255 / .75)">começa em ${left>=60?Math.floor(left/60)+"h"+p2(left%60):left+" min"}</span>`:"")}
-        </div>
-        <div class="acts">${heroAct}${cur&&nxt?`<span class="chip" style="background:rgb(0 0 0 / .25)">Depois: ${esc(nxt.l)} ${fmtH(nxt.a)}</span>`:""}</div>
-      </section>
-      ${nucleoHTML()}
-      ${pendNow?`<button class="item" data-act="bloco" data-k="${esc(bkey(pendNow))}" style="border-color:rgb(255 194 75 / .4)"><svg class="icon" style="color:var(--warn)"><use href="#i-flame"/></svg><span class="grow"><b>Ainda falta confirmar: ${esc(pendNow.l)}</b><small>Feito ou não feito, registre agora enquanto lembra.</small></span><svg class="icon"><use href="#i-arrow"/></svg></button>`:""}
-
+      ${semanaAgendaHTML(monday, sd)}
      </div>
       <section class="h-tl" style="display:grid;gap:10px" aria-label="${isToday?"Seu dia":DIAS_N[sel.getDay()]}">
-        <div class="sec-h"><h2>${isToday?"Seu dia":DIAS_N[sel.getDay()]}</h2><span class="mono muted" style="font-size:13px">${cd.ok} de ${cd.tot} feitos</span></div>
-        ${cv}${RT_FB&&RT_FB.dstr===sd?rtFbHTML():""}${its.length?rtListaHTML(its, sd, cur?{k:"b|"+bkey(cur)}:null, isToday?"Seu dia":DIAS_N[sel.getDay()], meta):`<p class="note" style="margin:0">Nada na agenda deste dia.</p>`}
+        <div class="weekstrip" role="group" aria-label="Escolha o dia">${strip}</div>
+        <div class="sec-h" style="margin-top:6px"><h2>${isToday?"Hoje":DIAS_N[sel.getDay()]}, ${sel.getDate()} de ${MES[sel.getMonth()]}</h2><span class="mono muted" style="font-size:13px;white-space:nowrap">${sd>iso(t)?`${cd.tot} ${cd.tot===1?"passo":"passos"}`:`${cd.ok} de ${cd.tot} feitos`}</span></div>
+        <div class="row wrap" style="gap:4px 14px"><span class="muted" style="font-size:14px">Acordar às ${fmtH(W.w)}</span>${isToday?"":`<button class="link" style="min-height:44px" data-act="selday" data-d="${iso(t)}">Voltar para hoje</button>`}</div>
+        ${sd>iso(t)?"":cv}${rtFalta(its,sd)?RT_TOQUE:""}${RT_FB&&RT_FB.dstr===sd?rtFbHTML():""}${its.length?rtListaHTML(its, sd, cur?{k:"b|"+bkey(cur)}:null, isToday?"Seu dia":DIAS_N[sel.getDay()], meta):`<p class="note" style="margin:0">Nada na agenda deste dia.</p>`}
         <div class="row wrap" style="gap:8px 16px">${sd>=iso(t)?`<button class="btn sm" style="min-height:44px" data-act="rt-tarefa" data-d="${sd}" data-fk="nt">Nova tarefa</button>`:""}
         ${nPausa?`<button class="link" data-act="pausas" style="min-height:44px">${M.showPausas?"Esconder pausas e deslocamentos":`Mostrar ${nPausa} ${nPausa===1?"pausa ou deslocamento":"pausas e deslocamentos"}`}</button>`:""}</div>
         ${rtFeitoHTML(sd)}
-        ${semanaAgendaHTML(monday, sd)}
       </section>
-
-     <aside class="h-side side-sticky" style="display:grid;gap:18px;align-content:start">
+     <div class="h-mid" style="display:grid;gap:18px">
+      ${nucleoHTML()}
+     </div>
+     <aside class="h-side side-sticky" style="display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-content:start">
+      ${carteiraHTML()}
       ${isToday?radarHTML()+vidaCardHTML():""}
       <div class="bento">
         ${CUSTOM?`<button class="tile wide" data-act="metas" style="--g1:var(--c);--g2:#3A1204"><span class="lbl">Alvo central · ${esc(P().meta)}</span><span class="row" style="align-items:flex-end;justify-content:space-between"><span class="big">${Math.max(0,TOTAL-1-dayIdx(t))}</span><span class="sub" style="text-align:right">dias até o fim<br>do projeto</span></span></button>`:(()=>{ const fi=frentes().find(f=>f.modelo==="ibge2027"||f.id==="ibge2027"), np=fi?diasAte(fi.prova):null;
@@ -2657,8 +2634,8 @@ function missaoHTML(){
   </section>`;
 }
 /* Núcleo do Projeto Caverna (em andamento, missão, faixa de evolução, revisões de ontem e da semana): aparece no Início e no painel */
-function nucleoHTML(semFaixa){ return `${M.sessao&&meu(M.sessao)?`<button class="item going" data-act="retomar"><svg class="icon" style="color:var(--c)"><use href="#i-book"/></svg><span class="grow"><b>Em andamento: ${esc(M.sessao.data.topic||"estudo")}</b><small>${esc(SUBJ[M.sessao.mat]?SUBJ[M.sessao.mat].n:"")} · toque para voltar à sala de aula</small></span><svg class="icon"><use href="#i-arrow"/></svg></button><button class="link" data-act="descartar" style="justify-self:start;margin-top:-10px;min-height:44px;display:inline-flex;align-items:center">Descartar este estudo</button>`:""}
-      ${missaoHTML()}
+function nucleoHTML(semFaixa, semMissao){ return `${M.sessao&&meu(M.sessao)?`<button class="item going" data-act="retomar"><svg class="icon" style="color:var(--c)"><use href="#i-book"/></svg><span class="grow"><b>Em andamento: ${esc(M.sessao.data.topic||"estudo")}</b><small>${esc(SUBJ[M.sessao.mat]?SUBJ[M.sessao.mat].n:"")} · toque para voltar à sala de aula</small></span><svg class="icon"><use href="#i-arrow"/></svg></button><button class="link" data-act="descartar" style="justify-self:start;margin-top:-10px;min-height:44px;display:inline-flex;align-items:center">Descartar este estudo</button>`:""}
+      ${semMissao?"":missaoHTML()}
       ${semFaixa?"":ribbonHTML()}
       ${manhaPend()?`<button class="item" data-act="manha" style="border-color:color-mix(in srgb,var(--a-rev-1) 45%,transparent)"><svg class="icon" style="color:var(--a-rev-1)"><use href="#i-spark"/></svg><span class="grow"><b>Revisão de ontem</b><small>Perguntas rápidas sobre o que você estudou ontem</small></span><svg class="icon"><use href="#i-arrow"/></svg></button>`:""}
       ${semanaPend()?`<button class="item" data-act="semana" style="border-color:color-mix(in srgb,var(--c) 45%,transparent)"><svg class="icon" style="color:var(--c)"><use href="#i-target"/></svg><span class="grow"><b>Revisão da semana</b><small>Segunda é dia de prova com gabarito sobre a semana</small></span><svg class="icon"><use href="#i-arrow"/></svg></button>`:""}`; }
@@ -2679,7 +2656,7 @@ function ribbonInner(){
       cols+=`<button class="${i===0?"today":""}" style="flex:1" data-act="rseg" data-d="${s}" aria-label="${d.getDate()}/${d.getMonth()+1}: ${sd.done} de ${sd.total}">${fut?"":`<u style="height:${Math.round(sd.pct*100)}%"></u>`}</button>`;
       lbl+=`<span style="flex:1;text-align:center">${i===0?"hoje":WD[d.getDay()]}</span>`; }
     const w=[-3,-2,-1,0].map(i=>dayStats(iso(addDays(t,i))).pct); const m=Math.round(w.reduce((a,b)=>a+b,0)/w.length*100);
-    return head(`média de ${m}% nos últimos 4 dias`)+`<div class="track days" style="height:44px">${cols}</div><div class="rl" style="display:flex">${lbl}</div>`;
+    return head(m?`média de ${m}% nos últimos 4 dias`:"")+`<div class="track days" style="height:44px">${cols}</div><div class="rl" style="display:flex">${lbl}</div>`;
   }
   const di=dayIdx(t); let cells="", full=0;
   for(let i=0;i<TOTAL;i++){ const s=iso(addDays(START,i)), sd=dayStats(s); if(i<=di&&sd.pct>=.8) full++; const cls = i>di?"":sd.pct>=.8?"f":sd.pct>0?"p":"";
@@ -4177,7 +4154,9 @@ const simNome=i=>i?"Simulado "+i:"Simulado de partida";
 const simDoDia=s=>{ const i=IBGE_SIMS.findIndex(x=>x.includes(s)); return i<0?null:{n:i, nome:simNome(i), parte:IBGE_SIMS[i].indexOf(s), sab:IBGE_SIMS[i][0], dom:IBGE_SIMS[i][1]}; };
 const simFeito=x=>((M.simulado&&M.simulado.hist)||[]).some(h=>h.d>=x.sab&&h.d<=iso(addDays(fromIso(x.dom),5)));
 /* marca como feitos os blocos de simulado da agenda (o app não pede de novo o que já foi respondido) */
-function simMarca(dias){ const f=frenteIBGE(); dias.filter(s=>s<=iso(today())).forEach(s=>{ let mud=false; blocksOf(fromIso(s)).filter(b=>b.sim).forEach(b=>{ const B=day(s).blocks, k=bkey(b); if(!B[k]||B[k].decl){ B[k]={st:"feito", mat:"Simulado completo"+(f?" · "+f.titulo:""), topic:b.l, score:null, frente:f?f.id:undefined, proj:PID(), ts:Date.now(), min:Math.max(10,toMin(b.b)-toMin(b.a))}; mud=true; } }); if(mud){ saveDay(s); if(s===iso(today())) rtAuto({tipo:"simulado", t:`${(simDoDia(s)||{nome:"Simulado"}).nome}: parte de hoje respondida`, marcou:true}); } }); }
+/* xp: pontos por terminar a parte do dia (uma vez só; quem já tocou em "Fiz" não ganha de novo) */
+function simMarca(dias, xp){ const f=frenteIBGE(), hj=iso(today()); dias.filter(s=>s<=hj).forEach(s=>{ let mud=false, pt=0; const L=blocksOf(fromIso(s)).filter(b=>b.sim), B=day(s).blocks, ja=L.some(b=>(B[bkey(b)]||{}).xp);
+  L.forEach(b=>{ const k=bkey(b), r=B[k]; if(!r||r.decl){ const v=(r&&+r.xp)||(xp&&s===hj&&!ja&&!pt?(pt=xp):0); B[k]={st:"feito", ...(v?{xp:v}:{}), mat:"Simulado completo"+(f?" · "+f.titulo:""), topic:b.l, score:null, frente:f?f.id:undefined, proj:PID(), ts:Date.now(), min:Math.max(10,toMin(b.b)-toMin(b.a))}; mud=true; } }); if(mud){ saveDay(s); rtXP(pt); if(s===hj) rtAuto({tipo:"simulado", t:`${(simDoDia(s)||{nome:"Simulado"}).nome}: parte de hoje respondida`, xp:pt, marcou:true}); } }); }
 /* onde está o simulado aberto: quantas faltam em cada parte (45 de Técnicos e Matemática, 15 de Português) */
 function simFalta(){ const S=M.simulado&&M.simulado.atual, v=a=>a.filter(q=>S.resp[q.key]==null).length; return S?{p1:v(S.qs.slice(0,45)), p2:v(S.qs.slice(45))}:{p1:45,p2:15}; }
 function simBloco(d, b){ const x=simDoDia(iso(d)); if(!x) return null; const t=x.parte===0?{"09:45":["questões 1 a 45","Técnicos e Matemática, sem consultar nada"],"11:15":["terminar até a 45","Continue de onde parou"]}[b.a]:{"15:00":["questões 46 a 60","Português. No fim, toque em Corrigir"]}[b.a];
@@ -6642,7 +6621,7 @@ function openSimulado(){ M.simulado=M.simulado||{hist:[]}; if(!M.simulado.atual)
         ${chanceHTML()}
         ${R.it.some(x=>!x.ok)?`<section style="display:grid;gap:8px"><span class="tag">Correção das que você errou · já estão no Reforço</span>${R.it.map((x,i)=>x.ok?"":`<details class="cad-it"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center"><span><b style="font-weight:500">Questão ${i+1}</b> · ${esc(x.b.tema)}</span></summary>${txHTML(x.b.p)}<p><b style="font-weight:500">${esc(x.b.p)}</b></p><p>${x.j!=null?`Você marcou: ${esc(x.b.o[x.j])}.`:"Em branco."} Certa: ${esc(x.b.o[x.b.c])}.</p><p class="muted">${esc(x.b.e)}</p></details>`).join("")}</section>`:""}`});
       if(foco){ const h=SH.querySelector("h2.q"); if(h) h.focus({preventScroll:true}); $("#shb").scrollTop=0; } }
-    SH.querySelectorAll("[data-sq]").forEach(b=>b.onclick=()=>{ const k=b.dataset.sq, j=+b.dataset.j; S.resp[k]=j; F.conf=false; saveMain(); SH.querySelectorAll(`[data-sq="${CSS.escape(k)}"]`).forEach(x=>x.setAttribute("aria-pressed", String(+x.dataset.j===j))); const q=b.closest(".tr-q"); if(q) q.classList.add("feita"); const sx=simDoDia(iso(today())); if(sx&&S.qs.slice(0,45).every(z=>S.resp[z.key]!=null)) simMarca([sx.sab]); const ct=$("#sm-cont"); if(ct) ct.firstChild.textContent=`${Object.keys(S.resp).length} de ${S.qs.length} respondidas`; const nx=SH.querySelector('[data-sh="next"]'); if(nx&&nx.firstChild) nx.firstChild.textContent=rotulo()+" "; });
+    SH.querySelectorAll("[data-sq]").forEach(b=>b.onclick=()=>{ const k=b.dataset.sq, j=+b.dataset.j; S.resp[k]=j; F.conf=false; saveMain(); SH.querySelectorAll(`[data-sq="${CSS.escape(k)}"]`).forEach(x=>x.setAttribute("aria-pressed", String(+x.dataset.j===j))); const q=b.closest(".tr-q"); if(q) q.classList.add("feita"); const sx=simDoDia(iso(today())); if(sx&&S.qs.slice(0,45).every(z=>S.resp[z.key]!=null)) simMarca([sx.sab], RT_XP); const ct=$("#sm-cont"); if(ct) ct.firstChild.textContent=`${Object.keys(S.resp).length} de ${S.qs.length} respondidas`; const nx=SH.querySelector('[data-sh="next"]'); if(nx&&nx.firstChild) nx.firstChild.textContent=rotulo()+" "; });
     SH.querySelectorAll("[data-fraca]").forEach(b=>b.onclick=()=>openLicao(b.dataset.fraca));
     SH.querySelectorAll("[data-sm]").forEach(b=>b.onclick=()=>{ if(!b.dataset.conf){ b.dataset.conf="1"; b.textContent="Toque de novo para descartar as respostas"; return; } M.simulado.atual=null; saveMain(); openSimulado(); });
   };
@@ -7744,6 +7723,10 @@ function rtSemana(){ const t=today(), seg=addDays(t,-((t.getDay()+6)%7)), dom=ad
 function rtPesos(){ const f=frenteIBGE(); if(!f) return []; const c={}; for(let i=0;i<7;i++) blocksOf(addDays(today(),i)).forEach(b=>{ if(b.foco!==f.id) return; if(b.sim){ c.sim=(c.sim||0)+1; return; } const d=discDe(b.fm); if(d) c[d]=(c[d]||0)+1; });
   return Object.keys(DISC).map(d=>({d, n:DISC[d].n, peso:DISC[d].peso, blocos:c[d]||0})).concat(c.sim?[{d:"sim", n:"Simulado", peso:0, blocos:c.sim}]:[]); }
 
+/* o motivo de cada matéria, tirado do próprio plano: peso na prova, pontos que faltam e aulas por fazer */
+function rtPorque(w, R){ if(w.d==="sim") return "Para medir onde você está e corrigir a rota."; const o=R&&R.ord.find(x=>x.d===w.d), t=trResumo(w.d), tot=(trilha()[w.d]||[]).length, falta=tot-t.revisao-t.dominado;
+  return `Vale ${w.peso} pontos. ${o?(o.alvo>o.cur?`Meta: de ${o.cur} para ${o.alvo}. `:`Meta: manter ${o.cur}. `):""}${falta===tot?`Faltam as ${tot} aulas.`:falta?`${falta===1?"Falta":"Faltam"} ${falta} ${falta===1?"aula":"aulas"}.`:"Aulas em dia."}`; }
+
 /* ---------- de onde vêm as atividades de um roteiro com hora marcada ---------- */
 function rtFontes(usadas){ const U=new Set(usadas||[]), pega=l=>{ const c=l.find(x=>x&&!U.has(x.ch)); if(c) U.add(c.ch); return c||null; };
   const PAPEL={ch:"", tipo:"papel", t:"Reveja de memória", d:"Sem olhar, escreva no papel o que lembra da última aula. Depois confira."};
@@ -7789,7 +7772,7 @@ function rtReplaneja(forcar){ const S=rtRot(); if(!S||S.fim) return false; const
 function rtPremio(o){ const hj=rtHj(), dstr=o.dstr||hj, c=rtConta(rtItens(dstr)), R=rtRot(); let msg="", tit="", grande=false;
   if(dstr!==hj) msg="Registrado nesse dia.";
   else if(o.auto && !o.ses && !o.marcou) msg="";
-  else if(o.ses && R && (R.fim||!R.s.some(p=>!p.st))){ tit="Roteiro completo"; msg=`${R.s.filter(p=>p.st==="feito").length} de ${R.s.length} passos feitos.`; grande=true; }
+  else if(o.ses && R && (R.fim||!R.s.some(p=>!p.st))){ const cr=rtConta(R.s.map(rtPassoItem)); tit="Roteiro completo"; msg=`${cr.ok} de ${cr.tot} passos feitos.`; grande=true; }
   else if(o.ses) msg=o.ajustou?"O horário dos próximos passos foi ajustado.":"";
   else if(c.tot && c.ok===c.tot){ tit="Dia completo"; msg="Você fez tudo o que estava no roteiro."; grande=true; if(c.tot>=4 && !M.diaCompleto){ M.diaCompleto=hj; saveMain(); } }
   else if(c.ok===1) msg="Primeiro passo do dia feito.";
@@ -7815,11 +7798,13 @@ function rtMarcaPasso(id){ const hj=rtHj(), S=rtRot(), p=S&&S.s.find(x=>x.id===i
   p.st="feito"; p.decl=true; p.xp=p.tipo==="pausa"?0:RT_XP; p.ts=Date.now(); const aj=rtReplaneja(); saveDay(hj); rtXP(p.xp);
   rtPremio({t:p.t, xp:p.xp, dstr:hj, k:"s|"+id, ses:true, ajustou:aj, conf:p.tipo==="aula"&&licao(p.ref)?p.ref:""}); return true; }
 function rtFiz(k, dstr, el){ if(!k||dstr>rtHj()) return; const noPasso=!!(el&&el.closest(".rt-ag")); if(noPasso && performance.now()-RT_T<700) return; RT_T=performance.now(); const fk=noPasso?"q":(el&&el.dataset.fk)||"q", id=k.slice(2);
-  const ok=k[0]==="b"?rtMarcaBloco(dstr,id):k[0]==="m"?rtMarcaMeu(dstr,id):k[0]==="s"?rtMarcaPasso(id):false; if(ok){ rtPinta(fk); rtVe(fk); } }
-/* o retorno precisa ser visto: no passo, a página sobe até ele; marcado lá embaixo na lista, sai um aviso curto */
+  const y0=el&&fk!=="q"?el.getBoundingClientRect().top:null, ok=k[0]==="b"?rtMarcaBloco(dstr,id):k[0]==="m"?rtMarcaMeu(dstr,id):k[0]==="s"?rtMarcaPasso(id):false; if(ok){ rtPinta(fk); rtFica(fk,y0); rtVe(fk); } }
+/* a tela muda por cima, mas o que foi tocado continua embaixo do dedo */
+function rtFica(fk, y0){ const n=y0!=null&&document.querySelector(`[data-fk="${CSS.escape(fk)}"]`); if(!n) return; const dy=n.getBoundingClientRect().top-y0; if(Math.abs(dy)>1) window.scrollBy({top:dy, behavior:"instant"}); }
+/* o retorno precisa ser visto: no passo, a página sobe até ele; na lista, os pontos saem na própria linha e só um marco grande vira aviso */
 function rtVe(fk){ const e=RT_FB&&document.querySelector(".rt-fb"); if(!e) return; const r=e.getBoundingClientRect(); if(fk==="q"){ if(r.top<12) return window.scrollBy({top:r.top-16});
     const bt=document.querySelector("#rt .rt-bt"), tb=document.querySelector(".tabbar"), falta=bt?bt.getBoundingClientRect().bottom+12-(tb?tb.getBoundingClientRect().top:innerHeight):0; if(falta>0) window.scrollBy({top:Math.min(falta, r.top-16)}); }
-  else if(RT_FB.xp && (r.bottom<40||r.top>innerHeight-110)) toast(`+${RT_FB.xp} pontos${RT_FB.tit?` · ${RT_FB.tit}`:""}`); }
+  else if(RT_FB.grande && RT_FB.tit && (r.bottom<40||r.top>innerHeight-110)) toast(`${RT_FB.tit}${RT_FB.xp?` · +${RT_FB.xp} pontos`:""}`); }
 const rtRev=()=>frenteIBGE()?revisoesTrilha():[];
 function rtRevisar(){ const rv=rtRev(); if(rv.length) return openLicao(rv[0].id,{rev:true}); if(dueReviews().length) return openReviews(); const c=rotaCandidatos().find(x=>x.tipo==="jogo"); if(c) return openJogo(c.id); toast("Nada vencido hoje. Se reviu por conta própria, toque em Fiz."); }
 function rtComecar(k, dstr){ if(!k) return; const id=k.slice(2);
@@ -7848,10 +7833,10 @@ function rtDica(x, dstr){ const b=x.blk, p=x.ps, I=frenteIBGE();
     const lr=p.tipo==="revisao"?licao(p.ref):null; return {t:lr?lr.titulo:p.t, sup:lr?`Revisão · ${DISC[lr.disc].n}`:p.tipo==="fixo"?"Da sua agenda":p.tipo==="pausa"?"Descanso":p.tipo==="fecho"?"Para fechar":DISC[p.disc]?DISC[p.disc].n:"", d:p.d||"", onde:p.tipo==="papel"||p.tipo==="fecho"?"No papel":"", ir}; }
   if(b.sim){ const sd=simDoDia(dstr), sf=simFalta(), ini=!!(M.simulado&&M.simulado.atual); return {t:b.l, sup:sd?sd.nome:"Simulado", d:sd&&sd.parte?`Português. No fim, toque em Corrigir.${sf.p1&&ini?` Do sábado, faltam ${sf.p1}.`:""}`:`Técnicos e Matemática, com papel ao lado e sem consultar nada. Uns 3 minutos por questão.${ini&&sf.p1<45&&sf.p1?` Faltam ${sf.p1}.`:""}`, ir:ini?"Continuar":"Abrir o simulado", pq:sd&&sd.n===0?"O primeiro simulado mede de onde você parte. É normal errar muito.":"O simulado mostra se o plano está dando resultado e manda os erros para o Reforço."}; }
   if(b.foco && I && b.foco===I.id){ const d=discDe(b.fm)||discPrioritaria(), rv=revisoesTrilha().filter(L=>!d||L.disc===d), L=d?proximaLicao(d):null, nm=d?DISC[d].n:"IBGE", pq=d?`${nm} vale ${DISC[d].peso} das 60 questões da prova.${L?` Esta é a próxima aula do seu plano nessa matéria.`:""}`:"";
-    if(rv.length) return {t:rv[0].titulo, sup:`Revisão · ${nm}`, d:`3 questões para não esquecer.${L?` Depois, a aula "${L.titulo}".`:""}`, ir:"Fazer a revisão", pq:"Revisar no dia certo é o que fixa. Leva uns 5 minutos."};
+    if(rv.length) return {t:rv[0].titulo, sup:`Revisão · ${nm}`, d:`3 questões para não esquecer.${L?" Depois vem a próxima aula.":""}`, ir:"Fazer a revisão", pq:"Revisar no dia certo é o que fixa. Leva uns 5 minutos."};
     if(L) return {t:L.titulo, sup:nm, d:"Leia uma vez, faça a parte do papel e responda 5 questões.", ir:trEstado(L.id)==="nao"?"Começar a aula":"Continuar a aula", pq};
     return {t:b.l, sup:nm, d:"As aulas desta matéria estão em dia. Treine com o jogo ou as frases.", ir:"Abrir o curso", pq}; }
-  if(x.kd==="final") return {t:"Fechar o dia", sup:"Últimos 2 minutos", d:"Veja o que foi feito, diga o que ficou e deixe amanhã pronto.", ir:"Fechar o dia"};
+  if(x.kd==="final") return {t:"Fechar o dia", sup:"Revisão integral · 2 minutos", d:"Veja o que foi feito, diga o que ficou e deixe amanhã pronto.", ir:"Fechar o dia"};
   if(x.kd==="revisao") return {t:b.l, sup:AREAS[b.c].n, d:rtRev().length||dueReviews().length?"Tem revisão vencida hoje. Responda sem consultar.":b.s||"Reveja sem consultar o que estudou nos últimos dias.", ir:rtRev().length||dueReviews().length||I?"Revisar agora":""};
   if(x.kd==="estudo") return {t:b.l, sup:AREAS[b.c].n, d:b.s||"", ir:"Começar"};
   if(x.kd==="biblia") return {t:b.l, sup:AREAS[b.c].n, d:b.s||"", ir:"Abrir a leitura"};
@@ -7874,39 +7859,49 @@ function rtFbHTML(){ const f=RT_FB; if(!f || (f.vista&&Date.now()-f.ts>240000)) 
     ${f.k?`<button type="button" class="link" data-act="rt-fiz" data-k="${esc(f.k)}" data-d="${esc(f.dstr)}" data-fk="desf" aria-label="Desfazer: ${esc(f.t)}">Desfazer</button>`:""}</div>`; }
 /* uma linha do dia: bolinha para marcar e texto para abrir */
 function rtLinha(x, o){ const hj=rtHj(), nm=nowMin(), fut=o.dstr>hj, feito=x.st==="feito", nao=x.st==="nao"||x.st==="pulou", passou=!x.st&&x.b&&(o.dstr<hj||(!fut&&toMin(x.b)<=nm)), k=esc(x.k), final=x.kd==="final", d=esc(o.dstr);
-  const D=!fut&&!feito&&(x.kd==="estudo"&&x.blk&&x.blk.foco)?rtDica(x,o.dstr):null, sub=[feito&&x.r&&x.r.score!=null?`acertou ${Math.round(x.r.score*100)}%`:"", feito&&x.ver?"confirmado no app":"", nao?(x.st==="pulou"?"pulado":`não deu: ${(x.r&&x.r.motivo)||"sem motivo"}`):"", passou&&!final?"sem registro":"", D&&D.t!==x.t?D.t:"", !D&&!feito&&!nao&&x.blk&&x.blk.s?x.blk.s:"", x.tp==="m"&&x.meu.onde?rtOnde(x.meu.onde):"", x.tp==="s"&&!x.st&&DISC[x.ps.disc]?DISC[x.ps.disc].n:"", o.tag?o.tag(x):""].filter(Boolean).slice(0,2).join(" · ");
-  const abre=!(x.tp==="s"&&["pausa","fecho","papel"].includes(x.kd)) && !(x.tp==="s"&&x.st), tx=`<time>${x.a?fmtH(x.a):"livre"}${x.b?`<small>${fmtH(x.b)}</small>`:""}</time><span class="grow"><b>${esc(x.t)}</b>${sub?`<small>${esc(sub)}</small>`:""}</span>`;
-  return `<li class="${feito?"ok":nao?"nao":passou?"pas":""}${o.atual?" aqui":""}${RT_FB&&!RT_FB.vista&&RT_FB.k===x.k?" novo":""}" style="--g1:${g1(x.cor)}"${o.atual?' aria-current="step"':""}>
-    ${fut||o.so?`<span class="rt-ck" aria-hidden="true"><i></i></span>`:final?`<span class="rt-ck" aria-hidden="true"><i><svg class="icon"><use href="#i-check"/></svg></i></span>`:`<button type="button" class="rt-ck" data-act="rt-fiz" data-k="${k}" data-d="${d}" data-fk="c-${k}" aria-pressed="${feito}" aria-label="Fiz: ${esc(x.t)}${x.a?", "+fmtH(x.a):""}"><i><svg class="icon" aria-hidden="true"><use href="#i-${nao?"x":"check"}"/></svg></i></button>`}
+  const D=!fut&&!feito&&(x.kd==="estudo"&&x.blk&&x.blk.foco)?rtDica(x,o.dstr):null, sub=[feito&&x.r&&x.r.score!=null?`acertou ${Math.round(x.r.score*100)}%`:"", feito&&x.ver?"confirmado no app":"", nao?(x.st==="pulou"?"pulado":`não deu: ${(x.r&&x.r.motivo)||"sem motivo"}`):"", D&&D.t!==x.t?D.t:"", !D&&!feito&&!nao&&x.blk&&x.blk.s?(final?"Fechar o dia":x.blk.s):"", x.tp==="m"&&x.meu.onde?rtOnde(x.meu.onde):"", x.tp==="s"&&!x.st&&DISC[x.ps.disc]?DISC[x.ps.disc].n:"", o.tag?o.tag(x):""].filter(Boolean).slice(0,2).join(" · ");
+  const pts=feito?+((x.r||x.meu||x.ps||{}).xp||0):0, abre=!(x.tp==="s"&&["pausa","fecho","papel"].includes(x.kd)) && !(x.tp==="s"&&x.st), tx=`<time>${x.a?fmtH(x.a):"livre"}${pts?`<small class="rt-xp">+${pts} pts</small>`:x.b?`<small>${fmtH(x.b)}</small>`:""}</time><span class="grow"><b>${esc(x.t)}</b>${sub?`<small>${esc(sub)}</small>`:""}</span>`;
+  /* sem toque (dia que não chegou, prévia): só um ponto; "Fechar o dia" abre o fechamento, por isso não tem cara de marcar */
+  return `<li class="${feito?"ok":nao?"nao":passou?"pas":""}${final?" fecha":""}${o.atual?" aqui":""}${RT_FB&&!RT_FB.vista&&RT_FB.k===x.k?" novo":""}" style="--g1:${g1(x.cor)}"${o.atual?' aria-current="step"':""}>
+    ${fut||o.so||(final&&!feito&&o.dstr<hj)?`<span class="rt-ck so" aria-hidden="true"><i></i></span>`:final?`<button type="button" class="rt-ck" data-act="rt-abrir" data-k="${k}" data-d="${d}" tabindex="-1" aria-hidden="true"><i><svg class="icon"><use href="#i-${feito?"check":"arrow"}"/></svg></i></button>`:`<button type="button" class="rt-ck" data-act="rt-fiz" data-k="${k}" data-d="${d}" data-fk="c-${k}" aria-pressed="${feito}" aria-label="Fiz: ${esc(x.t)}${x.a?", "+fmtH(x.a):""}"><i><svg class="icon" aria-hidden="true"><use href="#i-${nao?"x":"check"}"/></svg></i></button>`}
     ${abre&&!o.so?`<button type="button" class="rt-tx" data-act="rt-abrir" data-k="${k}" data-d="${d}" data-fk="t-${k}">${tx}</button>`:`<div class="rt-tx">${tx}</div>`}</li>`; }
 const rtSegs=v=>`<span class="hoje-seg" aria-hidden="true">${v.map(x=>`<i class="${x.st==="feito"?"on":x.st?"nao":""}"></i>`).join("")}</span>`;
 function rtListaHTML(L, dstr, at, rot, tag){ return `<ol class="rt-dia" aria-label="${esc(rot)}">${L.map(x=>rtLinha(x,{dstr, tag, atual:!!(at&&at.k===x.k)})).join("")}</ol>`; }
+/* na tela Hoje a lista abre curta: o passo anterior, o de agora e os próximos. "Dia inteiro" lembra a escolha */
+function rtCorta(L, at){ if(M.rtTudo||L.length<=6) return L; const i=at?L.findIndex(x=>x.k===at.k):-1, ini=Math.max(0,Math.min((i<0?L.length:i)-1, L.length-5)); return L.slice(ini, ini+5); }
+const rtFalta=(L,dstr)=>L.some(x=>!x.st&&x.kd!=="final"&&x.kd!=="pausa"&&x.b&&(dstr<rtHj()||(dstr===rtHj()&&toMin(x.b)<=nowMin())));
 /* faixa do alvo: onde está hoje e aonde quer chegar, sempre no alto do roteiro */
+const RT_BL=`<span class="rt-bl">Bússola<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>`;
 function rtFaixaHTML(){ const R=frenteIBGE()?rumoIBGE():null; if(R && R.dias!=null && R.dias>=0){ const a=Math.min(R.hoje,60);
-    return `<button type="button" class="rt-bs" data-act="bussola" data-fk="bs" aria-label="Se a prova fosse hoje, cerca de ${a} de 60 pontos. Meta: ${R.meta}. Abrir a bússola"><span class="row"><span>Hoje: cerca de <b>${a}</b></span><span>Meta: <b>${R.meta}</b> de 60</span></span><span class="rumo-b"><i style="width:${Math.round(a/60*100)}%"></i><em style="left:${Math.round(R.meta/60*100)}%"></em></span></button>`; }
-  const p=proximidade(); return `<button type="button" class="rt-bs" data-act="bussola" data-fk="bs" aria-label="${p.gp}% das metas do projeto. Abrir a bússola"><span class="row"><span>Metas: <b>${p.gp}%</b></span><span>Tempo: <b>${p.tp}%</b></span></span><span class="rumo-b"><i style="width:${p.gp}%"></i><em style="left:${p.tp}%"></em></span></button>`; }
+    return `<button type="button" class="rt-bs" data-act="bussola" data-fk="bs" aria-label="Se a prova fosse hoje, cerca de ${a} de 60 pontos. Meta: ${R.meta}. Abrir a bússola"><span class="row"><span>Hoje: cerca de <b>${a}</b></span><span>Meta: <b>${R.meta}</b> de 60</span>${RT_BL}</span><span class="rumo-b"><i style="width:${Math.round(a/60*100)}%"></i><em style="left:${Math.round(R.meta/60*100)}%"></em></span></button>`; }
+  const p=proximidade(); return `<button type="button" class="rt-bs" data-act="bussola" data-fk="bs" aria-label="${p.gp}% das metas do projeto. Abrir a bússola"><span class="row"><span>Metas: <b>${p.gp}%</b></span><span>Tempo: <b>${p.tp}%</b></span>${RT_BL}</span><span class="rumo-b"><i style="width:${p.gp}%"></i><em style="left:${p.tp}%"></em></span></button>`; }
+const rtCurto=t=>{ const c=String(t||"").split(/: | · /)[0].trim(); return c.length>=8?c:String(t||""); };
 /* a memória do dia: aparece ao abrir, até o primeiro passo marcado */
-function rtLembraHTML(){ const n=diasParado(), u=rtUltimo(), mar=marchaAtual(); if(n===0) return "";
-  if(n!=null && n>=3) return `<p class="rt-lem"><b>Faz ${n} dias sem estudo registrado aqui.</b> <span class="rt-lx">Nada se perdeu: o plano já foi refeito com os dias que restam.</span> Hoje basta o passo abaixo.</p>`;
+function rtLembraHTML(at){ const n=diasParado(), u=rtUltimo(), mar=marchaAtual(); if(n===0) return "";
+  /* voltou depois de dias parado: diz em que aula parou, tira a culpa e aponta um caminho que serve para agora */
+  if(n!=null && n>=3){ const est=!!at&&(["estudo","revisao"].includes(at.kd)||(at.tp==="s"&&RT_ESTUDO.includes(at.kd)));
+    return `<p class="rt-lem">${u?`Você parou em <b>${esc(rtCurto(u.t)||"um estudo")}</b> (${esc(dataCurta(u.d))}, há ${-diasAte(u.d)} dias).`:`<b>Faz ${n} dias sem estudo registrado aqui.</b>`} <span class="rt-lx">${frenteIBGE()?"Nada se perdeu: o plano já foi refeito.":"Nada se perdeu: é só retomar daqui."}</span>${est?" Hoje basta o passo abaixo.":""}</p>${est?"":`<button type="button" class="link rt-lt" data-act="rt-tempo" data-fk="lt">Tem um tempo agora? Monte o roteiro</button>`}`; }
   if(u) return `<p class="rt-lem um"><span>Você parou em</span> <b>${esc(u.t||"um estudo")}</b> <span>· ${esc(rtDiaTxt(u.d))}${u.score!=null?` · ${Math.round(u.score*100)}%`:""}</span></p>`;
   return mar==="avancar"?`<p class="rt-lem">Um passo por vez. Faça o de agora, toque em <b>Fiz</b> e o próximo aparece.</p>`:""; }
+const RT_TOQUE=`<p class="rt-lem">Já fez algum? Toque no círculo dele.</p>`;
 function roteiroHTML(){ const dstr=rtHj(), ses=rtSes(dstr), dia=rtItens(dstr), L=ses?ses.s.map(rtPassoItem):dia, at=rtAgora(dstr), c=rtConta(L), cd=rtConta(dia), mar=marchaAtual(), atraso=ses&&at&&at.b&&nowMin()-toMin(at.b)>10;
   const fb=rtFbHTML();
   return `<section class="rt" id="rt" aria-label="Roteiro de hoje">${rtFaixaHTML()}
     <div class="rt-cab"><h2>${ses?`Roteiro até ${fmtH(ses.ate)}`:"Roteiro de hoje"}</h2><span class="mono" aria-label="${c.ok} de ${c.tot} feitos">${c.ok} de ${c.tot}</span></div>
     ${c.tot?rtSegs(c.v):""}${mar!=="avancar"?`<p class="rt-lem">Ritmo <b>${esc(MARCHAS[mar].n)}</b>: ${esc(MARCHAS[mar].d)}.</p>`:""}
-    ${fb||rtLembraHTML()}${L.length?rtPassoHTML(at,dstr):""}
+    ${fb||rtLembraHTML(at)}${L.length?rtPassoHTML(at,dstr):""}
     ${atraso?`<button type="button" class="link" data-act="rt-ajusta" data-fk="aj">Passou do horário? Ajustar a partir de agora</button>`:""}
     ${ses?"":`<div class="rt-cab rt-c2"><h3>Seu dia</h3><button type="button" class="btn sm" data-act="rt-tempo" data-fk="tl">Tenho um tempo livre</button></div>`}
-    ${L.length?rtListaHTML(L,dstr,at,ses?"Passos do roteiro":"Seu dia"):`<p class="rt-lem">Nada na agenda de hoje. Diga quanto tempo você tem ou acrescente uma tarefa.</p>`}
+    ${!ses&&rtFalta(rtCorta(L,at),dstr)?RT_TOQUE:""}
+    ${L.length?rtListaHTML(ses?L:rtCorta(L,at),dstr,at,ses?"Passos do roteiro":"Seu dia"):`<p class="rt-lem">Nada na agenda de hoje. Diga quanto tempo você tem ou acrescente uma tarefa.</p>`}
     ${ses?`<details data-dt="dia"><summary data-fk="sdia">O resto do seu dia · ${cd.ok} de ${cd.tot} feitos</summary>${rtListaHTML(dia,dstr,null,"Seu dia")}</details><button type="button" class="link" data-act="rt-fim" data-fk="fim">Encerrar este roteiro</button>`:""}
-    <button type="button" class="btn sm rt-nt" data-act="rt-tarefa" data-fk="nt">Nova tarefa</button></section>`; }
+    <div class="rt-at">${!ses&&L.length>6?`<button type="button" class="btn sm" data-act="rt-tudo" data-fk="tudo" aria-expanded="${!!M.rtTudo}">${M.rtTudo?"Ver menos":"Dia inteiro"}</button>`:""}<button type="button" class="btn sm" data-act="painel">Semana</button><button type="button" class="btn sm" data-act="rt-tarefa" data-fk="nt">Nova tarefa</button></div></section>`; }
 /* redesenha só o roteiro e a bússola, sem perder rolagem, foco nem o que estava aberto */
 function rtPinta(fk){ const y=window.scrollY, r=$("#rt"), abertos=[...document.querySelectorAll("#rt details[data-dt][open]")].map(d=>d.dataset.dt);
   if(r){ r.outerHTML=roteiroHTML(); const foco=document.activeElement, b=$("#bs"); if(b && !b.contains(foco)) b.outerHTML=bussolaHTML(); const c=$("#ct"); if(c && !c.contains(foco)) c.outerHTML=rtExtraHTML(); abertos.forEach(k=>{ const d=document.querySelector(`#rt details[data-dt="${k}"]`); if(d) d.open=true; }); } else render();
   window.scrollTo({top:y}); if(fk){ const e=document.querySelector(`[data-fk="${CSS.escape(fk)}"]`)||document.querySelector('[data-fk="q"]'); if(e) e.focus({preventScroll:true}); } }
 /* o cartão "Continuar estudando" vira tempo extra: some quando o próprio roteiro já está no estudo do IBGE */
-function rtExtraHTML(){ if(!frenteIBGE()) return ""; const at=rtAgora(rtHj()), c=proximaAcao({min:tempoDisp()})[0], estudo=at&&((at.blk&&at.blk.foco)||(at.tp==="s"&&at.kd!=="fixo"));
+function rtExtraHTML(){ if(!frenteIBGE()) return ""; const at=rtAgora(rtHj()), c=proximaAcao({min:tempoDisp()}).filter(x=>!x.dia)[0], estudo=at&&((at.blk&&at.blk.foco)||(at.tp==="s"&&at.kd!=="fixo"));
   return estudo&&!(c&&c.tipo==="urgente")?`<div id="ct" hidden></div>`:`<div id="ct" class="ct">${continuarHTML().replace("btn primary pb-go",(c&&c.tipo==="urgente")||!at?"btn primary pb-go":"btn pb-go")}</div>`; }
 
 /* ---------- "Tenho um tempo livre": até que horas? ---------- */
@@ -7933,7 +7928,7 @@ function openRtTarefa(id, dstr){ dstr=isoOk(dstr)?dstr:rtHj(); const hj=rtHj(), 
       const novo={...(x||{id:"m"+Date.now().toString(36)}), t, onde, a:rtHOk(a)?a:"", link:l}; if(x){ const D=day(dstr); D.meus=rtMeus(dstr).filter(z=>z.id!==x.id); saveDay(dstr); }
       const D=day(dia); D.meus=rtMeus(dia); if(!x && D.meus.length>=12){ toast("São 12 tarefas nesse dia. Conclua ou apague uma antes."); return; } D.meus.push(novo); saveDay(dia); closeSheet(); toast(dia===hj?"Tarefa no roteiro de hoje.":`Tarefa guardada para ${rtDiaTxt(dia)}.`); }};
   openSheet("radial-gradient(120% 60% at 0% 0%,color-mix(in srgb,var(--c) 26%,transparent),transparent 60%),var(--bg)");
-  sheetHTML({title:x?"Sua tarefa":"Nova tarefa", next:x?"Salvar":"Pôr no roteiro", body:`<h2 class="q">${x?"Ajuste a tarefa":"O que mais você vai fazer?"}<small>Vale para o que é feito fora do app: uma videoaula, páginas da apostila, exercícios no papel.</small></h2>
+  sheetHTML({title:x?"Sua tarefa":"Nova tarefa", next:x?"Salvar":"Pôr no roteiro", body:`<h2 class="q">${x?"Ajuste a tarefa":"O que mais você vai fazer?"}<small>Uma videoaula, páginas da apostila, exercícios no papel ou algo aqui no app.</small></h2>
     <label class="field"><span>Tarefa</span><input class="inp" id="tf-t" maxlength="90" autocomplete="off" placeholder="Ex.: videoaula de crase, 20 min" value="${esc(x?x.t:"")}"></label>
     <div class="field"><span id="tf-lo">Onde</span><div class="pick" data-pick="tf-onde" role="group" aria-labelledby="tf-lo">${RT_ONDE.map(([k,n])=>`<button type="button" data-v="${k}" aria-pressed="${k===onde}">${n}</button>`).join("")}</div></div>
     <div class="field"><span id="tf-ld">Dia</span><div class="pick" data-pick="tf-dia" role="group" aria-labelledby="tf-ld">${dias.map(([k,n])=>`<button type="button" data-v="${k}" aria-pressed="${k===dia}">${n}</button>`).join("")}</div></div>
@@ -7970,18 +7965,20 @@ function openBussola(at0){ const I=frenteIBGE(), dstr=rtHj(); const bt=(act,id,t
         <ul class="rumo-l">${R.ord.map(o=>`<li><span class="row" style="justify-content:space-between;gap:8px"><span>${esc(DISC[o.d].n)}</span><span class="mono" style="font-size:13px">${o.cur} de ${DISC[o.d].peso}</span></span><span class="rumo-b" aria-hidden="true"><i style="width:${Math.round(o.cur/DISC[o.d].peso*100)}%"></i><em style="left:${Math.round(o.alvo/DISC[o.d].peso*100)}%"></em></span></li>`).join("")}</ul><p class="muted" style="margin:0">Aulas aprovadas: ${P0.feitas} de ${P0.tot}. O traço branco é a sua meta em cada matéria.</p>${par}`}; },
     ()=>{ if(!I) return {t:"Aonde você quer chegar", s:"Este é o alvo do projeto.", h:`<p class="title-m" style="margin:0">${esc(P().meta)}</p><p class="muted" style="margin:0">Faltam ${Math.max(0,TOTAL-1-dayIdx(today()))} dias para o fim do projeto.</p>`};
       const R=rumoIBGE(), n=R.dias; return {t:"Aonde você quer chegar", s:`${R.meta} de 60 pontos no dia 31/1, domingo, às 13h. ${n>1?`Faltam ${n} dias.`:n===1?"É amanhã.":n===0?"É hoje.":""}`, h:`${bsCalHTML()}<p class="muted" style="margin:0">O corte do edital é 18 pontos, com pelo menos 1 em cada matéria. A sua meta é ${R.meta} para disputar a vaga com folga.</p>`}; },
-    ()=>{ const X=rtTrava(); const h=X.fr.length?`<div class="list">${X.fr.map(x=>bt("licao",x.L.id,x.L.titulo,`${DISC[x.d].n} · ${x.ok} de ${x.n} certas · reforçar rende ${ganhoTxt(x.ganho)}`)).join("")}</div>`:X.ms?`<div class="list">${X.ms.map(x=>bt("materia",x.k,x.n,`${x.l.n} blocos aprovados`)).join("")}</div>`:`<p class="note" style="margin:0">${X.dados?"Nenhuma aula abaixo de 80% até agora. Siga para a próxima aula.":"Ainda não dá para dizer: faltam respostas suas. O simulado e o teste de cada aula mostram isso."}</p>`;
+    ()=>{ const X=rtTrava(); const h=X.fr.length?`<div class="list">${X.fr.map(x=>bt("licao",x.L.id,x.L.titulo,`${DISC[x.d].n} · ${x.ok} de ${x.n} certas${x.ganho>=1?` · reforçar rende ${ganhoTxt(x.ganho)}`:""}`)).join("")}</div>`:X.ms?`<div class="list">${X.ms.map(x=>bt("materia",x.k,x.n,`${x.l.n} blocos aprovados`)).join("")}</div>`:`<p class="note" style="margin:0">${X.dados?"Nenhuma aula abaixo de 80% até agora. Siga para a próxima aula.":"Ainda não dá para dizer: faltam respostas suas. O simulado e o teste de cada aula mostram isso."}</p>`;
       return {t:"Onde está travando", s:"São os assuntos em que cada acerto vale mais agora.", h:h+(X.er?bt("reforco","",`${X.er} ${X.er===1?"erro guardado":"erros guardados"} no Reforço`,"Refazer com explicação"):"")}; },
-    ()=>{ const S=rtSemana(), W=rtPesos(), its=[]; if(S.sim) its.push(chk(S.sim.ok,S.sim.nome,`${dataCurta(S.sim.sab)} e ${dataCurta(S.sim.dom)} · ${S.sim.feitas} de 60 questões`)); if(S.meta) its.push(chk(S.aulas>=S.meta,`${S.meta} ${S.meta===1?"aula aprovada":"aulas aprovadas"}`,`${S.aulas} até agora · ${S.blocos} ${S.blocos===1?"bloco livre":"blocos livres"} até domingo. Se não der para todas, siga a ordem: o que mais vale vem primeiro`)); its.push(chk(S.feitos>=5,"5 dias com estudo",`${S.feitos} até agora · dia ruim com 10 minutos também conta`));
-      return {t:"O foco desta semana", s:"O app marca sozinho o que você fizer aqui.", h:`<ul class="bs-ck">${its.join("")}</ul>${W.length?`<h3 class="title-m">Por que a rotina é assim</h3><ul class="bs-pq">${W.map(w=>`<li><b>${esc(w.n)}</b>: ${w.d==="sim"?`${w.blocos} ${w.blocos===1?"bloco":"blocos"} nos próximos 7 dias, para medir e corrigir a rota.`:`vale ${w.peso} questões e tem ${w.blocos} ${w.blocos===1?"bloco":"blocos"} nos próximos 7 dias.`}</li>`).join("")}</ul><p class="muted" style="margin:0">Aulas até 18/1. Depois, só simulado, revisão e correção de erros. Oração, família e ministério não mudam.</p>`:""}`}; },
-    ()=>{ const ses=rtSes(dstr), it=ses?ses.s.filter(p=>!p.st).map(rtPassoItem):rtItens(dstr).filter(x=>!x.st&&["estudo","revisao","meu"].includes(x.kd)&&(!x.b||toMin(x.b)>nowMin())), at=rtAgora(dstr); return {t:"O que fazer hoje", s:at?`O passo de agora: ${rtDica(at,dstr).t}.`:"O roteiro de hoje chegou ao fim.", h:`${it.length?`<ol class="rt-dia">${it.map(x=>rtLinha(x,{dstr, so:true})).join("")}</ol>`:`<p class="note" style="margin:0">Sem mais estudo na agenda de hoje. Se sobrar tempo, monte um roteiro curto.</p>`}${ses?"":bt("tempo","","Tenho um tempo livre","Diga até que horas e o app monta os passos")}${I&&DL?bt("lembrete","","Pôr lembretes no calendário do celular","Avisa 10 minutos antes de cada bloco do IBGE até a prova"):""}`}; }];
+    ()=>{ const S=rtSemana(), W=rtPesos(), Rm=W.length?rumoIBGE():null, mx=Math.max(1,...W.map(w=>w.blocos)), its=[]; if(S.sim) its.push(chk(S.sim.ok,S.sim.nome,`${dataCurta(S.sim.sab)} e ${dataCurta(S.sim.dom)} · ${S.sim.feitas} de 60 questões`)); if(S.meta) its.push(chk(S.aulas>=S.meta,`${S.meta} ${S.meta===1?"aula aprovada":"aulas aprovadas"}`,`${S.aulas} até agora · ${S.blocos} ${S.blocos===1?"bloco livre":"blocos livres"} até domingo. Se não der para todas, siga a ordem do app`)); its.push(chk(S.feitos>=5,"5 dias com estudo",`${S.feitos} até agora · dia ruim com 10 minutos também conta`));
+      return {t:"O foco desta semana", s:"O app marca sozinho o que você fizer aqui.", h:`<ul class="bs-ck">${its.join("")}</ul>${W.length?`<div class="row wrap" style="justify-content:space-between;gap:0 12px;align-items:baseline"><h3 class="title-m">Por que a rotina é assim</h3><small class="muted" style="font-size:13px">próximos 7 dias</small></div><ul class="bs-pq">${W.map(w=>`<li><span class="row"><b>${esc(w.n)}</b><span class="mono">${w.blocos} ${w.blocos===1?"bloco":"blocos"}</span></span><span class="rumo-b" aria-hidden="true"><i style="width:${Math.round(w.blocos/mx*100)}%"></i></span><small>${esc(rtPorque(w,Rm))}</small></li>`).join("")}</ul><p class="muted" style="margin:0">Quem tem mais pontos ou mais aulas por fazer ganha mais blocos. Aulas até 18/1; depois, simulado e correção de erros. Oração, família e ministério não mudam.</p>`:""}`}; },
+    ()=>{ const ses=rtSes(dstr), it=ses?ses.s.filter(p=>!p.st).map(rtPassoItem):rtItens(dstr).filter(x=>!x.st&&["estudo","revisao","meu"].includes(x.kd)&&(!x.b||toMin(x.b)>nowMin())), at=rtAgora(dstr), px=it.length?null:rtProximo(); return {t:"O que fazer hoje", s:at?`O passo de agora: ${rtDica(at,dstr).t}.`:"O roteiro de hoje chegou ao fim.", h:`${it.length?`<ol class="rt-dia">${it.map(x=>rtLinha(x,{dstr, so:true})).join("")}</ol>`:`<p class="note" style="margin:0">Sem mais estudo na agenda de hoje.${px?` Próximo: <b>${esc(px.t)}</b>, ${esc(rtDiaTxt(px.d))}, às ${fmtH(px.a)}.`:""}</p>`}${ses?"":bt("tempo","","Tenho um tempo livre","Diga até que horas e o app monta os passos")}${I&&DL?bt("lembrete","","Pôr lembretes no calendário do celular","Avisa 10 minutos antes de cada bloco do IBGE até a prova"):""}`}; }];
   const F=FLOW={kind:"bussola", at:Math.max(0,Math.min(T.length-1,+at0||0)), back:()=>{ F.at=Math.max(0,F.at-1); draw(true); }, next:()=>{ if(F.at<T.length-1){ F.at++; draw(true); } else { TAB="hoje"; PAINEL=false; OPENER=null; closeSheet(); rtMostra(); } }};
   const draw=foco=>{ const x=T[F.at](); sheetHTML({title:"Sua bússola", steps:T.length, at:F.at, next:F.at<T.length-1?"Próximo":"Vamos lá", body:`<h2 class="q" tabindex="-1">${esc(x.t)}<small>${esc(x.s)}</small></h2>${x.h}`}); if(foco){ const h=SH.querySelector("h2.q"); if(h) h.focus({preventScroll:true}); }
     SH.querySelectorAll("[data-bs]").forEach(b=>b.onclick=()=>{ const a=b.dataset.bs, id=b.dataset.id; if(a==="licao") return openLicao(id); if(a==="reforco"){ closeSheetSoft(); return openReforco(); } if(a==="materia"){ closeSheetSoft(); return openSubject(id); } if(a==="tempo") return openRtTempo(); if(a==="lembrete") return agendaFrente(frenteIBGE()); }); };
   openSheet("radial-gradient(120% 60% at 100% 0%,color-mix(in srgb,var(--c) 30%,transparent),transparent 60%),radial-gradient(90% 50% at 0% 100%,color-mix(in srgb,var(--a-op-1) 16%,transparent),transparent 60%),var(--bg)"); draw(false); }
 /* na agenda: o que foi feito num roteiro com hora marcada daquele dia, para lembrar depois */
-function rtFeitoHTML(s){ const S=(DAYS[s]||{}).rot, v=S&&Array.isArray(S.s)?S.s.filter(rtPassoOk):[]; if(!v.length) return ""; const f=v.filter(p=>p.st==="feito"), nm=f.filter(p=>RT_ESTUDO.includes(p.tipo)).map(p=>p.t);
+function rtFeitoHTML(s){ const S=(DAYS[s]||{}).rot, v=S&&Array.isArray(S.s)?S.s.filter(p=>rtPassoOk(p)&&p.tipo!=="pausa"):[]; if(!v.length) return ""; const f=v.filter(p=>p.st==="feito"), nm=f.filter(p=>RT_ESTUDO.includes(p.tipo)).map(p=>p.t);
   return `<p class="rt-lem">Roteiro das ${fmtH(v[0].a)}${rtHOk(S.ate)?` às ${fmtH(S.ate)}`:""}: <b>${f.length} de ${v.length} passos feitos</b>.${nm.length?` ${esc(nm.slice(0,3).join("; "))}${nm.length>3?` e mais ${nm.length-3}`:""}.`:""}</p>`; }
+/* o primeiro bloco de estudo dos próximos dias (depois de hoje) */
+function rtProximo(){ for(let i=1;i<=7;i++){ const d=addDays(today(),i), s=iso(d), x=rtItens(s).find(z=>z.kd==="estudo"&&!z.st); if(x) return {d:s, a:x.a, t:rtDica(x,s).t}; } return null; }
 /* a semana num olhar: o que estudar em cada dia e a que horas; tocar abre a lista daquele dia */
 function semanaAgendaHTML(seg, sel){ const f=frenteIBGE(), hj=rtHj(); let h="", tem=false;
   for(let i=0;i<7;i++){ const d=addDays(seg,i), s=iso(d), R=((DAYS[s]||{}).blocks)||{}, bs=blocksOf(d).filter(b=>f?b.foco===f.id:kindOf(b)==="estudo"), n=bs.filter(b=>(R[bkey(b)]||{}).st==="feito").length, ok=bs.length>0&&n===bs.length; if(bs.length) tem=true;
@@ -8027,7 +8024,10 @@ function vInicio(){
   cards.push(...fim);
   cards.push(card("vida","familia","Assistente de rota","Sua rotina mudou?",mar!=="avancar"?`Ritmo atual: ${MARCHAS[mar].n}${r.ate?" até "+dataCurta(r.ate):""}.`:"Trabalho, família, semana pesada: o app recalcula sem apagar nada."));
   /* 25/12/2026: o roteiro do dia abre a tela; sem nada na agenda, o passo da frente continua na frente */
-  const rtTem=!!rtSes(rtHj())||rtItens(rtHj()).length>0, ibge=!!(f&&f.modelo==="ibge2027"), nuc=nucleoHTML(true).trim();
+  const rtTem=!!rtSes(rtHj())||rtItens(rtHj()).length>0, ibge=!!(f&&f.modelo==="ibge2027"), junta=hojeJunta(), nuc=nucleoHTML(true,junta).trim();
+  const caminhoF=f&&f.modelo!=="ibge2027"&&(f.marcos||[]).length?`<section class="caminho" aria-label="Seu caminho até lá"><span class="tag">Seu caminho até lá</span>${trilhaHTML(f)}</section>`:"";
+  const praVoce=`<section aria-label="Para você agora" style="display:grid;gap:10px"><div class="sec-h"><h2>Para você agora</h2></div><div class="pc-row" role="group" aria-label="Cartões: deslize para ver mais">${cards.join("")}</div></section>`;
+  const nucleo=nuc?`<div class="nucleo" style="display:grid;gap:14px">${nuc}</div>`:"";
   return `<div class="inicio">
     <section class="hero ${rtTem?"baixo ":""}${foto?"":"cena-"+cena}" ${foto?`style="background-image:url('${foto}')"`:""} aria-label="Seu destino">
       <div class="hero-top"><button class="wallet-mini" data-act="menu" aria-label="Menu: ${esc(P().nome)}">${avatarHTML(34)}<span>${esc(P().nome)}</span><span aria-hidden="true">${DOTS}</span></button>
@@ -8038,11 +8038,13 @@ function vInicio(){
     </section>
     ${rtTem?roteiroHTML()+bussolaHTML()+(ibge?rtExtraHTML():`<div class="ct">${passo.replace("btn primary pb-go","btn pb-go")}</div>`)
       :`<div class="ct pri">${ibge?continuarHTML():passo}</div>`+roteiroHTML()+bussolaHTML()}
-    ${caminhoIBGEHTML()}
-    ${nuc?`<div class="nucleo" style="display:grid;gap:14px">${nuc}</div>`:""}
+    ${junta?`${nucleo}${ibgeMedida()?termometroHTML(true):""}
+    <details class="mais-pl" id="mais-pl"${M.maisPlano||PREP_ABERTO?" open":""}><summary><span class="grow"><b>Mais do seu plano</b><small>Etapas até a prova, metas, preparação, jogos e conquistas</small></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></summary><div class="mp-c">${caminhoIBGEHTML()}${missaoHTML()}${prepHTML()}${praVoce}</div></details>`
+      :`${caminhoIBGEHTML()}
+    ${nucleo}
     ${prepHTML()}
-    ${f&&f.modelo!=="ibge2027"&&(f.marcos||[]).length?`<section class="caminho" aria-label="Seu caminho até lá"><span class="tag">Seu caminho até lá</span>${trilhaHTML(f)}</section>`:""}
-    <section aria-label="Para você agora" style="display:grid;gap:10px"><div class="sec-h"><h2>Para você agora</h2></div><div class="pc-row" role="group" aria-label="Cartões: deslize para ver mais">${cards.join("")}</div></section>
+    ${caminhoF}
+    ${praVoce}`}
     <button class="btn" style="min-height:48px" data-act="painel">Abrir a agenda da semana</button>
   </div>`;
 }
@@ -8053,6 +8055,12 @@ function vInicio(){
    estimativa honesta frente ao critério do edital, e conquistas por fatos reais.
    ==================================================================== */
 let PREP_BUSY=false, PREP_UI={id:null, j:null}, PREP_ERRO="", PREP_ABERTO=false, PREP_FOCO=false;
+/* "Mais do seu plano" lembra se a pessoa deixou aberto ou fechado */
+document.addEventListener("toggle", e=>{ const d=e.target; if(!d||d.id!=="mais-pl") return; if(!d.open) PREP_ABERTO=false; else if(PREP_ABERTO) return; if(!!M.maisPlano!==d.open){ M.maisPlano=d.open; saveMain(); } }, true);
+/* no projeto do IBGE com roteiro, a tela Hoje mostra roteiro, bússola e termômetro; o resto fica em "Mais do seu plano" */
+const hojeJunta=()=>{ const f=frenteAtiva(); return !!(f&&f.modelo==="ibge2027") && (!!rtSes(rtHj())||rtItens(rtHj()).length>0); };
+/* o termômetro só aparece quando já há respostas para medir */
+const ibgeMedida=()=>{ const f=frenteIBGE(); return !!f&&prepSt({id:f.id}).resp.length>=5; };
 function alvoDe(f){ return {id:f.id, nome:f.titulo, banca:f.banca||"", corte:f.corte||"", mats:(f.materias||[]).filter(m=>m&&m.n).map(m=>({n:m.n, q:+m.questoes||0, t:m.topicos||[]}))}; }
 function alvoPrep(){ const f=frenteAtiva();
   if(f) return alvoDe(f);
@@ -8118,7 +8126,7 @@ function proximaAcao(o){ const t=(o&&o.min)||tempoDisp(), lim=t<=2?3:t<=10?12:In
 function rotaLog(tipo, id, ev){ /* só no aparelho: base para a futura métrica de 14 dias (ADR-02); não vai para a nuvem */ try{ const k="yaad1:rotaLog", l=JSON.parse(localStorage.getItem(k)||"[]").concat([{t:Date.now(), tipo, id:id||"", ev}]).slice(-100); localStorage.setItem(k, JSON.stringify(l)); }catch(e){} }
 function rotaExecutar(c){ if(!c) return; if(c.act==="licao") openLicao(c.id, c.rev?{rev:true}:{}); else if(c.act==="jogo") openJogo(c.id); else if(c.act==="frases") openFrases(); else if(c.act==="simulado") openSimulado(); else if(c.act==="frente") openFrente(c.id); }
 function openJogo(id){ if(!licao(id)) return; openLicao(id); const fab=SH.querySelector(".tutor-fab"); if(fab) fab.click(); const bj=SH.querySelector('[data-tt="jogo"]'); if(bj) bj.click(); }
-function continuarHTML(){ const t=tempoDisp(), lista=proximaAcao({min:t}), c=lista[0], f=frenteIBGE(), ps=f?passoHoje(f):{};
+function continuarHTML(){ const t=tempoDisp(), extra=hojeJunta(), lista=proximaAcao({min:t}).filter(c=>!(extra&&c.dia)), c=lista[0], f=frenteIBGE(), ps=f?passoHoje(f):{};
   const sel=`<div class="tempo-sel" role="group" aria-label="Quanto tempo você tem agora?"><span aria-hidden="true">Quanto tempo você tem?</span><span class="row" style="gap:6px">${TEMPOS.map(x=>`<button type="button" aria-pressed="${t===x.v}" data-act="tempo" data-v="${x.v}">${x.n}</button>`).join("")}</span></div>`;
   const meta=ps.feito?`<small class="pb-meta">✓ Meta mínima de hoje cumprida. Pode continuar o quanto quiser.</small>`:"";
   if(!c) return `<div class="passo-big"><span class="tag">Continuar estudando</span>${sel}<b class="pb-t">Tudo em dia por aqui</b><p class="muted" style="margin:0">Aulas e revisões em dia. Abra o curso para rever ou faça um simulado.</p><button class="btn primary pb-go" data-act="curso">Abrir o curso</button>${meta}</div>`;
@@ -8152,13 +8160,15 @@ function prepHTML(){
     ${est?`<div class="pp-est"><b>${est.pts}</b><span>de ${est.tot} pontos no ritmo dos seus treinos${a.corte?`<br><small class="muted">Critério do edital: ${esc(a.corte)}. É uma estimativa do treino, não uma garantia.</small>`:""}</span></div>`:a.mats.some(m=>m.q)?`<small class="muted">Com 5 respostas em cada matéria, o app estima quantos pontos você faria na prova.</small>`:""}
     ${corpo}
     ${(()=>{ const ib=frentes().some(f=>f.modelo==="ibge2027"&&f.id===a.id); if(!ib) return ""; const temDados=st.resp.length>=5;
-      return `${temDados?termometroHTML(true):""}${temDados?rumoHTML():""}${temDados?chanceHTML():""}
+      return `${temDados&&!hojeJunta()?termometroHTML(true):""}${temDados?rumoHTML():""}${temDados?chanceHTML():""}
       <details class="glass pad"${etapaIBGE()===3?" open":""}><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:500">Etapa 3 · testar: provas reais e simulado</summary><div style="display:grid;gap:4px;margin-top:6px"><small class="muted" style="line-height:1.5">O simulado de partida serve só para medir. As provas reais ficam melhores depois das aulas.</small>
         <button class="link" data-act="provas-lista" style="justify-self:start;min-height:44px">Provas reais de Recenseador (Cesgranrio 2006, 2009 e 2010)</button>
         <button class="link" data-act="simulado" style="justify-self:start;min-height:44px">${M.simulado&&M.simulado.atual?"Continuar o simulado completo":"Simulado completo: 60 questões no formato da prova"}</button></div></details>`; })()}
   </section>`;
 }
 function paintPrep(){ const el=document.querySelector(".prep"); if(!el) return; const tinha=el.contains(document.activeElement); el.outerHTML=prepHTML();
+  /* a resposta muda a estimativa: o termômetro e a faixa do roteiro, que ficam fora deste bloco, acompanham */
+  if(hojeJunta()){ const t=document.querySelector(".inicio>.apt"), x=document.querySelector("#rt .rt-bs"); if(t) t.outerHTML=termometroHTML(true); if(x) x.outerHTML=rtFaixaHTML(); }
   const q=document.querySelector(".prep .pp-p"); if(q && (tinha||PREP_FOCO)){ PREP_FOCO=false; q.tabIndex=-1; q.focus({preventScroll:true}); } else if(tinha){ const n=document.querySelector(".prep"); n.tabIndex=-1; n.focus({preventScroll:true}); } }
 function responderPrep(j){ const a=alvoPrep(), st=prepSt(a), q=st.pool[0]; if(!q||PREP_UI.id===q.id) return;
   PREP_UI={id:q.id, j}; const ok=j===q.c;
@@ -8518,6 +8528,7 @@ document.addEventListener("click", e => {
   else if(act==="pausas"){ M.showPausas=!M.showPausas; saveMain(); render(); }
   else if(act==="rt-fiz") rtFiz(a.dataset.k, dstr, a);
   else if(act==="rt-ir") rtComecar(a.dataset.k, iso(today()));
+  else if(act==="rt-tudo"){ const y0=a.getBoundingClientRect().top; M.rtTudo=!M.rtTudo; saveMain(); rtPinta("tudo"); if(!M.rtTudo) rtFica("tudo", y0); }
   else if(act==="rt-abrir") rtComecar(a.dataset.k, dstr);
   else if(act==="rt-nao") rtNao(a.dataset.k, iso(today()));
   else if(act==="rt-tempo") openRtTempo();

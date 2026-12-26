@@ -1632,12 +1632,20 @@ Mais explicação não resolve isso. O que resolve é praticar pouco por dia, co
 - **O que a análise mostrou:** o dia aparecia em 3 ou 4 lugares da tela Hoje; nenhum item era marcado com um toque; a lista de verdade começava 2.600 px abaixo; não havia plano por horário para o tempo disponível; a recompensa era um aviso rápido, com pontos escondidos.
 - **Roteiro (cartão `#rt`, funções `rt*`):**
   - passo de agora com hora, botão de abrir e "Fiz"; ao marcar, o próximo aparece sozinho, com pontos, retorno e "Desfazer";
-  - o dia inteiro em lista, com um toque para marcar; dia passado pode ser marcado (sem pontos), dia que não chegou não;
+  - a lista do dia abre curta (o passo anterior, o de agora e os próximos) e "Dia inteiro" mostra tudo e lembra a escolha; um toque marca, a linha fica no lugar e os pontos aparecem nela;
+  - dia passado pode ser marcado (sem pontos), dia que não chegou não; só tem cara de botão o círculo que marca;
+  - depois de 3 dias parado, a primeira frase diz em que aula a pessoa parou e quando, sem cobrar;
   - "Tenho um tempo livre": diz até que horas pode e sai aquecer, aula, pausa, atividade leve e fechamento; oração, família e ministério ficam na hora deles; se atrasar, o que falta é reorganizado;
   - "Nova tarefa": YouTube, apostila, papel ou outro lugar, com horário e link opcionais.
-- **Bússola (cartão `#bs` e 5 passos):** onde está, aonde quer chegar (calendário até a prova), onde está travando, o foco da semana e por que a rotina é assim, o que fazer hoje.
-- **Agenda da semana:** a lista do dia vem logo abaixo dos dias; "IBGE nesta semana" mostra o estudo de cada dia; a fita do tempo abre na semana, e os três dias com texto miúdo só para quem aproximar.
+- **Bússola (cartão `#bs` e 5 passos):** onde está, aonde quer chegar (calendário até a prova), onde está travando, o foco da semana, por que cada matéria tem aquele número de blocos (pontos na prova, meta e aulas que faltam) e o que fazer hoje.
+- **Agenda da semana:** começa por "IBGE nesta semana", com matéria e hora de cada dia; depois vêm os dias e a lista do dia escolhido, com um toque para marcar. A fita do tempo abre na semana.
+- **Hoje mais curta:** na frente do IBGE ficam o roteiro, a bússola, o tempo extra e o termômetro. Caminho, missão, preparação e cartões foram para "Mais do seu plano", que lembra se ficou aberto. Nada foi apagado, e outros projetos continuam com a tela antiga.
+- **Botão C:** no celular fica ao lado do menu; antes cobria o "Fiz".
+- **Simulado de partida:** as 45 questões do sábado fecham os blocos sozinhas e dão 5 pontos.
 - **Regra de honestidade:** "Fiz" grava `decl:true`. Conta na agenda, no ritmo e dá 5 pontos, mas não sobe domínio nem estimativa. O teste feito no app troca o declarado pelo verificado ("Confirmar com 5 questões"). A conquista "Semana de 5 dias" continua só com estudo verificado.
 - **Onde fica guardado:** `DAYS[dia].blocks` (blocos), `.meus` (tarefas próprias) e `.rot` (roteiro com hora marcada).
 - **Assistente C:** abre o roteiro com a hora pedida ("tenho até 21h30"), a bússola e a agenda.
 - **Corrigido junto:** registros de 24 a 31/01 sumiam ao reabrir; "Revisão espaçada" não podia ser marcada; revisar 3 questões fechava o bloco da aula; a missão dizia que não havia bloco do IBGE no dia; o calendário do celular agora leva os blocos reais do IBGE, com aviso 10 minutos antes.
+- **Revisão independente:** o `revisor-ui` marcou dois problemas graves (círculos que não faziam nada e memória vaga depois de dias parado) e oito médios; todos corrigidos antes de publicar.
+- **Conferido:** 1.166 verificações automáticas; telas de 320 a 1280 px sem rolagem lateral; em seis tamanhos de celular os botões do passo ficam acima do menu; fim de semana do simulado simulado do início ao fim.
+- **Limite:** quem usa leitor de tela ainda não testou de verdade; a checagem foi só por código.
