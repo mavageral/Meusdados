@@ -1649,3 +1649,10 @@ Mais explicação não resolve isso. O que resolve é praticar pouco por dia, co
 - **Revisão independente:** o `revisor-ui` marcou dois problemas graves (círculos que não faziam nada e memória vaga depois de dias parado) e oito médios; todos corrigidos antes de publicar.
 - **Conferido:** 1.166 verificações automáticas; telas de 320 a 1280 px sem rolagem lateral; em seis tamanhos de celular os botões do passo ficam acima do menu; fim de semana do simulado simulado do início ao fim.
 - **Limite:** quem usa leitor de tela ainda não testou de verdade; a checagem foi só por código.
+
+## 90. Sua trilha até a prova (25/12)
+- **Pedido do estudante:** saber por onde começar, numa trilha desenhada e coerente com a agenda.
+- **O que é:** uma estrada com 10 paradas (4 simulados, 3 semanas de aulas, últimas aulas, revisão final e prova). Datas, horas e aulas saem da própria agenda (`trParadas`); nada novo é guardado, então a trilha não pode divergir dela.
+- **Onde fica:** botão "Ver a trilha até a prova" na bússola e na Agenda da semana. Não ocupa a tela Hoje, que já foi confusa por excesso de mapas.
+- **Honestidade:** verde só no que foi feito; as aulas de cada dia são previsão; quando não cabem todas até 18/01, a parada avisa.
+- **Conferido:** revisor-ui (cinco médios e três leves corrigidos) e 1194 verificações automáticas.
