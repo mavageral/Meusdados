@@ -27,8 +27,19 @@
   --a-rev-1:#9AA5FF;    --a-rev-2:#222C77;
   --a-op-1:#3DDBA4;     --a-op-2:#0B3B33;   /* oportunidades: mundo real */
   --k-verbo:#F07CF0; --k-conj:#D9B48C; --k-art:#B8BDCC;   /* classes de palavras (laboratório .vx) */
+  /* papel do Diário */
+  --papel:#F1E6CF; --papel-2:#D9C7A3; --tinta:#2A2018; --tinta-2:#5E4C38; --serif:ui-serif,Georgia,"Times New Roman",serif;
   color-scheme:dark;
 }
+/* 26/12/2026: cada lugar do app tem cor e chão próprios. Trocar --c muda botões, barras e destaques de uma vez. */
+[data-lugar="evolucao"]{--c:#3DDBA4;--c-2:#A5F3D6;--chao:radial-gradient(110% 55% at 50% 0%,#0E4A38,transparent 70%),linear-gradient(180deg,#06231B,#03110D 70%)}
+[data-lugar="estudar"]{--c:#46E3F2;--c-2:#B4F4FA;--chao:repeating-linear-gradient(0deg,rgb(70 227 242 / .07) 0 1px,transparent 1px 32px),repeating-linear-gradient(90deg,rgb(70 227 242 / .07) 0 1px,transparent 1px 32px),linear-gradient(180deg,#062A3C,#030E16 70%)}
+[data-lugar="diario"]{--c:#E9C07F;--c-2:#F5DDB3;--chao:radial-gradient(120% 50% at 50% 0%,#4A301A,transparent 70%),linear-gradient(180deg,#2A1B0F,#140C06 75%)}
+[data-lugar="aula"]{--c:#8FB1FF;--c-2:#C9D8FF;--chao:linear-gradient(180deg,#0F1D4D,#060A1C 60%)}
+[data-lugar="jogo"]{--c:#FF8FB3;--c-2:#FFCBDC;--chao:linear-gradient(180deg,#43113A,#14060F 60%)}
+[data-lugar="prova"]{--c:#F7D23E;--c-2:#FBE99A;--chao:linear-gradient(180deg,#2C2B27,#0E0E0C 60%)}
+body[data-lugar]:not([data-lugar="hoje"]){background:none}body[data-lugar]:not([data-lugar="hoje"])::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--chao)}
+.sheet[data-lugar]{background:var(--chao)}.sheet[data-lugar] .sh-top .eyebrow{color:var(--c)}
 *,*::before,*::after{box-sizing:border-box}
 html{background:var(--bg);-webkit-text-size-adjust:100%;scroll-padding-bottom:110px}
 body{margin:0;background:radial-gradient(120% 60% at 50% -10%,rgb(70 80 200 / .18),transparent 60%),var(--bg);color:var(--text);
@@ -126,7 +137,28 @@ h1,h2,h3,p{margin:0}
 .pb-meta{color:var(--ok);font-size:13px}
 .tabbar button{border:0;background:none;color:var(--muted);min-width:52px;height:50px;border-radius:var(--pill);display:grid;place-items:center;gap:0;padding:0 10px}
 .tabbar button span{font-size:11px;font-weight:500;white-space:nowrap}
-.tabbar button[aria-current="page"]{background:var(--glass-2);color:var(--text)}
+.tabbar button[aria-current="page"]{background:var(--c);color:var(--on-c)}
+.lg-top{display:grid;gap:14px}.lg-top>.row{justify-content:space-between}.lg-n{display:inline-flex;align-items:center;gap:9px;color:var(--c);font-weight:500;font-size:16px}.lg-n i{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--c);color:var(--on-c)}.lg-top h1{font-weight:300;font-size:clamp(30px,8.6vw,46px);line-height:1.08;letter-spacing:-.03em}
+.lg-dt{border:1px solid var(--edge-2);border-radius:var(--r);background:var(--glass)}.lg-dt>summary{display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 18px;cursor:pointer;list-style:none}.lg-dt>summary::-webkit-details-marker{display:none}.lg-dt>summary b{font-weight:500;font-size:16px}.lg-dt>summary small{display:block;color:var(--muted);font-size:13px}.lg-dt>summary>.icon{margin-left:auto;flex:none;transform:rotate(90deg);transition:transform .2s var(--ease)}.lg-dt[open]>summary>.icon{transform:rotate(-90deg)}.lg-dt>div{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:4px 14px 16px}
+/* Evolução: a subida */
+.ev-n{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.ev-n b{font-weight:300;font-size:clamp(72px,22vw,112px);line-height:.86;letter-spacing:-.05em}.ev-n span{font-size:19px;color:var(--c-2)}
+.ev-m{display:block;width:100%;height:auto;max-height:340px}.ev-m text{font:500 12px var(--font);fill:var(--text)}
+.ev-f{display:grid;gap:0;list-style:none;margin:0;padding:0;counter-reset:f}.ev-f li+li{border-top:1px solid var(--edge)}.ev-f button{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;min-height:68px;padding:12px 0;border:0;background:none;color:inherit;font:inherit;text-align:left}.ev-f b{font-weight:500;font-size:16px}.ev-f small{display:block;color:var(--muted);font-size:14px;line-height:1.45}.ev-f .icon{color:var(--c)}
+.ev-f li:first-child button{padding:16px 18px;border-radius:20px;background:var(--c);color:var(--on-c)}.ev-f li:first-child small,.ev-f li:first-child .icon{color:var(--on-c)}.ev-f li:first-child+li{border-top:0}
+/* Sala viva: o quadro */
+.lz{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:16px;border-radius:24px;background:#04161F;border:2px solid color-mix(in srgb,var(--c) 55%,transparent);box-shadow:0 0 46px color-mix(in srgb,var(--c) 14%,transparent)}
+.lz-d{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--glass)}.lz-d button{flex:1;min-width:0;min-height:44px;padding:0 4px;border:0;border-radius:11px;background:none;color:var(--muted);font:inherit;font-size:14px}.lz-d button[aria-pressed="true"]{background:var(--c);color:var(--on-c);font-weight:600}
+.lz-q{font-size:18px;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere}
+.lz-c{position:relative;border-radius:16px;border:1px dashed color-mix(in srgb,var(--c) 45%,transparent);overflow:hidden}.lz-c canvas{display:block;width:100%;height:clamp(150px,20vh,260px);touch-action:none;cursor:crosshair}.lz-c p{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;color:var(--muted);font-size:15px;text-align:center;padding:20px}
+.lz-t{display:flex;align-items:center;gap:6px}.lz-t .cor{width:44px;height:44px;border-radius:50%;border:2px solid transparent;background:none;display:grid;place-items:center;padding:0}.lz-t .cor i{width:22px;height:22px;border-radius:50%;background:var(--pc)}.lz-t .cor[aria-pressed="true"]{border-color:var(--text)}.lz-t .link{min-height:44px;padding:0 8px}.lz-t .link:first-of-type{margin-left:auto}
+.lz-o{display:grid;gap:8px}.lz-o button{display:flex;gap:12px;align-items:flex-start;min-height:50px;padding:13px 14px;border-radius:14px;border:1px solid var(--edge-2);background:var(--glass);color:inherit;font:inherit;text-align:left;line-height:1.4;overflow-wrap:anywhere}.lz-o button b{color:var(--c);font-weight:600}.lz-o button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,transparent)}.lz-o button.er{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}.lz-o button:disabled{opacity:1;cursor:default}
+.lz-r{display:grid;gap:12px;line-height:1.55}.lz-r h3{font-weight:500;font-size:19px}
+/* Diário: a folha */
+.pg{position:relative;display:grid;gap:4px;padding:24px 20px 20px 44px;border-radius:6px 18px 18px 6px;background:linear-gradient(90deg,transparent 31px,rgb(178 72 60 / .45) 31px 32px,transparent 32px),var(--papel);color:var(--tinta);box-shadow:0 18px 40px rgb(0 0 0 / .45),7px 7px 0 -2px var(--papel-2)}
+.pg h1{font:400 clamp(27px,7.6vw,38px)/1.15 var(--serif);letter-spacing:-.01em}.pg label{font-size:14px;font-weight:500;color:var(--tinta-2);margin-top:12px}
+.pg textarea{width:100%;min-height:68px;border:0;border-radius:0;resize:none;padding:0;background:repeating-linear-gradient(180deg,transparent 0 33px,rgb(94 76 56 / .4) 33px 34px);color:var(--tinta);font:400 19px/34px var(--serif);field-sizing:content}.pg textarea::placeholder{color:var(--tinta-2);opacity:1;font-style:italic}.pg textarea:focus-visible{outline:2px solid var(--tinta-2);outline-offset:4px}
+.pg-s{font-size:14px;color:var(--tinta-2);min-height:21px;margin-top:8px}.pg-h{display:grid;gap:4px;margin-top:10px;padding-top:12px;border-top:1px solid rgb(94 76 56 / .4);font-size:15px;line-height:1.5}
+.pg-a{display:grid;gap:10px}.pg-a button{display:grid;gap:4px;padding:14px 16px;border:0;border-radius:4px 12px 12px 4px;background:var(--papel-2);color:var(--tinta);text-align:left;font:400 17px/1.45 var(--serif)}.pg-a button small{font:500 13px var(--font);color:var(--tinta)}
 #app{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 150px)}
 .cbtn{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 92px);z-index:41;border:1px solid var(--edge-2);width:44px;height:44px;margin:0;border-radius:50%;background:var(--glass-2);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--muted);font:600 16px/1 var(--font);opacity:.85;box-shadow:none}
 /* no celular ele fica ao lado do menu, no vão da direita: por cima da página cobria o "Fiz" */
@@ -486,7 +518,7 @@ button.j-hoje{cursor:pointer}button.j-hoje:hover{border-color:var(--text)}
 /* heatmap (referência 8) */
 .heat{display:grid;grid-template-columns:repeat(15,1fr);gap:4px}
 .heat i{aspect-ratio:1;border-radius:4px;background:rgb(255 255 255 / .06)}
-.heat i.l1{background:rgb(255 106 26 / .3)} .heat i.l2{background:rgb(255 106 26 / .6)} .heat i.l3{background:var(--c)}
+.heat i.l1{background:color-mix(in srgb,var(--c) 30%,transparent)} .heat i.l2{background:color-mix(in srgb,var(--c) 60%,transparent)} .heat i.l3{background:var(--c)}
 .heat i.today{outline:1px solid var(--text)}
 
 /* diário (referência 3) */
@@ -496,7 +528,7 @@ button.j-hoje{cursor:pointer}button.j-hoje:hover{border-color:var(--text)}
 .cal .wd{font:500 11px var(--mono);color:var(--faint);text-align:center;padding-bottom:4px}
 .cal button{aspect-ratio:1;border-radius:14px;border:1px solid var(--edge);background:var(--glass);display:grid;place-items:center;font-weight:500;padding:0;min-height:40px;position:relative}
 .cal button.out{opacity:.25;pointer-events:none;border-style:dashed}
-.cal button.p1{background:rgb(255 106 26 / .22)} .cal button.p2{background:rgb(255 106 26 / .5)} .cal button.p3{background:var(--c);color:var(--on-c)}
+.cal button.p1{background:color-mix(in srgb,var(--c) 22%,transparent)} .cal button.p2{background:color-mix(in srgb,var(--c) 50%,transparent)} .cal button.p3{background:var(--c);color:var(--on-c)}
 .cal button.closed::after{content:"";position:absolute;bottom:5px;width:4px;height:4px;border-radius:50%;background:currentColor}
 .cal button.today{outline:2px solid var(--text);outline-offset:1px}
 .cal button.future{color:var(--faint)}
@@ -1273,9 +1305,9 @@ html.tt-kb .tutor.grande{top:calc(var(--vvt,0px) + 8px);height:calc(var(--vvh,10
 
 <nav class="tabbar" aria-label="Navegação principal">
   <button data-tab="hoje" aria-current="page"><svg class="icon"><use href="#i-home"/></svg><span>Hoje</span></button>
-  <button data-tab="estudar"><svg class="icon"><use href="#i-sala"/></svg><span>Sala viva</span></button>
   <button data-tab="evolucao"><svg class="icon"><use href="#i-chart"/></svg><span>Evolução</span></button>
-  <button data-tab="diario"><svg class="icon"><use href="#i-cal"/></svg><span>Diário</span></button>
+  <button data-tab="estudar"><svg class="icon"><use href="#i-sala"/></svg><span>Sala viva</span></button>
+  <button data-tab="diario"><svg class="icon"><use href="#i-book"/></svg><span>Diário</span></button>
 </nav>
 <button class="cbtn" id="cbtn" aria-label="Falar com o assistente">C</button>
 <p class="sr" id="rt-live" role="status" aria-live="polite"></p>
@@ -1662,7 +1694,9 @@ function render(){
   if(carregando){ $("#app").innerHTML=`<div style="min-height:60vh;display:grid;place-items:center">${thinking("Abrindo o Yaad1…")}</div>`; return; }
   if(novo){ $("#app").innerHTML=vBemVindo(); return; }
   const v = {hoje:vHoje, estudar:vEstudar, evolucao:vEvolucao, diario:vDiario}[TAB]();
+  document.body.dataset.lugar=TAB;
   $("#app").innerHTML = v;
+  if(TAB==="estudar") lzLiga(); else if(TAB==="diario") dgLiga();
   document.querySelectorAll(".tabbar [data-tab]").forEach(b => b.setAttribute("aria-current", b.dataset.tab===TAB ? "page" : "false"));
   const sa=document.querySelector('.seg [aria-pressed="true"]'); if(sa) sa.scrollIntoView({inline:"nearest",block:"nearest"});
 }
@@ -1674,6 +1708,8 @@ $("#cbtn").addEventListener("click", () => openChat());
 
 function toast(t){ const el=document.createElement("div"); el.className="toast"; el.setAttribute("role","status"); el.textContent=t; document.body.append(el); setTimeout(()=>el.remove(), 2600); }
 
+function lgTopo(nome, ic, h1, sub){ return `<header class="lg-top"><div class="row"><span class="lg-n"><i><svg class="icon" aria-hidden="true"><use href="#${ic}"/></svg></i>${nome}</span><button class="x" data-act="menu" aria-label="Menu: perfil e projeto, evolução, documentos">${DOTS}</button></div>${h1?`<div style="display:grid;gap:8px"><h1>${h1}</h1>${sub?`<p class="muted">${sub}</p>`:""}</div>`:""}</header>`; }
+const lgDt=(id,t,sub,corpo,aberto)=>`<details class="lg-dt" id="${id}"${aberto?" open":""}><summary><span><b>${t}</b><small>${sub}</small></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></summary><div>${corpo}</div></details>`;
 const DOTS = `<svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>`;
 function avatarHTML(sz){ const ph=M.profile.photo, n=M.profile.name||(OWNER===false?"Y":NAME_DEFAULT); return `<span class="avatar" style="width:${sz}px;height:${sz}px;font-size:${Math.round(sz*.4)}px">${ph?`<img src="${esc(ph)}" alt="">`:esc(n[0])}</span>`; }
 function topBar(){
@@ -1769,40 +1805,63 @@ function vPainel(){
 }
 
 /* ---------------- ESTUDAR ---------------- */
-function estudarAgoraHTML(){ if(!frenteIBGE()) return "";
-  const aula=proximaAcao({min:30}).find(c=>["urgente","revisao","aula"].includes(c.tipo)), jogo=proximaAcao({min:10}).find(c=>c.tipo==="jogo"), H=frasesHoje();
-  const it=(c,sub)=>`<button class="item" data-act="${esc(c.act)}" data-rota="${esc(c.tipo)}" ${c.id?`data-id="${esc(c.id)}"`:""} ${c.rev?'data-rev="1"':""}><span class="grow"><b>${esc(c.titulo)}</b><small>${esc(sub)}</small></span><svg class="icon"><use href="#i-arrow"/></svg></button>`;
-  return `<section class="glass pad" aria-label="Estudar agora" style="display:grid;gap:10px"><span class="tag">Estudar agora · Recenseador IBGE</span>
-    <div class="list">${aula?it(aula, `${aula.min} min · ${aula.motivo}`):""}${jogo?it(jogo, `10 min · ${jogo.motivo}`):""}</div>
-    <div class="row wrap" style="gap:8px"><button class="btn sm" style="min-height:44px" data-act="curso">Curso da prova</button><button class="btn sm" style="min-height:44px" data-act="frases">Frases da apostila${H.rev.length?` · ${H.rev.length} hoje`:""}</button></div></section>`; }
 function vEstudar(){
   const cards = Object.entries(SUBJ).map(([k,s]) => { const L=levelOf(k);
     return `<button class="card" data-act="materia" data-m="${k}" style="--g1:${g1(s.a)};--g2:${g2(s.a)}"><span class="shape"></span>
       <span class="eyebrow" style="color:rgb(255 255 255 / .75);position:relative">${esc(AREAS[s.a].n)}</span>
       <span style="display:grid;gap:8px;position:relative"><h3>${esc(s.n)}</h3><span class="muted" style="color:rgb(255 255 255 / .8);font-size:13px">${esc(s.lv[L.l])}</span>
       <span class="row" style="justify-content:space-between;align-items:flex-end"><span class="lv">${["I","II","III","IV","V"][L.l]}</span><span class="mono" style="font-size:12px;color:rgb(255 255 255 / .75)">${L.n} blocos</span></span></span></button>`; }).join("");
-  const due = dueReviews(), er = (M.erros||[]).filter(e=>!e.ok&&meu(e)).slice(-5).reverse();
+  const due = dueReviews(), ib=!!frenteIBGE();
+  const jogos=`<div class="jg-menu">${ib?`<button class="jg-it" data-act="treinar" style="--jc:var(--c)"><span class="ic" aria-hidden="true"><svg class="icon"><use href="#i-spark"/></svg></span><span class="grow" style="display:grid;gap:2px"><b>Bate e volta do IBGE</b><small>10 perguntas do curso, escolhidas pelos seus erros.</small></span></button><button class="jg-it" data-act="frases" style="--jc:var(--a-op-1)"><span class="ic" aria-hidden="true"><svg class="icon"><use href="#i-book"/></svg></span><span class="grow" style="display:grid;gap:2px"><b>Frases da apostila</b><small>Complete a frase como a banca copia. 2 minutos.</small></span></button>`:""}<button class="jg-it" data-act="cidade" style="--jc:var(--a-grad-1)"><span class="ic" aria-hidden="true"><svg class="icon"><use href="#i-target"/></svg></span><span class="grow" style="display:grid;gap:2px"><b>Operação Cidade Inteligente</b><small>Reconstrua a ponte com porcentagem.</small></span></button>${Object.entries(JOGOS).map(([k,v])=>`<button class="jg-it" data-act="jogos" data-j="${k}" style="--jc:${v.cor}"><span class="ic" aria-hidden="true"><svg class="icon"><use href="#${v.ic}"/></svg></span><span class="grow" style="display:grid;gap:2px"><b>${v.n}</b><small>${v.d}</small></span></button>`).join("")}</div>`;
+  const revs=due.length?`<div class="list">${due.map(r=>`<button class="item" data-act="revisar" data-id="${r.id}"><span class="chip" style="color:${g1(SUBJ[r.mat]?SUBJ[r.mat].a:"rev")}"><i></i>D${r.step}</span><span class="grow"><b>${esc(r.topic)}</b><small>${esc(SUBJ[r.mat]?SUBJ[r.mat].n:"")} · estudado em ${fromIso(r.d0).getDate()}/${fromIso(r.d0).getMonth()+1}</small></span><svg class="icon"><use href="#i-arrow"/></svg></button>`).join("")}</div>`:`<p class="note">Nenhuma revisão vencida. Cada assunto aprovado volta para revisão em 1, 3, 7, 14 e 30 dias.</p>`;
   return `<div class="view">
-    ${topBar()}
-    ${estudarAgoraHTML()}
+    ${lgTopo("Sala viva","i-sala",ib?"":"Sua turma está aqui")}
+    ${lousaHTML()}
     ${hallHTML()}
+    ${lgDt("hall-lab","Laboratório e jogos","Aprender jogando",jogos)}
+    ${lgDt("hall-estudos","Revisões",due.length?`${due.length} para hoje`:"Nenhuma vencida hoje",revs)}
+    ${lgDt("hall-mats",ib?"Outras matérias (futuro)":"Suas matérias",ib?"Graduação e carreira em dados. Nada foi apagado.":"Escolha uma para estudar",`<div class="fan">${cards}</div>
     <form class="composer" data-form="livre" autocomplete="off" id="hall-livre">
       <label class="sr" for="q-livre">Peça uma aula sobre qualquer assunto</label>
       <input class="inp" id="q-livre" name="q" placeholder="Peça uma aula sobre qualquer assunto" style="border-radius:var(--pill)">
       <button class="btn c" type="submit" aria-label="Gerar aula"><svg class="icon"><use href="#i-spark"/></svg></button>
-    </form>
-    <section style="display:grid;gap:10px" aria-label="Laboratório e jogos" id="hall-lab"><div class="sec-h"><h2>Laboratório e jogos</h2></div><div class="jg-menu">${frenteIBGE()?`<button class="jg-it" data-act="treinar" style="--jc:var(--c)"><span class="ic" aria-hidden="true"><svg class="icon"><use href="#i-spark"/></svg></span><span class="grow" style="display:grid;gap:2px"><b>Bate e volta do IBGE</b><small>10 perguntas do curso, escolhidas pelos seus erros.</small></span></button>`:""}<button class="jg-it" data-act="cidade" style="--jc:var(--a-grad-1)"><span class="ic" aria-hidden="true"><svg class="icon"><use href="#i-target"/></svg></span><span class="grow" style="display:grid;gap:2px"><b>Operação Cidade Inteligente</b><small>Reconstrua a ponte com porcentagem.</small></span></button>${Object.entries(JOGOS).map(([k,v])=>`<button class="jg-it" data-act="jogos" data-j="${k}" style="--jc:${v.cor}"><span class="ic" aria-hidden="true"><svg class="icon"><use href="#${v.ic}"/></svg></span><span class="grow" style="display:grid;gap:2px"><b>${v.n}</b><small>${v.d}</small></span></button>`).join("")}</div></section>
-    <section style="display:grid;gap:4px"><div class="sec-h"><h2>${frenteIBGE()?"Outras matérias (futuro)":"Suas matérias"}</h2><span class="muted" style="font-size:13px">deslize</span></div>${frenteIBGE()?`<small class="muted" style="line-height:1.5">Graduação e carreira em dados continuam aqui. Agora o foco é o IBGE; nada foi pausado.</small>`:""}
-      <div class="fan">${cards}</div></section>
-    <section style="display:grid;gap:10px" id="hall-estudos"><div class="sec-h"><h2>Sala de estudos · revisões de hoje</h2><span class="mono muted" style="font-size:13px">1 · 3 · 7 · 14 · 30 dias</span></div>
-      ${due.length?`<div class="list">${due.map(r=>`<button class="item" data-act="revisar" data-id="${r.id}"><span class="chip" style="color:${g1(SUBJ[r.mat]?SUBJ[r.mat].a:"rev")}"><i></i>D${r.step}</span><span class="grow"><b>${esc(r.topic)}</b><small>${esc(SUBJ[r.mat]?SUBJ[r.mat].n:"")} · estudado em ${fromIso(r.d0).getDate()}/${fromIso(r.d0).getMonth()+1}</small></span><svg class="icon"><use href="#i-arrow"/></svg></button>`).join("")}</div>`:`<p class="note">Nenhuma revisão vencida. Cada assunto aprovado volta para revisão em 1, 3, 7, 14 e 30 dias.</p>`}
-    </section>
-    ${forjaHTML()}
-    <details class="glass pad"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:500"><span>Caderno de erros, um por um</span><span class="mono muted" style="font-size:13px">${(M.erros||[]).filter(e=>!e.ok&&meu(e)).length} abertos</span></summary><div style="display:grid;gap:10px;margin-top:10px">
-      ${er.length?`<div class="list">${er.map(e=>`<button class="item" data-act="erro" data-id="${e.id}"><svg class="icon" style="color:var(--bad)"><use href="#i-x"/></svg><span class="grow"><b>${esc(e.p)}</b><small>Certa: ${esc(e.certa)}${e.treino?" · treino do laboratório":""}</small></span></button>`).join("")}</div>`:`<p class="note">Nenhum erro aberto. Errar é normal; errar duas vezes pelo mesmo motivo é o que vamos evitar.</p>`}
-    </div></details>
+    </form>`)}
   </div>`;
 }
+/* O quadro: uma questão do curso, espaço para riscar com o dedo e a correção. A resposta conta no mesmo histórico do jogo;
+   o desenho é rascunho e não é guardado. */
+const LZ={d:"", q:null, L:null, j:null, tr:[], cor:"--text", vistas:[]};
+const LZ_COR=[["--text","branca"],["--c-2","azul"],["--a-anbima-1","amarela"]];
+const LZ_N={tec:"Técnicos", mat:"Matemática", por:"Português"};
+function lzSorteia(d){ const T=(trilha()[d]||[]).filter(L=>!L.texto), vis=T.filter(L=>trEstado(L.id)!=="nao"), px=proximaLicao(d), Ls=vis.length?vis:[T.find(L=>px&&L.id===px.id)||T[0]].filter(Boolean); /* aula com texto longo fica fora: a questão dependeria dele */
+  let P=Ls.flatMap(L=>(L.qs||[]).map((q,i)=>({L,q,i,k:L.id+":"+i})).filter(x=>!x.q.tx)); if(!P.length) return false;
+  const novas=P.filter(x=>!LZ.vistas.includes(x.k)); if(novas.length) P=novas; else LZ.vistas=LZ.vistas.filter(k=>!P.some(x=>x.k===k));
+  const er=new Set((M.erros||[]).filter(e=>!e.ok&&meu(e)).map(e=>norm(e.p))), ruim=P.filter(x=>er.has(norm(x.q.p))), G=ruim.length?ruim:P, x=G[Math.floor(Math.random()*G.length)];
+  const ord=embaralhar([...x.q.o.keys()]); Object.assign(LZ,{d, L:x.L, q:{p:x.q.p, o:ord.map(i=>x.q.o[i]), c:ord.indexOf(x.q.c), e:x.q.e||"", src:"q", i:x.i}, j:null, tr:[], erro:!!ruim.length, nova:!vis.length}); LZ.vistas.push(x.k); return true; }
+function lzMeio(){ const q=LZ.q, ok=LZ.j===q.c; return `<div class="lz-o" role="group" aria-label="Alternativas">${q.o.map((o,j)=>`<button type="button" data-lz="r" data-j="${j}" ${LZ.j!=null?"disabled":""} class="${LZ.j!=null&&j===q.c?"ok":LZ.j===j?"er":""}"><b>${"ABCDE"[j]}</b><span>${esc(o)}${LZ.j!=null&&j===q.c?" · certa":LZ.j===j?" · sua resposta":""}</span></button>`).join("")}</div>
+  ${LZ.j==null?"":`<div class="lz-r"><h3 tabindex="-1" id="lz-fb">${ok?"Certo!":"Ainda não. A certa é a "+"ABCDE"[q.c]+"."}</h3><p>${esc(q.e)}</p>${ok?"":`<small class="muted">Esta questão foi para o Reforço, na Evolução.</small>`}<button type="button" class="btn primary" style="min-height:52px" data-lz="nova">Outra questão</button><button type="button" class="link" style="min-height:44px;justify-self:start" data-act="licao" data-id="${esc(LZ.L.id)}">Abrir a aula: ${esc(LZ.L.titulo)}</button></div>`}`; }
+function lousaHTML(){ if(!frenteIBGE()) return ""; if(!LZ.q||!licao(LZ.L.id)){ const nm=nowMin(), b=blocksOf(today()).find(x=>x.foco==="ibge2027"&&discDe(x.fm)&&toMin(x.a)<=nm&&nm<toMin(x.b)); if(!lzSorteia(b?discDe(b.fm):"mat")) return ""; }
+  return `<section class="lz" id="lz" aria-label="Quadro para resolver questões"><h1 class="sr">Quadro: risque, resolva e confira</h1>
+    <div class="lz-d" role="group" aria-label="Matéria">${Object.keys(DISC).map(k=>`<button type="button" data-lz="d" data-d="${k}" aria-pressed="${LZ.d===k}">${LZ_N[k]}</button>`).join("")}</div>
+    <div style="display:grid;gap:6px"><small style="color:var(--c-2)">${LZ.erro?"Você errou esta antes. Agora vai.":LZ.nova?"Aquecimento: aula que você ainda não viu":esc(LZ.L.titulo)}</small><p class="lz-q">${esc(LZ.q.p)}</p></div>
+    <div class="lz-c"><canvas id="lz-c" role="img" aria-label="Espaço de rascunho para riscar com o dedo. É opcional."></canvas><p id="lz-dica"${LZ.tr.length?" hidden":""}>Risque a conta aqui com o dedo</p></div>
+    <div class="lz-t" role="group" aria-label="Caneta">${LZ_COR.map(([v,n])=>`<button type="button" class="cor" data-lz="cor" data-v="${v}" aria-label="Caneta ${n}" aria-pressed="${LZ.cor===v}" style="--pc:var(${v})"><i></i></button>`).join("")}<button type="button" class="link" data-lz="desf">Desfazer</button><button type="button" class="link" data-lz="limpa">Limpar</button></div>
+    <div id="lz-m" style="display:grid;gap:14px">${lzMeio()}</div></section>`; }
+function lzPinta(){ const c=$("#lz-c"); if(!c) return; const w=c.clientWidth, h=c.clientHeight, k=window.devicePixelRatio||1; if(!w) return; if(c.width!==Math.round(w*k)){ c.width=Math.round(w*k); c.height=Math.round(h*k); }
+  const x=c.getContext("2d"), cs=getComputedStyle(c); x.setTransform(k,0,0,k,0,0); x.clearRect(0,0,w,h); x.lineWidth=3; x.lineCap=x.lineJoin="round";
+  LZ.tr.forEach(t=>{ x.strokeStyle=x.fillStyle=cs.getPropertyValue(t.c).trim(); x.beginPath(); if(t.p.length<2){ x.arc(t.p[0][0]*w,t.p[0][1]*h,2,0,7); x.fill(); return; } t.p.forEach((p,i)=>i?x.lineTo(p[0]*w,p[1]*h):x.moveTo(p[0]*w,p[1]*h)); x.stroke(); });
+  const d=$("#lz-dica"); if(d) d.hidden=!!LZ.tr.length; }
+function lzLiga(){ const c=$("#lz-c"); if(!c) return; let t=null; const pt=e=>{ const r=c.getBoundingClientRect(); return [(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]; };
+  c.onpointerdown=e=>{ if(e.button) return; e.preventDefault(); try{ c.setPointerCapture(e.pointerId); }catch(_){} t={c:LZ.cor,p:[pt(e)]}; LZ.tr.push(t); lzPinta(); };
+  c.onpointermove=e=>{ if(!t) return; t.p.push(pt(e)); lzPinta(); }; c.onpointerup=c.onpointercancel=()=>{ t=null; }; lzPinta(); }
+function lzRefaz(foco){ const e=$("#lz"); if(!e) return; e.outerHTML=lousaHTML(); lzLiga(); const f=foco&&document.querySelector("#lz "+foco); if(f) f.focus({preventScroll:true}); }
+window.addEventListener("resize",()=>{ if(TAB==="estudar") lzPinta(); });
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-lz]"); if(!b) return; const a=b.dataset.lz;
+  if(a==="d"){ if(b.dataset.d!==LZ.d){ lzSorteia(b.dataset.d); lzRefaz(`[data-d="${b.dataset.d}"]`); } }
+  else if(a==="nova"){ lzSorteia(LZ.d); lzRefaz(".lz-o button"); $("#lz").scrollIntoView({block:"start"}); }
+  else if(a==="cor"){ LZ.cor=b.dataset.v; document.querySelectorAll("#lz .cor").forEach(x=>x.setAttribute("aria-pressed",x===b)); }
+  else if(a==="desf"){ LZ.tr.pop(); lzPinta(); } else if(a==="limpa"){ LZ.tr=[]; lzPinta(); }
+  else if(a==="r"&&LZ.j==null){ LZ.j=+b.dataset.j; jogoRegistrar(LZ.L.id, LZ.q, LZ.j, LZ.j===LZ.q.c); $("#lz-m").innerHTML=lzMeio(); $("#lz-fb").focus({preventScroll:true}); $("#lz-fb").scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}); } });
 
 /* ---------------- SALA VIVA · HALL DA ESCOLA ----------------
    A porta de entrada da escola: presença, a aula de hoje com a turma, e os ambientes (caderno, laboratório,
@@ -1824,12 +1883,12 @@ const AMBIENTES = [
   ["lab","Laboratório e jogos","Operação Cidade e jogos rápidos","i-play","var(--a-op-1)"],
   ["biblioteca","Biblioteca","Apostilas, editais e cursos","i-link","var(--a-tech-1)"],
   ["plantao","Plantão do professor","Tire uma dúvida agora","i-spark","var(--a-anbima-1)"],
-  ["estudos","Sala de estudos","Revisões e o Reforço dos erros","i-check","var(--a-rev-1)"]];
+  ["estudos","Sala de estudos","Revisões do dia","i-check","var(--a-rev-1)"]];
 function hallHTML(){
   const a=aulaHoje(), ps=presencaSemana(), np=ps.filter(x=>x.on).length, nome=(M.profile.name||"").split(" ")[0];
   const turma=["professor","assistente","curioso","anotadora","pensador","brincalhao"].map(k=>`<span class="hall-p" style="--pc:${TURMA[k].c}"><i aria-hidden="true">${esc(TURMA[k].n[0])}</i><small>${esc(TURMA[k].n)}</small></span>`).join("");
   return `<section class="hall" aria-label="Sala viva">
-    <div style="display:grid;gap:6px"><span class="eyebrow">Sala viva · escola Yaad1</span><h1 class="title-l" style="margin:0">${nome?`${esc(nome)}, sua turma está aqui`:"Sua turma está aqui"}</h1></div>
+    ${frenteIBGE()?`<h2 class="title-m">Aula com a turma</h2>`:""}
     <div class="hall-pres" role="img" aria-label="Presença nos últimos 7 dias: ${np} de 7">${ps.map(x=>`<span class="${x.on?"on":""}" aria-hidden="true">${DIAS_N[x.d.getDay()][0]}</span>`).join("")}<small class="muted">${np} de 7 dias na escola</small></div>
     <article class="hall-aula">
       <span class="tag">${a.tipo==="retomar"?"Em andamento":aiOn()?"Aula ao vivo com a turma":"Aula de hoje"}</span>
@@ -1838,7 +1897,6 @@ function hallHTML(){
       <button class="btn primary" style="min-height:52px" data-act="hall-aula">${a.tipo==="retomar"?"Voltar para a aula":aiOn()?"Entrar na aula ao vivo":"Entrar na aula"}</button>
       ${aiOn()?`<small class="muted">Você monta o plano, o professor explica e a turma acompanha no quadro, com pausas para você responder.</small>`:`<small class="muted">Com o Claude ligado, o professor e a turma dão a aula. Sem ele, você registra o estudo e responde à prova.</small>`}
     </article>
-    ${termometroHTML(true)}
     <div class="hall-amb" role="group" aria-label="Ambientes da escola">${AMBIENTES.map(([k,n,d,ic,c])=>`<button class="hall-it" data-act="hall-amb" data-k="${k}" style="--hc:${c}"><span class="ic" aria-hidden="true"><svg class="icon"><use href="#${ic}"/></svg></span><b>${n}</b><small>${d}</small></button>`).join("")}</div>
   </section>`;
 }
@@ -1846,7 +1904,7 @@ function entrarAula(){ const a=aulaHoje();
   if(a.tipo==="retomar") return resumeSession();
   if(a.tipo==="bloco"){ openBlock(iso(today()), a.k); if(FLOW && FLOW.kind==="study") FLOW.salaAuto=true; return; }
   if(a.tipo==="frente"){ estudarFrente(a.id); if(FLOW && FLOW.kind==="study") FLOW.salaAuto=true; return; }
-  const i=$("#q-livre"); if(i){ i.scrollIntoView({block:"center"}); i.focus(); } }
+  const i=$("#q-livre"); if(i){ i.closest("details").open=true; i.scrollIntoView({block:"center"}); i.focus(); } }
 function ambiente(k){
   if(k==="aula") return entrarAula();
   if(k==="curso") return openTrilha();
@@ -1854,7 +1912,7 @@ function ambiente(k){
   if(k==="caderno") return openCaderno();
   if(k==="biblioteca") return openBiblioteca();
   if(k==="plantao") return openChat("Professor, tenho uma dúvida: ");
-  const el=$(k==="lab"?"#hall-lab":"#hall-estudos"); if(el){ el.scrollIntoView({block:"start", behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}); const f=el.querySelector("button"); if(f) f.focus({preventScroll:true}); }
+  const el=$(k==="lab"?"#hall-lab":"#hall-estudos"); if(el){ el.open=true; el.scrollIntoView({block:"start", behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}); const f=el.querySelector("button"); if(f) f.focus({preventScroll:true}); }
 }
 function cadernoItens(){ return allStudy().filter(r=>(r.notes&&r.notes.trim())||(r.aula&&r.aula.titulo)).sort((a,b)=>(b.ts||0)-(a.ts||0)).slice(0,30); }
 const nomeMat = m => SUBJ[m] ? SUBJ[m].n : String(m||"").split(" · ")[0];
@@ -1885,11 +1943,33 @@ function vEvolucao(){
   const segs = [["panorama","Panorama"],["provas","Provas"],["metas","Metas"],["arvore","Árvore"]];
   if(EVOTAB==="anbima") EVOTAB="provas";
   const body = {panorama:evoPanorama, metas:evoMetas, arvore:evoArvore, provas:evoProvas}[EVOTAB]();
-  return `<div class="view">${topBar()}
-    <section style="display:grid;gap:8px"><span class="eyebrow">Evolução</span><h1 class="title-l">Onde estamos chegando</h1></section>
+  return `<div class="view">${lgTopo("Evolução","i-chart",frenteIBGE()&&EVOTAB==="panorama"?"":"Onde estamos chegando")}
+    ${EVOTAB==="panorama"?evoSubida():""}
     <div class="seg" role="group" aria-label="Seções">${segs.map(([k,n])=>`<button data-act="evotab" data-k="${k}" aria-pressed="${EVOTAB===k}">${n}</button>`).join("")}</div>
     ${body}</div>`;
 }
+/* a subida: altura = questões que acertaria hoje; corte e meta são linhas de altura, os simulados ficam como pontos */
+const EV_T=[[0,30],[10,120],[18,100],[30,215],[40,175],[50,245],[60,226]], evY=p=>196-p/60*170;
+const evXY=p=>{ const v=Math.max(0,Math.min(60,p)); for(let i=1;i<EV_T.length;i++){ const [a,x]=EV_T[i-1],[b,z]=EV_T[i]; if(v<=b) return [x+(z-x)*(v-a)/(b-a), evY(v)]; } };
+function evoSubida(){ const R=frenteIBGE()?rumoIBGE():null; if(!R) return ""; const p=Math.min(60,Math.round(R.hoje)), med=ibgeMedida(), meta=R.meta, H=((M.simulado&&M.simulado.hist)||[]).filter(h=>h.apt!=null).slice(-6), cnt=respPorDisc(), sem=Object.keys(DISC).filter(k=>cnt[k]<5);
+  const pts=l=>l.map(v=>evXY(v).map(n=>n.toFixed(1)).join(",")).join(" "), feito=EV_T.map(x=>x[0]).filter(v=>v<p).concat(p), [mx,my]=evXY(p);
+  const linha=(v,t)=>`<line x1="0" x2="360" y1="${evY(v)}" y2="${evY(v)}" stroke="var(--text)" stroke-opacity=".5" stroke-dasharray="2 5"/><text x="354" y="${evY(v)-6}" text-anchor="end">${t}</text>`;
+  return `<section style="display:grid;gap:14px" aria-label="Sua subida até a prova"><h1 class="ev-n"><b>${p}</b><span>de 60 questões,<br>se a prova fosse hoje</span></h1>
+    <svg class="ev-m" viewBox="0 0 360 212" role="img" aria-label="Montanha de 0 a 60 questões. Você está em ${p}. O corte é 18 e a sua meta é ${meta}."><defs><linearGradient id="ev-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--c)" stop-opacity=".62"/><stop offset="1" stop-color="var(--c)" stop-opacity=".12"/></linearGradient></defs>
+      <path d="M0 150L52 112L96 124L150 70L210 96L262 60L318 104L360 84V212H0Z" fill="var(--c)" opacity=".1"/><path d="M0 200L40 172L90 136L128 98L160 58L192 26L212 20L262 22L284 36L306 80L334 104L360 118V212H0Z" fill="url(#ev-g)"/>
+      ${linha(18,"corte 18")}${linha(meta,"meta "+meta)}
+      <polyline points="${pts(EV_T.map(x=>x[0]))}" fill="none" stroke="var(--text)" stroke-opacity=".45" stroke-width="3" stroke-dasharray="1 8" stroke-linecap="round"/><polyline points="${pts(feito)}" fill="none" stroke="var(--c-2)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      ${H.map(h=>{ const [x,y]=evXY(h.apt*.6); return `<circle cx="${x}" cy="${y}" r="4" fill="var(--bg)" stroke="var(--c-2)" stroke-width="2"/>`; }).join("")}
+      <circle cx="${mx}" cy="${my}" r="9" fill="var(--text)"/><circle cx="${mx}" cy="${my}" r="4.5" fill="var(--on-light)"/><path d="M${mx} ${my-9}V${my-38}L${mx+24} ${my-31}L${mx} ${my-23}" fill="var(--text)" stroke="var(--text)" stroke-width="2" stroke-linejoin="round"/></svg>
+    <p style="line-height:1.55">${p<18?`Faltam <b>${18-p} para o corte</b> e ${meta-p} para a sua meta.`:p<meta?`Você passou do corte. Faltam <b>${meta-p} para a sua meta</b>.`:`Você chegou na sua meta. Agora é manter.`} ${!med?"Por enquanto é quase tudo chute: responda questões para medir de verdade.":sem.length?`A conta ainda é provisória: ${sem.map(k=>LZ_N[k]).join(" e ")} ${sem.length>1?"têm":"tem"} menos de 5 respostas.`:""}</p></section>`; }
+/* no máximo três propostas, da que mais rende para a que menos rende; o erro tem a seção dele */
+function evoPropostas(){ const R=rumoIBGE(), o=[], S=IBGE_SIMS.findIndex((x,i)=>x[1]>=iso(today())&&!simFeito({sab:x[0],dom:x[1]}));
+  revisoesTrilha().slice(0,1).forEach(L=>o.push({b:`Revisar: ${L.titulo}`, s:"A revisão vence hoje. São 3 questões.", at:`data-act="licao" data-id="${esc(L.id)}" data-rev="1"`}));
+  R.ord.slice().sort((a,b)=>(b.alvo-b.cur)-(a.alvo-a.cur)).forEach(x=>{ const L=proximaLicao(x.d); if(L&&o.length<(S<0?3:2)) o.push({b:`${LZ_N[x.d]}: ${L.titulo}`, s:`Aqui há mais pontos a ganhar: hoje cerca de ${x.cur}, alvo ${x.alvo} de ${DISC[x.d].peso}.`, at:`data-act="licao" data-id="${esc(L.id)}"`}); });
+  if(o[1]) o[1].s=o[1].s.replace("Aqui há mais pontos a ganhar: hoje","Hoje");
+  if(S>=0&&o.length<3) o.push({b:simNome(S), s:`${dataCurta(IBGE_SIMS[S][0])} e ${dataCurta(IBGE_SIMS[S][1])}. É o que mede a sua subida.`, at:`data-act="rota-prova"`});
+  return `<section style="display:grid;gap:10px"><h2 class="title-m">O que fazer para subir</h2><ol class="ev-f">${o.slice(0,3).map(x=>`<li><button type="button" ${x.at}><span><b>${esc(x.b)}</b><small>${esc(x.s)}</small></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button></li>`).join("")}</ol></section>`; }
+function evoFracosHTML(){ const er=(M.erros||[]).filter(e=>!e.ok&&meu(e)).slice(-5).reverse(); return `${forjaHTML()}${er.length?lgDt("ev-erros","Caderno de erros","Os últimos, um por um",`<div class="list">${er.map(e=>`<button class="item" data-act="erro" data-id="${e.id}"><svg class="icon" style="color:var(--bad)"><use href="#i-x"/></svg><span class="grow"><b>${esc(e.p)}</b><small>Certa: ${esc(e.certa)}${e.treino?" · treino do laboratório":""}</small></span></button>`).join("")}</div>`):""}`; }
 function evoPanorama(){
   const t=today(), di=Math.max(0,dayIdx(t)), all=allStudy();
   let heat="", closed=0, hoursByArea={};
@@ -1900,15 +1980,16 @@ function evoPanorama(){
   const qa=quizAvg(), maxH=Math.max(60,...Object.values(hoursByArea));
   const bars = Object.entries(hoursByArea).sort((a,b)=>b[1]-a[1]).map(([a,m])=>`<div style="display:grid;gap:6px"><div class="row" style="justify-content:space-between"><span>${esc(a)}</span><span class="mono muted">${(m/60).toFixed(1)} h</span></div><div class="bar"><i style="width:${Math.round(m/maxH*100)}%;background:var(--c)"></i></div></div>`).join("");
   const p = Math.round(Math.min(1,(di+1)/TOTAL)*100);
-  return `<div class="kpis">
+  return `${frenteIBGE()?evoPropostas():""}${evoFracosHTML()}
+    ${lgDt("ev-const","Constância e tempo de estudo",`Nível ${LEVEL()}, ${XP()} pontos · ${streak()} ${streak()===1?"dia seguido":"dias seguidos"}`,`<div class="kpis">
       <div class="kpi"><b>${dayIdx(t)<0?0:di+1}</b><span>dia de ${TOTAL}</span></div>
       <div class="kpi"><b>${closed}</b><span>dias registrados</span></div>
       <div class="kpi"><b>${streak()}</b><span>dias de constância</span></div>
       <div class="kpi"><b>${qa==null?"--":Math.round(qa*100)+"%"}</b><span>média nas provas</span></div>
     </div>
     <section class="glass pad" style="display:grid;gap:12px"><div class="sec-h"><h2>${TOTAL} dias</h2><span class="mono muted" style="font-size:13px">${dayIdx(t)<0?0:p}% do caminho</span></div><div class="heat" aria-label="Mapa dos ${TOTAL} dias">${heat}</div>
-      <div class="row wrap faint" style="font-size:12px;gap:14px"><span>cinza: sem registro</span><span style="color:#FFB37A">laranja: mais forte quanto mais blocos confirmados</span></div></section>
-    <section class="glass pad" style="display:grid;gap:12px"><h2 class="title-m">Tempo de estudo confirmado</h2>${bars||'<p class="muted">Ainda sem blocos de estudo confirmados.</p>'}</section>
+      <div class="row wrap faint" style="font-size:12px;gap:14px"><span>cinza: sem registro</span><span style="color:var(--c-2)">colorido: mais forte quanto mais blocos confirmados</span></div></section>
+    <section class="glass pad" style="display:grid;gap:12px"><h2 class="title-m">Tempo de estudo confirmado</h2>${bars||'<p class="muted">Ainda sem blocos de estudo confirmados.</p>'}</section>`)}
     <section class="glass pad" style="display:grid;gap:12px" id="pan-ai"><div class="sec-h"><h2 class="title-m">Leitura do tutor</h2></div>
       <p class="muted">O Claude lê os seus registros e diz se estamos indo bem, o que precisa de atenção e as 3 ações da semana.</p>
       <button class="btn c" data-act="panorama-ai" ${aiOn()?"":"disabled"}><svg class="icon"><use href="#i-spark"/></svg>Analisar meu momento</button>
@@ -1988,8 +2069,20 @@ function evoAnbima(){
 }
 
 /* ---------------- DIÁRIO ---------------- */
+/* a folha de hoje usa as mesmas três linhas do "Fechar o dia": escrever aqui já adianta o fechamento */
+const DIA_P=[["O que aprendi","Ex.: horta de quintal pode contar como estabelecimento"],["Onde errei ou travei","Ex.: dividir por número com vírgula"],["Prioridade de amanhã","Ex.: terminar a aula de porcentagem"]];
+const diaL=s=>{ const D=DAYS[s]||{}, f=D.final&&(D.final.frases||[]).some(Boolean)?D.final.frases:null; return ((D.dia&&D.dia.l)||f||[]).concat("","","").slice(0,3).map(x=>String(x||"")); };
+function diaSalva(l){ const s=iso(today()), D=day(s); D.dia={l:l.map(x=>x.slice(0,600)), ts:Date.now()}; if(D.final&&D.final.closed) D.final.frases=D.dia.l.slice(); saveDay(s); }
+function dgLiga(){ const T=[...document.querySelectorAll(".pg textarea")]; let h=0; const s=iso(today()), ja=()=>{ clearTimeout(h); if(iso(today())!==s) return; diaSalva(T.map(x=>x.value)); const e=$("#pg-s"); if(e) e.textContent="Guardado"; };
+  T.forEach(x=>{ x.oninput=()=>{ clearTimeout(h); const e=$("#pg-s"); if(e) e.textContent="Escrevendo…"; h=setTimeout(ja,500); }; x.onchange=ja; }); }
+function folhaHTML(){ const t=today(), s=iso(t), l=diaL(s), D=DAYS[s]||{}, c=rtConta(rtItens(s)), f=frenteIBGE(), n=f?prepSt({id:f.id}).resp.filter(r=>r.d===s):[], ok=n.filter(r=>r.ok).length, vs=Object.entries(M.vids||{}).filter(([k,v])=>v&&v.d===s&&v.txt&&licao(k));
+  return `<section class="pg" aria-label="Página de hoje"><h1>${DIAS_N[t.getDay()]}, ${t.getDate()} de ${MES[t.getMonth()]}</h1>
+    ${DIA_P.map(([p,e],i)=>`<label for="pg-${i}">${p}</label><textarea id="pg-${i}" rows="2" maxlength="600" placeholder="${e}">${esc(l[i])}</textarea>`).join("")}
+    <p class="pg-s" id="pg-s" role="status">${l.some(Boolean)?"Guardado":"Guarda sozinho enquanto você escreve"}</p>
+    <div class="pg-h"><span>Hoje você marcou ${c.ok} de ${c.tot} passos${n.length?` e respondeu ${n.length} ${n.length===1?"questão":"questões"}, com ${ok} ${ok===1?"certa":"certas"}`:""}.</span>${vs.map(([k,v])=>`<span>Da videoaula “${esc(licao(k).titulo)}”: ${esc(v.txt.slice(0,220))}</span>`).join("")}</div></section>
+    ${D.final&&D.final.closed?`<p class="muted">Dia fechado. Você ainda pode mudar o que escreveu.</p>`:`<button type="button" class="btn primary" style="min-height:52px" data-act="dia-fechar">Fechar o dia</button>`}`; }
 function vDiario(){
-  const t=today(); let html="";
+  const t=today(); let html="", mesA="";
   const months = []; { let d=new Date(START.getFullYear(),START.getMonth(),1); const end=addDays(START,TOTAL-1); while(d<=end){ months.push([d.getFullYear(),d.getMonth()]); d=new Date(d.getFullYear(),d.getMonth()+1,1); } }
   months.forEach(([y,m]) => {
     const first=new Date(y,m,1), last=new Date(y,m+1,0); let cells=WD.map((w,i)=>`<span class="wd">${WD[(i+1)%7]}</span>`).join("");
@@ -1998,12 +2091,14 @@ function vDiario(){
       if(i<0||i>=TOTAL){ cells+=`<button class="out" tabindex="-1" aria-hidden="true">${d}</button>`; continue; }
       const st=dayStats(s), fut=dt>t, cls=fut?"future":st.pct>=.8?"p3":st.pct>=.5?"p2":st.pct>0?"p1":"";
       cells+=`<button class="${cls} ${st.closed?"closed":""} ${s===iso(t)?"today":""}" data-act="dia" data-d="${s}" aria-label="Dia ${i+1}, ${d} de ${MES[m]}">${d}</button>`; }
-    html += `<div class="month"><h3>${MES[m][0].toUpperCase()+MES[m].slice(1)}</h3><div class="cal">${cells}</div></div>`;
+    const bl=`<div class="month"><h3>${MES[m][0].toUpperCase()+MES[m].slice(1)}</h3><div class="cal">${cells}</div></div>`;
+    if(y===t.getFullYear()&&m===t.getMonth()) mesA=bl; else html+=bl;
   });
-  return `<div class="view">${topBar()}
-    <section style="display:grid;gap:8px"><span class="eyebrow">Diário dos ${TOTAL} dias</span><h1 class="title-l">Volte a qualquer dia</h1>
-    <p class="muted">Toque num dia para ver o que você estudou, o que escreveu, as provas e o resumo. Dá para refazer uma atividade sobre aquele dia.</p></section>
-    <div class="months">${html}</div></div>`;
+  const ant=Object.keys(DAYS).filter(s=>s<iso(t)&&diaL(s).some(Boolean)).sort().reverse().slice(0,3);
+  return `<div class="view">${lgTopo("Diário","i-book")}
+    ${folhaHTML()}
+    ${ant.length?`<section class="pg-a"><h2 class="title-m">Páginas anteriores</h2>${ant.map(s=>`<button type="button" data-act="dia" data-d="${s}"><small>${DIAS_N[fromIso(s).getDay()]}, ${dataCurta(s)}</small>${esc(diaL(s).find(Boolean).slice(0,140))}</button>`).join("")}</section>`:""}
+    <section style="display:grid;gap:14px"><p class="muted">Toque num dia para ver o que você estudou e escreveu.</p>${mesA}${html?lgDt("dg-meses","Outros meses",`O diário dos ${TOTAL} dias`,`<div class="months">${html}</div>`,!mesA):""}</section></div>`;
 }
 
 /* ====================================================================
@@ -2027,7 +2122,10 @@ function closeSheet(){ if(FLOW && FLOW.guard && FLOW.guard()) return; keepSessio
   if(RETURN){ const r=RETURN; RETURN=null; FLOW=r; r.refresh(); openSheet(r.bg); drawFinal(); return; }
   SH.hidden=true; SH.innerHTML=""; document.body.style.overflow=""; $("#app").inert=false; document.querySelector(".tabbar").inert=false; render();
   const o=OPENER; OPENER=null; if(o && document.contains(o)) o.focus(); else if(o && o.dataset && o.dataset.act){ const n=document.querySelector(`[data-act="${o.dataset.act}"]`); if(n) n.focus(); } }
+/* a mesma tela tem sempre a mesma cara, venha de onde vier */
+const LUGAR_DE={licao:"aula",trilha:"aula",study:"aula",video:"aula",apostila:"aula",frases:"aula",rec:"aula",rev:"aula",recup:"aula",jogos:"jogo",cidade:"jogo",simulado:"prova",provas:"prova",provareal:"prova",prova:"prova",diag:"prova",final:"diario",day:"diario",caderno:"diario",biblioteca:"estudar",conq:"evolucao"};
 function sheetHTML({title, body, steps, at, next, nextOk=true, back=true}){
+  { const l=FLOW&&LUGAR_DE[FLOW.kind]; if(l) SH.dataset.lugar=l; else delete SH.dataset.lugar; }
   const dots = !steps ? "" : steps>9 ? `<div class="prog" role="img" aria-label="Passo ${at+1} de ${steps}"><span class="mono">${at+1}/${steps}</span><b><i style="width:${Math.round((at+1)/steps*100)}%"></i></b></div>`
     : `<div class="dots" role="img" aria-label="Passo ${at+1} de ${steps}">${Array.from({length:steps},(_,i)=>`<i class="${i===at?"on":i<at?"done":""}"></i>`).join("")}</div>`;
   SH.innerHTML = `<div class="sh-top">${back&&at>0?`<button class="x" data-sh="back" aria-label="Voltar"><svg class="icon"><use href="#i-back"/></svg></button>`:""}<span class="eyebrow grow">${esc(title||"")}</span><button class="x" data-sh="close" aria-label="Fechar"><svg class="icon"><use href="#i-x"/></svg></button></div>
@@ -2484,6 +2582,7 @@ function openFinal(){
   const pend = bs.filter(b=>!rec[bkey(b)] && !["final","pausa"].includes(kindOf(b)) && !/Oração antes de dormir/.test(b.l) && toMin(b.b)<=nowMin());
   const feitos = bs.filter(b=>rec[bkey(b)] && rec[bkey(b)].st==="feito" && rec[bkey(b)].mat).map(b=>({b, r:rec[bkey(b)]}));
   const F = FLOW = {kind:"final", at:0, steps:["pendencias","recordar","resumo","nota","sintese","gratidao"], pend, feitos, data:{motivos:{}, recall:null, rans:{}, resumos:{}, geral:"", nota:null, f1:"", f2:"", f3:"", sint:null, grato:false}};
+  { const l=diaL(dstr); F.data.f1=l[0]; F.data.f2=l[1]; F.data.f3=l[2]; }
   F.bg="radial-gradient(120% 60% at 50% 0%,rgb(110 90 255 / .35),transparent 60%),linear-gradient(170deg,#0D0A2A,#05060A 60%)";
   F.refresh=()=>{ const r2=day(dstr).blocks; F.pend=F.pend.filter(b=>!r2[bkey(b)]); F.feitos=bs.filter(b=>r2[bkey(b)]&&r2[bkey(b)].st==="feito"&&r2[bkey(b)].mat).map(b=>({b,r:r2[bkey(b)]})); };
   F.next=()=>stepFinal(+1); F.back=()=>stepFinal(-1);
@@ -2576,6 +2675,7 @@ function closeDay(){
   const F=FLOW, D=F.data, dstr=iso(today()), Dy=day(dstr);
   F.pend.forEach((b,i)=>{ if(D.motivos[i] && !Dy.blocks[bkey(b)]) Dy.blocks[bkey(b)]={st:"nao", motivo:D.motivos[i], ts:Date.now()}; });
   Dy.final = {closed:true, nota:D.nota, frases:[D.f1,D.f2,D.f3], resumos:F.feitos.map((x,i)=>({bloco:x.b.l, txt:D.resumos[i]||""})), geral:D.geral, recall:D.recall?{acertos:Object.keys(D.rans).filter(i=>D.rans[i]===D.recall.qs[i].c).length, total:D.recall.qs.length}:null, sint:D.sint, grato:D.grato, ts:Date.now()};
+  Dy.dia={l:[D.f1,D.f2,D.f3].map(x=>String(x||"")), ts:Date.now()};
   saveDay(dstr); addXP(30); closeSheet(); toast("Dia registrado. Boa noite.");
 }
 function speak(t){ if(TTS){ TTS.speak(String(t||"").slice(0,1900)).catch(()=>{}); return; } try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.lang="pt-BR"; u.rate=1; speechSynthesis.speak(u); }catch(e){ toast("A leitura em voz alta não está disponível aqui."); } }
@@ -2590,7 +2690,7 @@ function openDay(dstr){
   sheetHTML({title:`Dia ${dayIdx(d)+1} de ${TOTAL}`, next:"Fechar", body:`
     <h2 class="q">${d.getDate()} de ${MES[d.getMonth()]}<small>${weekFor(d)[d.getDay()].n}${f?` · nota ${f.nota}/10`:""}</small></h2>
     ${f&&f.sint?`<div class="glass pad"><span class="tag">Síntese do dia</span><p class="title-m" style="margin-top:6px;font-weight:400">${esc(f.sint.titulo||"")}</p>${(f.sint.blocos||[]).map(b=>`<p style="margin-top:8px"><b style="font-weight:600">${esc(b.area)}:</b> ${esc(b.resumo)}</p>`).join("")}</div>`:""}
-    ${f&&((f.frases||[]).some(Boolean)||f.geral)?`<div class="glass pad" style="display:grid;gap:6px"><span class="tag">Suas 3 frases</span>${f.frases.filter(Boolean).map(x=>`<p>${esc(x)}</p>`).join("")}${f.geral?`<span class="tag" style="margin-top:8px">Bíblia e ministério</span><p style="white-space:pre-wrap">${esc(f.geral)}</p>`:""}</div>`:""}
+    ${diaL(dstr).some(Boolean)||(f&&f.geral)?`<div class="glass pad" style="display:grid;gap:6px">${diaL(dstr).map((x,i)=>x?`<span class="tag">${DIA_P[i][0]}</span><p>${esc(x)}</p>`:"").join("")}${f&&f.geral?`<span class="tag" style="margin-top:8px">Bíblia e ministério</span><p style="white-space:pre-wrap">${esc(f.geral)}</p>`:""}</div>`:""}
     ${items?`<div class="list">${items}</div>`:`<p class="note">Nada registrado neste dia.</p>`}
     ${f&&f.closed&&dstr===iso(today())?`<button class="btn" data-act5="reabrir">Reabrir o dia</button>`:""}
     ${studied&&aiOn()?`<button class="btn c" data-act5="refazer"><svg class="icon"><use href="#i-spark"/></svg>Fazer uma atividade sobre este dia</button>`:""}`});
@@ -3111,7 +3211,7 @@ ${fonte}`, {semPerfil:true}); }
 function forjaHTML(){
   const G=reforcoGrupos(), n=reforcoN(), fixed=(M.erros||[]).filter(e=>e.ok&&meu(e)).length;
   return `<section class="glass pad" style="display:grid;gap:12px;background:radial-gradient(90% 70% at 100% 0%,color-mix(in srgb,var(--bad) 18%,transparent),transparent 60%),var(--glass)">
-    <div class="sec-h"><div><span class="eyebrow">Reforço</span><h2 class="title-m" style="margin-top:4px">Onde o erro vira domínio</h2></div><span class="mono muted" style="font-size:13px">${fixed} ${fixed===1?"reforçado":"reforçados"}</span></div>
+    <div class="sec-h"><div><span class="eyebrow">Reforço</span><h2 class="title-m" style="margin-top:4px">Onde você perde pontos</h2></div><span class="mono muted" style="font-size:13px">${fixed} ${fixed===1?"reforçado":"reforçados"}</span></div>
     ${G.length?`<div class="list">${G.slice(0,4).map(x=>`<button class="item" data-act="forja" data-k="${esc(x.k)}"><span class="chip" style="color:var(--bad)" aria-hidden="true">${x.ps.length}</span><span class="grow"><b style="font-weight:500">${esc(x.t)}</b><small>${esc(x.mat)} · ${x.ps.length} ${x.ps.length===1?"erro":"erros"}${rfTr(x)} · estudar e treinar</small></span><svg class="icon"><use href="#i-arrow"/></svg></button>`).join("")}</div><button class="btn" style="min-height:48px" data-act="reforco">Abrir o Reforço (${n} ${n===1?"questão":"questões"})</button>`
       :`<p class="muted">Cada questão errada em aula, revisão, simulado ou prova entra aqui, separada por assunto, com estudo e questões novas para treinar.</p>`}
   </section>`;
@@ -7895,7 +7995,7 @@ function rtDica(x, dstr){ const b=x.blk, p=x.ps, I=frenteIBGE();
     if(rv.length) return {t:rv[0].titulo, sup:`Revisão · ${nm}`, d:`3 questões para não esquecer.${L?" Depois vem a próxima aula.":""}`, ir:"Fazer a revisão", pq:"Revisar no dia certo é o que fixa. Leva uns 5 minutos."};
     if(L) return {t:L.titulo, sup:nm, d:"Leia uma vez, faça a parte do papel e responda 5 questões.", ir:dstr===rtHj()&&VIDEOS[L.id]&&!vdVisto(L.id)?"Assistir à videoaula":trEstado(L.id)==="nao"?"Começar a aula":"Continuar a aula", pq};
     return {t:b.l, sup:nm, d:"As aulas desta matéria estão em dia. Treine com o jogo ou as frases.", ir:"Abrir o curso", pq}; }
-  if(x.kd==="final") return {t:"Fechar o dia", sup:"Revisão integral · 2 minutos", d:"Veja o que foi feito, diga o que ficou e deixe amanhã pronto.", ir:"Fechar o dia"};
+  if(x.kd==="final") return {t:"Fechar o dia", sup:"Revisão integral · 2 minutos", d:"Escreva 3 linhas no Diário: o que aprendeu, onde travou e a prioridade de amanhã.", ir:"Fechar o dia"};
   if(x.kd==="revisao") return {t:b.l, sup:AREAS[b.c].n, d:rtRev().length||dueReviews().length?"Tem revisão vencida hoje. Responda sem consultar.":b.s||"Reveja sem consultar o que estudou nos últimos dias.", ir:rtRev().length||dueReviews().length||I?"Revisar agora":""};
   if(x.kd==="estudo") return {t:b.l, sup:AREAS[b.c].n, d:b.s||"", ir:"Começar"};
   if(x.kd==="biblia") return {t:b.l, sup:AREAS[b.c].n, d:b.s||"", ir:"Abrir a leitura"};
@@ -8112,7 +8212,7 @@ function vInicio(){
   const fts=frentes().flatMap(x=>[x.titulo,x.tituloOp]); const ops=[]; Object.values(M.oport||{}).forEach(cc=>(cc&&cc.itens||[]).forEach(o=>{ const ni=diasAte(o.inscricao_ate); if(!(ni!=null&&ni<0)&&!fts.includes(o.titulo)&&!ops.some(x=>x.titulo===o.titulo)) ops.push(o); }));
   const sem=semanaFeita(), feitos=sem.filter(d=>d.on).length;
   const card=(act,img,tag,b,small,extra,attrs)=>`<button class="pc" data-act="${act}" ${attrs||""}><span class="pc-img cena-${img}" aria-hidden="true"></span><span class="pc-body"><span class="tag">${tag}</span><b>${esc(b)}</b>${small?`<small class="muted">${esc(small)}</small>`:""}${extra||""}</span></button>`;
-  const cards=[];
+  const cards=[], ibgeF=!!frenteIBGE();
   const diagHTML=frenteIBGE()&&!edSt().ents.length?card("diag","biblioteca","Descubra como você pensa","Entrevista diagnóstica","12 perguntas de Matemática, uma por vez, sem alternativas. No fim, o que falta e por onde começar."):"";
   /* 17/12/2026: até a prova, a base de frações não prende o aluno. Só vem na frente quando há revisão vencida; senão fica no fim, como opcional. */
   const rcC=rcCartao(), rcHTML=rcC?card("recupera","dados",rcC.urg?rcC.tag:"Base de frações · opcional",rcC.b,rcC.urg?rcC.s:"Para rever quando quiser. A prova cobra fração dentro de problemas: razão, porcentagem e regra de três.",rcC.urg?`<span class="row wrap" style="gap:6px"><span class="chip sm urg">Revisão hoje</span></span>`:""):"";
@@ -8126,9 +8226,9 @@ function vInicio(){
   else cards.push(card("oport","campo","Radar da vida real",`Oportunidades ${localTxt()?"em "+localTxt():"perto de você"}`,"Concursos, seletivos, vagas e cursos reais, com fonte oficial."));
   if(f && sonho && sonho!==f.titulo) cards.push(card("metas","dados","Seu sonho continua",sonho,f.ponte?"Ponte: "+f.ponte:"Ele não sai da tela enquanto você cuida do agora."));
   if(focoIBGE) fim.push(...cards.splice(c0));
-  cards.push(`<button class="pc" data-tabgo="evolucao"><span class="pc-img cena-noite" aria-hidden="true"></span><span class="pc-body"><span class="tag">Sua semana</span><b>${feitos} ${feitos===1?"dia":"dias"} de estudo</b><span class="semana" aria-label="${feitos} de 7 dias com estudo">${sem.map(d=>`<i class="${d.on?"on":""}${d.hoje?" hj":""}" title="${DIAS_N[d.wd]}"></i>`).join("")}</span><small class="muted">${feitos?"Cada dia conta, mesmo os de 5 minutos.":"Um passo hoje já acende o primeiro."}</small></span></button>`);
+  if(!ibgeF) cards.push(`<button class="pc" data-tabgo="evolucao"><span class="pc-img cena-noite" aria-hidden="true"></span><span class="pc-body"><span class="tag">Sua semana</span><b>${feitos} ${feitos===1?"dia":"dias"} de estudo</b><span class="semana" aria-label="${feitos} de 7 dias com estudo">${sem.map(d=>`<i class="${d.on?"on":""}${d.hoje?" hj":""}" title="${DIAS_N[d.wd]}"></i>`).join("")}</span><small class="muted">${feitos?"Cada dia conta, mesmo os de 5 minutos.":"Um passo hoje já acende o primeiro."}</small></span></button>`);
   { const cs=conquistas(), g=cs.filter(c=>c.got); cards.push(`<button class="pc" data-act="conquistas"><span class="pc-img cena-biblioteca" aria-hidden="true"></span><span class="pc-body"><span class="tag">Conquistas</span><b>${g.length} de ${cs.length}</b><span class="row wrap" style="gap:6px">${(g.length?g.slice(-3):cs.slice(0,2)).map(c=>`<span class="chip sm"${g.length?' style="color:var(--ok)"':""}>${esc(c.n)}</span>`).join("")}</span><small class="muted">${g.length?"Coisas que você fez de verdade.":"A primeira vem com a primeira questão."}</small></span></button>`); }
-  { const ult=(jogosSt().partidas||[]).slice(-1)[0]; cards.push(card("jogos","noite","Aprender jogando","Jogos das suas matérias",ult?`Última: ${JOGOS[ult.j].n} de ${ult.mat}, ${ult.pts} pontos.`:"Relâmpago, Pares e Linha do tempo. Erros viram revisão.")); }
+  if(!ibgeF){ const ult=(jogosSt().partidas||[]).slice(-1)[0]; cards.push(card("jogos","noite","Aprender jogando","Jogos das suas matérias",ult?`Última: ${JOGOS[ult.j].n} de ${ult.mat}, ${ult.pts} pontos.`:"Relâmpago, Pares e Linha do tempo. Erros viram revisão.")); }
   if(rcHTML&&!(rcC&&rcC.urg)) cards.push(rcHTML); if(diagHTML&&!focoIBGE) cards.push(diagHTML);
   cards.push(...fim);
   cards.push(card("vida","familia","Assistente de rota","Sua rotina mudou?",mar!=="avancar"?`Ritmo atual: ${MARCHAS[mar].n}${r.ate?" até "+dataCurta(r.ate):""}.`:"Trabalho, família, semana pesada: o app recalcula sem apagar nada."));
@@ -8605,6 +8705,7 @@ document.addEventListener("click", e => {
   else if(act==="tempo"){ M.tempoDisp=+a.dataset.v; ROTA_PULADAS=[]; saveMain(); render(); const b=document.querySelector(`[data-act="tempo"][data-v="${a.dataset.v}"]`); if(b) b.focus(); const c=proximaAcao()[0]; if(c) toast(`Com ${a.dataset.v==="30"?"30 minutos ou mais":a.dataset.v+" minutos"}: ${c.titulo}`); }
   else if(act==="rota-outra"){ const k=a.dataset.k; ROTA_PULADAS.push(k); rotaLog(k.split(":")[0], k.split(":")[1], "outra"); saveMain(); render(); const b=document.querySelector(".pb-go"); if(b) b.focus(); const c=proximaAcao()[0]; if(c) toast("Nova sugestão: "+c.titulo); }
   else if(act==="jogo") openJogo(a.dataset.id);
+  else if(act==="dia-fechar") openFinal();
   else if(act==="treinar"){ const c=proximaAcao({min:10}).find(x=>["revisao","jogo","frases"].includes(x.tipo)); if(c) rotaExecutar(c); else openFrases(); }
   else if(act==="simulado") openSimulado();
   else if(act==="hall-amb") ambiente(a.dataset.k);
