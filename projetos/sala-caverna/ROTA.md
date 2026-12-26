@@ -1626,3 +1626,18 @@ Mais explicação não resolve isso. O que resolve é praticar pouco por dia, co
 - **Falha:** as 5 questões da primeira tentativa da aula de interpretação (p11) são sobre o texto de treino, mas o teste não mostrava o texto. Voltar para reler apagava as respostas.
 - **Correção:** o teste mostra o texto aberto antes da primeira questão que depende dele e "Reler o texto" nas outras. No resultado, as erradas também trazem o texto.
 - **Site:** o login de `yaad1.vercel.app` não funciona enquanto o banco (Supabase) estiver pausado. Até reativar, usar só o app.
+
+## 89. Roteiro do dia e bússola: abrir o app e lembrar de tudo (25/12)
+- **Pedido do estudante:** a agenda não dava para marcar nem para enxergar; ele esquece de um dia para o outro e quer que o app diga o que fazer, por que, onde está e aonde quer chegar.
+- **O que a análise mostrou:** o dia aparecia em 3 ou 4 lugares da tela Hoje; nenhum item era marcado com um toque; a lista de verdade começava 2.600 px abaixo; não havia plano por horário para o tempo disponível; a recompensa era um aviso rápido, com pontos escondidos.
+- **Roteiro (cartão `#rt`, funções `rt*`):**
+  - passo de agora com hora, botão de abrir e "Fiz"; ao marcar, o próximo aparece sozinho, com pontos, retorno e "Desfazer";
+  - o dia inteiro em lista, com um toque para marcar; dia passado pode ser marcado (sem pontos), dia que não chegou não;
+  - "Tenho um tempo livre": diz até que horas pode e sai aquecer, aula, pausa, atividade leve e fechamento; oração, família e ministério ficam na hora deles; se atrasar, o que falta é reorganizado;
+  - "Nova tarefa": YouTube, apostila, papel ou outro lugar, com horário e link opcionais.
+- **Bússola (cartão `#bs` e 5 passos):** onde está, aonde quer chegar (calendário até a prova), onde está travando, o foco da semana e por que a rotina é assim, o que fazer hoje.
+- **Agenda da semana:** a lista do dia vem logo abaixo dos dias; "IBGE nesta semana" mostra o estudo de cada dia; a fita do tempo abre na semana, e os três dias com texto miúdo só para quem aproximar.
+- **Regra de honestidade:** "Fiz" grava `decl:true`. Conta na agenda, no ritmo e dá 5 pontos, mas não sobe domínio nem estimativa. O teste feito no app troca o declarado pelo verificado ("Confirmar com 5 questões"). A conquista "Semana de 5 dias" continua só com estudo verificado.
+- **Onde fica guardado:** `DAYS[dia].blocks` (blocos), `.meus` (tarefas próprias) e `.rot` (roteiro com hora marcada).
+- **Assistente C:** abre o roteiro com a hora pedida ("tenho até 21h30"), a bússola e a agenda.
+- **Corrigido junto:** registros de 24 a 31/01 sumiam ao reabrir; "Revisão espaçada" não podia ser marcada; revisar 3 questões fechava o bloco da aula; a missão dizia que não havia bloco do IBGE no dia; o calendário do celular agora leva os blocos reais do IBGE, com aviso 10 minutos antes.

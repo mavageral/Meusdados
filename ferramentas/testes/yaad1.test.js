@@ -54,6 +54,145 @@ async function abrir(b, w) {
 const semRolagem = async (p, w) => (await p.evaluate(() => document.documentElement.scrollWidth)) <= w;
 
 const CENARIOS = {
+  "Roteiro do dia: passo de agora, Fiz, próximo sozinho, desfazer e pontos": async (p) => {
+    await p.clock.setFixedTime(new Date(2026, 11, 28, 10, 5));
+    await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); TAB = "hoje"; PAINEL = false; render(); window.scrollTo(0, 0); });
+    const a = await p.evaluate(() => { const b = [...document.querySelectorAll("#rt .rt-bt .btn")]; return { q: $("#rt .rt-q").textContent, prox: proximaLicao("tec").titulo, bts: b.map(x => x.textContent.trim()), fundo: Math.max(...b.map(x => x.getBoundingClientRect().bottom)), menu: document.querySelector(".tabbar").getBoundingClientRect().top, n: document.querySelectorAll("#rt .rt-dia li").length, tot: rtConta(rtItens(rtHj())).tot, xp: XP(), rib: !!document.querySelector(".inicio #ribbon"), h: $("#rt .rt-h").textContent, ck: [...document.querySelectorAll("#rt .rt-ck")].every(x => x.getBoundingClientRect().width >= 44 && x.getBoundingClientRect().height >= 44) }; });
+    ok(a.q === a.prox && a.bts.join() === "Começar a aula,Fiz", "o passo de agora não é a próxima aula do bloco: " + JSON.stringify([a.q, a.bts]));
+    ok(/^Agora · até 11h45 · faltam 1h40$/.test(a.h), "horário do passo errado: " + a.h);
+    ok(a.fundo <= a.menu, `botões do passo fora da primeira tela: ${Math.round(a.fundo)} > ${Math.round(a.menu)}`);
+    ok(a.n === a.tot + 1 && !a.rib && a.ck, "a lista não mostra o dia inteiro, a faixa antiga continua na tela Hoje ou o alvo de toque é pequeno");
+    /* dois toques seguidos no mesmo lugar: o segundo cairia no "Fiz" do próximo passo e não pode marcar */
+    const foco = await p.evaluate(() => { const fiz = () => document.querySelector('#rt .rt-ag [data-act="rt-fiz"]').click(); fiz(); const f = document.activeElement.className; fiz(); return f; }); await p.waitForTimeout(150);
+    const b = await p.evaluate(() => { const k = bkey(blocksOf(today()).find(x => x.foco)), r = DAYS[iso(today())].blocks; return { r: r[k], feitos: Object.keys(r).length, xp: XP(), q: $("#rt .rt-h").textContent, fb: $("#rt .rt-fb").textContent, conf: !!document.querySelector('#rt [data-act="rt-conf"]'), est: allStudy().length, sem: semanaFeita().find(x => x.hoje), cont: $("#rt .rt-cab .mono").textContent, vivo: $("#rt-live").textContent, apt: aptidao().pts }; });
+    ok(b.feitos === 1 && b.r && b.r.st === "feito" && b.r.decl && b.r.est && !b.r.mat, "Fiz não gravou só um registro declarado (ou o toque duplo marcou dois): " + JSON.stringify(b));
+    ok(b.xp === a.xp + 5 && /\+5 pontos/.test(b.fb) && /Primeiro passo do dia feito/.test(b.fb) && b.cont === "1 de " + a.tot, "retorno da tarefa sem os pontos ou sem a contagem: " + b.fb + " / " + b.cont);
+    ok(/^Às 13h30/.test(b.q) && b.conf && /^Feito:/.test(b.vivo) && /rt-q/.test(foco), "o próximo passo não apareceu sozinho, ou faltou aviso e foco: " + JSON.stringify([b.q, b.vivo, foco]));
+    ok(b.est === 0 && b.sem.on && !b.sem.ver, "o declarado contou como domínio ou não acendeu o dia de estudo");
+    await p.click('#rt .rt-fb [data-act="rt-fiz"]'); await p.waitForTimeout(100);
+    const c = await p.evaluate(() => ({ n: Object.keys(DAYS[iso(today())].blocks).length, xp: XP(), q: $("#rt .rt-q").textContent, fb: !!$("#rt .rt-fb") }));
+    ok(c.n === 0 && c.xp === a.xp && c.q === a.prox && !c.fb, "desfazer não voltou ao passo e aos pontos de antes: " + JSON.stringify(c));
+    const d = await p.evaluate(async () => { const o = {}, bt = () => [...document.querySelectorAll('#rt .rt-ck[data-act="rt-fiz"]')].find(x => /Academia/.test(x.getAttribute("aria-label"))); bt().click(); o.on = bt().getAttribute("aria-pressed"); o.dcl = bt().closest("li").className; o.foco = document.activeElement === bt(); bt().click(); o.off = bt().getAttribute("aria-pressed"); return o; });
+    ok(d.on === "true" && /ok/.test(d.dcl) && d.foco && d.off === "false", "marcar pela lista não funciona ou perde o foco: " + JSON.stringify(d));
+    const e = await p.evaluate(() => { rtItens(rtHj()).filter(x => x.kd !== "final").forEach(x => rtFiz(x.k, rtHj())); const o = { fb: $("#rt .rt-fb").textContent, seg: document.querySelectorAll("#rt .hoje-seg .on").length, conq: conquistas().find(x => x.n === "Dia completo").got, q: $("#rt .rt-q").textContent }; day(rtHj()).final = { closed: true }; render(); o.fim = $("#rt .rt-ag").textContent; return o; });
+    ok(/Dia completo/.test(e.fb) && e.seg === a.tot && e.conq && e.q === "Fechar o dia" && /Dia fechado/.test(e.fim) && /Amanhã, às/.test(e.fim), "dia completo sem o retorno certo: " + JSON.stringify(e));
+    /* celular de tela baixa: "Começar" e "Fiz" ficam acima do menu, antes e depois de marcar, e o retorno continua à vista */
+    const vp = p.viewportSize(); await p.setViewportSize({ width: 360, height: 640 }); await p.waitForTimeout(800);
+    const g = await p.evaluate(async () => { const hj = rtHj(), y = () => Math.round(Math.max(...[...document.querySelectorAll("#rt .rt-bt .btn")].map(x => x.getBoundingClientRect().bottom))); day(hj).final = null; day(hj).blocks = {}; RT_FB = null; TAB = "hoje"; PAINEL = false; render(); window.scrollTo(0, 0); await new Promise(r => setTimeout(r, 60));
+      const o = { m: Math.round(document.querySelector(".tabbar").getBoundingClientRect().top), a: y() }; document.querySelector('#rt .rt-ag [data-act="rt-fiz"]').click(); await new Promise(r => setTimeout(r, 60)); o.d = y(); o.fb = Math.round(document.querySelector("#rt .rt-fb").getBoundingClientRect().top); return o; });
+    ok(g.a <= g.m && g.d <= g.m && g.fb >= 0, "em tela baixa o menu cobre os botões do passo: " + JSON.stringify(g));
+    await p.setViewportSize(vp);
+  },
+  "Roteiro: o teste troca o declarado pelo verificado, e a revisão não fecha o bloco da aula": async (p) => {
+    await p.clock.setFixedTime(new Date(2026, 11, 28, 10, 5));
+    const r = await p.evaluate(async () => {
+      window.__SEM_SEMENTE = false; semearIBGE(); render(); const o = {}, hj = iso(today()), bl = blocksOf(today()).filter(b => b.foco), k = bkey(bl[0]), L = proximaLicao("tec"), R = () => DAYS[hj].blocks;
+      const responde = ac => { const q = licao(FLOW.id).qs; FLOW.ordem.forEach((x, n) => FLOW.resp[x.i] = n < ac ? q[x.i].c : (q[x.i].c + 1) % 5); FLOW.next(); };
+      rtFiz("b|" + k, hj); const xp = XP(); document.querySelector('#rt [data-act="rt-conf"]').click(); o.tela = FLOW.tela; o.id = FLOW.id === L.id; responde(5); o.troca = R()[k]; o.xp = XP() - xp; FLOW.next(); o.fb = $("#rt .rt-fb").textContent; o.livres = (M.livres || []).length;
+      o.passo = $("#rt .rt-h").textContent;
+      /* aula feita fora do bloco: fecha o bloco já começado da mesma matéria; de outra matéria vai para os estudos livres */
+      delete R()[k]; openLicao(proximaLicao("tec").id); FLOW.next(); responde(4); o.fora = !!(R()[k] && R()[k].score === .8); closeSheet();
+      openLicao(proximaLicao("por").id); FLOW.next(); responde(5); o.outra = (M.livres || []).length === 1 && Object.keys(R()).length === 1; closeSheet();
+      o.mais = $("#rt .rt-fb").textContent;
+      /* revisão vencida: abre primeiro, não fecha o bloco, e depois vem a aula */
+      delete R()[k]; M.livres = []; trSet(L.id, { st: "revisao", step: 0, prox: iso(addDays(today(), -1)) }); render(); o.sup = $("#rt .rt-ag .tag").textContent; document.querySelector('#rt [data-act="rt-ir"]').click(); o.rev = FLOW.rev && FLOW.id === L.id; responde(3); o.aberto = !R()[k]; closeSheet();
+      o.depois = $("#rt .rt-q").textContent === proximaLicao("tec").titulo; o.livre = M.livres.length === 1;
+      /* simulado: o que estava só declarado vira verificado */
+      const s = "2026-12-26"; blocksOf(fromIso(s)).filter(b => b.sim).forEach(b => day(s).blocks[bkey(b)] = { st: "feito", decl: true, est: true }); simMarca([s]); o.sim = blocksOf(fromIso(s)).filter(b => b.sim).every(b => { const x = DAYS[s].blocks[bkey(b)]; return !x.decl && /^Simulado completo/.test(x.mat); });
+      return o; });
+    ok(r.tela === "teste" && r.id, "Confirmar com 5 questões não abriu o teste da aula do bloco");
+    ok(r.troca && !r.troca.decl && r.troca.score === 1 && r.troca.trilha && r.livres === 0 && r.xp === 12, "o teste não trocou o registro declarado pelo verificado: " + JSON.stringify(r.troca) + " xp " + r.xp);
+    ok(/Aula: /.test(r.fb) && /\+12 pontos/.test(r.fb) && /^Às 13h30/.test(r.passo), "a aula feita não apareceu no retorno do roteiro: " + r.fb);
+    ok(r.fora && r.outra, "aula fora do bloco registrada no lugar errado");
+    ok(/Ainda dá tempo/.test(r.mais) === false, "ofereceu outra aula sem bloco aberto da matéria: " + r.mais);
+    ok(/^Revisão · /.test(r.sup) && r.rev && r.aberto && r.depois && r.livre, "a revisão fechou o bloco da aula ou não abriu primeiro: " + JSON.stringify(r));
+    ok(r.sim, "o simulado não trocou o bloco declarado");
+  },
+  "Roteiro com hora: das 20h05 às 21h30 sai aquecer, aula, pausa, leve e fechar": async (p) => {
+    await p.clock.setFixedTime(new Date(2026, 11, 25, 20, 5));
+    await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); const T = trilha(), f = frenteIBGE(), st = prepSt({ id: f.id });
+      [[T.mat[0], 2, "2026-12-15"], [T.tec[0], 5, "2026-12-16"], [T.tec[1], 4, "2026-12-16"]].forEach(([L, ac, d]) => { trSet(L.id, { st: ac >= 4 ? "revisao" : "reforco", step: 0, prox: ac >= 4 ? "2026-12-17" : null, tent: [{ d, ac, tot: 5 }] }); for (let i = 0; i < 5; i++) st.resp.push({ id: "tr-" + L.id + "-" + i, mat: DISC[L.disc].n, ok: i < ac, d }); (M.livres = M.livres || []).push({ st: "feito", mat: DISC[L.disc].n, topic: L.titulo, score: ac / 5, trilha: L.id, proj: PID(), ts: +fromIso(d), d }); }); render(); });
+    ok(/Faz 9 dias sem estudo registrado aqui/.test(await p.textContent("#rt .rt-lem")), "não explicou a volta depois de dias parados");
+    await p.click('[data-act="rt-tempo"]'); await p.waitForTimeout(200); await p.fill("#rt-ate", "21:30"); await p.waitForTimeout(100);
+    const s = await p.evaluate(() => ({ s: FLOW.plano.s.map(x => x.a + "-" + x.b + " " + x.tipo).join(), por: FLOW.plano.s[1].disc, li: document.querySelectorAll("#rt-prev li").length }));
+    ok(s.s === "20:05-20:15 revisao,20:15-21:00 aula,21:00-21:10 pausa,21:10-21:25 revisao,21:25-21:30 fecho" && s.por === "por" && s.li === 5, "o roteiro não saiu como o combinado: " + s.s + " " + s.por);
+    await p.click('[data-sh="next"]'); await p.waitForTimeout(250);
+    const a = await p.evaluate(() => ({ h2: $("#rt h2").textContent, n: document.querySelectorAll("#rt>.rt-dia li").length, resto: !!document.querySelector('#rt details[data-dt="dia"]'), topo: Math.round($("#rt .rt-cab").getBoundingClientRect().top), foco: /rt-q/.test(document.activeElement.className) }));
+    ok(a.h2 === "Roteiro até 21h30" && a.n === 5 && a.resto && a.topo >= 0 && a.topo < 200 && a.foco, "o roteiro começou sem mostrar os passos: " + JSON.stringify(a));
+    await p.clock.setFixedTime(new Date(2026, 11, 25, 20, 16)); await p.click('#rt .rt-ag [data-act="rt-fiz"]'); await p.waitForTimeout(100);
+    const b = await p.evaluate(() => { const S = DAYS[iso(today())].rot; return { a: S.s.map(x => x.a).join(), st: S.s[0].st, q: $("#rt .rt-q").textContent }; });
+    ok(b.a === "20:05,20:15,21:00,21:10,21:25" && b.st === "feito" && /Compreensão e interpretação/.test(b.q), "no horário, os passos seguintes deveriam ficar como estavam: " + JSON.stringify(b));
+    await p.clock.setFixedTime(new Date(2026, 11, 25, 21, 12)); await p.evaluate(() => render()); ok(await p.evaluate(() => !!document.querySelector('#rt [data-act="rt-ajusta"]')), "atrasado, não ofereceu ajustar os horários");
+    await p.waitForTimeout(750); await p.click('#rt .rt-ag [data-act="rt-fiz"]'); await p.waitForTimeout(100);
+    const c = await p.evaluate(() => { const S = DAYS[iso(today())].rot, ab = S.s.filter(x => !x.st); return { ab: ab.map(x => x.a + "-" + x.b + " " + x.tipo).join(), fb: $("#rt .rt-fb").textContent, bloco: Object.values(DAYS[iso(today())].blocks).filter(x => x.st === "feito").length }; });
+    ok(/^21:15-/.test(c.ab) && /-21:30 fecho$/.test(c.ab) && /ajustado/.test(c.fb), "depois do atraso, o que faltava não foi reorganizado: " + JSON.stringify(c));
+    const adi = await p.evaluate(() => { const hj = iso(today()), D = day(hj), g = D.rot; D.rot = { ate: "23:00", n: 9, s: [["x1", "21:40", "22:10", "papel"], ["x2", "22:10", "22:20", "pausa"], ["x3", "22:20", "22:30", "fixo"], ["x4", "22:30", "22:50", "papel"]].map(([id, a, b, tipo]) => ({ id, a, b, tipo, t: tipo, d: "", st: "" })) }; rtFiz("s|x1", hj); const o = D.rot.s.map(x => x.a + "-" + x.b).join(); D.rot = g; RT_FB = null; render(); return o; });
+    ok(adi === "21:40-22:10,21:15-21:25,22:20-22:30,22:30-22:50", "terminou antes: os passos seguintes deveriam só adiantar, sem mexer no compromisso fixo: " + adi);
+    const d = await p.evaluate(() => { const hj = iso(today()); let g = 0; while (rtSes(hj) && g++ < 12) rtFiz("s|" + rtSes(hj).s.find(x => !x.st).id, hj); const o = { fb: $("#rt .rt-fb").textContent, h2: $("#rt h2").textContent, fim: !rtSes(hj) }; return o; });
+    ok(/^Roteiro completo/.test(d.fb.trim()) && /\d de \d passos feitos/.test(d.fb) && /Faltam \d+ pontos para o nível \d/.test(d.fb) && d.h2 === "Roteiro de hoje" && d.fim, "roteiro completo sem o retorno final: " + JSON.stringify(d));
+  },
+  "Roteiro com hora: em qualquer janela, sem sobreposição, sem aula repetida e com os compromissos fixos no lugar": async (p) => {
+    await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); });
+    let ruins = [], n = 0;
+    for (const [dia, hs] of [[25, [6, 13, 17, 20]], [26, [9, 13, 17]], [27, [7, 14, 18]], [28, [8, 12, 17, 21]], [29, [10, 16]]]) for (const h of hs) {
+      await p.clock.setFixedTime(new Date(2026, 11, dia, h, 7));
+      const r = await p.evaluate(() => { const nm = nowMin(), out = []; let n = 0; for (let d = 10; d <= 300; d += 7) { const ate = nm + d; if (ate > 1438) break; n++; const s = rtPlano(nm, ate).s, m = s.map(x => [toMin(x.a), toMin(x.b)]), aulas = s.filter(x => x.tipo === "aula").map(x => x.ref), seg = s.some((x, i) => i && x.tipo === "aula" && s[i - 1].tipo === "aula");
+          const fixos = s.filter(x => x.tipo === "fixo").every(x => x.a === findBlock(iso(today()), x.bk).a), ruim = !s.length || m.some(([a, b], i) => b <= a || (i && a < m[i - 1][1])) || m[0][0] < nm || (d >= 15 && m[m.length - 1][1] > Math.max(ate, m[0][0] + 5)) || new Set(aulas).size !== aulas.length || seg || !fixos || s.some(x => !x.t || !x.id) || new Set(s.map(x => x.id)).size !== s.length;
+          if (ruim) out.push(d + ": " + s.map(x => x.a + "-" + x.b + " " + x.tipo).join(" ")); } return { n, out }; });
+      n += r.n; ruins = ruins.concat(r.out.map(x => `${dia}/12 ${h}h ` + x));
+    }
+    ok(n > 400 && !ruins.length, `${ruins.length} de ${n} janelas com roteiro errado: ` + ruins.slice(0, 3).join(" || "));
+  },
+  "Agenda: tarefa própria, dia passado, dia que não chegou e registro depois do fim do projeto": async (p) => {
+    await p.clock.setFixedTime(new Date(2026, 11, 28, 10, 5));
+    await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); render(); });
+    await p.click('#rt [data-act="rt-tarefa"]'); await p.waitForTimeout(150); await p.fill("#tf-t", "Videoaula de crase"); await p.fill("#tf-l", "javascript:alert(1)"); await p.click('[data-sh="next"]');
+    ok(await p.evaluate(() => FLOW && FLOW.kind === "rt-tarefa" && !((DAYS[iso(today())] || {}).meus || []).length), "aceitou um link que não é http");
+    await p.fill("#tf-l", "https://www.youtube.com/watch?v=abc"); await p.fill("#tf-a", "10:00"); await p.click('[data-sh="next"]'); await p.waitForTimeout(150);
+    const a = await p.evaluate(() => { const l = [...document.querySelectorAll("#rt .rt-dia li")].find(x => /Videoaula de crase/.test(x.textContent)); return { l: l && l.textContent, ordem: rtItens(rtHj()).map(x => x.a).join() }; });
+    ok(/YouTube/.test(a.l || "") && a.ordem === a.ordem.split(",").sort().join(), "a tarefa não entrou na ordem do horário: " + JSON.stringify(a));
+    const b = await p.evaluate(() => { const o = {}, hj = rtHj(), am = iso(addDays(today(), 1)); rtFiz("b|" + bkey(blocksOf(today()).find(x => x.foco)), hj); const x = $("#rt .rt-bt a"); o.link = x && x.rel === "noopener noreferrer" && x.target === "_blank"; o.tit = $("#rt .rt-q").textContent; document.querySelector('#rt [data-act="rt-nao"]').click(); o.am = (DAYS[am].meus || []).length; o.hj = (DAYS[hj].meus || []).length; return o; });
+    ok(b.link && b.tit === "Videoaula de crase" && b.am === 1 && b.hj === 0, "a tarefa própria não virou passo com link ou não passou para amanhã: " + JSON.stringify(b));
+    const c = await p.evaluate(() => { const o = {}, on = iso(addDays(today(), -1)), am = iso(addDays(today(), 1)); PAINEL = true; SELDAY = on; render(); const xp = XP(); const bt = document.querySelector('.h-tl .rt-ck[data-act="rt-fiz"]'); o.dia = bt.dataset.d === on; bt.click(); o.reg = Object.values(DAYS[on].blocks)[0]; o.xp = XP() - xp; o.tira = document.querySelector(".h-tl").getBoundingClientRect().top - document.querySelector(".weekstrip").getBoundingClientRect().bottom;
+      SELDAY = am; render(); o.fut = document.querySelectorAll('.h-tl [data-act="rt-fiz"]').length; const n = Object.keys((DAYS[am] || {}).blocks || {}).length; document.querySelector('.h-tl [data-act="rt-abrir"]').click(); o.fechada = SH.hidden && Object.keys(DAYS[am].blocks).length === n; o.meu = /Videoaula de crase/.test(document.querySelector(".h-tl").textContent); o.tl = document.querySelectorAll(".tl").length; SELDAY = null; PAINEL = false; render(); return o; });
+    ok(c.dia && c.reg && c.reg.st === "feito" && c.reg.decl && c.xp === 0, "dia passado não pôde ser marcado, ou deu pontos: " + JSON.stringify(c));
+    ok(c.fut === 0 && c.fechada && c.meu && c.tira >= 0 && c.tira < 120, "dia que não chegou podia ser marcado, ou a lista não está logo abaixo da semana: " + JSON.stringify(c));
+    const g = await p.evaluate(() => { const o = {}, hj = rtHj(); PAINEL = true; SELDAY = null; render(); const L = [...document.querySelectorAll(".ws li button")]; o.n = L.length; o.seg = L[0].textContent; o.dom = L[6].textContent; o.fut = L[6].querySelector(".ws-n"); o.alvo = L.every(x => x.getBoundingClientRect().height >= 44); L[2].click(); o.sel = SELDAY; o.topo = Math.round(document.querySelector(".weekstrip").getBoundingClientRect().top); o.foco = document.activeElement.dataset.d;
+      SELDAY = null; const f = blocksOf(today()).filter(b => b.foco); f.forEach(b => { day(hj).blocks[bkey(b)] = { st: "feito", decl: true, est: true }; }); day(hj).meus = [{ id: "z1", t: "Página 12 da apostila", a: "", onde: "ap", st: "feito" }]; render(); o.ok = /tudo feito/.test(document.querySelectorAll(".ws li button")[0].textContent); const c = rtConta(rtItens(hj)), s = dayStats(hj); o.igual = c.ok === s.done && c.tot === s.total; o.fita = document.querySelector("#ribbon .days") && ZOOM === 3;
+      day(hj).rot = { ini: "07:00", ate: "08:00", fim: true, n: 2, s: [{ id: "p1", a: "07:00", b: "07:45", tipo: "aula", t: "Crase", st: "feito" }, { id: "p2", a: "07:45", b: "08:00", tipo: "fecho", t: "Feche", st: "" }] }; render(); o.rot = document.querySelector(".h-tl").textContent; o.t24 = dayCard(fromIso("2027-01-26"), "full"); PAINEL = false; render(); return o; });
+    ok(g.n === 7 && /09h45 Conhecimentos Técnicos/.test(g.seg) && /15h00 Questões leves/.test(g.dom) && !g.fut && g.alvo, "a semana não mostra o estudo de cada dia: " + JSON.stringify(g).slice(0, 400));
+    ok(g.sel === "2026-12-30" && g.foco === "2026-12-30" && g.topo >= 0 && g.topo < 120, "tocar num dia da semana não levou à lista daquele dia: " + g.sel + " " + g.topo);
+    ok(g.ok && g.igual && g.fita, "contagem do dia diferente entre telas, ou a fita não abriu na semana");
+    ok(/Roteiro das 07h00 às 08h00: 1 de 2 passos feitos\. Crase\./.test(g.rot) && !/fora do projeto/.test(g.t24), "a agenda não lembra o roteiro feito, ou os últimos dias aparecem fora do projeto");
+    const d = await p.evaluate(() => { localStorage.setItem("cav:d:2027-01-26", JSON.stringify({ blocks: { "09:45|x": { st: "feito", mat: "Matemática", score: .8, ts: 1 } }, final: null })); return true; });
+    await p.reload(); await p.waitForTimeout(500); ok(d && await p.evaluate(() => !!(DAYS["2027-01-26"] && DAYS["2027-01-26"].blocks["09:45|x"])), "o registro da última semana antes da prova sumiu ao reabrir");
+  },
+  "Bússola: contexto em cinco passos, conquista só com estudo verificado e lembretes reais no calendário": async (p) => {
+    await p.clock.setFixedTime(new Date(2026, 11, 28, 10, 5));
+    await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); render(); });
+    ok(/Você parou em/.test(await p.textContent("#bs")) && /Onde está travando/.test(await p.textContent("#bs")), "cartão da bússola sem contexto");
+    /* volta depois de dias parado: a frase diz há quanto tempo, sem culpar, e cabe em 3 linhas sem nada por cima */
+    const lem = await p.evaluate(() => { const guarda = M.livres; M.livres = [{ st: "feito", mat: "Matemática", topic: "Frações", score: .4, proj: PID(), ts: +fromIso("2026-12-16") + 5e7, d: "2026-12-16" }]; render(); const e = $("#rt .rt-lem"), r = e.getBoundingClientRect(), o = { t: e.textContent, alt: Math.round(r.height), sobra: e.scrollHeight - e.clientHeight, dentro: [...e.children].every(x => { const q = x.getBoundingClientRect(); return q.bottom <= r.bottom + 2 && q.right <= r.right + 1; }) }; M.livres = guarda; render(); return o; });
+    ok(/^Faz 12 dias sem estudo registrado aqui\. Nada se perdeu/.test(lem.t) && lem.alt <= 68 && lem.sobra <= 1 && lem.dentro, "a frase de retomada não aparece certa: " + JSON.stringify(lem));
+    await p.click('#bs [data-act="bussola"]'); const tit = [];
+    for (let i = 0; i < 5; i++) { await p.waitForTimeout(120); tit.push(await p.evaluate(() => $("#shb h2.q").firstChild.textContent)); ok(await p.evaluate(() => $("#shb").scrollWidth <= $("#shb").clientWidth + 1 && document.querySelector('[data-sh="next"]').getBoundingClientRect().right <= innerWidth), "passo " + (i + 1) + " da bússola com conteúdo cortado"); if (i === 1) ok(/31 de janeiro: faltam 34 dias/.test(await p.getAttribute(".bs-cal", "aria-label")) && await p.evaluate(() => document.querySelectorAll(".bs-cal i").length === 35 && document.querySelectorAll(".bs-cal i.si").length === 6), "calendário até a prova errado"); if (i === 3) ok(/Por que a rotina é assim/.test(await p.textContent("#shb")) && /vale 30 questões/.test(await p.textContent("#shb")), "bússola não explica a rotina"); await p.click('[data-sh="next"]'); }
+    ok(tit.join() === "Onde você está,Aonde você quer chegar,Onde está travando,O foco desta semana,O que fazer hoje", "passos da bússola: " + tit.join());
+    ok(await p.evaluate(() => SH.hidden && /rt-q/.test(document.activeElement.className)), "a bússola não terminou no passo de agora");
+    const r = await p.evaluate(() => { const o = {}, seg = fromIso("2026-12-28"); for (let i = 0; i < 5; i++) { const s = iso(addDays(seg, i)); day(s).blocks["x"] = { st: "feito", decl: true, est: true }; } o.decl = semanaFeita().filter(x => x.on).length + "/" + conquistas().find(x => x.n === "Semana de 5 dias").got; for (let i = 0; i < 5; i++) DAYS[iso(addDays(seg, i))].blocks["x"] = { st: "feito", mat: "Matemática" }; o.ver = conquistas().find(x => x.n === "Semana de 5 dias").got;
+      const ics = icsDaFrente(frenteIBGE()), ev = ics.split("BEGIN:VEVENT").slice(1); o.rr = /RRULE/.test(ics); o.n = ev.filter(e => /DTSTART:2/.test(e)).length; o.esp = (() => { let n = 0; for (let d = today(); iso(d) <= "2027-01-31"; d = addDays(d, 1)) blocksOf(d).forEach(b => { if (b.foco === "ibge2027" && !(iso(d) === iso(today()) && toMin(b.a) <= nowMin())) n++; }); return n; })(); const uid = ics.match(/UID:.*/g); o.uid = new Set(uid).size === uid.length; o.hora = /DTSTART:20261229T094500\r\nDTEND:20261229T111500\r\nSUMMARY:Yaad1 · IBGE/.test(ics); o.passou = /20261228T0945/.test(ics); return o; });
+    ok(r.decl === "5/false" && r.ver, "conquista de 5 dias saiu só com estudo declarado: " + JSON.stringify(r));
+    ok(!r.rr && r.n === r.esp && r.n > 60 && r.uid && r.hora && !r.passou, "calendário sem os blocos reais do IBGE: " + JSON.stringify(r));
+  },
+  "Roteiro: dados quebrados de backup não derrubam a tela, e projeto de outra pessoa também tem roteiro": async (p) => {
+    await p.clock.setFixedTime(new Date(2026, 11, 28, 10, 5));
+    const r = await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); const o = {}, hj = iso(today()); window.__x = 0;
+      day(hj).rot = { ini: "10:00", ate: "11:30", s: [null, { id: "p0", tipo: "xx", t: "Sem hora" }, { id: 'a"><img src=x onerror=__x=1>', a: "10:00", b: "10:30", tipo: "aula", ref: "nada", t: "<img src=x onerror=__x=1>", d: "<b>x" }, { id: "p2", a: "10:30", b: "11:30", tipo: "xx", t: "Outro" }] }; day(hj).meus = [null, { t: "sem id" }, { id: "m1", t: "<i>oi</i>", a: "9h", onde: "zz", link: "javascript:alert(1)" }]; render();
+      o.img = document.querySelectorAll("#rt img, #rt i i, #rt a").length; o.li = document.querySelectorAll("#rt>.rt-dia li").length; document.querySelector("#rt .rt-ag [data-act=rt-fiz]").click(); o.x = window.__x; o.vivo = !!$("#rt .rt-q"); rtEncerra(); day(hj).rot = "lixo"; render(); o.dep = !!$("#rt .rt-q"); return o; });
+    ok(!r.img && r.li === 2 && !r.x && r.vivo && r.dep, "dado quebrado mudou a página: " + JSON.stringify(r));
+    const c = await p.evaluate(() => { DAYS = {}; M = { profile: { name: "Ana" }, xp: 0, vagas: [], marcos: {}, revisoes: [], erros: [], simulados: [], chat: [], projeto: { id: "p1", nome: "Meu semestre", meta: "Passar em Cálculo", inicio: "2026-12-01", dias: 90, custom: { week: Object.fromEntries([0, 1, 2, 3, 4, 5, 6].map(d => [d, { n: DIAS_N[d], w: "06:00", b: [{ a: "08:00", b: "09:00", l: "Cálculo", c: "grad", s: "Limites" }, { a: "12:00", b: "13:00", l: "Almoço", c: "pausa", s: "" }, { a: "19:00", b: "20:30", l: "Física", c: "grad", s: "Ondas" }] }])), subj: { calc: { n: "Cálculo", a: "grad", lv: ["1", "2", "3", "4", "5"], st: [0, 3, 6, 9, 12] }, fis: { n: "Física", a: "grad", lv: ["1", "2", "3", "4", "5"], st: [0, 3, 6, 9, 12] } }, metas: [{ n: "Prova", dia: 60, mats: ["calc"], need: 10 }], fases: [] } } }; RT_FB = null; RT_T = -1e4; ensureProjetos(); applyProjeto(); TAB = "hoje"; PAINEL = false; render();
+      const o = { custom: CUSTOM, ibge: !!frenteIBGE(), q: $("#rt .rt-q").textContent, bs: !!$("#bs"), faixa: $("#rt .rt-bs").textContent }; const s = rtPlano(nowMin(), nowMin() + 120).s; o.s = s.map(x => x.tipo).join(); document.querySelector("#rt .rt-ag [data-act=rt-fiz]").click(); o.xp = XP(); openBussola(); o.t = []; for (let i = 0; i < 5; i++) { o.t.push($("#shb h2.q").firstChild.textContent); FLOW.next(); } o.fim = SH.hidden; return o; });
+    ok(c.custom && !c.ibge && c.q === "Física" && c.bs && /Metas/.test(c.faixa) && /livre/.test(c.s) && /fecho$/.test(c.s) && c.xp === 5 && c.t.length === 5 && c.fim, "projeto sem IBGE ficou sem roteiro ou bússola: " + JSON.stringify(c));
+  },
   "Plano até a prova: primeiro simulado em 26 e 27/12, Português pela frequência da banca e aulas até 18/01": async (p) => {
     await p.clock.setFixedTime(new Date(2026, 11, 26, 9, 50));
     const r = await p.evaluate(async () => { window.__SEM_SEMENTE = false; semearIBGE(); const o = {}, sim = s => blocksOf(fromIso(s)).filter(b => b.sim).map(b => b.a + " " + b.l), S = () => M.simulado.atual, B = Object.fromEntries(bancoIBGE().map(b => [b.key, b]));
@@ -407,6 +546,11 @@ const CENARIOS = {
     ok(await p.evaluate(() => (M.rota || {}).marcha !== "manter"), "mudou o ritmo antes do toque");
     await p.click('.acao [data-ac="sim"]'); await p.waitForTimeout(80);
     ok(await p.evaluate(() => M.rota.marcha === "manter"), "Aplicar não mudou o ritmo");
+    /* "tenho até 21h30": o C mostra o botão, e a prévia do roteiro abre com a hora pedida; nada começa sozinho */
+    await p.clock.setFixedTime(new Date(2026, 10, 27, 20, 5));
+    const r = await p.evaluate(async () => { const a = []; const f = ferramentasApp(x => a.push(x)), usa = (n, x) => f.find(t => t.name === n).execute(x); await usa("montar_roteiro", { ate: "21:30" }); await usa("montar_roteiro", { minutos: 45 }); await usa("montar_roteiro", { ate: "99:99" }); await usa("abrir_tela", { tela: "bussola" }); await usa("abrir_tela", { tela: "agenda" });
+      const o = { t: a.map(x => x.titulo).join("|"), antes: !!(DAYS[iso(today())] || {}).rot }; a[0].aplicar(); o.ate = FLOW.kind + FLOW.ate; o.n = FLOW.plano.s.length; o.nada = !!(DAYS[iso(today())] || {}).rot; a[3].aplicar(); o.bus = FLOW.kind; a[4].aplicar(); o.ag = PAINEL && !!document.querySelector(".ws"); PAINEL = false; return o; });
+    ok(r.t === "Roteiro até 21h30|Roteiro até 20h50|Roteiro com horário para agora|Abrir a sua bússola|Abrir a agenda da semana" && r.ate === "rt-tempo21:30" && r.n >= 4 && !r.antes && !r.nada && r.bus === "bussola" && r.ag, "o assistente não abre o roteiro, a bússola ou a agenda: " + JSON.stringify(r));
   },
   "FSRS: intervalos e limite da prova": async (p) => {
     const r = await p.evaluate(() => { M.frentes = []; const a = fsrsNext(null, 3, "2026-11-27"); const b = fsrsNext(a.card, 3, a.due); M.frentes = [{ id: "fx", titulo: "X", materias: [], marcos: [{ r: "Prova", d: "2026-12-10" }], min: 40, dias: [1], criada: "2026-11-26", ok: {} }]; const c = fsrsNext({ S: 60, D: 5, last: "2026-11-20" }, 3, "2026-11-27"); return [a.ivl, b.ivl, c.ivl]; });
@@ -480,14 +624,15 @@ const CENARIOS = {
     const r = await p.evaluate(() => {
       M.sessao = { proj: PID(), dstr: iso(today()), k: null, mat: Object.keys(SUBJ)[0], livre: true, at: 2, ts: Date.now(), data: { topic: "Álgebra" } };
       TAB = "hoje"; PAINEL = false; render();
-      const ini = { going: !!document.querySelector(".inicio .going"), ribbon: !!document.querySelector(".inicio #ribbon"), prog: (document.querySelector(".hoje-prog") || {}).textContent || "" };
+      const ini = { going: !!document.querySelector(".inicio .going"), ribbon: !!document.querySelector(".inicio #ribbon"), prog: (document.querySelector("#rt .rt-cab .mono") || {}).textContent || "" };
+      PAINEL = true; render(); ini.faixaAgenda = !!document.querySelector(".hoje-grid #ribbon"); PAINEL = false;
       const st = dayStats(iso(today()));
       TAB = "evolucao"; EVOTAB = "metas"; render();
       const sel = document.querySelector("#ct-kaggle-sql"); sel.value = "concluído"; sel.dispatchEvent(new Event("change", { bubbles: true }));
       return { ...ini, total: st.total, certs: document.querySelectorAll("[data-cert]").length, cv: /Certificado: Intro to SQL/.test(cvVivoTxt()), anb: /Produtos do mercado financeiro/.test(SUBJ.anbima.lv.join()) };
     });
-    ok(r.going && r.ribbon, "Início sem o estudo em andamento ou sem a faixa de evolução");
-    ok(new RegExp("de " + r.total + " ").test(r.prog), "contagem do dia diferente da faixa: " + r.prog);
+    ok(r.going && !r.ribbon && r.faixaAgenda, "Início sem o estudo em andamento, ou a faixa de evolução fora da agenda da semana");
+    ok(r.prog === "0 de " + r.total, "contagem do dia diferente do roteiro: " + r.prog);
     ok(r.certs === 7 && r.cv, "certificados ausentes ou não entraram no currículo vivo");
     ok(r.anb, "ANBIMA ainda com a estrutura antiga da CPA-10");
   },
