@@ -1670,3 +1670,21 @@ Mais explicação não resolve isso. O que resolve é praticar pouco por dia, co
 - Saíram da tela Hoje: a barra "Hoje: cerca de 12", os segmentos, a lista repetida e "Continuar estudando 2/10/30" (este só volta quando não há agenda ou há prazo de edital).
 
 **Base do método:** praticar questões e espaçar revisões têm apoio de meta-análises (Adesope 2017; Donoghue e Hattie 2021). Para vídeo fora da aula não há ganho claro sozinho, por isso ele vem com escrita e questões. Em Matemática o efeito medido é menor.
+
+## §92 Cada lugar com a sua cara, e menos repetição (26/12/2026)
+
+**Pedido do estudante:** toda tela parecia o mesmo lugar, e havia coisa repetida ou se chocando.
+
+**O que a análise achou**
+- As quatro abas tinham o mesmo topo, fundo e cartões.
+- A Evolução mostrava 100 dias e horas, mas nada do IBGE nem dos pontos fracos.
+- A Sala viva tinha 3.758 px de altura (tela de 390 px), duas "aulas de agora" diferentes e atalhos para seções da mesma página. O termômetro aparecia na Hoje e nela.
+- O Diário era só um calendário: não dava para escrever.
+
+**O que mudou**
+- **Cor e fundo por lugar** (`[data-lugar]`, trocando `--c` e `--chao`): Hoje laranja, Evolução verde, Sala viva ciano, Diário marrom com papel. As telas abertas têm sempre a mesma cara: aula azul, jogo rosa, prova amarela (`LUGAR_DE`).
+- **Menu:** Hoje, Evolução, Sala viva, Diário.
+- **Evolução:** a subida de 0 a 60 com corte e meta, até três propostas, onde perde pontos (Reforço e caderno de erros vieram da Sala viva) e a constância recolhida.
+- **Sala viva:** quadro para riscar com o dedo, com questão do curso e correção. A resposta conta no mesmo histórico do jogo; o desenho não é guardado. Ficam fora as questões que dependem de texto longo. Jogos, revisões e outras matérias ficam recolhidos.
+- **Diário:** folha do dia com três linhas (o que aprendi, onde travei, prioridade de amanhã). São as mesmas do "Fechar o dia", que está na trilha. Guarda sozinho.
+- **Saíram por repetição:** "Estudar agora", o termômetro da Sala viva, e "Sua semana" e "Aprender jogando" da Hoje. As funções continuam no lugar próprio.

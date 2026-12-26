@@ -108,6 +108,23 @@ const CENARIOS = {
     const c = await p.evaluate(() => { const o = {}; document.querySelector('.ds-m [data-foco="por"]').click(); o.foco = document.activeElement.dataset.dsc; closeSheet(); document.querySelector('.trd-z [data-act="rota-prova"]').click(); o.rota = FLOW.kind; closeSheet(); document.querySelector('.trd-z [data-act="painel"]').click(); o.sem = PAINEL; PAINEL = false; render(); return o; });
     ok(c.foco === "por" && c.rota === "rota" && c.sem, "o atalho das matérias ou o zoom não abre: " + JSON.stringify(c));
   },
+  "Lugares com cara própria: Evolução, Sala viva e Diário (cor, quadro, montanha, folha)": async (p) => {
+    await p.clock.setFixedTime(new Date(2026, 11, 28, 14, 5));
+    const a = await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); const o = { ordem: [...document.querySelectorAll(".tabbar span")].map(x => x.textContent).join(), cor: [] };
+      ["hoje", "evolucao", "estudar", "diario"].forEach(t => { TAB = t; PAINEL = false; render(); o.cor.push(getComputedStyle(document.body).getPropertyValue("--c").trim()); if (document.documentElement.scrollWidth > innerWidth) o.larga = t; if (document.querySelectorAll("#app h1").length !== 1) o.h1 = t; }); return o; });
+    ok(a.ordem === "Hoje,Evolução,Sala viva,Diário" && new Set(a.cor).size === 4 && !a.larga && !a.h1, "os lugares não têm cor própria ou a tela rola de lado: " + JSON.stringify(a));
+    const e = await p.evaluate(() => { TAB = "evolucao"; EVOTAB = "panorama"; render(); const b = document.querySelectorAll(".ev-f button"), o = { m: $(".ev-m").getAttribute("aria-label"), n: b.length, ref: /Onde você perde pontos/.test($("#app").textContent) }; o.y = [0, 18, 60, 99].map(v => evXY(v).map(Math.round).join()); b[0].click(); o.k = FLOW.kind; o.lug = SH.dataset.lugar; closeSheet(); return o; });
+    ok(/Você está em 12\. O corte é 18 e a sua meta é 50/.test(e.m) && e.n === 3 && e.ref && e.k === "licao" && e.lug === "aula" && e.y[2] === e.y[3], "Evolução sem a subida ou sem propostas que abrem: " + JSON.stringify(e));
+    await p.evaluate(() => { TAB = "estudar"; render(); window.scrollTo(0, 0); }); const cx = await p.locator("#lz-c").boundingBox(); await p.mouse.move(cx.x + 20, cx.y + 20); await p.mouse.down(); await p.mouse.move(cx.x + 90, cx.y + 80, { steps: 4 }); await p.mouse.up();
+    const s = await p.evaluate(() => { const o = { d: LZ.d, tr: LZ.tr.length, dica: getComputedStyle($("#lz-dica")).display === "none", texto: Object.values(DISC).length && !LZ.L.texto }; const er = (LZ.q.c + 1) % LZ.q.o.length, P = LZ.q.p; document.querySelector(`[data-lz="r"][data-j="${er}"]`).click(); o.erro = (M.erros || []).some(x => x.p === P && !x.ok); o.resp = prepSt({ id: frenteIBGE().id }).resp.length; o.fica = LZ.tr.length; o.fb = $("#lz-fb").textContent; document.querySelector('[data-lz="nova"]').click(); o.limpo = LZ.tr.length === 0 && LZ.j == null; document.querySelector('[data-lz="d"][data-d="por"]').click(); o.por = LZ.L.disc === "por" && !LZ.L.texto; return o; });
+    ok(s.d === "mat" && s.tr === 1 && s.dica && s.erro && s.resp === 1 && s.fica === 1 && /A certa é a/.test(s.fb) && s.limpo && s.por, "o quadro não risca, não corrige ou não registra: " + JSON.stringify(s));
+    await p.evaluate(() => { TAB = "diario"; render(); }); await p.fill("#pg-0", "Aprendi <b>1/4</b>"); await p.fill("#pg-2", "Ler a apostila"); await p.locator("#pg-2").blur();
+    /* redesenhar no meio da digitação não apaga nem tira o foco; o aparelho guarda na hora */
+    const z = await p.evaluate(() => { const x = $("#pg-1"); x.focus(); x.value = "Vírg"; x.setSelectionRange(4, 4); x.dispatchEvent(new Event("input")); const ls = JSON.parse(localStorage.getItem("cav:d:" + iso(today()))).dia.l[1]; render(); const y = document.activeElement, r = { ls, v: y.value, id: y.id, c: y.selectionStart }; y.value = ""; y.dispatchEvent(new Event("input")); return r; });
+    ok(z.ls === "Vírg" && z.v === "Vírg" && z.id === "pg-1" && z.c === 4, "o Diário perde texto ou foco ao redesenhar: " + JSON.stringify(z));
+    const d = await p.evaluate(() => { const o = { g: diaL(iso(today())).join("|") }; render(); o.v = $("#pg-0").value; openFinal.ok = true; openFinal(); openFinal.ok = false; o.f = FLOW.data.f1 + "|" + FLOW.data.f3; o.lug = SH.dataset.lugar; closeSheet(); openDay(iso(today())); o.dia = SH.textContent.includes("Aprendi <b>1/4</b>"); closeSheet(); return o; });
+    ok(d.g === "Aprendi <b>1/4</b>||Ler a apostila" && d.v === "Aprendi <b>1/4</b>" && d.f === "Aprendi <b>1/4</b>|Ler a apostila" && d.lug === "diario" && d.dia, "o Diário não guardou ou não levou o texto para o fechamento: " + JSON.stringify(d));
+  },
   "Roteiro: o teste troca o declarado pelo verificado, e a revisão não fecha o bloco da aula": async (p) => {
     await p.clock.setFixedTime(new Date(2026, 11, 28, 10, 5));
     const r = await p.evaluate(async () => {
@@ -889,10 +906,10 @@ const CENARIOS = {
     ok(r.errou.resp && r.errou.erro && r.errou.cont >= 1, "o erro no jogo não entrou no histórico nem na Forja: " + JSON.stringify(r.errou));
     ok(r.recuperou && r.mat >= 1, "acertar no jogo não recuperou o erro ou não contou para Matemática: " + JSON.stringify(r));
   },
-  "Sala viva com estudo em primeiro, Duas Faixas nas Metas e assistente C contextual": async (p) => {
+  "Sala viva com o quadro em primeiro, Duas Faixas nas Metas e assistente C contextual": async (p) => {
     const a = await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); frenteIBGE().ok = { 0: true, 1: true }; TAB = "estudar"; render();
       const v = document.querySelector("#app .view"), secs = [...v.children].map(x => x.getAttribute("aria-label") || x.className);
-      return { pos: secs.indexOf("Estudar agora"), hall: secs.findIndex(x => /hall/.test(x) || x === "Sala viva"), jogo: !!document.querySelector('.jg-menu [data-act="treinar"]'), faixa: /Outras matérias \(futuro\)/.test(v.textContent), mats: document.querySelectorAll('.fan [data-act="materia"]').length }; });
+      return { pos: secs.indexOf("Quadro para resolver questões"), hall: secs.findIndex(x => /hall/.test(x) || x === "Sala viva"), jogo: !!document.querySelector('.jg-menu [data-act="treinar"]'), faixa: /Outras matérias \(futuro\)/.test(v.textContent), mats: document.querySelectorAll('.fan [data-act="materia"]').length }; });
     ok(a.pos >= 0 && (a.hall < 0 || a.pos < a.hall) && a.jogo && a.faixa && a.mats > 0, "Sala viva sem estudo em primeiro ou sem as matérias da faixa futuro: " + JSON.stringify(a));
     const m = await p.evaluate(() => { TAB = "evolucao"; EVOTAB = "metas"; render(); const t = document.querySelector("#app").textContent; return { f1: /Faixa 1 · Agora/.test(t), f2: /Faixa 2 · Futuro/.test(t), carreira: /Carreira em dados e crédito/.test(t), ibge: /Recenseador IBGE 2027/.test(t), ordem: t.indexOf("Faixa 1") < t.indexOf("Carreira em dados") }; });
     ok(Object.values(m).every(Boolean), "Metas sem as Duas Faixas ou perdeu a carreira em dados: " + JSON.stringify(m));
@@ -1593,7 +1610,7 @@ const CENARIOS = {
   "Sala viva no rodapé: hall, caderno, biblioteca e aula ao vivo": async (p) => {
     ok(/Sala viva/.test(await p.textContent('.tabbar [data-tab="estudar"]')), "rodapé sem a Sala viva");
     await p.click('.tabbar [data-tab="estudar"]'); await p.waitForTimeout(200);
-    ok(!!(await p.$(".hall .hall-aula")) && (await p.$$(".hall-it")).length === 6, "hall sem a aula de hoje ou sem os 6 ambientes");
+    ok(!!(await p.$(".hall .hall-aula")) && (await p.$$(".hall-it")).length >= 3, "hall sem a aula de hoje ou sem os ambientes");
     ok(await p.evaluate(() => !!M.presenca[iso(today())]) && /1 de 7/.test(await p.textContent(".hall-pres")), "presença do dia não marcada");
     ok(!!(await p.$("#hall-lab [data-act=cidade]")) && !!(await p.$("#hall-estudos")), "laboratório ou sala de estudos sumiram");
     await p.click('[data-k="caderno"]'); await p.fill("#cad-t", "Escala 1:50.000: 1 cm são 500 m"); await p.click('[data-cad="salvar"]');
