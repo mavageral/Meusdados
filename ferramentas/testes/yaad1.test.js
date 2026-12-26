@@ -121,6 +121,17 @@ const CENARIOS = {
     const e = await p.evaluate(() => { const o = {}, hj = rtHj(); day(hj).meus = [{ id: "z1", t: "Vídeo de crase", onde: "yt", a: "", link: "https://exemplo.org/v" }]; render(); rtComecar("m|z1", hj); o.l = !!SH.querySelector('a[target="_blank"][rel="noopener noreferrer"]'); $("#vv-0").value = "a + a"; FLOW.next(); const m = DAYS[hj].meus[0]; o.m = m.st + m.viv.t[0]; o.sw = document.documentElement.scrollWidth <= innerWidth; return o; });
     ok(e.l && e.m === "feitoa + a" && e.sw, "a tarefa própria não abriu ou não concluiu: " + JSON.stringify(e));
   },
+  "Trilha: passo que passou da hora fica até a resposta, e a resposta vai para o Diário": async (p) => {
+    await p.clock.setFixedTime(new Date(2026, 11, 26, 17, 42));
+    const a = await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); TAB = "hoje"; PAINEL = false; render(); const o = {}, pd = () => $("#rt .rt-pb"), B = () => (DAYS[rtHj()] || {}).blocks || {}; o.p = pd().textContent; o.at = $("#rt .rt-q").textContent; o.mais = $('#rt [data-act="rt-tudo"]').textContent;
+      pd().click(); o.k = FLOW.kind; $("#vv-0").value = "Almoço <i>juntos</i>"; FLOW.next(); VIV_T = -1e9; o.p2 = pd().textContent; pd().click(); SH.querySelector('[data-vv="nao"]').click(); $("#ms-t").value = "Dormi até meio-dia"; FLOW.next(); o.p3 = pd().textContent;
+      o.nao = Object.values(B()).filter(x => x.st === "nao").length; TAB = "diario"; render(); o.d = $(".pg-h").textContent; o.html = !!$(".pg-h i"); TAB = "hoje"; render(); return o; });
+    ok(/Acabou às 17h30Família e lancheComo foi/.test(a.p) && /Simulado/.test(a.at) && /^\d+ sem resposta$/.test(a.mais) && a.k === "vivi", "o passo que passou da hora sumiu: " + JSON.stringify(a));
+    ok(a.p2 !== a.p && a.p3 !== a.p2 && a.nao === 1 && /Família e lanche: Almoço <i>juntos<\/i>/.test(a.d) && /não deu para fazer. Dormi até meio-dia/.test(a.d) && !a.html, "a fila não anda ou a resposta não chega ao Diário: " + JSON.stringify(a));
+    await p.clock.setFixedTime(new Date(2026, 11, 28, 12, 10));
+    const b = await p.evaluate(() => { DAYS = {}; render(); const o = {}; $("#rt .rt-pb").click(); o.k = FLOW.kind; o.t = $("#shb").textContent; $("#ft-s").click(); o.st = Object.values(DAYS[rtHj()].blocks)[0].st; o.f = SH.hidden; return o; });
+    ok(b.k === "feito" && /Deu para fazer/.test(b.t) && b.st === "feito" && b.f, "estudo que passou da hora não dá para responder: " + JSON.stringify(b));
+  },
   "Trilha: simulado remarcado de 26/12 aparece às 17h30, abre e marca os dois blocos no fim": async (p) => {
     await p.clock.setFixedTime(new Date(2026, 11, 26, 17, 35));
     const a = await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); TAB = "hoje"; PAINEL = false; M.simulado = { hist: [] }; render(); const o = { h: $("#rt .rt-h").textContent, q: $("#rt .rt-q").textContent, n: rtItens(rtHj()).filter(x => x.blk.sim).length }; document.querySelector('#rt [data-act="rt-ir"]').click(); o.k = FLOW.kind; const S = M.simulado.atual; S.qs.slice(0, 44).forEach(q => S.resp[q.key] = 0); [...document.querySelectorAll("#shb [data-sq]")].find(z => z.dataset.sq === S.qs[44].key).click(); closeSheet(); o.f = rtItens(rtHj()).filter(x => x.blk.sim).map(x => x.st).join(); return o; });

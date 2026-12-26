@@ -1702,3 +1702,5 @@ Pedido do estudante: a bolinha só marcava, não abria nada. Agora tocar em qual
 - **Passo feito:** mostra o que foi escrito, ou permite abrir de novo, e tem "Desmarcar", que devolve os pontos. Simulado marcado sem terminar avisa quantas questões faltam.
 
 **Remarcar (26/12/2026):** o simulado que não foi feito de manhã aparece na trilha das 17h30 às 18h (`RT_REMARCA`). Vale só nesse dia e só na trilha; o que faltar abre no domingo, a partir da primeira questão sem resposta.
+
+**Passo que passou da hora (26/12/2026):** antes ele sumia da trilha quando o horário acabava. Agora o mais recente sem resposta fica junto do passo de agora ("Como foi?" ou "Deu para fazer?") e, respondido, dá lugar ao anterior (`rtPend`). O alto da trilha mostra quantos estão sem resposta. O que a pessoa contou e o motivo do que não deu para fazer aparecem na folha do dia, no Diário.
