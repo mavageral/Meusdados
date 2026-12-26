@@ -1656,3 +1656,17 @@ Mais explicação não resolve isso. O que resolve é praticar pouco por dia, co
 - **Onde fica:** botão "Ver a trilha até a prova" na bússola e na Agenda da semana. Não ocupa a tela Hoje, que já foi confusa por excesso de mapas.
 - **Honestidade:** verde só no que foi feito; as aulas de cada dia são previsão; quando não cabem todas até 18/01, a parada avisa.
 - **Conferido:** revisor-ui (cinco médios e três leves corrigidos) e 1194 verificações automáticas.
+
+## §91 A tela Hoje vira a trilha do dia (26/12/2026)
+
+**Pedido do estudante:** duas visões com o mesmo peso. O dia (micro) e o caminho até a prova (macro). A tela inicial confundia: o mesmo dia aparecia três vezes e a estimativa vinha sem explicação.
+
+**O que mudou**
+- **Trilha de hoje:** estrada com uma bolinha por passo, de cima para baixo, na ordem do relógio. Tocar na bolinha marca; tocar no texto abre a atividade; o passo de agora fica maior. Os passos anteriores ficam em "Ver os N de antes".
+- **Hoje, Semana, Até a prova:** o mesmo plano, de perto ou de longe.
+- **Passos dentro do bloco do IBGE:** revisar (se houver), videoaula, aula com 5 questões. Sem aula nova: refazer erros e prova real. Vídeo assistido não conta como aula aprovada.
+- **Videoaula:** uma por aula (44), com link conferido em 26/12/2026. Escolha por tema, canal e duração; os vídeos não foram assistidos. O estudante escreve de cabeça, compara com o resumo e segue para a aula.
+- **Como você está na prova:** logo abaixo da trilha, com a estimativa em uma frase, as três matérias (abrem o curso) e a parada atual.
+- Saíram da tela Hoje: a barra "Hoje: cerca de 12", os segmentos, a lista repetida e "Continuar estudando 2/10/30" (este só volta quando não há agenda ou há prazo de edital).
+
+**Base do método:** praticar questões e espaçar revisões têm apoio de meta-análises (Adesope 2017; Donoghue e Hattie 2021). Para vídeo fora da aula não há ganho claro sozinho, por isso ele vem com escrita e questões. Em Matemática o efeito medido é menor.
