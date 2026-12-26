@@ -36,7 +36,8 @@
     over_email_send_rate_limit: "Muitos e-mails em pouco tempo. Espere alguns minutos e tente de novo.", email_address_invalid: "Este e-mail não é válido.",
     over_request_rate_limit: "Muitas tentativas. Espere um pouco e tente de novo.",
   };
-  const traduz = (e) => (e && POR_CODIGO[e.code]) || MSG[e && e.message] || "Não deu certo agora. Tente de novo.";
+  const semRede = (e) => !!e && (e.name === "AuthRetryableFetchError" || /failed to fetch|networkerror|load failed/i.test(e.message || ""));
+  const traduz = (e) => semRede(e) ? "O banco de dados do site não respondeu. Não é a sua senha. Tente de novo mais tarde." : (e && POR_CODIGO[e.code]) || MSG[e && e.message] || "Não deu certo agora. Tente de novo.";
   const emailOk = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 
   /* ---------- tela de login ---------- */
@@ -54,6 +55,7 @@
   let focoAntes = null;
   function fecharCaixa() { if (caixa) { caixa.remove(); caixa = null; [...document.body.children].forEach((x) => { x.inert = false; }); if (focoAntes && focoAntes.isConnected) focoAntes.focus(); } }
   function tela(titulo, sub, corpo, aoMontar) {
+    clearTimeout(vigia);
     abrirCaixa();
     const box = caixa.querySelector("#ya-in");
     box.innerHTML = `<div class="lema" style="font-size:13px;letter-spacing:.12em;text-transform:uppercase;opacity:.8">Yaad1 · um alvo, um caminho</div>
@@ -67,6 +69,14 @@
   const ocupado = (btn, on, txt) => { if (!btn) return; btn.disabled = on; if (txt) btn.textContent = txt; };
   const campo = (id, rotulo, tipo, auto, extra) => `<label class="field"><span>${rotulo}</span><input class="inp" id="${id}" type="${tipo}" autocomplete="${auto}" ${extra || ""}></label>`;
 
+  /* O banco pode estar pausado ou fora do ar: a biblioteca de login espera sem fim, então avisamos em 8 segundos. */
+  let vigia = 0;
+  function telaSemBanco() {
+    tela("O site não conseguiu abrir", "O banco de dados, onde ficam a conta e o progresso do site, não respondeu. Confira a internet e tente de novo.", `
+      <button class="btn primary" style="min-height:48px" id="ya-dnv">Tentar de novo</button>
+      <a class="btn" style="min-height:48px" href="https://claude.ai/artifact/5HB7Qx6NTyuqaV4qxNxhgS">Abrir o Yaad1 pelo Claude</a>
+      <p class="muted" style="margin:0">No Claude, o progresso é guardado separado do site.</p>`, (b) => { b.querySelector("#ya-dnv").onclick = () => location.reload(); });
+  }
   function telaEntrar() {
     tela("Entrar", "Use o e-mail e a senha da sua conta.", `
       <form id="ya-f" style="display:grid;gap:12px" novalidate>${campo("ya-e", "E-mail", "email", "email", "required")}${campo("ya-s", "Senha", "password", "current-password", "required")}
@@ -145,7 +155,7 @@
     if (!sessao) return telaEntrar();
     let dono = null; try { dono = localStorage.getItem(CHAVE_DONO_CACHE); } catch (e) {}
     if (dono !== sessao.user.id) { limparCache(); try { localStorage.setItem(CHAVE_DONO_CACHE, sessao.user.id); } catch (e) {} if (cacheInicial) { location.reload(); return; } }
-    fecharCaixa(); liberar();
+    clearTimeout(vigia); fecharCaixa(); liberar();
   }
   async function sair() { limparCache(); try { await sb.auth.signOut(); } catch (e) {} location.reload(); }
 
@@ -305,7 +315,9 @@
     const hash = new URLSearchParams(location.hash.replace(/^#/, ""));
     if (hash.get("error_code") || hash.get("error")) { history.replaceState(null, "", location.pathname); telaEntrar(); return erro(hash.get("error_code") === "otp_expired" ? "Este link venceu. Peça outro em Esqueci a senha." : "Este link não é mais válido. Peça outro em Esqueci a senha."); }
     if (hash.get("type") === "recovery") { esperaRecuperacao = setTimeout(() => { telaEntrar(); erro("Não consegui abrir o link. Peça outro em Esqueci a senha."); }, 6000); return; }
-    const { data } = await sb.auth.getSession();
+    vigia = setTimeout(telaSemBanco, 8000);
+    const { data, error } = await sb.auth.getSession();
+    if (semRede(error)) return telaSemBanco();
     if (data.session) { sessao = data.session; return depoisDeEntrar(); }
     telaEntrar();
   }
