@@ -1688,3 +1688,7 @@ Mais explicação não resolve isso. O que resolve é praticar pouco por dia, co
 - **Sala viva:** quadro para riscar com o dedo, com questão do curso e correção. A resposta conta no mesmo histórico do jogo; o desenho não é guardado. Ficam fora as questões que dependem de texto longo. Jogos, revisões e outras matérias ficam recolhidos.
 - **Diário:** folha do dia com três linhas (o que aprendi, onde travei, prioridade de amanhã). São as mesmas do "Fechar o dia", que está na trilha. Guarda sozinho.
 - **Saíram por repetição:** "Estudar agora", o termômetro da Sala viva, e "Sua semana" e "Aprender jogando" da Hoje. As funções continuam no lugar próprio.
+
+## §93 Site preso em "Abrindo o Yaad1…" (26/12/2026)
+
+O banco do site estava pausado. Com um login salvo no aparelho, a biblioteca de login esperava sem fim. Agora, se o banco não responde em 8 segundos, aparece um aviso com "Tentar de novo" e o caminho para o Yaad1 no Claude. Erro de rede no login não culpa mais a senha. O progresso do site e o do Claude são separados.
