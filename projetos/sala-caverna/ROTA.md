@@ -1700,3 +1700,5 @@ Pedido do estudante: a bolinha só marcava, não abria nada. Agora tocar em qual
 - **Estudo:** a aula, as questões, a revisão ou o simulado abrem direto e o passo se marca sozinho no fim. "Já fiz" fica como link pequeno, para o que foi feito fora do app.
 - **Vida (oração, leitura, treino, família, igreja, tarefa própria):** uma folha curta pergunta como foi (`openViver`, perguntas em `vivPerg`). "Concluir" marca, dá os pontos e mostra o próximo passo. Escrever é opcional. O texto fica em `blocks[k].viv` e não entra nos pedidos à IA. O rascunho fica no aparelho até concluir.
 - **Passo feito:** mostra o que foi escrito, ou permite abrir de novo, e tem "Desmarcar", que devolve os pontos. Simulado marcado sem terminar avisa quantas questões faltam.
+
+**Remarcar (26/12/2026):** o simulado que não foi feito de manhã aparece na trilha das 17h30 às 18h (`RT_REMARCA`). Vale só nesse dia e só na trilha; o que faltar abre no domingo, a partir da primeira questão sem resposta.

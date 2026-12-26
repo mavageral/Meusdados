@@ -7818,9 +7818,12 @@ const rtVer=r=>!!(r && r.st==="feito" && !r.decl && (r.mat || r.score!=null || r
 const rtMeus=s=>(((DAYS[s]||{}).meus)||[]).filter(x=>x&&x.id&&x.t);
 
 /* ---------- o que há no dia: blocos da agenda + tarefas da pessoa ---------- */
+/* bloco que o estudante remarcou no dia: vale só na trilha, depois que a hora de antes passou sem ser feito. null = junta com o outro */
+const RT_REMARCA={"2026-12-26":{depois:"12:00", b:{"09:45":["17:30","18:00"], "11:15":null}}};
+function rtRemarca(dstr, b, r){ const m=RT_REMARCA[dstr]; if(!m||!b.sim||r||dstr!==rtHj()||nowMin()<toMin(m.depois)||!(b.a in m.b)) return b; return m.b[b.a]?{a:m.b[b.a][0], b:m.b[b.a][1]}:null; }
 function rtItens(dstr, pausas){ const D=DAYS[dstr]||{}, R=D.blocks||{}, out=[];
-  (blocksOf(fromIso(dstr))||[]).forEach(b=>{ const kd=kindOf(b); if(kd==="pausa"&&!pausas) return; const k=bkey(b), r=R[k]||null;
-    out.push({k:"b|"+k, tp:"b", a:b.a, b:b.b, t:b.l, cor:b.c, kd, blk:b, r, st:kd==="final"?(D.final&&D.final.closed?"feito":""):(r?r.st:""), ver:rtVer(r)}); });
+  (blocksOf(fromIso(dstr))||[]).forEach(b=>{ const kd=kindOf(b); if(kd==="pausa"&&!pausas) return; const k=bkey(b), r=R[k]||null, h=rtRemarca(dstr,b,r); if(!h) return;
+    out.push({k:"b|"+k, tp:"b", a:h.a, b:h.b, t:b.l, cor:b.c, kd, blk:b, r, st:kd==="final"?(D.final&&D.final.closed?"feito":""):(r?r.st:""), ver:rtVer(r)}); });
   rtMeus(dstr).forEach(x=>{ const a=rtHOk(x.a)?x.a:""; out.push({k:"m|"+x.id, tp:"m", a, b:a?rtHM(toMin(a)+30):"", t:x.t, cor:"op", kd:"meu", meu:x, st:x.st==="feito"?"feito":""}); });
   return out.sort((p,q)=>{ const x=p.a||"99", y=q.a||"99"; return x<y?-1:x>y?1:0; }); }
 const rtConta=its=>{ const v=its.filter(x=>x.kd!=="final"&&x.kd!=="pausa"); return {v, tot:v.length, ok:v.filter(x=>x.st==="feito").length}; };
