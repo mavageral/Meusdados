@@ -1707,3 +1707,8 @@ Pedido do estudante: a bolinha só marcava, não abria nada. Agora tocar em qual
 - Simulado começado e não terminado continua sendo o passo de agora, "Em andamento", mesmo fora do horário (`rtAndando`).
 - "Ir para agora" leva ao passo do momento. "Ontem: N sem resposta" abre o dia anterior.
 - Tudo o que foi respondido aparece na folha do dia, no Diário: feito, o que a pessoa contou ou o motivo.
+
+**Simulado que perdia respostas e não dava nota (26/12/2026):** se os dados da nuvem chegavam com o simulado aberto, a tela continuava marcando, mas numa cópia que não era gravada. O botão lia a cópia incompleta e só fechava, sem nota. Além disso, 3 questões retiradas do banco deixaram o simulado com 57.
+- `simJunta` une as respostas da tela e da nuvem; cada toque grava no simulado certo.
+- `simCompleta` repõe questão retirada por outra da mesma matéria: sempre 30, 15 e 15.
+- "Sua nota até aqui" mostra acertos por matéria e correção do que já foi respondido, a qualquer momento. As corrigidas ficam travadas, e a nota final continua valendo de 60.

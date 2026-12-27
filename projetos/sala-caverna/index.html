@@ -1552,7 +1552,7 @@ async function boot(){
       const timer = setTimeout(()=>{}, 10000);
       const s = await c.doc("main").get().catch(()=>null);
       /* A cópia mais recente vence (auditoria de 30/11): antes, a nuvem sempre sobrescrevia o aparelho, mesmo sendo mais antiga. */
-      if(s && s.exists){ const rem=s.data()||{}; if(lm && (lm.atualizado||0) > (rem.atualizado||0)){ saveMain(); } else { const loc=M.inicio; M = Object.assign(M, rem); if(!M.inicio) M.inicio=loc; ensureProjetos(); applyProjeto(); } }
+      if(s && s.exists){ const rem=s.data()||{}; if(lm && (lm.atualizado||0) > (rem.atualizado||0)){ saveMain(); } else { const loc=M.inicio, sim=M.simulado&&M.simulado.atual, mexeu=(M.atualizado||0)>((lm&&lm.atualizado)||0); M = Object.assign(M, rem); if(!M.inicio) M.inicio=loc; simJunta(sim, mexeu); ensureProjetos(); applyProjeto(); } }
       else if(lm) saveMain();
       SINC_OK=!!s;
       const q = await c.get().catch(()=>null), naNuvem=new Set();
@@ -6714,52 +6714,81 @@ function montarSimulado(){ const B=bancoIBGE(), hist=(M.simulado&&M.simulado.his
     return ord.map(i=>xs[i]).sort((a,b)=>pr(a)-pr(b)).slice(0,q); };
   const qs=[...pick("Conhecimentos Técnicos",30), ...pick("Matemática",15), ...pick("Língua Portuguesa",15)].map((b,i)=>({key:b.key, ord:perm(b.o.length, n*61+i+3)}));
   return {qs, resp:{}, t0:Date.now(), n:n+1}; }
-function openSimulado(){ M.simulado=M.simulado||{hist:[]}; if(!M.simulado.atual){ M.simulado.atual=montarSimulado(); saveMain(); }
+/* o simulado aberto na tela e o que veio da nuvem são o mesmo (t0): junta as respostas, sem perder nenhuma */
+function simJunta(S, vence){ if(!S) return; const a=M.simulado&&M.simulado.atual; if(!a||a===S||a.t0!==S.t0) return;
+  const n=Object.keys(a.resp||{}).length; S.resp=vence?{...a.resp,...S.resp}:{...S.resp,...a.resp}; S.visto={...(a.visto||{}),...(S.visto||{})}; M.simulado.atual=S; if(vence||Object.keys(S.resp).length>n) saveMain(); }
+/* questão que saiu do banco é trocada por outra da mesma matéria: sempre 30, 15 e 15 */
+function simCompleta(S, B){ const T=Object.values(B), tem=new Set(S.qs.filter(q=>B[q.key]).map(q=>q.key)), alvo=[["Conhecimentos Técnicos",30],["Matemática",15],["Língua Portuguesa",15]];
+  if(tem.size===S.qs.length&&tem.size===60) return false;
+  Object.keys(S.resp).forEach(k=>{ if(!tem.has(k)) delete S.resp[k]; });
+  S.qs=alvo.flatMap(([mat,n],m)=>{ const L=S.qs.filter(q=>B[q.key]&&B[q.key].mat===mat), xs=T.filter(b=>b.mat===mat&&!tem.has(b.key)); perm(xs.length, S.n*37+m).slice(0,Math.max(0,n-L.length)).forEach((i,z)=>L.push({key:xs[i].key, ord:perm(xs[i].o.length, S.n*61+m*20+z+3)})); return L; });
+  return true; }
+function openSimulado(nota){ M.simulado=M.simulado||{hist:[]}; if(!M.simulado.atual){ M.simulado.atual=montarSimulado(); saveMain(); }
   const S=M.simulado.atual, B=Object.fromEntries(bancoIBGE().map(b=>[b.key,b])), L="ABCDE";
-  S.qs=S.qs.filter(q=>B[q.key]);
+  if(simCompleta(S,B)) saveMain(); S.visto=S.visto||{};
+  const prende=()=>{ M.simulado=M.simulado||{hist:[]}; if(M.simulado.atual&&M.simulado.atual.t0===S.t0) simJunta(S,true); M.simulado.atual=S; };
   const dia=simDoDia(iso(today())); S.nome=dia?dia.nome:S.nome||simNome(S.n-1);
   /* no sábado do plano, terminar por hoje é o caminho normal; corrigir só com tudo respondido (corrigir cedo zera Português) */
-  const parar=()=>!!dia&&dia.parte===0&&(simFalta().p1+simFalta().p2)>0, rotulo=()=>parar()?"Terminar por hoje":"Corrigir";
-  const F = FLOW = {kind:"simulado", tela:"prova", back:()=>{}, next:()=>{ if(F.tela==="prova"){ const x=simFalta(), falt=x.p1+x.p2;
-      if(parar()){ closeSheet(); render(); toast(x.p1?`Salvo. Faltam ${x.p1} para a parte de hoje.`:"Parte de hoje feita. Amanhã, às 15h, o Português."); return; }
+  const parar=()=>!!dia&&dia.parte===0&&(simFalta().p1+simFalta().p2)>0, rotulo=()=>parar()?(simFalta().p1?"Terminar por hoje":"Ver minha nota"):"Corrigir";
+  const F = FLOW = {kind:"simulado", tela:"prova", back:()=>{}, next:()=>{ if(F.tela==="parcial"){ closeSheet(); render(); return; } if(F.tela==="prova"){ prende(); const x=simFalta(), falt=x.p1+x.p2;
+      if(parar()){ if(!x.p1) return parcial(); closeSheet(); render(); toast(`Salvo. Faltam ${x.p1} para a parte de hoje.`); return; }
       const vazia=falt&&[["Técnicos",0,30],["Matemática",30,45],["Português",45,60]].find(([,a,z])=>S.qs.slice(a,z).every(q=>S.resp[q.key]==null));
       if(vazia && !F.conf){ F.conf=true; toast(`${vazia[0]} está em branco, e zerar uma matéria elimina. Toque de novo em Corrigir só se quiser entregar assim.`); return; }
       if(falt && !F.conf){ F.conf=true; toast(`Faltam ${falt}. Em branco vale zero e errar não desconta: toque de novo em Corrigir para entregar assim.`); return; } corrigir(); } else { closeSheet(); render(); } }};
   openSheet("radial-gradient(120% 60% at 100% 0%,color-mix(in srgb,var(--a-op-1) 24%,transparent),transparent 60%),var(--bg)");
-  function corrigir(){ const f=frenteIBGE(), st=prepSt({id:f?f.id:"ibge2027"}), hj=iso(today()), por={};
+  const guarda=(it,st,hj)=>{ it.filter(x=>x.j!=null).forEach(x=>{ const id="sim-"+x.q.key; st.resp=st.resp.filter(r=>r.id!==id); st.resp.push({id, mat:x.b.mat, ok:x.ok, d:hj}); });
+    it.filter(x=>!x.ok).forEach(x=>{ const id="esim-"+x.q.key; M.erros=(M.erros||[]).filter(e=>e.id!==id); M.erros.push({proj:PID(), id, d:hj, mat:x.b.mat, topic:x.b.tema, p:x.b.p, minha:x.j!=null?x.b.o[x.j]:"(em branco)", certa:x.b.o[x.b.c], e:x.b.e, ok:false}); }); };
+  /* nota do que já foi respondido, sem esperar as 60. O que foi corrigido não muda mais */
+  function parcial(){ prende(); const f=frenteIBGE(), st=prepSt({id:f?f.id:"ibge2027"}), por={};
+    const it=S.qs.map((q,i)=>{ const b=B[q.key], j=S.resp[q.key]; return {q,b,j,i,ok:j===b.c}; }).filter(x=>x.j!=null); if(!it.length) return;
+    it.forEach(x=>{ const v=por[x.b.mat]=por[x.b.mat]||{ok:0,tot:0}; v.tot++; if(x.ok) v.ok++; });
+    guarda(it.filter(x=>!S.visto[x.q.key]),st,iso(today())); it.forEach(x=>S.visto[x.q.key]=1); saveMain();
+    F.R={it, por, pts:it.filter(x=>x.ok).length}; F.tela="parcial"; draw(true); }
+  function corrigir(){ prende(); const f=frenteIBGE(), st=prepSt({id:f?f.id:"ibge2027"}), hj=iso(today()), por={};
     const it=S.qs.map(q=>{ const b=B[q.key], j=S.resp[q.key], ok=j===b.c; por[b.mat]=por[b.mat]||{ok:0,tot:0}; por[b.mat].tot++; if(ok) por[b.mat].ok++; return {q,b,j,ok}; });
     const pts=it.filter(x=>x.ok).length, zero=Object.entries(por).filter(([,v])=>!v.ok).map(([k])=>k), passa=pts>=18&&!zero.length;
-    it.filter(x=>x.j!=null).forEach(x=>{ const id="sim-"+x.q.key; st.resp=st.resp.filter(r=>r.id!==id); st.resp.push({id, mat:x.b.mat, ok:x.ok, d:hj}); });
-    it.filter(x=>!x.ok).forEach(x=>{ const id="esim-"+x.q.key; M.erros=(M.erros||[]).filter(e=>e.id!==id); M.erros.push({proj:PID(), id, d:hj, mat:x.b.mat, topic:x.b.tema, p:x.b.p, minha:x.j!=null?x.b.o[x.j]:"(em branco)", certa:x.b.o[x.b.c], e:x.b.e, ok:false}); });
+    guarda(it.filter(x=>!S.visto[x.q.key]),st,hj);
     const dur=Math.round((Date.now()-S.t0)/60000), ajuste=adaptarPorSimulado(it), A=aptidao();
     M.simulado.hist.push({d:hj, pts, por, dur, apt:A?A.apt:null, keys:S.qs.map(q=>q.key), erros:it.filter(x=>!x.ok).map(x=>x.q.key)}); if(M.simulado.hist.length>12) M.simulado.hist=M.simulado.hist.slice(-12);
     if(f){ const mk=marcosDe(f).find(m=>!m.ok && /^Simulado completo/.test(m.r)); if(mk && iso(addDays(today(),6))>=mk.d){ f.ok=f.ok||{}; f.ok[mk.i]=true; } }
     const sd=simDoDia(hj)||IBGE_SIMS.map(x=>simDoDia(x[1])).find(x=>hj>x.dom&&hj<=iso(addDays(fromIso(x.dom),5))); if(sd) simMarca(S.qs.slice(0,45).some(q=>S.resp[q.key]==null)?[sd.dom]:[sd.sab,sd.dom]);
     M.simulado.atual=null; addXP(20+pts); saveMain(); rtAuto({tipo:"simulado", t:`Simulado corrigido: ${pts} de 60`, xp:20+pts, marcou:!!sd});
     F.R={it, pts, por, zero, passa, dur, ajuste}; F.tela="res"; draw(true); }
+  const erros=it=>it.map((x,i)=>x.ok?"":`<details class="cad-it"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center"><span><b style="font-weight:500">Questão ${(x.i??i)+1}</b> · ${esc(x.b.tema)}</span></summary>${txHTML(x.b.p)}<p><b style="font-weight:500">${esc(x.b.p)}</b></p><p>${x.j!=null?`Você marcou: ${esc(x.b.o[x.j])}.`:"Em branco."} Certa: ${esc(x.b.o[x.b.c])}.</p><p class="muted">${esc(x.b.e)}</p></details>`).join("");
+  const barras=por=>Object.entries(por).map(([k,v])=>`<div class="pp-m"><div class="row" style="justify-content:space-between;gap:8px"><span>${esc(k)}</span><span class="mono" style="font-size:12px">${v.ok} de ${v.tot}</span></div><span class="b" aria-hidden="true"><i style="width:${Math.round(v.ok/v.tot*100)}%;${v.ok/v.tot<.5?"background:var(--warn)":""}"></i></span></div>`).join("");
   const draw=(foco)=>{ if(FLOW!==F) return;
+    if(F.tela==="parcial"){ const R=F.R, falt=S.qs.length-R.it.length, er=R.it.length-R.pts;
+      sheetHTML({title:"Sua nota até aqui", next:"Concluir", body:`<h2 class="q" tabindex="-1">${R.pts} de ${R.it.length}<small>${R.it.length===1?"questão respondida":"questões respondidas"}. ${falt?`Ainda ${falt===1?"falta 1":"faltam "+falt} para a nota completa, de 60.`:""} As já corrigidas ficam travadas, para a nota final ser de verdade.</small></h2>
+        ${barras(R.por)}
+        ${falt?`<button type="button" class="btn" data-sm-volta style="min-height:48px">Continuar o simulado</button>`:""}
+        ${er?`<section style="display:grid;gap:8px"><span class="tag">Correção ${er===1?"da que você errou":"das "+er+" que você errou"} · já no Reforço</span>${erros(R.it)}</section>`:`<p style="margin:0">Você acertou todas as que respondeu.</p>`}`});
+      SH.querySelectorAll("[data-sm-volta]").forEach(b=>b.onclick=()=>{ F.tela="prova"; draw(); vaiPend(); });
+      if(foco){ const h=SH.querySelector("h2.q"); if(h) h.focus({preventScroll:true}); $("#shb").scrollTop=0; } return; }
     if(F.tela==="prova"){ const feitas=Object.keys(S.resp).length, min=Math.round((Date.now()-S.t0)/60000), grupos=[["Conhecimentos Técnicos",0,30],["Matemática",30,45],["Língua Portuguesa",45,60]];
       sheetHTML({title:S.nome, next:rotulo(), body:`<h2 class="q">${dia?(dia.parte?(simFalta().p1?"Simulado completo":"Hoje: questões 46 a 60"):"Hoje: questões 1 a 45"):"Simulado completo"}<small>${dia&&dia.n===0?"É normal errar muito neste primeiro: ele só mede de onde você parte. ":""}${dia&&!dia.parte?"Amanhã, às 15h, as 15 de Português. ":"60 questões no formato da prova. "}Use uns 3 minutos por questão, como na prova. Pode fechar quando quiser: as respostas ficam salvas.</small></h2>
         <p class="muted mono" id="sm-cont" style="margin:0;font-size:13px">${feitas} de ${S.qs.length} respondidas<span> · ${min>300?"começou em "+dataCurta(iso(new Date(S.t0))):(min<60?min+" min":Math.floor(min/60)+" h "+(min%60)+" min")+" desde o início"}</span></p>
         ${grupos.map(([g,a,z])=>`<section style="display:grid;gap:14px" aria-label="${esc(g)}">${a===45&&dia&&!dia.parte?`<p class="note" style="margin:0"><b>A parte de hoje acaba aqui.</b> As 15 de Português ficam para amanhã, às 15h. Se quiser fazer agora, pode seguir.</p>`:""}<span class="tag">${esc(g)} · questões ${a+1} a ${z}</span>${S.qs.slice(a,z).map((q,n)=>{ const b=B[q.key], k=a+n+1; return `${txHTML(b.p, !S.qs.slice(0,k-1).some(z=>txDe(B[z.key].p)))}<div class="tr-q${S.resp[q.key]!=null?" feita":""}"><p class="pp-p" id="smq${k}"><b class="mono" style="font-weight:500">${k}.</b> ${qLinhas(b.p)}</p><div class="pp-os" role="group" aria-labelledby="smq${k}">${q.ord.map((j,x)=>`<button class="opt" data-sq="${esc(q.key)}" data-j="${j}" aria-pressed="${S.resp[q.key]===j}"><span class="k">${L[x]}</span><span>${esc(b.o[j])}</span></button>`).join("")}</div></div>`; }).join("")}</section>`).join("")}
+        <button type="button" class="btn" data-sm-nota style="min-height:48px"${feitas?"":" hidden"}>Ver a nota do que já respondi</button>
         <button class="link" data-sm="novo" style="justify-self:start;min-height:44px">Descartar e montar outro simulado</button>`});
     } else { const R=F.R;
       sheetHTML({title:"Resultado do simulado", next:"Concluir", body:`<h2 class="q" tabindex="-1">${R.pts} de 60<small>${R.passa?"Passaria do corte (18 e pelo menos 1 em cada matéria).":R.zero.length?`Zerou ${esc(R.zero.join(" e "))}: isso elimina da prova. Reforce já essa matéria.`:"Abaixo do corte de 18. Os erros foram para o Reforço."} Para garantir a vaga, 45 ou mais.</small></h2>
-        ${Object.entries(R.por).map(([k,v])=>`<div class="pp-m"><div class="row" style="justify-content:space-between;gap:8px"><span>${esc(k)}</span><span class="mono" style="font-size:12px">${v.ok} de ${v.tot}</span></div><span class="b" aria-hidden="true"><i style="width:${Math.round(v.ok/v.tot*100)}%;${v.ok/v.tot<.5?"background:var(--warn)":""}"></i></span></div>`).join("")}
+        ${barras(R.por)}
         <small class="muted">${R.dur>300?"Feito em mais de um dia.":`Tempo: ${R.dur} min.`} Em caso de empate, conta primeiro a nota de Técnicos e depois a de Matemática.</small>
         ${R.ajuste&&(R.ajuste.reforco.length||R.ajuste.antecipada.length)?`<div class="ponte" style="animation:none"><b style="font-weight:500">O app ajustou o seu estudo</b><p style="margin:0">${R.ajuste.reforco.length?`Voltaram para reforço: ${esc(R.ajuste.reforco.map(i=>licao(i).titulo).join("; "))}. `:""}${R.ajuste.antecipada.length?`Revisão antecipada para amanhã: ${esc(R.ajuste.antecipada.map(i=>licao(i).titulo).join("; "))}.`:""}</p></div>`:""}
         ${termometroHTML()}
         ${rumoHTML()}
         ${chanceHTML()}
-        ${R.it.some(x=>!x.ok)?`<section style="display:grid;gap:8px"><span class="tag">Correção das que você errou · já estão no Reforço</span>${R.it.map((x,i)=>x.ok?"":`<details class="cad-it"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center"><span><b style="font-weight:500">Questão ${i+1}</b> · ${esc(x.b.tema)}</span></summary>${txHTML(x.b.p)}<p><b style="font-weight:500">${esc(x.b.p)}</b></p><p>${x.j!=null?`Você marcou: ${esc(x.b.o[x.j])}.`:"Em branco."} Certa: ${esc(x.b.o[x.b.c])}.</p><p class="muted">${esc(x.b.e)}</p></details>`).join("")}</section>`:""}`});
+        ${R.it.some(x=>!x.ok)?`<section style="display:grid;gap:8px"><span class="tag">Correção das que você errou · já estão no Reforço</span>${erros(R.it)}</section>`:""}`});
       if(foco){ const h=SH.querySelector("h2.q"); if(h) h.focus({preventScroll:true}); $("#shb").scrollTop=0; } }
-    SH.querySelectorAll("[data-sq]").forEach(b=>b.onclick=()=>{ const k=b.dataset.sq, j=+b.dataset.j; S.resp[k]=j; F.conf=false; saveMain(); SH.querySelectorAll(`[data-sq="${CSS.escape(k)}"]`).forEach(x=>x.setAttribute("aria-pressed", String(+x.dataset.j===j))); const q=b.closest(".tr-q"); if(q) q.classList.add("feita"); const sx=simDoDia(iso(today())); if(sx&&S.qs.slice(0,45).every(z=>S.resp[z.key]!=null)) simMarca([sx.sab], RT_XP); const ct=$("#sm-cont"); if(ct) ct.firstChild.textContent=`${Object.keys(S.resp).length} de ${S.qs.length} respondidas`; const nx=SH.querySelector('[data-sh="next"]'); if(nx&&nx.firstChild) nx.firstChild.textContent=rotulo()+" "; });
+    SH.querySelectorAll("[data-sq]").forEach(b=>b.onclick=()=>{ const k=b.dataset.sq, j=+b.dataset.j; if(S.visto[k]){ toast("Esta já foi corrigida. Siga para a próxima."); return; } prende(); S.resp[k]=j; const nb=SH.querySelector("[data-sm-nota]"); if(nb) nb.hidden=false; F.conf=false; saveMain(); SH.querySelectorAll(`[data-sq="${CSS.escape(k)}"]`).forEach(x=>x.setAttribute("aria-pressed", String(+x.dataset.j===j))); const q=b.closest(".tr-q"); if(q) q.classList.add("feita"); const sx=simDoDia(iso(today())); if(sx&&S.qs.slice(0,45).every(z=>S.resp[z.key]!=null)) simMarca([sx.sab], RT_XP); const ct=$("#sm-cont"); if(ct) ct.firstChild.textContent=`${Object.keys(S.resp).length} de ${S.qs.length} respondidas`; const nx=SH.querySelector('[data-sh="next"]'); if(nx&&nx.firstChild) nx.firstChild.textContent=rotulo()+" "; });
     SH.querySelectorAll("[data-fraca]").forEach(b=>b.onclick=()=>openLicao(b.dataset.fraca));
+    SH.querySelectorAll("[data-sm-nota]").forEach(b=>b.onclick=()=>parcial());
     SH.querySelectorAll("[data-sm]").forEach(b=>b.onclick=()=>{ if(!b.dataset.conf){ b.dataset.conf="1"; b.textContent="Toque de novo para descartar as respostas"; return; } M.simulado.atual=null; saveMain(); openSimulado(); });
   };
   draw();
   /* voltando a um simulado começado: vai direto para a primeira questão sem resposta */
-  const pend=S.qs.findIndex(q=>S.resp[q.key]==null); if(pend>0&&Object.keys(S.resp).length){ const el=$("#smq"+(pend+1)); if(el){ el.tabIndex=-1; el.focus({preventScroll:true}); const cx=el.closest(".tr-q"), an=cx&&cx.previousElementSibling, tx=an&&an.classList.contains("tr-texto")?an:null; if(tx) tx.open=true; const alvo=tx||cx||el, pr=alvo.previousElementSibling, ini=pr&&pr.classList.contains("tag")?pr:alvo; ini.style.scrollMarginTop="16px"; ini.scrollIntoView({block:"start"}); } }
+  if(nota&&Object.keys(S.resp).length) parcial(); else vaiPend();
+  function vaiPend(){ const pend=S.qs.findIndex(q=>S.resp[q.key]==null); if(pend>0&&Object.keys(S.resp).length){ const el=$("#smq"+(pend+1)); if(el){ el.tabIndex=-1; el.focus({preventScroll:true}); const cx=el.closest(".tr-q"), an=cx&&cx.previousElementSibling, tx=an&&an.classList.contains("tr-texto")?an:null; if(tx) tx.open=true; const alvo=tx||cx||el, pr=alvo.previousElementSibling, ini=pr&&pr.classList.contains("tag")?pr:alvo; ini.style.scrollMarginTop="16px"; ini.scrollIntoView({block:"start"}); } } }
 }
 /* Termômetro de aptidão e estudo adaptativo.
    Aptidão = pontos esperados se a prova fosse hoje ÷ 60. Cada aula tem um acerto estimado pelas suas respostas
@@ -8121,6 +8150,7 @@ const rtPend=dstr=>rtItens(dstr).filter(rtFicou);
 /* simulado começado e não terminado: continua sendo o passo de agora, mesmo fora do horário */
 const rtAndando=x=>{ if(!x.blk||!x.blk.sim||x.st||!x.a||toMin(x.a)>nowMin()||!(M.simulado&&M.simulado.atual)) return false; const sd=simDoDia(rtHj()), f=simFalta(); return !!sd&&(sd.parte?f.p1+f.p2>0&&f.p1+f.p2<60:f.p1>0&&f.p1<45); };
 /* o que ficou de ontem também espera resposta */
+function rtNotaHTML(){ const S=M.simulado&&M.simulado.atual, n=S?Object.keys(S.resp||{}).length:0; return n?`<button type="button" class="link rt-lt" data-act="sim-nota" data-fk="sn">Simulado: ver minha nota até aqui (${n===1?"1 respondida":n+" respondidas"})</button>`:""; }
 function rtOntemHTML(){ const s=iso(addDays(today(),-1)); if(s<iso(START)) return ""; const n=rtItens(s).filter(x=>!x.st&&x.kd!=="final").length, usou=Object.keys(((DAYS[s]||{}).blocks)||{}).length||rtUltimo(); return n&&usou?`<button type="button" class="link rt-lt" data-act="selday" data-d="${s}" data-painel="1" data-fk="ont">Ontem: ${n} sem resposta</button>`:""; }
 /* a memória do dia: aparece ao abrir, até o primeiro passo marcado */
 function rtLembraHTML(at){ const n=diasParado(), u=rtUltimo(), mar=marchaAtual(); if(n===0) return ""; 
@@ -8137,7 +8167,7 @@ function roteiroHTML(){ const dstr=rtHj(), ses=rtSes(dstr), dia=rtItens(dstr), L
     <div class="rt-cab"><h2>${ses?`Trilha até ${fmtH(ses.ate)}`:"Trilha de hoje"}</h2>${ses?"":pd&&at&&V.findIndex(x=>x.k===at.k)>0?`<button type="button" class="link" data-act="rt-agora" data-fk="ag">Ir para agora</button>`:pd?"":tudo}</div>
     ${pd?`<div class="rt-cab rt-pc">${pd?`<p class="rt-pn">${pd===1?"<b>1 passo</b> espera a sua resposta":`<b>${pd} passos</b> esperam a sua resposta`}</p>`:""}${tudo}</div>`:""}
     ${mar!=="avancar"?`<p class="rt-lem">Ritmo <b>${esc(MARCHAS[mar].n)}</b>: ${esc(MARCHAS[mar].d)}.</p>`:""}
-    ${fb||rtLembraHTML(at)}${ses?"":rtOntemHTML()}${L.length&&!at?rtFimHTML(dstr):""}
+    ${fb||rtLembraHTML(at)}${ses?"":rtNotaHTML()+rtOntemHTML()}${L.length&&!at?rtFimHTML(dstr):""}
     ${atraso?`<button type="button" class="link" data-act="rt-ajusta" data-fk="aj">Passou do horário? Ajustar a partir de agora</button>`:""}
     ${L.length?rtTrilhaHTML(L,V,dstr,at,ses?"Passos do roteiro":"Seu dia"):`<p class="rt-lem">Nada na agenda de hoje. Diga quanto tempo você tem ou acrescente uma tarefa.</p>`}
     ${ses?`<details data-dt="dia"><summary data-fk="sdia">O resto do seu dia · ${cd.ok} de ${cd.tot} feitos</summary>${rtListaHTML(dia,dstr,null,"Seu dia")}</details><button type="button" class="link" data-act="rt-fim" data-fk="fim">Encerrar este roteiro</button>`:""}
@@ -8818,6 +8848,7 @@ document.addEventListener("click", e => {
   else if(act==="rt-ir") rtComecar(a.dataset.k, iso(today()));
   else if(act==="rt-tudo"){ const y0=a.getBoundingClientRect().top; M.rtTudo=!M.rtTudo; saveMain(); rtPinta("tudo"); if(!M.rtTudo) rtFica("tudo", y0); }
   else if(act==="rt-abrir") rtComecar(a.dataset.k, dstr);
+  else if(act==="sim-nota") openSimulado(true);
   else if(act==="rt-agora"){ const e=document.querySelector("#rt .tri li.aqui"); if(e){ e.scrollIntoView({block:"start", behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"instant":"smooth"}); const q=e.querySelector('[data-fk="q"]'); if(q) q.focus({preventScroll:true}); } }
   else if(act==="rt-nao") rtNao(a.dataset.k, iso(today()));
   else if(act==="rt-tempo") openRtTempo();
