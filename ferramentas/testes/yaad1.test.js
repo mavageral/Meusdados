@@ -143,6 +143,24 @@ const CENARIOS = {
     const c = await p.evaluate(() => { const o = {}, on = "2026-12-28", x = rtItens(on).find(z => z.blk && z.blk.foco); rtComecar(x.k, on); o.k = FLOW.kind; $("#ft-s").click(); o.st = DAYS[on].blocks[x.k.slice(2)].st; o.f = SH.hidden; return o; });
     ok(c.k === "feito" && c.st === "feito" && c.f, "estudo de outro dia não dá para responder: " + JSON.stringify(c));
   },
+  "Simulado: a nuvem chegando no meio não perde resposta; nota do que já foi feito; questão retirada é reposta": async (p) => {
+    await p.clock.setFixedTime(new Date(2026, 11, 26, 20, 5));
+    const a = await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); TAB = "hoje"; M.simulado = { hist: [] }; M.erros = []; const o = {}; openSimulado(); let S = M.simulado.atual; closeSheet();
+      S.qs.splice(30, 3); S.qs.push({ key: "L:nao:9", ord: [0, 1, 2, 3, 4] }); S.resp = { "L:nao:9": 1 }; openSimulado(); S = M.simulado.atual;
+      const B = Object.fromEntries(bancoIBGE().map(b => [b.key, b])), n = m => S.qs.filter(q => B[q.key].mat === m).length; o.mat = [n("Conhecimentos Técnicos"), n("Matemática"), n("Língua Portuguesa"), new Set(S.qs.map(q => q.key)).size, Object.keys(S.resp).length];
+      const marca = (q, certo) => SH.querySelector(`[data-sq="${CSS.escape(q.key)}"][data-j="${certo ? B[q.key].c : (B[q.key].c + 1) % B[q.key].o.length}"]`).click(), nx = () => SH.querySelector('[data-sh="next"]').textContent.trim();
+      S.qs.slice(0, 27).forEach((q, i) => marca(q, i < 10));
+      const rem = JSON.parse(JSON.stringify(M)); M = Object.assign(M, rem); S.qs.slice(27, 44).forEach(q => marca(q, true)); o.salvas = Object.keys(JSON.parse(localStorage.getItem("cav:main")).simulado.atual.resp).length; o.r1 = nx(); marca(S.qs[44], true); o.r2 = nx();
+      /* a mesma coisa pelo caminho do boot */
+      const velho = JSON.parse(JSON.stringify(M)); delete velho.simulado.atual.resp[S.qs[3].key]; const viva = M.simulado.atual; M = Object.assign(M, velho); simJunta(viva, false); o.boot = M.simulado.atual === viva && Object.keys(viva.resp).length;
+      FLOW.next(); o.t = FLOW.tela; o.h = SH.querySelector("h2.q").textContent; o.err = SH.querySelectorAll(".cad-it").length; o.ref = M.erros.filter(e => e.id.startsWith("esim-")).length; o.hist = M.simulado.hist.length; o.sw = document.documentElement.scrollWidth <= innerWidth;
+      SH.querySelector("[data-sm-volta]").click(); marca(S.qs[12], true); o.trava = S.resp[S.qs[12].key] !== B[S.qs[12].key].c; M.erros[0].ok = true;
+      S.qs.slice(45).forEach(q => marca(q, true)); o.r3 = nx(); FLOW.next(); o.fim = SH.querySelector("h2.q").textContent; o.ok1 = M.erros[0].ok; o.nh = M.simulado.hist.length; return o; });
+    ok(a.mat.join() === "30,15,15,60,0", "o simulado não volta a ter 30, 15 e 15: " + JSON.stringify(a));
+    ok(a.salvas === 44 && a.boot === 45, "resposta perdida quando a nuvem chega: " + JSON.stringify(a));
+    ok(a.r1 === "Terminar por hoje" && a.r2 === "Ver minha nota" && a.t === "parcial" && /^28 de 45/.test(a.h) && a.err === 17 && a.ref === 17 && a.hist === 0 && a.sw, "a nota do que foi feito não aparece: " + JSON.stringify(a));
+    ok(a.trava && a.r3 === "Corrigir" && /^43 de 60/.test(a.fim) && a.ok1 && a.nh === 1, "a nota final não fecha com a parcial: " + JSON.stringify(a));
+  },
   "Trilha: simulado remarcado de 26/12 aparece às 17h30, abre e marca os dois blocos no fim": async (p) => {
     await p.clock.setFixedTime(new Date(2026, 11, 26, 17, 35));
     const a = await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); TAB = "hoje"; PAINEL = false; M.simulado = { hist: [] }; render(); const o = { h: $("#rt .rt-h").textContent, q: $("#rt .rt-q").textContent, n: rtItens(rtHj()).filter(x => x.blk.sim).length }; document.querySelector('#rt [data-act="rt-ir"]').click(); o.k = FLOW.kind; const S = M.simulado.atual; S.qs.slice(0, 44).forEach(q => S.resp[q.key] = 0); [...document.querySelectorAll("#shb [data-sq]")].find(z => z.dataset.sq === S.qs[44].key).click(); closeSheet(); o.f = rtItens(rtHj()).filter(x => x.blk.sim).map(x => x.st).join(); return o; });
@@ -323,7 +341,7 @@ const CENARIOS = {
       const fe = d => weekFor(d)[d.getDay()].b.filter(b => ["oracao", "min", "biblia", "saude"].includes(b.c)).map(b => b.l).join(); const d = fromIso("2026-12-26"); o.fe = fe(d) === blocksOf(d).filter(b => ["oracao", "min", "biblia", "saude"].includes(b.c)).map(b => b.l).join();
       o.acao = proximaAcao({ min: 30 })[0].titulo; const b = blocksOf(d).find(x => x.sim); openBlock("2026-12-26", bkey(b)); o.abriu = FLOW.kind;
       S().qs.slice(0, 45).forEach(q => { const j = B[q.key].c; [...document.querySelectorAll(`[data-sq="${CSS.escape(q.key)}"]`)].find(x => +x.dataset.j === j).click(); });
-      o.fimHoje = document.querySelector('[data-sh="next"]').textContent.trim(); FLOW.next(); o.fechou = FLOW === null && M.simulado.atual !== null && !(M.simulado.hist || []).length; o.depois = proximaAcao({ min: 30 }).some(c => c.tipo === "simulado");
+      o.fimHoje = document.querySelector('[data-sh="next"]').textContent.trim(); FLOW.next(); o.nota = FLOW.tela === "parcial" && /de 45/.test(document.querySelector("h2.q").textContent); FLOW.next(); o.fechou = o.nota && FLOW === null && M.simulado.atual !== null && !(M.simulado.hist || []).length; o.depois = proximaAcao({ min: 30 }).some(c => c.tipo === "simulado");
       render(); const vaza = [...document.querySelectorAll(".now .chip")].some(x => x.getBoundingClientRect().right > x.closest(".now").getBoundingClientRect().right); o.vaza = vaza;
       const g = M.simulado.atual.resp; M.simulado.atual.resp = {}; o.curto = proximaAcao({ min: 10 })[0].tipo; M.simulado.atual.resp = g;
       o.marcou = blocksOf(d).filter(x => x.sim).every(x => (day("2026-12-26").blocks[bkey(x)] || {}).st === "feito"); if (FLOW) closeSheet(); return o; });
@@ -334,7 +352,7 @@ const CENARIOS = {
     ok(r.sab.length === 2 && /Simulado: questões 1 a 45/.test(r.sab[0]) && r.dom.length === 1 && /questões 46 a 60/.test(r.dom[0]), "simulado 1 fora da agenda: " + JSON.stringify([r.sab, r.dom]));
     ok(r.normal.join() === "0,0,0" && r.todos && r.fe, "dias de simulado errados ou fé e família mexidos: " + JSON.stringify(r.normal));
     ok(/^Simulado de partida/.test(r.acao) && r.abriu === "simulado" && r.marcou, "o dia do simulado não leva a ele: " + JSON.stringify([r.acao, r.abriu, r.marcou]));
-    ok(r.fimHoje === "Terminar por hoje" && r.fechou && !r.depois, "sábado: o botão principal encerra o simulado ou pede as 45 de novo: " + JSON.stringify([r.fimHoje, r.fechou, r.depois]));
+    ok(r.fimHoje === "Ver minha nota" && r.fechou && !r.depois, "sábado: o botão principal encerra o simulado ou pede as 45 de novo: " + JSON.stringify([r.fimHoje, r.fechou, r.depois]));
     ok(!r.vaza && r.curto === "simulado", "cartão da agenda cortado ou simulado some com pouco tempo: " + JSON.stringify([r.vaza, r.curto]));
     ok(/faltam 60 questões/.test(q.semSab) && /Português e resultado/.test(q.comSab), "domingo não olha o que falta: " + JSON.stringify([q.semSab, q.comSab]));
     ok(q.foco === "smq46" && /45 de 60/.test(q.txt) && /começou em/.test(q.txt), "não voltou para a questão 46: " + JSON.stringify([q.foco, q.txt]));
