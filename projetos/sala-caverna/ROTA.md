@@ -1712,3 +1712,9 @@ Pedido do estudante: a bolinha só marcava, não abria nada. Agora tocar em qual
 - `simJunta` une as respostas da tela e da nuvem; cada toque grava no simulado certo.
 - `simCompleta` repõe questão retirada por outra da mesma matéria: sempre 30, 15 e 15.
 - "Sua nota até aqui" mostra acertos por matéria e correção do que já foi respondido, a qualquer momento. As corrigidas ficam travadas, e a nota final continua valendo de 60.
+
+**Sala de reforço (26/12/2026):** depois do primeiro simulado completo, o estudante não achou onde errou nem o Reforço. A correção ficava abaixo de vários cartões.
+- **Resultado:** a correção vem logo depois da nota, por matéria, com o que marcou, a certa e o porquê. Dá para reabrir (`openSimResultado`).
+- **Porta visível** em Hoje e no topo da Sala viva (`salaRfHTML`). É o mesmo Reforço, com novo nome e organizado por matéria, sem tela duplicada.
+- **Em cada assunto:** erro, videoaula escolhida e busca no YouTube, estudo e 3 questões novas.
+- **Teste final** (`openRfFinal`): uma questão nova por assunto vencido, respostas salvas a cada toque. Errou, o assunto volta; acertou, fica confirmado até surgir erro novo.
