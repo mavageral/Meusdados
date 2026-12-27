@@ -1703,4 +1703,7 @@ Pedido do estudante: a bolinha só marcava, não abria nada. Agora tocar em qual
 
 **Remarcar (26/12/2026):** o simulado que não foi feito de manhã aparece na trilha das 17h30 às 18h (`RT_REMARCA`). Vale só nesse dia e só na trilha; o que faltar abre no domingo, a partir da primeira questão sem resposta.
 
-**Passo que passou da hora (26/12/2026):** antes ele sumia da trilha quando o horário acabava. Agora o mais recente sem resposta fica junto do passo de agora ("Como foi?" ou "Deu para fazer?") e, respondido, dá lugar ao anterior (`rtPend`). O alto da trilha mostra quantos estão sem resposta. O que a pessoa contou e o motivo do que não deu para fazer aparecem na folha do dia, no Diário.
+**Nada sai da trilha sem resposta (26/12/2026):** antes o passo sumia quando o horário acabava, e mostrar só o último não resolveu. Agora todo passo sem resposta continua na trilha, no lugar dele e com contorno tracejado (`rtFicou`), até a pessoa concluir ou dizer por que não fez.
+- Simulado começado e não terminado continua sendo o passo de agora, "Em andamento", mesmo fora do horário (`rtAndando`).
+- "Ir para agora" leva ao passo do momento. "Ontem: N sem resposta" abre o dia anterior.
+- Tudo o que foi respondido aparece na folha do dia, no Diário: feito, o que a pessoa contou ou o motivo.

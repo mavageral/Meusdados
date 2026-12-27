@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
-<meta name="yaad1-versao" content="82b991e1b9d6">
+<meta name="yaad1-versao" content="624a43037edb">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#05060A">
 <meta name="description" content="Yaad1: um alvo, um caminho. O app de direção que traça a sua rota e organiza a sua rotina de estudos.">
@@ -408,7 +408,7 @@ button.j-hoje{cursor:pointer}button.j-hoje:hover{border-color:var(--text)}
 .tri li.ok .rt-ck i{background:var(--ok);border-color:var(--ok);color:var(--on-ok)}.tri li.nao .rt-ck i{border-style:dashed;color:var(--muted)}.tri li.novo .rt-ck i{animation:rtpula .6s var(--spring)}
 .tri .rt-tx{position:relative;z-index:1;display:grid;gap:2px;padding:0;min-height:48px;align-content:center}.tri .rt-tx b{font-size:16px}.tri .rt-tx small{font-size:13px;line-height:1.35;color:var(--muted)}.tri .rt-tx .rt-xp{color:var(--ok)}.tri li.ok .rt-tx b,.tri li.pas .rt-tx b{color:var(--muted);font-weight:400}
 .tri .rt-ag{position:static;overflow:visible;padding:0;border:0;border-radius:0;background:none;gap:8px}.tri .rt-ag>:not(.rt-ck){position:relative;z-index:1}.tri .rt-ag.novo{animation:none}.tri .rt-ag.novo>:not(.rt-ck){animation:rtentra .5s var(--ease)}.tri .rt-ag.novo>.rt-ck i{animation:rtpula .6s var(--spring)}
-.rt-pb{display:grid;gap:2px;width:100%;min-height:56px;padding:10px 14px;border-radius:18px;border:1px solid color-mix(in srgb,var(--g1) 50%,transparent);background:color-mix(in srgb,var(--g1) 12%,var(--bg-2));color:var(--text);text-align:left}.rt-pb small{font:13px/1.3 var(--mono);color:var(--muted)}.rt-pb b{font-weight:500;font-size:16px;line-height:1.3}.rt-pb span{font-size:14px;font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.tri li.fic{padding-block:18px 14px;min-height:96px}.tri li.fic .rt-ck{top:10px}.tri li.fic .rt-ck i{border-style:dashed;border-color:var(--warn)}.tri li.fic .rt-tx>small:last-child{color:var(--text);text-decoration:underline;text-underline-offset:3px}.tri .rt-lk{position:relative;z-index:1}.rt-pc{margin-top:-8px;flex-wrap:wrap}.rt-pn{font-size:14px;line-height:1.5;color:var(--muted)}.rt-pn b{color:var(--text);font-weight:500}.tri li.aqui{scroll-margin-top:16px}
 .vv-l .link{min-height:44px}.rt-jf{min-height:44px;min-width:44px;white-space:nowrap}.tri .rt-jf{position:relative;z-index:1}
 .rt-ab{padding:0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-align:left;min-height:44px}
 @media (max-height:700px) and (max-width:679px){.tri .rt-ag>p,.tri .rt-ag>.et{order:1}.tri .rt-ag>.rt-lk{order:2}}
@@ -2097,7 +2097,7 @@ window.addEventListener("pagehide",dgEnvia); document.addEventListener("visibili
 function dgLiga(){ const T=[...document.querySelectorAll(".pg textarea")]; const s=iso(today()), l=()=>T.map(x=>x.value); let h=0;
   T.forEach(x=>{ x.oninput=()=>{ diaSalva(l(), s); clearTimeout(h); const e=$("#pg-s"); if(e) e.textContent="Guardado no aparelho"; DG_PEND=()=>{ clearTimeout(h); saveDay(s); const e2=$("#pg-s"); if(e2) e2.textContent="Guardado"; }; h=setTimeout(dgEnvia,800); }; x.onchange=dgEnvia; }); }
 function folhaHTML(){ const t=today(), s=iso(t), l=diaL(s), D=DAYS[s]||{}, c=rtConta(rtItens(s)), f=frenteIBGE(), n=f?prepSt({id:f.id}).resp.filter(r=>r.d===s):[], ok=n.filter(r=>r.ok).length, vs=Object.entries(M.vids||{}).filter(([k,v])=>v&&v.d===s&&v.txt&&licao(k)),
-  ct=rtItens(s).map(x=>{ const z=x.r||x.meu||{}, v=z.viv||{}, tx=x.st==="nao"?`não deu para fazer. ${z.motivo||""}`:[v.o,...(v.t||[])].filter(Boolean).join(". "); return tx?[x.t,tx]:null; }).filter(Boolean);
+  ct=rtItens(s).map(x=>{ const z=x.r||x.meu||{}, v=z.viv||{}, tx=x.st==="nao"?`não deu para fazer. ${z.motivo||""}`:[v.o,...(v.t||[])].filter(Boolean).join(". ")||(x.st==="feito"&&x.kd!=="final"?"feito":x.st==="pulou"?"pulado":""); return tx?[x.t,tx]:null; }).filter(Boolean);
   return `<section class="pg" aria-label="Página de hoje"><h1>${DIAS_N[t.getDay()]}, ${t.getDate()} de ${MES[t.getMonth()]}</h1>
     ${DIA_P.map(([p,e],i)=>`<label for="pg-${i}">${p}</label><textarea id="pg-${i}" rows="2" maxlength="600" placeholder="${e}">${esc(l[i])}</textarea>`).join("")}
     <p class="pg-s" id="pg-s" role="status">${l.some(Boolean)?"Guardado":"Guarda sozinho enquanto você escreve"}</p>
@@ -7846,7 +7846,7 @@ function rtSes(dstr){ const s=(DAYS[dstr]||{}).rot; if(!s||s.fim||!Array.isArray
 function rtPassoItem(p){ const b=p.bk?findBlock(rtHj(),p.bk):null; return {k:"s|"+p.id, tp:"s", a:rtHOk(p.a)?p.a:"", b:rtHOk(p.b)?p.b:"", t:p.t, cor:b?b.c:["pausa","fecho"].includes(p.tipo)?"pausa":"op", kd:p.tipo, ps:p, blk:b, st:p.st||"", ver:!!p.ver}; }
 function rtAgora(dstr){ const nm=nowMin(), ses=rtSes(dstr); if(ses) return rtPassoItem(ses.s.find(p=>p&&!p.st));
   const ab=rtItens(dstr).filter(x=>!x.st), parado=marchaAtual()==="pausa";
-  return ab.find(x=>x.a && toMin(x.b)>nm && !(parado&&x.kd==="estudo")) || ab.find(x=>x.tp==="m"&&!x.a) || ab.find(x=>x.kd==="final") || null; }
+  return ab.find(rtAndando) || ab.find(x=>x.a && toMin(x.b)>nm && !(parado&&x.kd==="estudo")) || ab.find(x=>x.tp==="m"&&!x.a) || ab.find(x=>x.kd==="final") || null; }
 
 /* ---------- contexto: último estudo, sequência, dias parados, semana ---------- */
 function rtDiaEstudo(s){ const D=DAYS[s]||{}; return Object.values(D.blocks||{}).some(r=>r&&r.st==="feito"&&(r.mat||r.est)) || (M.livres||[]).some(r=>r.d===s) || (((D.rot||{}).s)||[]).some(p=>p&&p.st==="feito"&&RT_ESTUDO.includes(p.tipo)); }
@@ -7956,7 +7956,7 @@ const rtAcha=(k,dstr)=>{ if(k[0]!=="s") return rtItens(dstr,true).find(x=>x.k===
 function rtVive(x){ if(x.tp==="m") return true; if(x.tp==="s") return ["pausa","fecho","papel"].includes(x.kd)||(x.kd==="fixo"&&(!x.blk||["simples","pausa","biblia"].includes(kindOf(x.blk)))); return ["simples","pausa","biblia"].includes(kindOf(x.blk)); }
 function rtComecar(k, dstr){ const x=k&&rtAcha(k,dstr); if(!x) return; const id=k.slice(2);
   if(dstr>rtHj()) return x.tp==="m"?openRtTarefa(id,dstr):toast(`Este passo é de ${rtDiaTxt(dstr)}. Por enquanto, siga o roteiro de hoje.`);
-  if(x.kd==="final") return openFinal(); if(x.tp==="b"&&x.ver) return openRecord(dstr,x.blk,x.r); if(rtVive(x)) return openViver(x,dstr); if(x.st) return openFeito(x,dstr);
+  if(x.kd==="final") return openFinal(); if(x.tp==="b"&&x.ver) return openRecord(dstr,x.blk,x.r); if(rtVive(x)) return openViver(x,dstr); if(x.st||dstr<rtHj()) return openFeito(x,dstr);
   rtAbre(x,dstr); }
 function rtAbre(x, dstr){ const id=x.k.slice(2);
   if(x.kd==="revisao" && x.tp==="b") return dstr===rtHj()?rtRevisar(x):openViver(x,dstr);
@@ -7973,7 +7973,7 @@ function openFeito(x, dstr){ const fe=x.st==="feito", r=x.r||x.ps||{}, sd=x.blk&
   const pend=!x.st; const abrir=()=>{ if(falta) rtSolta(x,dstr); const y=rtAcha(x.k,dstr); if(y) rtAbre(y,dstr); };
   FLOW={kind:"feito", back:()=>{}, next:()=>{ if(abre) abrir(); else closeSheet(); }};
   openSheet(`radial-gradient(120% 60% at 0% 0%,color-mix(in srgb,${g1(x.cor)} 26%,transparent),transparent 60%),var(--bg)`);
-  sheetHTML({title:x.a?`${fmtH(x.a)} às ${fmtH(x.b)}`:"Seu passo", next:abre?(falta?"Abrir o simulado":"Abrir a atividade"):"Fechar", body:`<h2 class="q" tabindex="-1">${esc(x.t)}<small>${pend?`O horário terminou às ${fmtH(x.b)}. Deu para fazer? Se quiser, ainda dá para abrir agora.`:falta?`Está marcado como feito, mas ${falta===1?"falta 1 questão":`faltam ${falta} questões`}. Ao abrir, a marca sai. Ela volta sozinha quando você terminar.`:fe?(r.ver?"Feito e confirmado por uma atividade do app.":"Você marcou como feito."):x.st==="pulou"?"Você pulou este passo.":`Não deu para fazer: ${esc(r.motivo||"sem motivo")}.`}</small></h2>
+  sheetHTML({title:x.a?`${fmtH(x.a)} às ${fmtH(x.b)}`:"Seu passo", next:abre?(falta?"Abrir o simulado":"Abrir a atividade"):"Fechar", body:`<h2 class="q" tabindex="-1">${esc(x.t)}<small>${pend?`O horário terminou às ${fmtH(x.b)}. Deu para fazer?${abre?" Se quiser, ainda dá para abrir agora.":""}`:falta?`Está marcado como feito, mas ${falta===1?"falta 1 questão":`faltam ${falta} questões`}. Ao abrir, a marca sai. Ela volta sozinha quando você terminar.`:fe?(r.ver?"Feito e confirmado por uma atividade do app.":"Você marcou como feito."):x.st==="pulou"?"Você pulou este passo.":`Não deu para fazer: ${esc(r.motivo||"sem motivo")}.`}</small></h2>
     ${pend?`<div class="row" style="flex-wrap:wrap;gap:10px"><button type="button" class="btn" id="ft-s" style="min-height:48px">Já fiz</button><button type="button" class="btn" id="ft-n" style="min-height:48px">Não deu para fazer</button></div>`:r.ver?"":`<button type="button" class="btn" id="ft-d" style="justify-self:start;min-height:48px">Desmarcar</button>`}`});
   if(pend){ $("#ft-s").onclick=()=>{ rtFiz(x.k,dstr); closeSheet(); rtVe("q"); }; $("#ft-n").onclick=()=>openMiss(dstr,x.blk); }
   SH.querySelector("h2.q").focus({preventScroll:true}); const d=$("#ft-d"); if(d) d.onclick=()=>{ rtSolta(x,dstr); closeSheet(); toast("Desmarcado."); }; }
@@ -8073,7 +8073,7 @@ function rtDica(x, dstr){ const b=x.blk, p=x.ps, I=frenteIBGE();
   if(x.kd==="estudo") return {t:b.l, sup:AREAS[b.c].n, d:b.s||"", ir:"Começar"};
   if(x.kd==="biblia") return {t:b.l, sup:AREAS[b.c].n, d:b.s||"Leia e conte o que aprendeu.", ir:"Concluir"};
   return {t:b.l, sup:AREAS[b.c].n, d:b.s||"", ir:"Concluir"}; }
-function rtQuando(x){ if(!x.a) return "A qualquer hora"; const nm=nowMin(), a=toMin(x.a), b=toMin(x.b), faixa=`${fmtH(x.a)} às ${fmtH(x.b)}`;
+function rtQuando(x){ if(!x.a) return "A qualquer hora"; if(rtAndando(x)&&toMin(x.b)<=nowMin()) return "Em andamento"; const nm=nowMin(), a=toMin(x.a), b=toMin(x.b), faixa=`${fmtH(x.a)} às ${fmtH(x.b)}`;
   return nm<a?(a-nm<60?`Às ${fmtH(x.a)} · começa em ${a-nm} min`:`Às ${fmtH(x.a)} · daqui a ${rtDur(a-nm)}`):nm<b?`Agora · até ${fmtH(x.b)} · faltam ${rtDur(b-nm)}`:`Era das ${faixa}`; }
 function rtPassoHTML(x, dstr, num){ const D=rtDica(x,dstr), nm=nowMin(), a=x.a?toMin(x.a):0, b=x.b?toMin(x.b):0, vai=x.a&&nm>=a&&nm<b?Math.round((nm-a)/Math.max(1,b-a)*100):null, k=esc(x.k), final=x.kd==="final", E=x.tp==="b"?rtEtapas(dstr,x.k.slice(2)):null, ja=E&&E.find(e=>!e.ok);
   const jf=final||rtVive(x)?"":`<button type="button" class="link" data-act="rt-fiz" data-k="${k}" data-fk="fz" aria-label="Já fiz: ${esc(x.t)}">Já fiz</button>`;
@@ -8084,7 +8084,7 @@ function rtPassoHTML(x, dstr, num){ const D=rtDica(x,dstr), nm=nowMin(), a=x.a?t
     ${D.sup?`<span class="tag">${esc(D.sup)}</span>`:""}<h3 class="rt-q${D.t.length>70?" g":D.t.length>42?" m":""}" tabindex="-1" data-fk="q">${D.ir?`<button type="button" class="rt-ab" data-act="rt-ir" data-k="${k}">${esc(D.t)}</button>`:esc(D.t)}</h3>${D.d&&!E?`<p>${esc(D.d)}</p>`:""}${D.onde?`<span class="chip sm rt-on">${esc(D.onde)}</span>`:""}
     ${D.link||D.ir?`<div class="rt-bt">`:""}${D.link?`<a class="btn primary" href="${esc(D.link)}" target="_blank" rel="noopener noreferrer" data-fk="ir">Abrir o link<span class="sr"> (abre em outra aba)</span></a>`:""}${D.ir?`<button type="button" class="btn${D.link?"":" primary"}" data-act="rt-ir" data-k="${k}" data-fk="ir">${esc(D.ir)}</button>`:""}${D.link||D.ir?"</div>":""}
     ${E&&E.length>1?`<ol class="et" aria-label="Passos deste bloco">${E.map((e,i)=>`<li class="${e.ok?"ok":e===ja?"ja":""}"><button type="button" class="et-c" data-act="${e.ok||e.ab?"rt-et":"rt-et-ir"}" data-k="${esc(x.k.slice(2))}" data-e="${e.id}" data-fk="e-${e.id}" aria-label="${e.ok?"Desmarcar":e.ab?"Concluir":"Abrir"}: ${esc(e.t)}"><i aria-hidden="true">${e.ok?`<svg class="icon"><use href="#i-check"/></svg>`:i+1}</i></button><button type="button" class="et-t" data-act="rt-et-ir" data-k="${esc(x.k.slice(2))}" data-e="${e.id}">${esc(e.t)}<small>${esc(e.ab&&!e.ok?"Terminou? Toque no número":e.s)}</small></button></li>`).join("")}</ol>`:""}
-    ${jf||nao||D.pq?`<div class="rt-lk">${jf}${nao}${D.pq?`<details data-dt="pq"><summary data-fk="pq">Por que isto?</summary><p>${esc(D.pq)}</p></details>`:""}</div>`:""}${x.tp==="s"?"":rtPendHTML(rtPend(dstr))}</div>`; }
+    ${jf||nao||D.pq?`<div class="rt-lk">${jf}${nao}${D.pq?`<details data-dt="pq"><summary data-fk="pq">Por que isto?</summary><p>${esc(D.pq)}</p></details>`:""}</div>`:""}</div>`; }
 function rtFimHTML(dstr){ const c=rtConta(rtItens(dstr)), am=iso(addDays(today(),1)), A=rtItens(am), px=A.find(x=>x.kd==="estudo")||A.find(x=>x.kd!=="final"), fechado=!!((DAYS[dstr]||{}).final&&DAYS[dstr].final.closed);
   return `<div class="rt-ag rt-fim" style="--g1:var(--ok);--g2:var(--a-op-2)"><span class="medal on" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span><h3 class="rt-q" tabindex="-1" data-fk="q">${fechado?"Dia fechado":"Roteiro de hoje no fim"}</h3><p>${c.ok} de ${c.tot} ${c.tot===1?"passo marcado":"passos marcados"} hoje. ${esc(rtNivelTxt())}</p>${px?`<p>Amanhã, às ${fmtH(px.a||"07:00")}: <b>${esc(px.t)}</b>.</p>`:""}</div>`; }
 const rtNivelTxt=()=>`Nível ${LEVEL()}. Faltam ${LEVEL()*250-XP()} pontos para o nível ${LEVEL()+1}.`;
@@ -8105,18 +8105,18 @@ function rtLinha(x, o){ const hj=rtHj(), nm=nowMin(), fut=o.dstr>hj, feito=x.st=
 /* a trilha do dia: tocar no passo abre; o passo de agora vem maior, com o que fazer */
 function rtSubTx(x,dstr){ const fe=x.st==="feito", D=!fe&&!x.st&&x.kd==="estudo"&&x.blk&&x.blk.foco?rtDica(x,dstr):null; return fe?(x.r&&x.r.score!=null?`Acertou ${Math.round(x.r.score*100)}%`:x.ver?"Confirmado no app":"Feito"):x.st?(x.st==="pulou"?"Pulado":`Não deu: ${(x.r&&x.r.motivo)||"sem motivo"}`):D&&D.t!==x.t?D.t:x.tp==="m"&&x.meu.onde?rtOnde(x.meu.onde):x.tp==="s"&&DISC[x.ps.disc]?DISC[x.ps.disc].n:""; }
 function rtParada(x,o){ const at=o.at&&o.at.k===x.k, i=o.i, nm=nowMin(), fe=x.st==="feito", nao=x.st==="nao"||x.st==="pulou", pas=!x.st&&x.b&&toMin(x.b)<=nm, k=esc(x.k), final=x.kd==="final", d=esc(o.dstr), dir=i%2===1;
-  const num=o.n; const pts=fe?+((x.r||x.meu||x.ps||{}).xp||0):0, sub=rtSubTx(x,o.dstr);
+  const num=o.n; const pts=fe?+((x.r||x.meu||x.ps||{}).xp||0):0, fic=rtFicou(x), sub=fic?(x.blk&&x.blk.sim&&rtAndando(x)?"Continue de onde parou":rtVive(x)?"Como foi?":"Ainda dá para fazer"):rtSubTx(x,o.dstr);
   const via=o.fim?"":`<span class="tr-r" aria-hidden="true"></span><svg class="tr-c" viewBox="0 0 100 80" preserveAspectRatio="none" aria-hidden="true">${["","t"].map(c=>`<path class="${c}" d="${dir?"M85 0C85 44 15 36 15 80":"M15 0C15 44 85 36 85 80"}"/>`).join("")}</svg>`;
   if(at) return `<li class="aqui${dir?" dir":""}" aria-current="step">${via}${rtPassoHTML(x,o.dstr,num)}</li>`;
   const tx=`<small class="mono">${x.a?`${fmtH(x.a)}${x.b?` às ${fmtH(x.b)}`:""}`:"A qualquer hora"}${pts?` <span class="rt-xp">+${pts} pts</span>`:""}</small><b>${esc(x.t)}</b>${sub?`<small>${esc(sub)}</small>`:""}`;
-  return `<li class="${fe?"ok":nao?"nao":pas?"pas":""}${final?" fecha":""}${dir?" dir":""}${RT_FB&&!RT_FB.vista&&RT_FB.k===x.k?" novo":""}">${via}
+  return `<li class="${fe?"ok":nao?"nao":fic?"fic":pas?"pas":""}${final?" fecha":""}${dir?" dir":""}${RT_FB&&!RT_FB.vista&&RT_FB.k===x.k?" novo":""}">${via}
     ${final?`<button type="button" class="rt-ck" data-act="rt-abrir" data-k="${k}" data-d="${d}" tabindex="-1" aria-hidden="true"><i><svg class="icon"><use href="#i-${fe?"check":"arrow"}"/></svg></i></button>`:`<button type="button" class="rt-ck" data-act="rt-abrir" data-k="${k}" data-d="${d}" tabindex="-1" aria-hidden="true"><i aria-hidden="true">${fe||nao?`<svg class="icon"><use href="#i-${nao?"x":"check"}"/></svg>`:num}</i></button>`}
-    <button type="button" class="rt-tx" data-act="rt-abrir" data-k="${k}" data-d="${d}" data-fk="t-${k}">${tx}</button>${rtJaFiz(x,o.dstr)}</li>`; }
-function rtTrilhaHTML(L,V,dstr,at,rot){ const i0=L.length-V.length; return `<ol class="tri" aria-label="${esc(rot)}">${V.map((x,j)=>rtParada(x,{dstr, at, i:i0+j, n:L.slice(0,i0+j+1).filter(z=>z.kd!=="final").length, fim:j===V.length-1})).join("")}</ol>`; }
+    <button type="button" class="rt-tx" data-act="rt-abrir" data-k="${k}" data-d="${d}" data-fk="t-${k}">${tx}</button>${fic&&!rtVive(x)?`<div class="rt-lk">${rtJaFiz(x,o.dstr)}<button type="button" class="link rt-jf" data-act="rt-nao" data-k="${k}" aria-label="Não deu para fazer: ${esc(x.t)}">Não deu</button></div>`:rtJaFiz(x,o.dstr)}</li>`; }
+function rtTrilhaHTML(L,V,dstr,at,rot){ const i0=L.length-V.length; return `<ol class="tri" aria-label="${esc(rot)}">${V.map((x,j)=>rtParada(x,{dstr, at, i:i0+j, n:L.slice(0,L.indexOf(x)+1).filter(z=>z.kd!=="final").length, fim:j===V.length-1})).join("")}</ol>`; }
 const rtSegs=v=>`<span class="hoje-seg" aria-hidden="true">${v.map(x=>`<i class="${x.st==="feito"?"on":x.st?"nao":""}"></i>`).join("")}</span>`;
 function rtListaHTML(L, dstr, at, rot, tag){ return `<ol class="rt-dia" aria-label="${esc(rot)}">${L.map(x=>rtLinha(x,{dstr, tag, atual:!!(at&&at.k===x.k)})).join("")}</ol>`; }
-/* na tela Hoje a trilha abre no passo de agora e vai até o fim do dia. "Ver os N de antes" lembra a escolha */
-function rtCorta(L, at){ const i=at?L.findIndex(x=>x.k===at.k):L.length-1; return M.rtTudo||i<1?L:L.slice(i); }
+/* na tela Hoje ficam os passos sem resposta, o de agora e os próximos: só sai o que foi concluído, pulado ou justificado. "Ver os N de antes" lembra a escolha */
+function rtCorta(L, at){ const i=at?L.findIndex(x=>x.k===at.k):L.length-1; return M.rtTudo||i<1?L:L.filter((x,j)=>j>=i||rtFicou(x)); }
 const rtFalta=(L,dstr)=>L.some(x=>!x.st&&x.kd!=="final"&&x.kd!=="pausa"&&x.b&&(dstr<rtHj()||(dstr===rtHj()&&toMin(x.b)<=nowMin())));
 /* faixa do alvo: onde está hoje e aonde quer chegar, sempre no alto do roteiro */
 const RT_BL=`<span class="rt-bl">Bússola<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>`;
@@ -8124,25 +8124,29 @@ function rtFaixaHTML(){ const R=frenteIBGE()?rumoIBGE():null; if(R && R.dias!=nu
     return `<button type="button" class="rt-bs" data-act="bussola" data-fk="bs" aria-label="Se a prova fosse hoje, cerca de ${a} de 60 pontos. Meta: ${R.meta}. Abrir a bússola"><span class="row"><span>Hoje: cerca de <b>${a}</b></span><span>Meta: <b>${R.meta}</b> de 60</span>${RT_BL}</span><span class="rumo-b"><i style="width:${Math.round(a/60*100)}%"></i><em style="left:${Math.round(R.meta/60*100)}%"></em></span></button>`; }
   const p=proximidade(); return `<button type="button" class="rt-bs" data-act="bussola" data-fk="bs" aria-label="${p.gp}% das metas do projeto. Abrir a bússola"><span class="row"><span>Metas: <b>${p.gp}%</b></span><span>Tempo: <b>${p.tp}%</b></span>${RT_BL}</span><span class="rumo-b"><i style="width:${p.gp}%"></i><em style="left:${p.tp}%"></em></span></button>`; }
 const rtCurto=t=>{ const c=String(t||"").split(/: | · /)[0].trim(); return c.length>=8?c:String(t||""); };
-/* o passo cuja hora passou não some: fica junto do passo de agora, um por vez, até a pessoa dizer se fez ou por que não fez */
-const rtPend=dstr=>rtItens(dstr).filter(x=>!x.st&&x.kd!=="final"&&x.b&&toMin(x.b)<=nowMin()).sort((p,q)=>toMin(q.b)-toMin(p.b));
-function rtPendHTML(L){ const x=L[0]; if(!x) return ""; const k=esc(x.k);
-  return `<div class="rt-pd" style="--g1:${g1(x.cor)}" role="group" aria-label="Passo que acabou, sem resposta"><button type="button" class="rt-pb" data-act="rt-pend" data-k="${k}" data-fk="pd"><small>Acabou às ${fmtH(x.b)}</small><b>${esc(x.t)}</b><span>${rtVive(x)?"Como foi?":"Deu para fazer?"}</span></button></div>`; }
+/* a hora passou e ninguém respondeu. O passo não sai da trilha até a pessoa concluir ou dizer por que não fez */
+const rtFicou=x=>!x.st&&x.kd!=="final"&&!!x.b&&toMin(x.b)<=nowMin();
+const rtPend=dstr=>rtItens(dstr).filter(rtFicou);
+/* simulado começado e não terminado: continua sendo o passo de agora, mesmo fora do horário */
+const rtAndando=x=>{ if(!x.blk||!x.blk.sim||x.st||!x.a||toMin(x.a)>nowMin()||!(M.simulado&&M.simulado.atual)) return false; const sd=simDoDia(rtHj()), f=simFalta(); return !!sd&&(sd.parte?f.p1+f.p2>0&&f.p1+f.p2<60:f.p1>0&&f.p1<45); };
+/* o que ficou de ontem também espera resposta */
+function rtOntemHTML(){ const s=iso(addDays(today(),-1)); if(s<iso(START)) return ""; const n=rtItens(s).filter(x=>!x.st&&x.kd!=="final").length, usou=Object.keys(((DAYS[s]||{}).blocks)||{}).length||rtUltimo(); return n&&usou?`<button type="button" class="link rt-lt" data-act="selday" data-d="${s}" data-painel="1" data-fk="ont">Ontem: ${n} sem resposta</button>`:""; }
 /* a memória do dia: aparece ao abrir, até o primeiro passo marcado */
 function rtLembraHTML(at){ const n=diasParado(), u=rtUltimo(), mar=marchaAtual(); if(n===0) return ""; 
   /* voltou depois de dias parado: diz em que aula parou, tira a culpa e aponta um caminho que serve para agora */
   if(n!=null && n>=3){ const est=!!at&&(["estudo","revisao"].includes(at.kd)||(at.tp==="s"&&RT_ESTUDO.includes(at.kd)));
     return `<p class="rt-lem">${u?`Você parou em <b>${esc(rtCurto(u.t)||"um estudo")}</b> (${esc(dataCurta(u.d))}, há ${-diasAte(u.d)} dias).`:`<b>Faz ${n} dias sem estudo registrado aqui.</b>`} <span class="rt-lx">${frenteIBGE()?"Nada se perdeu: o plano já foi refeito.":"Nada se perdeu: é só retomar daqui."}</span>${est?" Hoje basta o passo abaixo.":""}</p>${est?"":`<button type="button" class="link rt-lt" data-act="rt-tempo" data-fk="lt">Tem um tempo agora? Monte o roteiro</button>`}`; }
   if(u) return `<p class="rt-lem um"><span>Você parou em</span> <b>${esc(u.t||"um estudo")}</b> <span>· ${esc(rtDiaTxt(u.d))}${u.score!=null?` · ${Math.round(u.score*100)}%`:""}</span></p>`;
-  return mar==="avancar"&&at&&at.kd!=="final"?`<p class="rt-lem rt-lx">Toque no passo para abrir. Terminou, o próximo acende.</p>`:""; }
+  return mar==="avancar"&&!rtPend(rtHj()).length&&at&&at.kd!=="final"?`<p class="rt-lem rt-lx">Toque no passo para abrir. Terminou, o próximo acende.</p>`:""; }
 const RT_TOQUE=`<p class="rt-lem">Já fez algum? Toque nele e conclua.</p>`;
 function roteiroHTML(){ const dstr=rtHj(), ses=rtSes(dstr), dia=rtItens(dstr), L=ses?ses.s.map(rtPassoItem):dia, at=rtAgora(dstr), c=rtConta(L), cd=rtConta(dia), mar=marchaAtual(), atraso=ses&&at&&at.b&&nowMin()-toMin(at.b)>10;
-  const fb=rtFbHTML(), V=ses?L:rtCorta(L,at), h=L.length-V.length, pd=ses?0:rtPend(dstr).length, d=today();
+  const fb=rtFbHTML(), V=ses?L:rtCorta(L,at), h=L.length-V.length, pd=ses?0:rtPend(dstr).length, d=today(), tudo=!ses&&(h||(M.rtTudo&&L.length>1))?`<button type="button" class="link" data-act="rt-tudo" data-fk="tudo" aria-expanded="${!!M.rtTudo}">${M.rtTudo?"Esconder os respondidos":h===1?"Ver o respondido":`Ver os ${h} respondidos`}</button>`:"";
   return `<section class="rt trd" id="rt" aria-label="Trilha de hoje"><div class="rt-cab"><p class="trd-d">${DIAS_N[d.getDay()]}, ${d.getDate()}</p><span class="mono" aria-label="${c.ok} de ${c.tot} feitos">${c.ok} de ${c.tot}</span></div>
     <div class="trd-z" role="group" aria-label="Ver de perto ou de longe"><span aria-current="true">Hoje</span><button type="button" data-act="painel">Semana</button>${frenteIBGE()?`<button type="button" data-act="rota-prova">Até a prova</button>`:`<button type="button" data-act="bussola">Bússola</button>`}</div>
-    <div class="rt-cab"><h2>${ses?`Trilha até ${fmtH(ses.ate)}`:"Trilha de hoje"}</h2>${!ses&&(h||(M.rtTudo&&L.length>1))?`<button type="button" class="link" data-act="rt-tudo" data-fk="tudo" aria-expanded="${!!M.rtTudo}">${M.rtTudo?"Esconder os de antes":pd?`${pd} sem resposta`:h===1?"Ver o de antes":`Ver os ${h} de antes`}</button>`:""}</div>
+    <div class="rt-cab"><h2>${ses?`Trilha até ${fmtH(ses.ate)}`:"Trilha de hoje"}</h2>${ses?"":pd&&at&&V.findIndex(x=>x.k===at.k)>0?`<button type="button" class="link" data-act="rt-agora" data-fk="ag">Ir para agora</button>`:pd?"":tudo}</div>
+    ${pd?`<div class="rt-cab rt-pc">${pd?`<p class="rt-pn">${pd===1?"<b>1 passo</b> espera a sua resposta":`<b>${pd} passos</b> esperam a sua resposta`}</p>`:""}${tudo}</div>`:""}
     ${mar!=="avancar"?`<p class="rt-lem">Ritmo <b>${esc(MARCHAS[mar].n)}</b>: ${esc(MARCHAS[mar].d)}.</p>`:""}
-    ${fb||rtLembraHTML(at)}${ses||at?"":rtPendHTML(rtPend(dstr))}${L.length&&!at?rtFimHTML(dstr):""}
+    ${fb||rtLembraHTML(at)}${ses?"":rtOntemHTML()}${L.length&&!at?rtFimHTML(dstr):""}
     ${atraso?`<button type="button" class="link" data-act="rt-ajusta" data-fk="aj">Passou do horário? Ajustar a partir de agora</button>`:""}
     ${L.length?rtTrilhaHTML(L,V,dstr,at,ses?"Passos do roteiro":"Seu dia"):`<p class="rt-lem">Nada na agenda de hoje. Diga quanto tempo você tem ou acrescente uma tarefa.</p>`}
     ${ses?`<details data-dt="dia"><summary data-fk="sdia">O resto do seu dia · ${cd.ok} de ${cd.tot} feitos</summary>${rtListaHTML(dia,dstr,null,"Seu dia")}</details><button type="button" class="link" data-act="rt-fim" data-fk="fim">Encerrar este roteiro</button>`:""}
@@ -8752,7 +8756,7 @@ document.addEventListener("click", e => {
   const g=e.target.closest("[data-tabgo]"); if(g){ TAB=g.dataset.tabgo; render(); window.scrollTo({top:0}); return; }
   const a=e.target.closest("[data-act]"); if(!a) return;
   const act=a.dataset.act, dstr=a.dataset.d||iso(today()); if(a.dataset.rota){ rotaLog(a.dataset.rota, a.dataset.id, "aceita"); saveMain(); }
-  if(act==="selday"){ SELDAY = a.dataset.d===iso(today()) ? null : a.dataset.d; render();
+  if(act==="selday"){ if(a.dataset.painel){ PAINEL=true; setTimeout(()=>{ const e=document.querySelector(".h-tl"); if(e) e.scrollIntoView({block:"start"}); },0); } SELDAY = a.dataset.d===iso(today()) ? null : a.dataset.d; render();
     if(a.dataset.ir){ const w=document.querySelector(".weekstrip"), b=w&&w.querySelector('[aria-pressed="true"]'); if(w){ w.style.scrollMarginTop="16px"; w.scrollIntoView({block:"start"}); } if(b) b.focus({preventScroll:true}); } }
   else if(act==="bloco") openBlock(dstr, a.dataset.k);
   else if(act==="ok") openBlock(dstr, a.dataset.k);
@@ -8823,7 +8827,7 @@ document.addEventListener("click", e => {
   else if(act==="rt-ir") rtComecar(a.dataset.k, iso(today()));
   else if(act==="rt-tudo"){ const y0=a.getBoundingClientRect().top; M.rtTudo=!M.rtTudo; saveMain(); rtPinta("tudo"); if(!M.rtTudo) rtFica("tudo", y0); }
   else if(act==="rt-abrir") rtComecar(a.dataset.k, dstr);
-  else if(act==="rt-pend"){ const x=rtAcha(a.dataset.k, rtHj()); if(x) rtVive(x)?openViver(x,rtHj()):openFeito(x,rtHj()); }
+  else if(act==="rt-agora"){ const e=document.querySelector("#rt .tri li.aqui"); if(e){ e.scrollIntoView({block:"start", behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"instant":"smooth"}); const q=e.querySelector('[data-fk="q"]'); if(q) q.focus({preventScroll:true}); } }
   else if(act==="rt-nao") rtNao(a.dataset.k, iso(today()));
   else if(act==="rt-tempo") openRtTempo();
   else if(act==="rt-tarefa") openRtTarefa("", dstr);
