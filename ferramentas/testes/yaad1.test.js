@@ -59,7 +59,7 @@ const abrirMais = (p) => p.evaluate(() => { const d = document.querySelector("#m
 const CENARIOS = {
   "Roteiro do dia: passo de agora, Fiz, próximo sozinho, desfazer e pontos": async (p) => {
     await p.clock.setFixedTime(new Date(2026, 11, 28, 10, 5));
-    await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); TAB = "hoje"; PAINEL = false; render(); window.scrollTo(0, 0); });
+    await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); rtPend(rtHj()).forEach(x => mark(rtHj(), x.blk, { st: "nao", motivo: "teste" })); TAB = "hoje"; PAINEL = false; render(); window.scrollTo(0, 0); });
     const a = await p.evaluate(() => { const b = [...document.querySelectorAll("#rt .rt-bt .btn")]; return { q: $("#rt .rt-q").textContent, prox: proximaLicao("tec").titulo, bts: b.map(x => x.textContent.trim()), fundo: Math.max(...b.map(x => x.getBoundingClientRect().bottom)), menu: document.querySelector(".tabbar").getBoundingClientRect().top, n: document.querySelectorAll("#rt .tri>li").length, tot: rtConta(rtItens(rtHj())).tot, xp: XP(), rib: !!document.querySelector(".inicio #ribbon"), h: $("#rt .rt-h").textContent, ck: [...document.querySelectorAll("#rt .rt-ck")].every(x => x.getBoundingClientRect().width >= 44 && x.getBoundingClientRect().height >= 44) }; });
     ok(a.q === a.prox && a.bts.join() === "Assistir à videoaula", "o passo de agora não é a próxima aula do bloco: " + JSON.stringify([a.q, a.bts]));
     ok(/^Agora · até 11h45 · faltam 1h40$/.test(a.h), "horário do passo errado: " + a.h);
@@ -74,19 +74,19 @@ const CENARIOS = {
     ok(li.mudos === 0 && li.fecha === "rt-abrir#i-arrow", "há círculo com cara de marcar que não faz nada: " + JSON.stringify(li));
     /* dois toques seguidos no mesmo lugar: o segundo cairia no "Fiz" do próximo passo e não pode marcar */
     const foco = await p.evaluate(() => { const fiz = () => document.querySelector('#rt .rt-ag [data-act="rt-fiz"]').click(); fiz(); const f = document.activeElement.className; fiz(); return f; }); await p.waitForTimeout(150);
-    const b = await p.evaluate(() => { const k = bkey(blocksOf(today()).find(x => x.foco)), r = DAYS[iso(today())].blocks; return { r: r[k], feitos: Object.keys(r).length, xp: XP(), q: $("#rt .rt-h").textContent, fb: $("#rt .rt-fb").textContent, conf: !!document.querySelector('#rt [data-act="rt-conf"]'), est: allStudy().length, sem: semanaFeita().find(x => x.hoje), cont: $("#rt .rt-cab .mono").textContent, vivo: $("#rt-live").textContent, apt: aptidao().pts }; });
+    const b = await p.evaluate(() => { const k = bkey(blocksOf(today()).find(x => x.foco)), r = DAYS[iso(today())].blocks; return { r: r[k], feitos: Object.values(r).filter(x => x.st === "feito").length, xp: XP(), q: $("#rt .rt-h").textContent, fb: $("#rt .rt-fb").textContent, conf: !!document.querySelector('#rt [data-act="rt-conf"]'), est: allStudy().length, sem: semanaFeita().find(x => x.hoje), cont: $("#rt .rt-cab .mono").textContent, vivo: $("#rt-live").textContent, apt: aptidao().pts }; });
     ok(b.feitos === 1 && b.r && b.r.st === "feito" && b.r.decl && b.r.est && !b.r.mat, "Fiz não gravou só um registro declarado (ou o toque duplo marcou dois): " + JSON.stringify(b));
     ok(b.xp === a.xp + 5 && /\+5 pontos/.test(b.fb) && /Primeiro passo do dia feito/.test(b.fb) && b.cont === "1 de " + a.tot, "retorno da tarefa sem os pontos ou sem a contagem: " + b.fb + " / " + b.cont);
     ok(/^Às 13h30/.test(b.q) && b.conf && /^Feito:/.test(b.vivo) && /rt-q/.test(foco), "o próximo passo não apareceu sozinho, ou faltou aviso e foco: " + JSON.stringify([b.q, b.vivo, foco]));
     ok(b.est === 0 && b.sem.on && !b.sem.ver, "o declarado contou como domínio ou não acendeu o dia de estudo");
     await p.click('#rt .rt-fb [data-act="rt-fiz"]'); await p.waitForTimeout(100);
-    const c = await p.evaluate(() => ({ n: Object.keys(DAYS[iso(today())].blocks).length, xp: XP(), q: $("#rt .rt-q").textContent, fb: !!$("#rt .rt-fb") }));
+    const c = await p.evaluate(() => ({ n: Object.values(DAYS[iso(today())].blocks).filter(x => x.st === "feito").length, xp: XP(), q: $("#rt .rt-q").textContent, fb: !!$("#rt .rt-fb") }));
     ok(c.n === 0 && c.xp === a.xp && c.q === a.prox && !c.fb, "desfazer não voltou ao passo e aos pontos de antes: " + JSON.stringify(c));
     const e = await p.evaluate(() => { rtItens(rtHj()).filter(x => x.kd !== "final").forEach(x => rtFiz(x.k, rtHj())); const o = { fb: $("#rt .rt-fb").textContent, seg: rtConta(rtItens(rtHj())).ok, conq: conquistas().find(x => x.n === "Dia completo").got, q: $("#rt .rt-q").textContent }; day(rtHj()).final = { closed: true }; render(); o.fim = $("#rt .rt-ag").textContent; return o; });
     ok(/Dia completo/.test(e.fb) && e.seg === a.tot && e.conq && e.q === "Fechar o dia" && /Dia fechado/.test(e.fim) && /Amanhã, às/.test(e.fim), "dia completo sem o retorno certo: " + JSON.stringify(e));
     /* celular de tela baixa: "Começar" e "Fiz" ficam acima do menu, antes e depois de marcar, e o retorno continua à vista */
     const vp = p.viewportSize(); await p.setViewportSize({ width: 360, height: 640 }); await p.waitForTimeout(800);
-    const g = await p.evaluate(async () => { const hj = rtHj(), y = () => Math.round(Math.max(...[...document.querySelectorAll("#rt .rt-bt .btn")].map(x => x.getBoundingClientRect().bottom))); day(hj).final = null; day(hj).blocks = {}; RT_FB = null; TAB = "hoje"; PAINEL = false; render(); window.scrollTo(0, 0); await new Promise(r => setTimeout(r, 60));
+    const g = await p.evaluate(async () => { const hj = rtHj(), y = () => Math.round(Math.max(...[...document.querySelectorAll("#rt .rt-bt .btn")].map(x => x.getBoundingClientRect().bottom))); day(hj).final = null; day(hj).blocks = {}; rtPend(hj).forEach(x => mark(hj, x.blk, { st: "nao", motivo: "teste" })); RT_FB = null; TAB = "hoje"; PAINEL = false; render(); window.scrollTo(0, 0); await new Promise(r => setTimeout(r, 60));
       const o = { m: Math.round(document.querySelector(".tabbar").getBoundingClientRect().top), a: y() }; document.querySelector('#rt .rt-ag [data-act="rt-fiz"]').click(); await new Promise(r => setTimeout(r, 60)); o.d = y(); o.fb = Math.round(document.querySelector("#rt .rt-fb").getBoundingClientRect().top); return o; });
     ok(g.a <= g.m && g.d <= g.m && g.fb >= 0, "em tela baixa o menu cobre os botões do passo: " + JSON.stringify(g));
     await p.setViewportSize(vp);
@@ -121,16 +121,27 @@ const CENARIOS = {
     const e = await p.evaluate(() => { const o = {}, hj = rtHj(); day(hj).meus = [{ id: "z1", t: "Vídeo de crase", onde: "yt", a: "", link: "https://exemplo.org/v" }]; render(); rtComecar("m|z1", hj); o.l = !!SH.querySelector('a[target="_blank"][rel="noopener noreferrer"]'); $("#vv-0").value = "a + a"; FLOW.next(); const m = DAYS[hj].meus[0]; o.m = m.st + m.viv.t[0]; o.sw = document.documentElement.scrollWidth <= innerWidth; return o; });
     ok(e.l && e.m === "feitoa + a" && e.sw, "a tarefa própria não abriu ou não concluiu: " + JSON.stringify(e));
   },
-  "Trilha: passo que passou da hora fica até a resposta, e a resposta vai para o Diário": async (p) => {
-    await p.clock.setFixedTime(new Date(2026, 11, 26, 17, 42));
-    const a = await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); TAB = "hoje"; PAINEL = false; render(); const o = {}, pd = () => $("#rt .rt-pb"), B = () => (DAYS[rtHj()] || {}).blocks || {}; o.p = pd().textContent; o.at = $("#rt .rt-q").textContent; o.mais = $('#rt [data-act="rt-tudo"]').textContent;
-      pd().click(); o.k = FLOW.kind; $("#vv-0").value = "Almoço <i>juntos</i>"; FLOW.next(); VIV_T = -1e9; o.p2 = pd().textContent; pd().click(); SH.querySelector('[data-vv="nao"]').click(); $("#ms-t").value = "Dormi até meio-dia"; FLOW.next(); o.p3 = pd().textContent;
-      o.nao = Object.values(B()).filter(x => x.st === "nao").length; TAB = "diario"; render(); o.d = $(".pg-h").textContent; o.html = !!$(".pg-h i"); TAB = "hoje"; render(); return o; });
-    ok(/Acabou às 17h30Família e lancheComo foi/.test(a.p) && /Simulado/.test(a.at) && /^\d+ sem resposta$/.test(a.mais) && a.k === "vivi", "o passo que passou da hora sumiu: " + JSON.stringify(a));
-    ok(a.p2 !== a.p && a.p3 !== a.p2 && a.nao === 1 && /Família e lanche: Almoço <i>juntos<\/i>/.test(a.d) && /não deu para fazer. Dormi até meio-dia/.test(a.d) && !a.html, "a fila não anda ou a resposta não chega ao Diário: " + JSON.stringify(a));
-    await p.clock.setFixedTime(new Date(2026, 11, 28, 12, 10));
-    const b = await p.evaluate(() => { DAYS = {}; render(); const o = {}; $("#rt .rt-pb").click(); o.k = FLOW.kind; o.t = $("#shb").textContent; $("#ft-s").click(); o.st = Object.values(DAYS[rtHj()].blocks)[0].st; o.f = SH.hidden; return o; });
-    ok(b.k === "feito" && /Deu para fazer/.test(b.t) && b.st === "feito" && b.f, "estudo que passou da hora não dá para responder: " + JSON.stringify(b));
+  "Trilha: nada sai sem resposta; simulado começado continua sendo o passo de agora; ontem também espera; tudo vai para o Diário": async (p) => {
+    await p.clock.setFixedTime(new Date(2026, 11, 26, 20, 5));
+    const a = await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); TAB = "hoje"; PAINEL = false; M.rtTudo = false; M.simulado = { hist: [] }; const o = {}, li = () => [...document.querySelectorAll("#rt .tri>li")], nomes = () => li().map(x => x.querySelector("b,.rt-q").textContent); render();
+      o.n = li().length; o.pd = rtPend(rtHj()).length; o.tx = $("#rt .rt-pn").textContent; o.agora = $("#rt .rt-q").textContent; const x = li().find(z => /questões 1 a 45/.test(z.textContent)); o.sim = !!x && x.classList.contains("fic") && x.querySelectorAll(".rt-lk .link").length === 2;
+      openSimulado(); const S = M.simulado.atual; S.qs.slice(0, 12).forEach(q => S.resp[q.key] = 0); closeSheet(); render(); o.q = $("#rt .rt-q").textContent; o.h = $("#rt .rt-h").textContent; o.bt = $("#rt .rt-bt .btn").textContent;
+      const abre = t => li().find(z => z.textContent.includes(t)).querySelector(".rt-ck").click();
+      abre("Família e lanche"); $("#vv-0").value = "Almoço <i>juntos</i>"; FLOW.next(); VIV_T = -1e9; o.saiu = !nomes().includes("Família e lanche"); abre("Academia"); closeSheet(); o.fica = nomes().includes("Academia");
+      abre("Academia"); SH.querySelector('[data-vv="nao"]').click(); $("#ms-t").value = "Acordei meio-dia"; FLOW.next(); o.saiu2 = !nomes().includes("Academia"); abre("Oração da manhã"); FLOW.next(); VIV_T = -1e9;
+      li().find(z => z.classList.contains("aqui")).querySelector('[data-act="rt-nao"]').click(); $("#ms-t").value = "Chegou visita em casa"; FLOW.next(); o.prox = $("#rt .rt-q").textContent; o.resta = rtPend(rtHj()).length;
+      TAB = "diario"; render(); o.d = $(".pg-h").textContent; o.html = !!$(".pg-h i"); TAB = "hoje"; render(); o.sw = document.documentElement.scrollWidth <= innerWidth; return o; });
+    ok(a.n === 11 && a.pd === 8 && /^8 passos esperam/.test(a.tx) && a.agora === "Programação da igreja" && a.sim, "passo sem resposta saiu da trilha: " + JSON.stringify(a));
+    ok(/questões 1 a 45/.test(a.q) && a.h === "Em andamento" && a.bt === "Continuar", "o simulado começado saiu do lugar: " + JSON.stringify(a));
+    ok(a.saiu && a.fica && a.saiu2 && a.prox === "Programação da igreja" && a.resta === 4 && a.sw, "responder não tira o passo, ou fechar sem responder tira: " + JSON.stringify(a));
+    ok(/Família e lanche: Almoço <i>juntos<\/i>/.test(a.d) && /Academia: não deu para fazer. Acordei meio-dia/.test(a.d) && /Oração da manhã: feito/.test(a.d) && /Chegou visita/.test(a.d) && !a.html, "a resposta não chega ao Diário: " + JSON.stringify(a));
+    await p.clock.setFixedTime(new Date(2026, 11, 27, 10, 5));
+    const b = await p.evaluate(() => { render(); const o = { t: $('#rt [data-fk="ont"]').textContent, ag: !!$('#rt [data-act="rt-agora"]') }; $('#rt [data-fk="ont"]').click(); o.dia = PAINEL && SELDAY === "2026-12-26"; PAINEL = false; SELDAY = null; render(); return o; });
+    ok(/^Ontem: \d+ sem resposta$/.test(b.t) && b.ag && b.dia, "o que ficou de ontem não espera resposta: " + JSON.stringify(b));
+    /* estudo de um dia que passou: pergunta se deu para fazer, sem abrir outra coisa */
+    await p.clock.setFixedTime(new Date(2026, 11, 29, 9, 0));
+    const c = await p.evaluate(() => { const o = {}, on = "2026-12-28", x = rtItens(on).find(z => z.blk && z.blk.foco); rtComecar(x.k, on); o.k = FLOW.kind; $("#ft-s").click(); o.st = DAYS[on].blocks[x.k.slice(2)].st; o.f = SH.hidden; return o; });
+    ok(c.k === "feito" && c.st === "feito" && c.f, "estudo de outro dia não dá para responder: " + JSON.stringify(c));
   },
   "Trilha: simulado remarcado de 26/12 aparece às 17h30, abre e marca os dois blocos no fim": async (p) => {
     await p.clock.setFixedTime(new Date(2026, 11, 26, 17, 35));
