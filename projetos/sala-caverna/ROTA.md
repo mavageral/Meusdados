@@ -1722,6 +1722,6 @@ Pedido do estudante: a bolinha só marcava, não abria nada. Agora tocar em qual
 **Reforço na trilha (27/12/2026):** depois de cada simulado corrigido, `rfAgenda` põe os assuntos errados nos horários do IBGE dos dias seguintes, sozinho.
 - **Regra:** primeiro o assunto com mais erros, 25 minutos no começo de um bloco da mesma matéria; o resto do bloco segue com a aula. O horário de um simulado já concluído recebe dois assuntos. Só 7 dias à frente e nunca além do próximo simulado.
 - **Não mexe** em oração, família, ministério, saúde nem nos outros estudos. Nenhum assunto se repete.
-- **Não fez no dia?** O assunto volta sozinho para o próximo horário livre. O que não coube entra quando abre vaga. Só sai da trilha quando é vencido, por isso não tem "Já fiz".
+- **Não fez no dia?** No dia seguinte a fila é refeita por prioridade: o assunto com mais erros volta para o primeiro horário da matéria dele, não para o fim. O que não coube entra quando abre vaga. Só sai da trilha quando é vencido, por isso não tem "Já fiz".
 - **Fecha sozinho:** vencer o assunto acende a bolinha; se estava marcado para outro dia, sai de lá.
 - O resultado do simulado mostra os próximos passos com dia e hora.

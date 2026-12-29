@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
-<meta name="yaad1-versao" content="f26a26bead2e">
+<meta name="yaad1-versao" content="a87cd83e9466">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#05060A">
 <meta name="description" content="Yaad1: um alvo, um caminho. O app de direção que traça a sua rota e organiza a sua rotina de estudos.">
@@ -7909,7 +7909,9 @@ const simPassou=(b,dstr)=>{ const x=b.sim&&simDoDia(dstr); return !!x&&!(M.simul
 /* Plano contínuo: roda ao abrir, ao virar o dia e depois de cada simulado. O que não foi feito volta para o próximo horário livre; o que não coube espera vaga. */
 function rfAgenda(){ const HS=(M.simulado&&M.simulado.hist)||[], H=HS[HS.length-1], f=frenteIBGE(), hj=iso(today()); if(!H||!f||H.d<iso(addDays(today(),-21))) return [];
   const er=new Set((H.erros||[]).map(k=>"esim-"+k)), pc=m=>{ const v=(H.por||{})[m]; return v&&v.tot?v.ok/v.tot:1; }, ab=reforcoGrupos(), abK=new Set(ab.map(g=>g.k)), out=[];
-  let mudou=false; Object.keys(DAYS).forEach(d=>{ const L=rtMeus(d), n=L.filter(z=>!z.rf||z.st||(d>=hj&&abK.has(z.rf))); if(n.length!==L.length){ DAYS[d].meus=n; saveDay(d); mudou=true; } });
+  /* ficou reforço de um dia que passou: refaz a fila inteira, para o assunto com mais erros não ir para o fim. O que a pessoa passou para outro dia (sem hora) fica */
+  const atraso=Object.keys(DAYS).some(d=>d<hj&&rtMeus(d).some(z=>z.rf&&!z.st&&abK.has(z.rf))), auto=(d,z)=>!!z.a&&(d>hj||(d===hj&&toMin(z.a)>nowMin()));
+  let mudou=false; Object.keys(DAYS).forEach(d=>{ const L=rtMeus(d), n=L.filter(z=>!z.rf||z.st||(d>=hj&&abK.has(z.rf)&&!(atraso&&auto(d,z)))); if(n.length!==L.length){ DAYS[d].meus=n; saveDay(d); mudou=true; } });
   const tem=new Set(rfFila().map(x=>x.k)), G=ab.filter(g=>g.tipo==="aula"&&g.L&&!tem.has(g.k)).map(g=>({k:g.k,t:g.t,mat:g.mat,n:g.ps.filter(e=>er.has(e.id)).length})).filter(g=>g.n).sort((a,b)=>b.n-a.n||pc(a.mat)-pc(b.mat));
   const prox=IBGE_SIMS.map(x=>x[0]).find(x=>x>hj&&!simFeito(simDoDia(x)))||PLANO_IBGE.prova;
   const poe=(d,g,a,min,bk)=>{ const D=day(d); if(rtMeus(d).length>=12) return; D.meus=rtMeus(d).concat([{id:"rf"+Date.now().toString(36)+out.length, t:"Reforço: "+g.t, a, min, rf:g.k, mat:g.mat, n:g.n, ...(bk?{bk}:{})}]); saveDay(d); G.splice(G.indexOf(g),1); out.push({d,a,t:g.t}); };

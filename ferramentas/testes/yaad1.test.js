@@ -194,6 +194,13 @@ const CENARIOS = {
       TAB = "hoje"; render(); o.ja = [...document.querySelectorAll('[data-act="rt-fiz"]')].some(b => (rtAcha(b.dataset.k, rtHj()) || {}).meu); const h = M.simulado.hist[0]; M.simulado.hist.push({ ...h, d: hj }); rfAgenda(); const f2 = F(); o.dup = f2.length === new Set(f2.map(x => x.k)).size && f2.length === f.length; return o; });
     ok(c.tem > 0 && c.volta && c.un && c.de2 === 0 && !c.ja && c.dup, "o reforço não feito some, repete ou se dá por feito sem vencer: " + JSON.stringify(c));
   },
+  "Reforço na trilha: dois dias sem estudar não jogam o assunto com mais erros para o fim": async (p) => {
+    await p.clock.setFixedTime(new Date(2026, 11, 26, 22, 50));
+    await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); M.erros = []; M.reforco = {}; M.simulado = { hist: [] }; Object.keys(DAYS).forEach(d => DAYS[d].meus = []); const B = Object.fromEntries(bancoIBGE().map(b => [b.key, b])); openSimulado(); const S = M.simulado.atual; S.qs.forEach((q, i) => S.resp[q.key] = i % 2 ? (B[q.key].c + 1) % B[q.key].o.length : B[q.key].c); FLOW.next(); closeSheet(); });
+    const F = []; for (const d of [27, 28, 29]) { await p.clock.setFixedTime(new Date(2026, 11, d, 6, 0)); F.push(await p.evaluate(() => { rfAgenda(); const g = reforcoGrupos(); return rfFila().map(x => ({ ...x, m: (g.find(z => z.k === x.k) || {}).mat, n: (rtMeus(x.d).find(z => z.rf === x.k) || {}).n })); })); }
+    const f = F[2], ordem = ["Matemática", "Língua Portuguesa", "Conhecimentos Técnicos"].every(m => { const v = f.filter(x => x.m === m).map(x => x.n); return v.every((x, i) => !i || v[i - 1] >= x); }), mx = F[0].filter(x => x.m === "Matemática")[0], q = f.find(x => x.k === mx.k);
+    ok(f.length > 3 && f.every(x => x.d >= "2026-12-29") && new Set(f.map(x => x.k)).size === f.length && ordem && q && q.d <= "2026-12-30", "o reforço perdido foi para o fim da fila: " + JSON.stringify({ q, f }));
+  },
   "Trilha: simulado remarcado de 26/12 aparece às 17h30, abre e marca os dois blocos no fim": async (p) => {
     await p.clock.setFixedTime(new Date(2026, 11, 26, 17, 35));
     const a = await p.evaluate(() => { window.__SEM_SEMENTE = false; semearIBGE(); TAB = "hoje"; PAINEL = false; M.simulado = { hist: [] }; render(); const o = { h: $("#rt .rt-h").textContent, q: $("#rt .rt-q").textContent, n: rtItens(rtHj()).filter(x => x.blk.sim).length }; document.querySelector('#rt [data-act="rt-ir"]').click(); o.k = FLOW.kind; const S = M.simulado.atual; S.qs.slice(0, 44).forEach(q => S.resp[q.key] = 0); [...document.querySelectorAll("#shb [data-sq]")].find(z => z.dataset.sq === S.qs[44].key).click(); closeSheet(); o.f = rtItens(rtHj()).filter(x => x.blk.sim).map(x => x.st).join(); return o; });
